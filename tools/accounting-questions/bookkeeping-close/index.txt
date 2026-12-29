@@ -2,13 +2,13 @@
 
 Source: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/
 
-> Ten questions on bookkeeping and close for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> How to fix Xero bank differences, duplicate transactions and wrongly matched payments, split loan repayments, keep records and close the month.
 
 # Bookkeeping and close
 
 Practical steps, records and official guidance on bookkeeping and close.
 
-1 of 10 answers checked 27 September 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+1 of 10 answers checked 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
 
 Search or build a checklist
 
@@ -88,16 +88,16 @@ Link to question 54
 
 ### Which business records should I keep, and for how long?
 
-Keep most business records for 5 years. Keep records for depreciating assets and CGT assets until 5 years after you dispose of the asset. Keep records that let someone trace transactions, calculations and decisions for the required retention period.
+For tax, keep most business records for 5 years, and records for depreciating assets and CGT assets until 5 years after you dispose of the asset. A company must also keep its financial records for 7 years after the transactions they cover are completed, and an employer must keep time and wages records for 7 years. Keep records that let someone trace transactions, calculations and decisions for the required retention period.
 
 1. Create a register covering tax, payroll, assets, loans, contracts and entity records.
 2. Assign retention dates using the relevant ATO and other legal requirements, including longer periods for continuing assets or disputes.
 
 Do not apply one blanket retention date to every document.
 
-Record keeping for business · Overview of record-keeping rules for business · Records you need to keep for longer than five years
+Record keeping for business · Overview of record-keeping rules for business · Records you need to keep for longer than five years · Record-keeping, Fair Work Ombudsman · Corporations Act 2001 s 286
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 55
 
@@ -207,6 +207,8 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 54: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q54
 - Overview of record-keeping rules for business: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business
 - Records you need to keep for longer than five years: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/record-keeping-for-business/overview-of-record-keeping-rules-for-business/records-to-keep-longer-than-five-years
+- Record-keeping, Fair Work Ombudsman: https://www.fairwork.gov.au/pay-and-wages/paying-wages/record-keeping
+- Corporations Act 2001 s 286: https://www.ato.gov.au/law/view/document?docid=PAC/20010050/286
 - Link to question 55: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q55
 - Link to question 56: https://duguid.com.au/tools/accounting-questions/bookkeeping-close/#q56
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/

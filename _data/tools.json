@@ -22,7 +22,8 @@
     },
     "licences": {
       "0.2.2": "Apache License 2.0",
-      "1.0.3": "GNU Affero General Public License v3.0 or later"
+      "1.0.3": "GNU Affero General Public License v3.0 or later",
+      "1.0.4": "GNU Affero General Public License v3.0 or later"
     }
   },
   "australian-tax-ai-agents": {
@@ -76,7 +77,8 @@
       "46543b9f4fc764d35a5d0316ad56e3963bc24ead": "Apache License 2.0",
       "d448f6eaabb9a10cead58fe5065c32d84e3f27f0": "Apache License 2.0",
       "71a04246b5bfff41fd9b5be799e8309cd69d4535": "Apache License 2.0",
-      "7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9": "Apache License 2.0"
+      "7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9": "Apache License 2.0",
+      "c63c5c956d9b9f8ea1d8fda2e6513c29abb21e4d": "Apache License 2.0"
     }
   },
   "company-tax-franking": {
@@ -103,7 +105,8 @@
     },
     "licences": {
       "1.0.0": "GNU Affero General Public License v3.0 or later",
-      "1.0.3": "GNU Affero General Public License v3.0 or later"
+      "1.0.3": "GNU Affero General Public License v3.0 or later",
+      "1.0.4": "GNU Affero General Public License v3.0 or later"
     }
   },
   "monthly-close-controls": {
@@ -192,7 +195,8 @@
     },
     "licences": {
       "0.2.3": "Apache License 2.0",
-      "1.0.2": "GNU Affero General Public License v3.0 or later"
+      "1.0.2": "GNU Affero General Public License v3.0 or later",
+      "1.0.3": "GNU Affero General Public License v3.0 or later"
     }
   },
   "subcontractor-ledgers": {
@@ -274,7 +278,8 @@
     },
     "licences": {
       "0.2.0": "Apache License 2.0",
-      "1.0.2": "GNU Affero General Public License v3.0 or later"
+      "1.0.2": "GNU Affero General Public License v3.0 or later",
+      "1.0.3": "GNU Affero General Public License v3.0 or later"
     }
   },
   "workpaper-review-gate": {

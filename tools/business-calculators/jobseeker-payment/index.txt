@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
-> Work one fortnight’s JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
+> Work one fortnight’s Centrelink JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
 
 # JobSeeker payment calculator
 
-One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
+One fortnight’s Centrelink JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
 Published 2 December 2026. Last checked 24 December 2026.
 
@@ -45,6 +45,30 @@ Calculate
 Enter each fact as established. Selecting ‘No’ for any scope fact stops the calculation with the excluded statutory area. A partnered situation needs a partner status.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, no dependent children, 1 October 2026; own ordinary income $400.00 a fortnight. JobSeeker payment a fortnight $694.30 Maximum rate a fortnight $833.70 Ordinary income reduction $139.40 Rates applied indexed 20 September 2026, for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
+
+## Sources applied
+
+- Benefit Rate Calculator B: section 1068 of the Social Security Act 1991 (compilation 234, in force from 20 September 2026): method statement 1068-A1 (daily rate equals fortnightly rate divided by 14), Module B Table B items 4A to 7 (point 1068-B5 exempt principal carer rate excluded), Module C energy supplement (points 1068-C1 and 1068-C3), Module D pharmaceutical allowance (points 1068-D1 to D10), and Module G income test (points 1068-G1, G2, G9 to G17).
+- Indexed benefit and energy supplement rates from 1 July 2026 to 19 March 2027 ($824.90 basic or $833.70 typical single no children from 20 September 2026, $883.30 or $892.80 with child, $755.10 or $763.00 partnered): DSS Social Security Guide 5.1.8.20 (reviewed 21 September 2026) and 5.1.10.20 (reviewed 2 January 2026), read 2 December 2026.
+- Services Australia, How much JobSeeker Payment you can get (updated 29 October 2026), Income and assets tests for JobSeeker Payment (updated 1 July 2026), and A guide to Australian Government payments (1 July to 19 September 2026 and 20 September to 31 December 2026 editions), read 2 December 2026.
+- Services Australia, Income test for JobSeeker Payment (the tapers and the partner income free area), read 4 December 2026.
+- Pharmaceutical allowance: to 31 December 2026, the 20 September to 31 December 2026 edition of the payments guide (Pharmaceutical Allowance table); from 1 January 2027, the same table in the Department of Social Services’ 1 January 2027 indexation rates, read 24 December 2026.
+- The minimum rate with pharmaceutical allowance: section 43(4) and (5) of the Social Security (Administration) Act 1999 (compilation 164, in force from 19 September 2026), read 22 December 2026.
+- Supplied by you: the day, family situation, pharmaceutical allowance status, own ordinary income, partner status, partner’s ordinary income and each established scope fact.
+
+## JobSeeker maximum rates to 19 March 2027
+
+The table gives the maximum JobSeeker Payment a fortnight for each family situation in the calculator, from 20 September 2026 to 19 March 2027, with and without the energy supplement but without pharmaceutical allowance or rent assistance. The partnered figures are for each person. Single principal carers, people 55 or over after 9 months on payment and people with a partial capacity to work usually get pharmaceutical allowance as well: $7.00 a fortnight if single or $3.50 if partnered to 31 December 2026, then $7.20 or $3.60. Income can lower the payment. A single principal carer exempt from mutual obligation requirements gets a higher rate, which the calculator does not cover.
+
+JobSeeker Payment maximum rates a fortnight (AUD)
+
+Family situation | Maximum basic rate | With energy supplement
+Single, no dependent children | $824.90 | $833.70
+Single, with dependent children | $883.30 | $892.80
+Single principal carer (not exempt) | $883.30 | $892.80
+Single, 55 or over after 9 months on payment | $883.30 | $892.80
+Single, partial capacity to work under 15 hours a week | $883.30 | $892.80
+Partnered | $755.10 | $763.00
 
 ## How the JobSeeker payment calculator works
 
@@ -106,6 +130,15 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Social Security Act 1991: https://www.legislation.gov.au/C2004A04121/2026-09-20/text
+- 5.1.8.20: https://guides.dss.gov.au/social-security-guide/5/1/8/20
+- 5.1.10.20: https://guides.dss.gov.au/social-security-guide/5/1/10/20
+- How much JobSeeker Payment you can get: https://www.servicesaustralia.gov.au/how-much-jobseeker-payment-you-can-get
+- Income and assets tests for JobSeeker Payment: https://www.servicesaustralia.gov.au/income-and-assets-tests-for-jobseeker-payment
+- A guide to Australian Government payments: https://www.servicesaustralia.gov.au/guide-to-australian-government-payments
+- Income test for JobSeeker Payment: https://www.servicesaustralia.gov.au/income-test-for-jobseeker-payment
+- 1 January 2027 indexation rates: https://www.dss.gov.au/income-support-payments/resource/indexation-rates-january-2027
+- Social Security (Administration) Act 1999: https://www.legislation.gov.au/C2004A00580/2026-09-19/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

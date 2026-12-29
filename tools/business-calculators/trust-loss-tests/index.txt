@@ -54,6 +54,11 @@ Each fact is yours to establish. Only the facts a test needs are used: a fixed t
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; a non-fixed trust deducting a tax loss from 2022-23. Pattern of distributions test (ss 267-30, 269-60, 269-65, 269-70) Passed Pattern test not failed in an earlier year (s 267-35) Passed 50% stake test (ss 267-40, 269-50, 269-55) Does not apply Control test (ss 267-45, 269-95) Passed Income injection test (ss 270-10, 270-15, 270-25) Passed Prior-year loss deductible under Schedule 2F Yes Each test that applies was answered on the facts stated.
 
+## Sources applied
+
+- The trust loss tests: Schedule 2F to the Income Tax Assessment Act 1936, read 27 November 2026: Divisions 266 and 267 (which tests apply to fixed and non-fixed trusts), Division 269 (the 50% stake, pattern of distributions and control tests), Division 270 (income injection) and section 272-100 (excepted trusts).
+- Supplied by you: the kind of trust, any excepted trust status and the facts each test turns on.
+
 ## How the trust loss tests checker works
 
 A trust can deduct a tax loss from an earlier year only if it passes the tests in Schedule 2F to the Income Tax Assessment Act 1936. The checker ports the trust-loss-tests command of australian-accounting. A fixed trust must pass the 50% stake test or meet the section 266-45 conditions. A non-fixed trust must pass the pattern of distributions test where it distributed income or capital in the income year and in an earlier year, must not have failed that test for the loss before, must keep any more than 50% stake individuals had, and no group may begin to control it. Every trust except a complying super fund, approved deposit fund or pooled superannuation trust, a deceased estate or an exempt entity unit trust must also pass the income injection test (section 270-10(1)(d)).
@@ -109,6 +114,7 @@ Planning estimate. Confirm tax treatment and dates separately.
 
 ## Links
 
+- Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/trust-loss-tests/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

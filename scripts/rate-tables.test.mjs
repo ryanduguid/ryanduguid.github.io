@@ -101,3 +101,36 @@ test('every rate table row header on a page loading the script is in a known for
     }
   }
 });
+
+// SIC is the base interest rate plus 3 points and GIC the base plus 7 (Taxation Administration Act 1953, Schedule 1, s 280-105, and s 8AAD).
+test('the pages that state a SIC rate give the latest GIC rate less 4 points', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\s+/g, ' '); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed pages of this repository
+  const [names, ...rows] = readFileSync(new URL('../rates/general-interest-charge/general-interest-charge-rates.csv', import.meta.url), 'utf8') // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed file of this repository
+    .trim().split(/\r?\n/).map((line) => line.split(','));
+  const [now, before] = rows.map((cells) => {
+    const row = Object.fromEntries(names.map((name, i) => [name, cells[i]])); // eslint-disable-line security/detect-object-injection -- the index comes from the map over the header
+    const annual = Math.round(Number(row.annual_rate_percent) * 100) - 400;
+    const year = Number(row.quarter_start.slice(0, 4));
+    const start = new Date(`${row.quarter_start}T00:00:00Z`);
+    const month = (date) => date.toLocaleDateString('en-AU', { month: 'long', timeZone: 'UTC' });
+    return {
+      annual: `${(annual / 100).toFixed(2)}%`,
+      daily: `${(annual / 100 / (year % 4 === 0 ? 366 : 365)).toFixed(8)}%`,
+      quarter: `${month(start)} to ${month(new Date(`${row.quarter_end}T00:00:00Z`))} ${year}`,
+    };
+  });
+  assert.deepEqual([now.annual, now.daily, before.annual, before.daily], ['7.93%', '0.02172603%', '7.51%', '0.02057534%'], 'as the ATO lists them');
+  const page = read('rates/general-interest-charge/index.html');
+  assert.ok(page.includes(`<strong>${now.annual} a year (${now.daily} a day) for ${now.quarter}.</strong>`));
+  assert.ok(page.includes(`For ${before.quarter} the rate was ${before.annual} a year (${before.daily} a day). The SIC rate`));
+  assert.ok(read('rates/index.html').includes(`shortfall interest charge (SIC) is 4 points lower, at ${now.annual}.`));
+  assert.ok(read('_includes/calculators/ato-penalties-interest.html').includes(`(${now.annual} a year for ${now.quarter})`));
+});
+
+// Excel reads a CSV as UTF-8 only where the file starts with the marker EF BB BF.
+test('the Ozzit function index and the daily calendar open in Excel with every character right', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url)); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed files of this repository
+  const { tag } = JSON.parse(read('scripts/release_record.json')).components.ozzit.documented;
+  assert.match(read(`assets/ozzit-functions-${tag}.csv`).toString('utf8'), /^\uFEFFfunction,.*\noz\.\w+λ,/);
+  assert.ok(read('tools/payday-super/business-days/payday-super-business-days-v2.csv').every((byte) => byte < 128));
+});

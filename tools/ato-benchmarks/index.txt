@@ -2,13 +2,13 @@
 
 Source: https://duguid.com.au/tools/ato-benchmarks/
 
-> Current release ato-benchmark-compare v1.0.3. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
+> Current release ato-benchmark-compare v1.0.4. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
 
 # ATO small business benchmark comparison tool
 
 The ATO small business benchmark comparison tool maps a profit and loss to the ATO’s own categories, applies its narrow definitions and shows whether each ratio falls inside the published range.
 
-Current release ato-benchmark-compare v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release ato-benchmark-compare v1.0.4, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -130,14 +130,16 @@ Because no account name on its own tells you whether wages went to an associated
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
+- v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.4
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.4/packages/ato-benchmark-compare/LICENSE
 - Install ato-benchmark-compare: https://duguid.com.au/tools/ato-benchmarks/#get-it
 - Read the worked example: https://duguid.com.au/tools/ato-benchmarks/#worked-example
 - ratio tests in ato-benchmark-compare v0.1.6: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/tests/test_ratios.py
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/LICENSE
 - uv: https://docs.astral.sh/uv/
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- v1.0.3 release: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - small business benchmarks: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks
 - Known limitations: https://duguid.com.au/tools/limitations/
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues

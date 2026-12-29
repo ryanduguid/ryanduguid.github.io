@@ -20,6 +20,14 @@ The rate for each day up to 31 March 2027 comes from the quarterly GIC rate tabl
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: debt $20,000.00, first instalment 1 Oct 2026, 6 monthly instalments. Paid in full now $20,000.00 Each instalment but the last $3,414.65 Final instalment, 1 Mar 2027 $3,414.66 Total paid on the plan $20,487.91 GIC on the plan, over paying now $487.91
 
+## Sources applied
+
+- Daily compounding: GIC for a day is the GIC rate for that day times the unpaid amount of the debt and the GIC from earlier days still unpaid at the end of that day, from section 8AAC of the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026), read 15 November 2026.
+- Rate for a day: the base interest rate plus 7 percentage points, divided by the number of days in the calendar year, from section 8AAD(1) of the same Act, read the same day.
+- Quarterly rates: the annual rate for each quarter from July 1999 to March 2027, from the ATO’s General interest charge (GIC) rates (last updated 7 December 2026), read 12 December 2026, as the site’s rate table CSV records them.
+- Plans: a payment plan’s instalments fall weekly, fortnightly or monthly, and the debt on it keeps accruing GIC, which compounds daily, from the ATO’s Payment plans page (last updated 6 November 2026), read 15 November 2026.
+- Supplied by you: the debt, the first instalment date, the number of instalments, how often they fall and the rate after March 2027. The calculator takes the first instalment on the first day of the plan, and a monthly instalment on the same day of each month, or the month’s last day when it is shorter.
+
 ## How the ATO payment plan calculator works
 
 The calculator compares paying a tax debt in full today with paying it by equal instalments. It works day by day from the first instalment to the last. Each day, the unpaid debt and any unpaid GIC grow by that day’s rate: the quarter’s annual GIC rate divided by 365, or 366 in a leap year, as sections 8AAC and 8AAD of the Taxation Administration Act 1953 set out. It finds the equal instalment that clears the debt and its GIC on the last instalment day, rounds it down to the cent, and lets the final instalment pay what is left. The GIC is the total paid on the plan less the debt.
@@ -28,7 +36,7 @@ In the example the page opens with, a $20,000 debt is paid in 6 monthly instalme
 
 ## What the ATO payment plan calculator does not cover
 
-The calculator does not work out the debt, its due date or any GIC that accrued before the plan starts; enter the debt as it stands on the first instalment day. It does not model a missed or late instalment, a plan the ATO varies, a GIC remission, a refund offset against the debt or the deductibility of GIC. Rates after March 2027 are your assumption until the ATO publishes them. The ATO sets the instalments of an actual plan, and its figures may differ by cents from these. Confirm the amount payable with the ATO or a registered tax agent.
+The calculator does not work out the debt, its due date or any GIC that accrued before the plan starts; enter the debt as it stands on the first instalment day. It does not model a missed or late instalment, a plan the ATO varies, a GIC remission or a refund offset against the debt. GIC incurred on or after 1 July 2025 is not tax deductible, even on a debt from an earlier year (the change starts later for a substituted accounting period). Rates after March 2027 are your assumption until the ATO publishes them. The ATO sets the instalments of an actual plan, and its figures may differ by cents from these. Confirm the amount payable with the ATO or a registered tax agent.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -84,6 +92,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - quarterly GIC rate table: https://duguid.com.au/rates/general-interest-charge/
+- Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
+- General interest charge (GIC) rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
+- rate table CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
+- Payment plans: https://www.ato.gov.au/individuals-and-families/paying-the-ato/help-with-paying/payment-plans
+- not tax deductible: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/deny-deductions-for-ato-interest-charges
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

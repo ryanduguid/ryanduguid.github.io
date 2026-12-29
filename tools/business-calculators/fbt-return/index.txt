@@ -134,13 +134,19 @@ Enter each benefit’s gross taxable value, employee contribution and taxable va
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ended 31 March 2026, a taxable employer; A 23A type 1 $10,000.00; staff 23P type 1 $1,000.00 excluded; B 23E type 2 $6,000.00; C 23E type 2 $3,000.00 excluded. Item 14A, type 1 aggregate grossed up, to the dollar $22,882.00 Item 14B, type 2 aggregate grossed up, to the dollar $16,981.00 Item 15, fringe benefits taxable amount $39,863.00 Item 16, tax on the taxable amount at 47% $18,735.61 Item 19, amount of tax payable $18,735.61 Item 23A, car fringe benefits, statutory formula, taxable value $10,000.00 Item 23E, expense payment fringe benefits, taxable value $9,000.00 Item 23P, meal entertainment fringe benefits, taxable value $1,000.00 A: reportable fringe benefits amount $18,867.00 B: reportable fringe benefits amount $11,320.00 Type 1 benefits are grossed up by the exact s 5B formulas, about 2.0802, and type 2 about 1.8868, so items 14A and 14B can be a few dollars above a figure worked at those rounded rates; a reportable amount appears only above $2,000 of an employee’s benefits that are not excluded.
 
+## Sources applied
+
+- The return: sections 5B, 5C, 5E, 66 and 135P of the Fringe Benefits Tax Assessment Act 1986 (compilation 97, 1 July 2026), and the ATO’s calculation details for taxable employers, item 23, completing your FBT return 2026, reportable fringe benefits, read 16 November 2026, and FBT rates and thresholds (47%, the 2.0802 and 1.8868 gross-up rates and the $2,000 reporting threshold), read 27 November 2026.
+- Not-for-profit employers: sections 57A, 5B(1D) to (1M) and 65J of the same Act, and the ATO’s completing your FBT return 2026, not-for-profit employers (the 47% rebate, the $30,000 cap and the $5,000 entertainment cap), read 27 November 2026, and worked examples, read 22 November 2026.
+- Checked: the result agrees with the australian-accounting commands fbt-return and fbt-instalment on 775 cases, every successful return in their tests and 500 seeded cases, each benefit given as the amounts its own worksheet returned.
+
 ## How the FBT return calculator works
 
-The calculator lays out one employer’s FBT return for the FBT year ended 31 March 2026 or 2027 from the benefits you enter. It adds the taxable values of type 1 benefits, those whose provider could claim GST credits, and of type 2 benefits, excluded benefits included. Type 1 is grossed up by (0.47 + 0.10) / ((1 - 0.47) x 1.10 x 0.47), about 2.0802, and type 2 by 1 / (1 - 0.47), about 1.8868. Each is rounded to the dollar at items 14A and 14B, as the ATO’s worked example does, and item 16 is 47% of their sum at item 15. Item 23 adds each category’s gross taxable value, employee contributions, reductions and taxable value. An employee whose benefits that are not excluded total more than $2,000 has a reportable fringe benefits amount of that total times 1 / (1 - 0.47) at full precision, with the cents dropped. The ATO’s method multiplies by the rounded 1.8868, which can give $1 more: on $10,000, $18,868 rather than the calculator’s $18,867. A rebatable employer’s item 17 is 47% of the amounts over the $30,000 cap for each employee, and its rebate at item 18 is 47% of item 16 less item 17, for its rebatable days. A public benevolent institution, health promotion charity, hospital or ambulance service pays FBT only on the grossed-up amount over its $30,000 or $17,000 cap for each employee, at item 14C. Up to $5,000 of salary packaged entertainment comes off the amount over a cap. Given the instalments reported, items 20 to 22 show the payment or credit.
+The calculator lays out one employer’s FBT return for the FBT year ended 31 March 2026 or 2027 from the benefits you enter. It adds the taxable values of type 1 benefits, those whose provider could claim GST credits, and of type 2 benefits, excluded benefits included. Type 1 is grossed up by (0.47 + 0.10) / ((1 - 0.47) x 1.10 x 0.47), about 2.0802, and type 2 by 1 / (1 - 0.47), about 1.8868. Each is rounded to the nearest dollar at items 14A and 14B, where the ATO’s worked examples drop the cents, and item 16 is 47% of their sum at item 15. Item 23 adds each category’s gross taxable value, employee contributions, reductions and taxable value. An employee whose benefits that are not excluded total more than $2,000 has a reportable fringe benefits amount of that total times 1 / (1 - 0.47) at full precision, with the cents dropped. The ATO’s method multiplies by the rounded 1.8868, which can give $1 more: on $10,000, $18,868 rather than the calculator’s $18,867. A rebatable employer’s item 17 is 47% of the amounts over the $30,000 cap for each employee, and its rebate at item 18 is 47% of item 16 less item 17, for its rebatable days. A public benevolent institution, health promotion charity, hospital or ambulance service pays FBT only on the grossed-up amount over its $30,000 or $17,000 cap for each employee, at item 14C. Up to $5,000 of salary packaged entertainment comes off the amount over a cap. Given the instalments reported, items 20 to 22 show the payment or credit.
 
 ## What the FBT return calculator does not cover
 
-The calculator does not value a benefit: you enter each one’s amounts as worked out for it. It does not lodge a return, decide whether a benefit is type 1, excluded, exempt or salary packaged, or count the cars, loans and units of accommodation at items 23A, 23B, 23C and 23F, or the employees at item 10. It does not cover a government body under section 57A(2), an employer partly a public benevolent institution and partly rebatable, live-in residential care workers under section 58, amortised or reducible benefits, section 135G, one employee’s benefits from several employers, or an exempt electric car for a section 57A employer. Each employee you name is taken as one person, as the caps apply to each individual. It does not work out payroll tax, which each state and territory imposes under its own Act. For instalments, it does not decide whether they are payable or work out the ATO’s F1 amount from the notional tax amount; you enter it.
+The calculator does not value a benefit: you enter each one’s amounts as worked out for it. It does not lodge the return, which is due by 21 May after the FBT year ends if you lodge it yourself. It does not decide whether a benefit is type 1, excluded, exempt or salary packaged, or count the cars, loans and units of accommodation at items 23A, 23B, 23C and 23F, or the employees at item 10. It does not cover a government body under section 57A(2), an employer partly a public benevolent institution and partly rebatable, live-in residential care workers under section 58, amortised or reducible benefits, section 135G, one employee’s benefits from several employers, or an exempt electric car for a section 57A employer. Each employee you name is taken as one person, as the caps apply to each individual. It does not work out payroll tax, which each state and territory imposes under its own Act. For instalments, it does not decide whether they are payable or work out the ATO’s F1 amount from the notional tax amount; you enter it.
 
 ## FBT instalment for a quarter
 
@@ -161,6 +167,10 @@ Varying: reason code at F4 22, current business structure not continuing 30, cha
 Varying a later quarter: instalments for the year that fell due before this one (AUD) Varying a later quarter: credits claimed at 6B for them (AUD)
 
 Calculate Enter the inputs and calculate.
+
+## Sources applied
+
+- Instalments: sections 101 to 112B of the Fringe Benefits Tax Assessment Act 1986 (compilation 97, 1 July 2026) and the ATO’s FBT instalment page (labels F1 to F4, 6A and 6B), read 22 November 2026.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -183,7 +193,7 @@ The ATO’s examples 2 and 4: a car and school fees reported, meal entertainment
 The ATO’s NFP worked example 1: a rebatable employer’s rebate after the $30,000 caps | FBT year ended 31 March 2026, a rebatable employer, rebatable on 365 of 365 days, instalments reported $16,000.00; Mark 23A type 1 $14,000.00; Sam 23A type 1 $15,000.00; Mark 23L type 2 $5,500.00 salary packaged entertainment; Sam 23L type 2 $2,295.00 salary packaged entertainment; Mark 23E type 2 $6,000.00; Sam 23E type 2 $6,000.00; Employee 3 23E type 2 $6,000.00; Employee 4 23E type 2 $6,000.00; Employee 5 23E type 2 $6,000.00; Employee 6 23E type 2 $6,000.00; Employee 7 23E type 2 $6,000.00; Employee 8 23E type 2 $6,000.00; Employee 9 23E type 2 $6,000.00; Employee 10 23E type 2 $6,000.00 | fringe benefits taxable amount $188,241.00, tax payable $53,152.27, payment due $37,152.27
 The ATO’s NFP worked example 2: a public benevolent institution pays FBT only over the $30,000 cap | FBT year ended 31 March 2026, a public benevolent institution, instalments reported $16,000.00; Louise 23A type 1 $2,000.00; Louise 23L type 2 $5,000.00 salary packaged entertainment; Wendy 23A type 1 $25,000.00; Wendy 23E type 2 $15,000.00 excluded | fringe benefits taxable amount $22,005.00, tax payable $10,342.35, credit due $5,657.65
 The ATO’s NFP worked example 3: a public hospital and the $17,000 cap | FBT year ended 31 March 2026, a public hospital, instalments reported $16,000.00; Louise 23A type 1 $2,000.00; Louise 23L type 2 $5,000.00 salary packaged entertainment; Wendy 23A type 1 $25,000.00; Wendy 23E type 2 $15,000.00 excluded | fringe benefits taxable amount $35,005.00, tax payable $16,452.35, payment due $452.35
-Instalments above the year’s FBT: a credit at item 22 | FBT year ended 31 March 2026, a taxable employer, instalments reported $59,736.75; A 23D type 1 $40,779.82; C 23E type 2 $19,244.81 | fringe benefits taxable amount $121,142.00, tax payable $56,936.74, credit due $2,800.01
+Instalments above the year’s FBT: a credit at item 22 | FBT year ended 31 March 2026, a taxable employer, instalments reported $59,736.75; A 23K type 1 $40,779.82; C 23E type 2 $19,244.81 | fringe benefits taxable amount $121,142.00, tax payable $56,936.74, credit due $2,800.01
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -199,6 +209,7 @@ No. Enter each benefit’s taxable value from the separate FBT benefit calculato
 
 ## Related
 
+- FBT rate and gross-up rates
 - FBT car calculator
 - Meal entertainment calculator
 - FBT car parking calculator for the threshold test and taxable value
@@ -207,10 +218,21 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Fringe Benefits Tax Assessment Act 1986: https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text
+- calculation details for taxable employers: https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/fbt-return-2026-calculation-details-for-taxable-employers
+- item 23: https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/item-23-fringe-benefit-categories-for-fbt-return-2026
+- completing your FBT return 2026: https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/completing-your-fbt-return-2026-all-employers
+- reportable fringe benefits: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/fbt-registration-lodgment-payment-and-reporting/reportable-fringe-benefits
+- FBT rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
+- completing your FBT return 2026, not-for-profit employers: https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/completing-your-fbt-return-2026-not-for-profit-employers
+- worked examples: https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/worked-examples-for-nfp-employers-completing-fbt-return-2026
+- due by 21 May: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/fbt-registration-lodgment-payment-and-reporting/lodging-your-fbt-return-and-paying
+- FBT instalment: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/fringe-benefits-tax-fbt-instalment
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-return/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
 - FBT car parking calculator for the threshold test and taxable value: https://duguid.com.au/tools/business-calculators/fbt-car-parking/

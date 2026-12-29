@@ -19,7 +19,7 @@ pub const TITLE_MAX: usize = 65;
 
 /// Words a cut text may not end on: a title ending 'Iron smelting and' reads as broken,
 /// and one ending 'Furniture, not' says the opposite of the row.
-pub const DANGLING_WORDS: [&str; 26] = [
+pub const DANGLING_WORDS: [&str; 31] = [
     "a",
     "an",
     "and",
@@ -31,9 +31,11 @@ pub const DANGLING_WORDS: [&str; 26] = [
     "excluding",
     "for",
     "from",
+    "having",
     "in",
     "including",
     "incorporating",
+    "is",
     "not",
     "of",
     "on",
@@ -44,8 +46,11 @@ pub const DANGLING_WORDS: [&str; 26] = [
     "that",
     "the",
     "to",
+    "up",
     "used",
     "with",
+    "within",
+    "without",
 ];
 
 /// The leading words of a text that fit in `max` characters, ending on neither
@@ -254,6 +259,21 @@ pub fn symbols(html: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_cut_text_never_ends_on_a_joining_word() {
+        for (text, max, kept) in [
+            ("Minibuses having a gross vehicle mass", 16, "Minibuses"),
+            ("Mini split systems up to 20 KW", 21, "Mini split systems"),
+            ("Round rides with or without passengers", 27, "Round rides"),
+            ("Sheds on land that is cleared", 21, "Sheds on land"),
+            ("Slurry pipework within the plant", 22, "Slurry pipework"),
+            // A joining word inside a hyphenated one ends nothing early.
+            ("Gravity take-up units", 15, "Gravity take-up"),
+        ] {
+            assert_eq!(fit(text, max), kept);
+        }
+    }
 
     #[test]
     fn symbols_keeps_incomplete_html() {

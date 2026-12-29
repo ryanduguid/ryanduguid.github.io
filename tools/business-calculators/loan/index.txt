@@ -22,6 +22,12 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 
 Download schedule CSV
 
+## Sources applied
+
+- Formula: payment = (amount financed − balloon × (1 + r) raised to −n) × r / (1 − (1 + r) raised to −n), with r the annual nominal rate divided by the payments a year (52, 26, 12, 4 or 1) and n the number of payments; payments in advance divide that by (1 + r). At zero interest, payment = (amount financed − balloon) / n. No fees.
+- Rounding: each payment worked out is rounded half up to the cent once. Each period’s interest is r times the balance, rounded half up to the cent. Every payment but the last is the rounded payment; the last is what the balance then needs, so the schedule closes on the balloon exactly.
+- Figures: supplied by you. No statutory rate or threshold is applied. The interest rate is yours, not a market or lender rate. No external source is applied.
+
 ## Loan balance chart
 
 The interactive chart needs JavaScript. Use the calculator results for the figures.

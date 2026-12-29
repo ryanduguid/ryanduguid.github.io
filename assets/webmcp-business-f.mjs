@@ -86,6 +86,7 @@ export function tradingStockTool(kit, tradingStock, years) {
   return tool({
     name: 'calculate_trading_stock',
     title: 'Trading stock calculator',
+    names: [[/needs cost, market_selling_value and replacement_value/, 'needs cost, marketSellingValue and replacementValue']],
     description: 'The change in value of trading stock under ITAA 1997 s 70-35 for 2020-21 to 2026-27: each item at its elected cost, '
       + 'market selling value or replacement value (s 70-45) or an obsolescence value (s 70-50), the closing value, and the assessable '
       + 'increase or deduction; and the small business choice not to account for the change (s 328-285) where the estimate is within '

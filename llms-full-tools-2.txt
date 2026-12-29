@@ -16,7 +16,9 @@ Source: https://duguid.com.au/tools/payday-super/business-days/
 
 Payday Super contributions must generally reach the fund within 7 business days after payday. The weekdays below, from 1 July 2026 to 31 August 2027, are not business days for any employer: each is a public holiday for the whole of a state or territory.
 
-Published 14 November 2026. Last reviewed 23 December 2026. Calendar sources checked 14 November 2026.
+To work out the due date for a payday, use the Payday Super due date and SGC calculator.
+
+Published 14 November 2026. Last reviewed 1 January 2027. Calendar sources checked 14 November 2026.
 
 ## Weekday public holidays to 31 August 2027
 
@@ -67,12 +69,12 @@ The calendar marks these 4 weekdays as UNKNOWN. Melbourne Cup Day and the WA Kin
 
 Section 6(1) of the Superannuation Guarantee (Administration) Act 1992 excludes from business days only ‘a day which is a public holiday for the whole of’ a state, the ACT or the NT. Two statutory questions are open: whether a statewide holiday replaced locally in part of a state is a public holiday ‘for the whole of’ that state, and whether an evening part-day holiday is ‘a day which is a public holiday’. On the narrow reading, none of the 4 satisfies the definition, so all 4 are business days. On the reading the ATO applies in its lodgment table, using the same words, all 4 are public holidays and not business days. The ATO’s Payday Super page states the same definition and lists no dates, leaving all 4 UNKNOWN.
 
-- 28 September 2026 (King’s Birthday, WA)
+- 28 September 2026 (King's Birthday, WA)
 - 3 November 2026 (Melbourne Cup Day, VIC)
 - 24 December 2026 (Christmas Eve evening, NT, QLD, SA)
-- 31 December 2026 (New Year’s Eve evening, NT, SA)
+- 31 December 2026 (New Year's Eve evening, NT, SA)
 
-For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The SGC and Payday Super calculator tries every combination of the 4 days. When they give different dates it leads with the earliest, which is on time on every combination, lists the later ones and gives the charge only if it is the same on every date.
+For ordinary qualifying earnings paid on 22 September 2026, the 7-business-day deadline would be 2 October 2026 if 28 September is a business day or 6 October if it is not. For earnings paid on 21 December 2026, it would be 4 January 2027 if both December days are business days, 5 January if exactly one is or 6 January if neither is. The Payday Super due date and SGC calculator tries every combination of the 4 days. When they give different dates it leads with the earliest, which is on time on every combination, lists the later ones and gives the charge only if it is the same on every date.
 
 Sources for these readings:
 
@@ -120,10 +122,10 @@ Each source below was read on 14 November 2026.
 
 ## Links
 
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Download the daily calendar as CSV: https://duguid.com.au/tools/payday-super/business-days/payday-super-business-days-v2.csv
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Statutory Holidays Act 2000: https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2000-096
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - ATO, Payment deadlines for Payday Super (last updated 29 September 2026): https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
 - ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026): https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays
 - Payday Super checker: https://duguid.com.au/tools/payday-super/
@@ -158,7 +160,7 @@ The quarterly BAS for October to December 2026 is due on 28 February 2027, wheth
 
 The dates for tax returns through a tax agent follow.
 
-Published 15 November 2026. Last reviewed 29 December 2026. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
+Published 15 November 2026. Last reviewed 2 January 2027. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
 
 ## Monthly BAS due dates for 2026-27
 
@@ -270,6 +272,10 @@ The table leaves out companies and super funds the ATO requires to lodge early, 
 
 For 2025-26, an SMSF that lodges its own annual return must lodge by 28 February 2027, unless the ATO set another date. A small company that lodges its own return generally must lodge and pay by the same day. That day is a Sunday, so by this page’s reading of the ATO rule both have until Tuesday 2 March 2027. The return of a new SMSF, or of a fund or company with an earlier return outstanding, was due by 31 October 2026.
 
+An employer that lodges its own FBT return for the year ending 31 March 2027 must lodge and pay by Friday 21 May 2027.
+
+A quarterly PAYG instalment notice is due on the same day as the quarterly BAS, without the later online date. The notice for October to December 2026 is due on 28 February 2027, so by the same reading you have until Tuesday 2 March 2027. If you pay the amount shown, you do not need to lodge the notice.
+
 ## What the BAS tables cover
 
 The BAS tables cover the BAS periods from 1 July 2026 to 30 June 2027 for businesses that report GST monthly or quarterly. The ATO shows the due date for lodging and paying on each activity statement, so check it there before relying on a date here.
@@ -286,7 +292,7 @@ They do not cover:
 Each BAS source below was read on 6 December 2026.
 
 - ATO, Due dates for lodging and paying your BAS, last updated 17 September 2026: the monthly and quarterly due dates, quarter 2 and the weekend and public holiday rule.
-- ATO, Activity statements (due dates by topic), last updated 11 December 2017: the online due dates of 11 November, 12 May and 11 August.
+- ATO, Activity statements (due dates by topic), last updated 11 December 2026, read 29 December 2026: the online due dates of 11 November, 12 May and 11 August.
 - ATO, Two week lodgment concession: terms and conditions, last updated 18 August 2025: who gets the online dates.
 - ATO, BAS agent lodgment program 2026-27, last updated 1 July 2026: the agent dates and their conditions.
 - ATO, Lodgment and payment dates on weekends or public holidays, last updated 1 July 2026: the business day rule, the meaning of a public holiday for it and the ATO’s tables of public holidays and first business days from 3 August 2026 to 14 June 2027.
@@ -316,6 +322,16 @@ Each ATO page below was read on 29 December 2026.
 
 - ATO, Your SMSF annual return is due on 28 February 2027, last updated 24 November 2026: the 28 February and 31 October dates for a fund that prepares its own return.
 - ATO, Income tax return, last updated 27 May 2026: the lodgment and payment date for small companies.
+- ATO, Lodging your FBT return and paying, last updated 10 September 2026: the 21 May date.
+- ATO, When are PAYG instalments due?, last updated 3 March 2026: the quarterly dates and when a notice need not be lodged.
+
+## Related
+
+- GST calculator
+- PAYG instalments calculator
+- ATO penalties and interest calculator, for a BAS lodged or paid late
+- ATO payment plan calculator
+- GST and BAS questions
 
 ## Links
 
@@ -331,6 +347,8 @@ Each ATO page below was read on 29 December 2026.
 - FBT return: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-by-obligation-type/fbt-return
 - lodge by 28 February 2027: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/smsf-newsroom/your-smsf-annual-return-is-due-on-28-february-2027
 - generally must lodge and pay by the same day: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return
+- lodge and pay by Friday 21 May 2027: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/fbt-registration-lodgment-payment-and-reporting/lodging-your-fbt-return-and-paying
+- quarterly PAYG instalment notice: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/payg-instalments/when-are-payg-instalments-due
 - a due date for each payday: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/due-dates-for-lodging-and-paying/due-dates-by-topic/activity-statements
@@ -346,6 +364,11 @@ Each ATO page below was read on 29 December 2026.
 - Public holidays: https://www.safework.sa.gov.au/resources/public-holidays
 - Public holidays: https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays
 - About the lodgment program: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/about-the-lodgment-program
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
+- ATO penalties and interest calculator, for a BAS lodged or paid late: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 ---
 
@@ -353,13 +376,13 @@ Each ATO page below was read on 29 December 2026.
 
 Source: https://duguid.com.au/tools/ato-benchmarks/
 
-> Current release ato-benchmark-compare v1.0.3. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
+> Current release ato-benchmark-compare v1.0.4. Compare a business’s profit and loss against ATO small business benchmark ranges and review differences locally.
 
 # ATO small business benchmark comparison tool
 
 The ATO small business benchmark comparison tool maps a profit and loss to the ATO’s own categories, applies its narrow definitions and shows whether each ratio falls inside the published range.
 
-Current release ato-benchmark-compare v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release ato-benchmark-compare v1.0.4, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
 
 Delivery
 
@@ -481,14 +504,16 @@ Because no account name on its own tells you whether wages went to an associated
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
+- v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.4
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/ato-benchmark-compare
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.4/packages/ato-benchmark-compare/LICENSE
 - Install ato-benchmark-compare: https://duguid.com.au/tools/ato-benchmarks/#get-it
 - Read the worked example: https://duguid.com.au/tools/ato-benchmarks/#worked-example
 - ratio tests in ato-benchmark-compare v0.1.6: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/tests/test_ratios.py
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v0.1.6/packages/ato-benchmark-compare/LICENSE
 - uv: https://docs.astral.sh/uv/
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/ato-benchmark-compare/v1.0.3/packages/ato-benchmark-compare/LICENSE
+- v1.0.3 release: https://github.com/ryanduguid/australian-accounting/releases/tag/ato-benchmark-compare/v1.0.3
 - small business benchmarks: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks
 - Known limitations: https://duguid.com.au/tools/limitations/
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
@@ -662,9 +687,9 @@ Source: https://duguid.com.au/tools/company-tax-franking/
 
 # Company tax and franking worksheets
 
-The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule.
+The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule. To work out a company’s franking account balance in your browser, with nothing to install, use the free franking account calculator.
 
-Current release the-exchequer-tally v1.0.3, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release the-exchequer-tally v1.0.4, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 1 January 2027.
 
 Delivery
 
@@ -701,7 +726,7 @@ The worksheets also build the statement fields a dividend distribution statement
 - Tests whether a company is a base rate entity for a given financial year, against the aggregated turnover threshold and the 80% passive income test.
 - Tracks a franking account ledger and checks franking deficit tax and any offset reduction for supported debit types, subject to the conditions under Common questions.
 - Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls. If distributions fall in both halves of the income year, it refuses until you state whether the company is private, because that sets the franking period.
-- Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one.
+- Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one. For a loss carry back claim, state net_exempt_income for the claim year and for each earlier year, even when it is nil.
 
 The rate test and the dividend statement take command-line options. The other worksheets read a JSON object, set out in the release instructions under Get it.
 
@@ -721,7 +746,7 @@ cargo install the-exchequer-tally --locked --version 1.0.3
 
 Published package and release instructions.
 
-To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, the-exchequer-tally/v1.0.3, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
+To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, the-exchequer-tally/v1.0.4, published on 29 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs v1.0.3 from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.
 
 Source on GitHub · Primary sources: ATO company tax rates and Division 203 of the Income Tax Assessment Act 1997.
 
@@ -776,11 +801,13 @@ Under Division 203, a company must frank all distributions in a franking period 
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3
+- franking account calculator: https://duguid.com.au/tools/business-calculators/franking-account/
+- v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.4
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.4/packages/the-exchequer-tally/LICENSE
 - Install the-exchequer-tally: https://duguid.com.au/tools/company-tax-franking/#get-it
 - Read the worked example: https://duguid.com.au/tools/company-tax-franking/#worked-example
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE
 - Published package: https://crates.io/crates/the-exchequer-tally/1.0.3
 - release instructions: https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/README.md
 - ATO company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates
@@ -909,7 +936,7 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - Works with Claude: MCP and skills: https://duguid.com.au/works-with/claude/
 - Coal LSL levy calculator: https://duguid.com.au/tools/coal-lsl-levy/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
+- When is payday super due: https://duguid.com.au/tools/payday-super/business-days/
 - Evidence and Assurance: https://duguid.com.au/evidence/
 - About Ryan Duguid: https://duguid.com.au/about/
 
@@ -925,7 +952,7 @@ Source: https://duguid.com.au/tools/wip-schedule/
 
 TheWIPTally reads one row per unit of account and produces a cost-to-cost work-in-progress schedule: earned revenue after AASB 15 para B19 exclusions, constrained unapproved variations, and a contract asset or contract liability per job.
 
-Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 29 December 2026.
+Current release the-wip-tally v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 29 December 2026.
 
 Delivery
 
@@ -1048,9 +1075,9 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 
 ## Links
 
-- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-wip-tally
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.3/packages/the-wip-tally/LICENSE
 - Install the-wip-tally: https://duguid.com.au/tools/wip-schedule/#get-it
 - Read the worked example: https://duguid.com.au/tools/wip-schedule/#worked-example
 - subcontractor ledger skills: https://duguid.com.au/tools/subcontractor-ledgers/
@@ -1058,11 +1085,13 @@ No. It is a review aid. Recognition over time versus at a point in time, whether
 - MIT License: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v0.1.2/packages/the-wip-tally/LICENSE
 - uv: https://docs.astral.sh/uv/
 - checked against AASB 15 compilation F2026C01056: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/docs/aasb-15-source-notes-2026-08-25.md
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/the-wip-tally/v1.0.2/packages/the-wip-tally/LICENSE
+- v1.0.2 release: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2
 - Open an issue: https://github.com/ryanduguid/australian-accounting/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml
 - Coal LSL levy calculator: https://duguid.com.au/tools/coal-lsl-levy/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
+- When is payday super due: https://duguid.com.au/tools/payday-super/business-days/
 - Evidence and Assurance: https://duguid.com.au/evidence/
 - About Ryan Duguid: https://duguid.com.au/about/
 
@@ -1207,7 +1236,7 @@ No file is written. The balance check runs before anything reaches disk, and bot
 - tagged unbalanced-YTD test: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L421-L433
 - Turn trial balance CSVs into a monthly close exception report: https://duguid.com.au/tools/monthly-close-controls/
 - How a business compares to the ATO benchmarks: https://duguid.com.au/tools/ato-benchmarks/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
+- When is payday super due: https://duguid.com.au/tools/payday-super/business-days/
 - What the Xero trial balance export refuses: https://duguid.com.au/tools/refusals/#xero-trial-balance
 - Evidence and Assurance: https://duguid.com.au/evidence/
 - About Ryan Duguid: https://duguid.com.au/about/

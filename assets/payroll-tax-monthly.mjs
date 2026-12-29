@@ -462,6 +462,9 @@ export function payrollMonthlyFormInput(value) {
   };
   if (jurisdiction === 'vic' || jurisdiction === 'qld') call.regional_employer = value('regional') === 'yes';
   if (jurisdiction === 'qld' && localMonth) call.previous_interstate_wage_payer = value('previous-interstate') === 'yes';
+  if ((jurisdiction === 'nsw' || jurisdiction === 'qld') && call.month === '2027-06') {
+    throw Object.assign(new Error('Choose a month from July to May: New South Wales and Queensland work out June in the annual return. Use the annual payroll tax reconciliation calculator.'), { field: 'month' });
+  }
   const stated = value('stated-deduction').trim();
   if (stated === '' && (jurisdiction === 'nt' || (jurisdiction === 'wa' && waInterstate))) {
     throw Object.assign(new Error('Enter the monthly deduction: it is required in the Northern Territory, and in Western Australia with interstate wages.'), { field: 'stated-deduction' });
@@ -500,10 +503,21 @@ export function payrollMonthlyInputsText(x, aud) {
   return parts.join(', ');
 }
 
+/** The month worked, a refused deduction named as the form names it, with its field. @param {ReturnType<typeof payrollMonthlyFormInput>} input */
+function monthlyInPageWords(input) {
+  try {
+    return payrollTaxMonthly(input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (!message.startsWith('stated_deduction ')) throw error;
+    throw Object.assign(new Error(message.replace('stated_deduction', 'The monthly deduction')), { field: 'stated-deduction' });
+  }
+}
+
 /** Render result rows for assets/accounting-pages.mjs. @param {(name: string) => string} value @param {(v: number) => string} aud */
 export function payrollMonthlyResult(value, aud) {
   const input = payrollMonthlyFormInput(value);
-  const r = payrollTaxMonthly(input);
+  const r = monthlyInPageWords(input);
   const entries = Object.entries(r.amounts);
   if (input.jurisdiction === 'qld') {
     // Queensland's formulas take the estimated wages as 1 total, so its rows show that total, not the interstate part of it.

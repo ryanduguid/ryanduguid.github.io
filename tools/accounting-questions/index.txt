@@ -8,15 +8,15 @@ Source: https://duguid.com.au/tools/accounting-questions/
 
 Search across all topics or choose one to read its answers and download a checklist. Check the year and circumstances before relying on an answer.
 
-Editorial review: 11 September 2026. Last reviewed 24 December 2026.
+Last reviewed 2 January 2027. Each topic page shows when its answers were checked.
 
 Open the business calculators or try the fictional Newcastle cash flow workbook.
 
-01 · Getting started
+01 · Tax, GST and starting out
 
 ## Tax returns
 
-Reviewed 11 September 2026. Use the income year and residency facts for the return being prepared.
+Use the income year and residency facts for the return being prepared.
 
 1. What will my income tax bill be?
 2. Which expenses reduce my taxable income?
@@ -37,7 +37,7 @@ Reviewed 11 September 2026. Use the income year and residency facts for the retu
 
 ## Deductions
 
-Reviewed 11 September 2026. Check eligibility and record requirements for the income year of the expense.
+Check eligibility and record requirements for the income year of the expense.
 
 1. How do I calculate my working-from-home deduction?
 2. What records do I need to support my working-from-home claim?
@@ -53,7 +53,7 @@ Reviewed 11 September 2026. Check eligibility and record requirements for the in
 
 ## Starting a business
 
-Reviewed 11 September 2026. Use the entity, activity and income year being assessed.
+Use the entity, activity and income year being assessed.
 
 1. Do I need an ABN for freelance or contracting work?
 2. How do I apply for an ABN, and what information do I need?
@@ -69,7 +69,7 @@ Reviewed 11 September 2026. Use the entity, activity and income year being asses
 
 ## GST and BAS
 
-Reviewed 11 September 2026. Use the BAS period, GST accounting basis and account due date being reviewed.
+Use the BAS period, GST accounting basis and account due date being reviewed.
 
 1. How do I add GST to a price or extract GST from an inclusive amount?
 2. When must my business register for GST?
@@ -82,11 +82,11 @@ Reviewed 11 September 2026. Use the BAS period, GST accounting basis and account
 9. Why does my BAS GST figure differ from the GST balance in Xero?
 10. How do I correct a mistake in a BAS I have already lodged?
 
-02 · Safety, privacy and TPB governance
+02 · Payroll, bookkeeping and companies
 
 ## Payroll and super
 
-Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super questions distinguish the regime from July 2026.
+Use the pay date and applicable payroll rules. Super questions distinguish the regime from July 2026.
 
 1. How much super must I pay, and which earnings count towards it?
 2. By what date must a super contribution reach the employee’s fund?
@@ -106,7 +106,7 @@ Reviewed 11 September 2026. Use the pay date and applicable payroll rules. Super
 
 ## Bookkeeping and close
 
-Reviewed 11 September 2026. Use the same reporting date and accounting basis for all reconciliations.
+Use the same reporting date and accounting basis for all reconciliations.
 
 1. Why does my Xero bank balance differ from my bank statement?
 2. How do I identify and fix duplicate bank transactions in Xero?
@@ -121,7 +121,7 @@ Reviewed 11 September 2026. Use the same reporting date and accounting basis for
 
 ## Companies and trusts
 
-Reviewed 11 September 2026. Use the entity and relevant income or FBT year; linked tools have separate supported periods.
+Use the entity and relevant income or FBT year; linked tools have separate supported periods.
 
 1. Does my company qualify for the lower company tax rate?
 2. How should I record money paid to a director as wages, dividends or a loan?
@@ -139,11 +139,11 @@ Reviewed 11 September 2026. Use the entity and relevant income or FBT year; link
 14. Are electric cars still exempt from FBT?
 15. Can I reduce capital gains tax when I sell my small business?
 
-03 · Scope and limits
+03 · Cash flow, reporting and property
 
 ## Cash flow
 
-Reviewed 11 September 2026. Planning method for the dates entered. Include obligations in their expected payment weeks.
+Planning method for the dates entered. Include obligations in their expected payment weeks.
 
 1. How do I build a 13-week cash flow forecast?
 2. Why is my business profitable but short of cash?
@@ -158,7 +158,7 @@ Reviewed 11 September 2026. Planning method for the dates entered. Include oblig
 
 ## Management reporting
 
-Reviewed 11 September 2026. Compare the same reporting period and basis; historical benchmarks retain their published years.
+Compare the same reporting period and basis; historical benchmarks retain their published years.
 
 1. How much must I sell each month to break even?
 2. What is the difference between gross margin and markup?
@@ -173,7 +173,7 @@ Reviewed 11 September 2026. Compare the same reporting period and basis; histori
 
 ## Investments, property and NSW
 
-Reviewed 11 September 2026. Use the relevant disposal, income or land tax year, or the contract date.
+Use the relevant disposal, income or land tax year, or the contract date.
 
 1. Which expenses can I claim for a rental property?
 2. Is work on my rental property a repair, an improvement or a depreciating asset?
