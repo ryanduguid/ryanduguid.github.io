@@ -105,10 +105,10 @@ test('every rate table row header on a page loading the script is in a known for
 // SIC is the base interest rate plus 3 points and GIC the base plus 7 (Taxation Administration Act 1953, Schedule 1, s 280-105, and s 8AAD).
 test('the pages that state a SIC rate give the latest GIC rate less 4 points', () => {
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\s+/g, ' '); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed pages of this repository
-  const [names, ...rows] = readFileSync(new URL('../rates/general-interest-charge/general-interest-charge-rates.csv', import.meta.url), 'utf8')
+  const [names, ...rows] = readFileSync(new URL('../rates/general-interest-charge/general-interest-charge-rates.csv', import.meta.url), 'utf8') // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed file of this repository
     .trim().split(/\r?\n/).map((line) => line.split(','));
   const [now, before] = rows.map((cells) => {
-    const row = Object.fromEntries(names.map((name, i) => [name, cells[i]]));
+    const row = Object.fromEntries(names.map((name, i) => [name, cells[i]])); // eslint-disable-line security/detect-object-injection -- the index comes from the map over the header
     const annual = Math.round(Number(row.annual_rate_percent) * 100) - 400;
     const year = Number(row.quarter_start.slice(0, 4));
     const start = new Date(`${row.quarter_start}T00:00:00Z`);
