@@ -3,7 +3,7 @@
 
 //! What every page can look up: the data, the addresses and the rows that share wording.
 use super::load::{Data, Entry, Group, Table};
-use super::{BASE_URL, Kind, Plan, Result, address, asset, group, name, unique};
+use super::{BASE_URL, Kind, Plan, Result, address, asset, group, name, title_names, unique};
 use std::collections::HashMap;
 
 /// A row with a life, by its group and its place there: `None` for a Table B top-level row.
@@ -46,7 +46,10 @@ fn candidates(data: &Data, plan: &Plan) -> [Vec<Vec<String>>; 3] {
                     .expect("an asset page is for a row with a life");
                 [
                     asset::h1_candidates(group, entry),
-                    asset::title_candidates(group, entry, life),
+                    title_names::find(&page.url).map_or_else(
+                        || asset::title_candidates(group, entry, life),
+                        |name| vec![asset::title(name, life)],
+                    ),
                     asset::description_candidates(&data.source, group, entry, life),
                 ]
             }
@@ -109,8 +112,11 @@ impl<'a> Site<'a> {
             if let Kind::Asset(at) = page.kind {
                 let entry = self_entry(data, (page.group, at));
                 options.extend(asset::description_from_title(title, entry));
-                let short = title.replace(", depreciation: ", ": life ");
-                options.extend(asset::description_from_title(&short, entry));
+                asset::heading_first(options, &data.groups[page.group], entry);
+                // A name chosen for the title names the row in the description too.
+                if title_names::find(&page.url).is_some() {
+                    options.splice(0..0, asset::whole_title_descriptions(title, entry));
+                }
             } else if matches!(page.kind, Kind::Group) {
                 options.push(format!("{title}: every row with its prime cost and diminishing value rates and last update date."));
             }
