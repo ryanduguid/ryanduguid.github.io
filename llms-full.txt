@@ -1112,14 +1112,14 @@ Check the records behind each tool, from its published release to the tests you 
 
 Verify a release Inspect a source Reproduce a result
 
-Last reviewed 29 December 2026.
+Last reviewed 1 January 2027.
 
 ## Results you can check
 
-Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Change payday-super-checker there to 1.0.2 and aus-accounting-mcp to 1.0.2 (or 1.0.0 on PyPI).
+Australian Accounting’s Division 7A, Payday Super and MCP results below each carry a date, because sources and releases move. The repository README gives commands for the last 2. Change payday-super-checker there to 1.0.2, its final PyPI release, and aus-accounting-mcp to 1.0.2 (or 1.0.0 on PyPI).
 
 - Division 7A. On 7 October 2026 the minimum yearly repayment function of the ATO’s Division 7A calculator and decision tool and the div7a-loan-review Python 0.2.0 source agreed to the cent on 12,800 fictional cases with no repayments, for 2019-20 to 2026-27. Its repayment code and rate table are unchanged to the published 0.3.2, but the comparison was not rerun on later releases or the Rust release, 1.0.2. It covers the repayment figure only, not the calculator’s interest or closing balance (record and limits).
-- Payday Super. For wages paid on 30 July 2026, payday-super-check 1.0.2 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run 23 December 2026; ATO example read 5 November 2026.
+- Payday Super. For wages paid on 30 July 2026, payday-super-check 1.0.3 gives a due date of 11 August 2026, because NT Picnic Day on 3 August is not a business day. The ATO’s worked example gives the same date on the usual 7 business day path. Run 30 December 2026; ATO example read 5 November 2026.
 - MCP tools. Aus Accounting MCP 1.0.2, the published release, lists 33 tools and serves 181 worksheet kinds compiled with calculator release 2.3.7 and GST review release 1.3.0 (v1.0.2 README). Release 0.13.0 served 148 kinds with calculators 1.4.0 and added find_citing_provisions and itr_label. Release 0.12.0 served 102 worksheet kinds with calculators 1.2.0 and 0.11.0 served 66 with calculators 1.1.0. Release 0.10.0 added validate_bsb_format and validate_account_number_format. 0.9.0 added no tool to 0.8.0, which listed 25 local tools on 13 November 2026, including get_reviewed_rate, validate_abn and validate_acn.
 
 ### Worked-example verification matrix
@@ -2662,8 +2662,8 @@ Three rate tables hold either unchanged values across every published year or a 
 Jurisdiction | Effective from | Top general rate | Primary source
 Australian Capital Territory | 1 July 2026 | 6.4% marginal ($1,000,001 to $1,455,000); 4.54% flat over $1,455,000 | ACT Legislation Register (checked 15 November 2026)
 New South Wales | 1 July 2026 | 7% | Revenue NSW (checked 15 November 2026)
-Northern Territory | 1 July 2025 | 5.95% | NT Legislation (checked 15 November 2026)
 Victoria | 1 July 2021 | 6.5% | SRO Victoria (checked 15 November 2026)
+Northern Territory | 1 July 2017 | 5.95% | NT Legislation (checked 15 November 2026)
 Western Australia | 2 July 2014 | 5.15% | RevenueWA (checked 15 November 2026)
 Tasmania | 21 October 2013 | 4.5% | SRO Tasmania (checked 15 November 2026)
 Queensland | 21 September 2012 | 5.75% | Queensland Revenue Office (checked 15 November 2026)
@@ -2723,8 +2723,8 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - Transfer duty (stamp duty): https://duguid.com.au/rates/transfer-duty/
 - ACT Legislation Register: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Revenue NSW: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
-- NT Legislation: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - SRO Victoria: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates
+- NT Legislation: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - RevenueWA: https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment
 - SRO Tasmania: https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty
 - Queensland Revenue Office: https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/
@@ -16357,7 +16357,7 @@ The failure to lodge penalty is 1 penalty unit for each 28 days or part of 28 da
 
 The ATO pays simple interest at the base interest rate the ATO publishes for each quarter, such as 4.51% for October to December 2026 and 4.93% for January to March 2027, on a payment of income tax, SIC, a compulsory study loan repayment or an FS assessment debt made more than 14 days early, to the end of the due day (sections 8A to 8C), and on relevant tax overpaid because of a decision and then refunded, from the later of the notice and the payment (sections 9 and 10). The interest rounds to the cent, and under 50 cents is not paid.
 
-In the example the page opens with, $10,000 due on 21 November 2025 and unpaid to 30 June 2026 grows by 222 days of GIC at 10.61%, 10.65% and 10.96% to $10,676.86: $676.86 of GIC.
+In the opening example, $10,000 due on 21 November 2025 and unpaid to 30 June 2026 grows by 222 days of GIC at 10.61%, 10.65% and 10.96% to $10,676.86: $676.86 of GIC.
 
 ## What the ATO penalties and interest calculator does not cover
 
@@ -22670,7 +22670,7 @@ Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Amounts from the ATO determination, determination 2025-06-20 (2024-25), 17% because the Commissioner cannot estimate the rate. Concessional component (85%) $8,500.00 Non-concessional component (100%) $5,000.00 Associated earnings on the determination $850.00 Maximum release amount $14,350.00 Amount assumed requested $14,350.00 Assumed gross release $14,350.00 Assessable FHSS released amount $9,350.00 Income year of the release request Release request date needed Estimated PAYG withholding $1,589.00 Release after withholding $12,761.00 Commonwealth debt offset $0.00 Estimated amount paid to you $12,761.00 Non-refundable FHSS tax offset (30%) $2,805.00 FHSS tax if no qualifying contract or recontribution $1,870.00 Minimum recontribution if that option is used $7,761.00 The assessable amount uses the assumed gross release. Recalculate when the actual gross release is available. PAYG withholding is an estimate.
 
-Rules applied
+## Sources applied
 
 - Taxation Administration Act 1953, Schedule 1, ss 138-30 to 138-40 and 280-105 sets the contribution caps, release percentages and deemed earnings.
 - Income Tax Assessment Act 1997, Division 313 determines the income year, assessable amount and 30% offset.
@@ -29909,7 +29909,7 @@ Homeowner Yes No
 
 Ordinary income a fortnight after any work bonus, a couple’s combined (AUD)
 
-For wages or self-employment, first take off the work bonus: $300 a fortnight for each working pensioner, then any work bonus balance they have built up (at most $11,800), but not below nil. Then add other income such as rent.
+For wages or self-employment, first take off the work bonus: $300 a fortnight for each working pensioner, then any built-up balance (at most $11,800), but not below nil. Then add other income such as rent.
 
 Financial assets, deemed, a couple’s combined (AUD) All assessable assets, the financial assets included, a couple’s combined (AUD)
 
@@ -30795,9 +30795,9 @@ Download the invoice to print
 
 The generator makes one tax invoice from the supplier, recipient and lines you enter, in this browser: nothing is stored or sent. It checks the invoice against the 7 details section 29-70(1) requires: that it is intended to be a tax invoice, the supplier’s identity and ABN, what is supplied with its quantity and price, the extent each supply is taxable, the date issued and the GST payable. When the supplies total $1,000 or more, including GST, it also requires the recipient’s name or ABN. It refuses an invoice that lacks a required detail and names each one missing.
 
-GST on a taxable line is one-eleventh of a price that includes GST, or 10% of one that excludes it. With 2 or more taxable lines, the total invoice rule adds the exact GST and rounds the total once to the nearest cent, half a cent up; the taxable supply rule rounds each line’s GST to the nearest cent, half a cent up, and adds them. When each supply is taxable and prices include GST, the invoice says ‘Total price includes GST’ and shows the GST. When taxable and GST-free or input taxed supplies are together, each taxable line is marked * with a statement that its price includes GST, or that GST is added, and each other line is labelled. With no taxable supply, the document is headed ‘Invoice’ and says it includes no GST, as no tax invoice is needed.
+GST on a taxable line is one-eleventh of a price that includes GST, or 10% of one that excludes it. With 2 or more taxable lines, the total invoice rule adds the exact GST and rounds the total once to the nearest cent, half a cent up; the taxable supply rule rounds each line’s GST the same way and adds them. When each supply is taxable and prices include GST, the invoice says ‘Total price includes GST’ and shows the GST. When taxable and GST-free or input taxed supplies are together, each taxable line is marked * with a statement that its price includes GST, or that GST is added, and each other line is labelled. With no taxable supply, the document is headed ‘Invoice’ and says it includes no GST, as no tax invoice is needed.
 
-An invoice from a supplier not registered for GST is not a tax invoice, so the 7 details are not checked. The document is headed ‘Invoice’, has no GST or supply columns and says ‘No GST has been charged.’ The generator still asks for the supplier’s name and ABN.
+A supplier not registered for GST gives no tax invoice, so the 7 details are not checked. The document is headed ‘Invoice’, has no GST or supply columns and says ‘No GST has been charged.’ It still needs the supplier’s name and ABN.
 
 The supplier’s ABN, and the recipient’s if given, must pass ABN Lookup’s check digit test: subtract 1 from the first digit, weight the 11 digits 10, 1, 3, 5, 7, 9, 11, 13, 15, 17 and 19, and the sum must divide by 89. For an RCTI, the generator requires both parties’ ABNs, the recipient’s name, a taxable line worth at least one cent after rounding and your confirmation that the Determination allows it. It heads the document ‘Recipient created tax invoice’ and states whether the supplier owes GST. It cannot value supplies to associates for no consideration under Division 72. Download the invoice as a page with no script to print it or save it as PDF.
 
