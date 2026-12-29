@@ -138,6 +138,7 @@ test('the form sends the rows it has, the year of the last day, and each questio
     { date: '2026-05-13', kind: 'commutation', amount: '200000' }], to: '2026-07-01', previously_liable: false, year: '2026-27', scope_confirmed: true });
   assert.equal(tbaFormInput(ask({ ...fields, to: '' })).year, '');
   assert.throws(() => transferBalanceResult(ask({ calc: 'transfer', ...fields, 'event-3-date': '' }), aud), { message: 'Enter the date of event 3.', field: 'event-3-date' });
+  assert.throws(() => transferBalanceResult(ask({ calc: 'transfer', ...fields, 'event-1-amount': '' }), aud), { message: 'Enter the amount of event 1.', field: 'event-1-amount' });
   assert.deepEqual(excessFormInput(ask({ calc: 'charge', 'charge-year': '2020-21', 'additional-tax': '5', 'due-date': '2021-12-01' })),
     { question: 'concessional_charge', year: '2020-21', scope_confirmed: true, additional_tax: '5', tax_due_date: '2021-12-01' });
   assert.deepEqual(options(/<select name="charge-year"[^>]*>(.*?)<\/select>/s), [...CHARGE_YEARS].reverse());

@@ -414,7 +414,7 @@ export function tofaResult(value, aud) {
       const first = Number(input.year.slice(0, 4));
       const outside = input.start < `${first}-07-01` || input.start > `${first + 1}-06-30`;
       throw outside ? Object.assign(new Error(`The day you start to have the arrangement must be in ${input.year}.`), { field: 'start' })
-        : Object.assign(new Error(`The last day of its life must end a whole number of ${input.interval_months}-month intervals from the start, at most 360 of them: shorter first or last intervals (section 230-135(4)) are not worked.`), { field: 'interval' });
+        : Object.assign(new Error(`The last day of its life must end a whole number of ${input.interval_months}-month intervals from the start, at most 360 of them: shorter first or last intervals (section 230-135(4)) are not worked.`), { field: 'end' });
     }
     if (code !== 'tofa_accruals.approximation_not_confirmed') throw error;
     throw Object.assign(new Error('A straight line is allowed only where its results approximate compounding accruals. Choose Yes once you have established that, or spread by compounding accruals.'), { field: 'approximation' });

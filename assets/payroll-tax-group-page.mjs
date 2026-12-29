@@ -83,6 +83,15 @@ export function payrollGroupResult(value, aud) {
     if (code === 'payroll_tax_group.excess_unnominated') {
       throw Object.assign(new Error('The group deduction is more than the designated group employer’s wages, and no one is nominated for the excess deduction: that employer nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).'), { field: 'order' });
     }
+    if (code === 'payroll_tax_group.percent_invalid') {
+      const n = [1, 2, 3, 4].find((link) => (value(`link-${link}`) === 'voting' || (value(`link-${link}`) === 'control' && !FACT_TESTS.includes(value(`test-${link}`))))
+        && Number(value(`percent-${link}`)) === 0);
+      if (n) throw Object.assign(new Error(`Enter the percent for link ${n}, above 0 and at most 100.`), { field: `percent-${n}` });
+    }
+    const [, alone] = /^([A-D]) holds a controlling interest alone/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (alone) {
+      throw Object.assign(new Error(`Choose Yes or No for whether person ${alone} carries on a business: it holds a controlling interest alone, so that decides the group.`), { field: `business-${alone.toLowerCase()}` });
+    }
     const [, list, person] = /^(related_bodies_corporate|common_employees) names "([A-D])" twice/.exec(error instanceof Error ? error.message : '') ?? [];
     if (list) {
       const kind = list === 'common_employees' ? 'employees' : 'related';

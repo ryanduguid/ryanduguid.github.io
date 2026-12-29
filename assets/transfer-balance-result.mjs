@@ -24,7 +24,7 @@ export function tbaFormInput(value) {
   for (let i = 1; i <= TBA_EVENT_ROWS; i += 1) {
     const [date, amount] = [value(`event-${i}-date`).trim(), value(`event-${i}-amount`).trim()];
     if (date === '' && amount === '') continue;
-    requireFields(value, [[`event-${i}-date`, `the date of event ${i}`]]);
+    requireFields(value, [[`event-${i}-date`, `the date of event ${i}`], [`event-${i}-amount`, `the amount of event ${i}`]]);
     events.push({ date, kind: value(`event-${i}-kind`), amount });
   }
   const to = value('to').trim();

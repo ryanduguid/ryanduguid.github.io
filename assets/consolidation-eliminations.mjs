@@ -512,6 +512,9 @@ function pageRefusal(message, x) {
   if (message.includes('nci_at_acquisition')) {
     return ['Enter the non-controlling interest at acquisition: 0 for a wholly owned subsidiary, or an amount above 0 for any other (AASB 3 para 19).', 'nci'];
   }
+  if (message.includes(': ownership must be')) {
+    return ['Enter the parent’s share of the subsidiary as a fraction above 0 and at most 1, with at most 6 decimal places, such as 0.8.', 'ownership'];
+  }
   const subName = x.subsidiaries[0].name;
   // How the command starts a row's refusal, the text area, its title, and what its text cells and its figure are.
   const areas = [[`${x.parent.name} line`, 'parent-lines', 'the parent’s trial balance', 'the account', 'amount'],

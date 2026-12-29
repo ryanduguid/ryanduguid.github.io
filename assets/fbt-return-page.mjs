@@ -10,8 +10,6 @@ import { requireFields } from './money.mjs';
 
 /** The benefit rows the form offers. */
 export const FBT_RETURN_ROWS = 6;
-/** The item 23 categories the return always excludes from reporting (FBTAA s 5E(3)(a) and (b)). */
-const ALWAYS_EXCLUDED = ['23N', '23P'];
 const KIND_TEXT = { taxable: 'a taxable employer', rebatable: 'a rebatable employer', public_benevolent_institution: 'a public benevolent institution',
   health_promotion_charity: 'a health promotion charity', public_hospital: 'a public hospital', not_for_profit_hospital: 'a not-for-profit hospital',
   public_ambulance_service: 'a public ambulance service' };
@@ -40,17 +38,10 @@ export function fbtFormInput(value) {
     const field = (/** @type {string} */ name) => value(`b${n}-${name}`).trim();
     if (!field('employee')) {
       // Benefit 1 is not optional: a blank employee there would drop its amounts from the return.
-      if (n === 1) throw Object.assign(new Error('Enter the employee for benefit 1.'), { code: 'input.missing_field' });
+      if (n === 1) requireFields(value, [['b1-employee', 'the employee for benefit 1']]);
       continue;
     }
-    if (ALWAYS_EXCLUDED.includes(field('label')) && field('excluded') !== 'yes') {
-      throw Object.assign(new Error(`Set ‘Excluded from reporting’ to Yes for benefit ${n}: category ${field('label')} is always excluded.`), { field: `b${n}-excluded` });
-    }
     requireFields(value, [[`b${n}-gross`, `the gross taxable value of benefit ${n}`], [`b${n}-taxable`, `the taxable value of benefit ${n}`]]);
-    const cents = (/** @type {string} */ name) => Math.round(Number(field(name)) * 100);
-    if (cents('contribution') + cents('taxable') > cents('gross')) {
-      throw Object.assign(new Error(`The employee contribution and taxable value of benefit ${n} together exceed its gross taxable value.`), { field: `b${n}-gross` });
-    }
     /** @type {Record<string, unknown>} */
     const b = { employee: field('employee'), label: field('label'), gst_type: field('type'), excluded: field('excluded') === 'yes',
       gross_taxable_value: field('gross'), taxable_value: field('taxable') };
@@ -58,10 +49,7 @@ export function fbtFormInput(value) {
     const extra = field('extra');
     if (extra === 'packaged') b.entertainment = 'salary_packaged';
     if (extra === 'not-packaged') b.entertainment = 'not_salary_packaged';
-    if (extra === 'ev') {
-      requireFields(value, [[`b${n}-reportable`, `the notional taxable value of the electric car in benefit ${n}`]]);
-      Object.assign(b, { electric_car_exempt: true, reportable_taxable_value: field('reportable') });
-    }
+    if (extra === 'ev') Object.assign(b, { electric_car_exempt: true, reportable_taxable_value: field('reportable') });
     benefits.push(b);
   }
   input.benefits = benefits;
@@ -80,6 +68,32 @@ export function fbtInputsText(x, aud) {
   return `${head}; ${benefits.join('; ')}`;
 }
 
+/** A refusal of one benefit in the page's words, with the field to mark; any other refusal as it stands.
+ * @param {unknown} error @param {(name: string) => string} value @returns {never} */
+function benefitRefusal(error, value) {
+  const [, at, why] = /^benefits\[(\d)\][:.] ?(.*)$/.exec(error instanceof Error ? error.message : '') ?? [];
+  if (!at) throw error;
+  // The return holds only the benefits with an employee.
+  const n = Array.from({ length: FBT_RETURN_ROWS }, (_, i) => i + 1).filter((row) => value(`b${row}-employee`).trim())[Number(at)];
+  const label = value(`b${n}-label`);
+  const law = why.slice(why.indexOf(': ') + 2);
+  /** @type {[string, string, string][]} how the engine's words start, the page's words and the field */
+  const words = [
+    ['excluded must be true', `Set ‘Excluded from reporting’ to Yes for benefit ${n}: category ${label} is always excluded.`, 'excluded'],
+    ['only a car fringe benefit', `Benefit ${n} cannot be an exempt electric car in category ${label}: only a car fringe benefit (23A or 23B) can be.`, 'extra'],
+    ['an exempt electric car is not composed', `This calculator does not work benefit ${n} as an exempt electric car for a section 57A employer: section 135Q(1)(c) counts the car as if it were a fringe benefit, and no ATO example shows how it meets the cap.`, 'extra'],
+    ['an exempt electric car’s taxable value is nil', `Enter 0 as the taxable value of benefit ${n}: an exempt electric car’s taxable value is nil (FBTAA s 8A), and its notional taxable value goes in its own field.`, 'taxable'],
+    ['reportable_taxable_value', `Enter the notional taxable value of the electric car in benefit ${n}.`, 'reportable'],
+    ['the employee contribution and taxable value', `The employee contribution and taxable value of benefit ${n} together exceed its gross taxable value.`, 'gross'],
+    ['entertainment is an input only', `Choose ‘Nothing more’ for benefit ${n}: the meal entertainment choices are only for a rebatable employer or one under section 57A.`, 'extra'],
+    ['entertainment cannot be salary_packaged', `Benefit ${n} cannot be salary packaged entertainment: category ${label} holds only benefits outside a salary packaging arrangement or car parking.`, 'extra'],
+    ['entertainment salary_packaged needs', `Set ‘Excluded from reporting’ to No for benefit ${n}: ${law}`, 'excluded'],
+    ['entertainment not_salary_packaged needs', `Set ‘Excluded from reporting’ to Yes for benefit ${n}: ${law}`, 'excluded'],
+  ];
+  const [, message, field] = words.find(([start]) => why.startsWith(start)) ?? [];
+  throw message ? Object.assign(new Error(message), { field: `b${n}-${field}` }) : error;
+}
+
 /** The return page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function fbtReturnResult(value, aud) {
   const input = fbtFormInput(value);
@@ -87,11 +101,7 @@ export function fbtReturnResult(value, aud) {
   try {
     r = fbtReturn(input);
   } catch (error) {
-    const [, at] = /^benefits\[(\d)\]: an exempt electric car’s taxable value is nil/.exec(error instanceof Error ? error.message : '') ?? [];
-    if (!at) throw error;
-    // The return holds only the benefits with an employee.
-    const n = Array.from({ length: FBT_RETURN_ROWS }, (_, i) => i + 1).filter((row) => value(`b${row}-employee`).trim())[Number(at)];
-    throw Object.assign(new Error(`Enter 0 as the taxable value of benefit ${n}: an exempt electric car’s taxable value is nil (FBTAA s 8A), and its notional taxable value goes in its own field.`), { field: `b${n}-taxable` });
+    return benefitRefusal(error, value);
   }
   const a = (/** @type {string} */ text) => aud(Number(text));
   const rows = ITEM_TEXT.filter(([item]) => item in r.labels).map(([item, label]) => [label, a(r.labels[item])]); // eslint-disable-line security/detect-object-injection -- keys come from this module's own constant table

@@ -1828,7 +1828,7 @@ test('FBT return page works its example, the rebate, refuses inconsistent amount
   await expect(form.locator('output')).toContainText('$8,805.74');
   await form.locator('[name="b1-contribution"]').fill('20000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toContainText('exceed the gross taxable value');
+  await expect(form.locator('output')).toContainText('exceed its gross taxable value');
   await form.locator('[name="b1-label"]').selectOption('23N');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   const excluded = form.locator('[name="b1-excluded"]');

@@ -598,7 +598,17 @@ export function borrowingResult(value, aud) {
   };
   const notes = [...tax.loans.flatMap((l) => l.notes), ...tax.warnings];
   if (input.accounting) {
-    const accounts = borrowingAccounting(/** @type {{year: string, loans: unknown[], accounting: unknown}} */ (input), tax);
+    let accounts;
+    try {
+      accounts = borrowingAccounting(/** @type {{year: string, loans: unknown[], accounting: unknown}} */ (input), tax);
+    } catch (error) {
+      // The engine's refusal of a blank names neither the loan nor the field.
+      if (error instanceof Error && error.message === 'Enter a number using digits only.') {
+        requireFields(value, input.loans.flatMap((_, i) => [[`amount-${i + 1}`, `the amount borrowed for loan ${i + 1}`],
+          [`rate-${i + 1}`, `the annual interest rate for loan ${i + 1}`], [`payments-${i + 1}`, `the monthly payments for loan ${i + 1}`]]));
+      }
+      throw error;
+    }
     for (const a of accounts) rows.push([`Loan ${a.loan}: effective interest rate (AASB 9)`, `${a.effectiveAnnualRate.toFixed(4)}% a year`]);
     tables.accounting = accountingTable(tax, accounts, aud);
     const asked = tables.accounting.find((row) => row[0] === year);

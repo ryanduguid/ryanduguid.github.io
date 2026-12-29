@@ -8,6 +8,7 @@
 // gives the contract liability or the contract asset, and what is billed and unpaid the receivable (paras 105 to 108).
 // The paragraphs are those of the AASB 15 compilation no. 8 (31 December 2022), read on 30 November 2026.
 
+import { requireFields } from './money.mjs';
 import { addMonths, civil, dateArg, field, flag, formatDay, longDay as day, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
 
 export const DEFERRED_REVENUE_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
@@ -217,7 +218,17 @@ export function deferredRevenueInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function deferredRevenueResult(value, aud) {
   const input = deferredRevenueFormInput(value);
-  const r = deferredRevenue(input);
+  let r;
+  try {
+    r = deferredRevenue(input);
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'deferred_revenue.milestones_invalid')) throw error;
+    const rows = FORM_ROWS.milestones.filter((n) => value(`milestone-date-${n}`) !== '');
+    if (!rows.length) throw Object.assign(new Error('Enter at least 1 milestone: its name, the day it is reached and its revenue.'), { field: 'milestone-date-1' });
+    requireFields(value, rows.map((n) => [`milestone-label-${n}`, `a name for milestone ${n}`]));
+    throw Object.assign(new Error('Each milestone must fall from the first to the last day of performance, and the revenue of the milestones must add up to the contract price.'),
+      { field: `milestone-amount-${rows[0]}` });
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   return { inputs: deferredRevenueInputsText(input, aud), principal: 0,
     rows: [['Revenue recognised to date', money(r.amounts.revenue_recognised)], ['Contract liability', money(r.amounts.contract_liability)],
