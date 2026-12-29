@@ -12058,6 +12058,9 @@ test('the age pension page opens on its example and dates its rates and sources'
     'C2004A04121/2026-09-20/text', 'sections 1076 (a single person), 1077 (a couple), 1081 and 1082', 'sections 1076(3B) and 1077(3B)']) {
     assert.ok(apHtml.includes(cited), cited);
   }
+  // The income field says what the work bonus takes off before the income test.
+  assert.match(apHtml, /name="income"[^>]* aria-describedby="age-pension-income-help"/);
+  assert.match(apHtml, /id="age-pension-income-help">[^\n]*\$300 a fortnight for each working pensioner[^\n]*\$11,800/);
 });
 
 test('the age pension agrees with the australian-accounting command on every differential case', () => {

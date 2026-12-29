@@ -4,7 +4,7 @@
 // Everyday names for a page, by the last part of its address. A search for one of them puts that page first.
 const aliases = new Map(Object.entries({
   'abn-acn-check': ['ABN check', 'ACN check'],
-  'age-pension': ['pension', 'Centrelink'],
+  'age-pension': ['pension', 'Centrelink', 'work bonus'],
   'bas-due-dates': ['BAS', 'when is my BAS due', 'March June September December quarter BAS', 'quarterly BAS', 'lodgment dates', 'lodgement dates', 'tax return deadline', 'FBT due date', 'company tax return due date', 'SMSF annual return due date'],
   'break-even': ['breakeven'],
   'concessional-catch-up': ['carry forward super', 'carried forward super'],

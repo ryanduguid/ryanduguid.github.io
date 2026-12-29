@@ -407,6 +407,7 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
   const { questions } = JSON.parse(readFileSync(new URL('../_data/accounting_questions.json', import.meta.url), 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed data file of this repository
   const calculators = '/tools/business-calculators/';
   const rows = [
+    [`${calculators}age-pension/`, 'Age pension calculator', 'Calculator', 'One fortnight’s age pension under both means tests.'],
     [`${calculators}ato-penalties-interest/`, 'ATO penalties and interest calculator', 'Calculator', 'GIC, SIC, penalties and credit interest.'],
     [`${calculators}break-even/`, 'Break-even sales calculator', 'Calculator', 'Whole units and sales required to cover fixed costs.'],
     [`${calculators}debt-forgiveness/`, 'Commercial debt forgiveness calculator', 'Calculator', 'The net forgiven amount.'],
@@ -445,6 +446,7 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
       'company tax return due date': '/tools/bas-due-dates/',
       'smsf annual return due date': '/tools/bas-due-dates/',
       'when is super due': `${calculators}sgc-payday/`,
+      'work bonus': `${calculators}age-pension/`,
       'super 7 business days': `${calculators}sgc-payday/`,
       'diesel rebate': `${calculators}fuel-tax-credits/`,
       'trust resolution': '/tools/accounting-questions/company-compliance/#q86',
