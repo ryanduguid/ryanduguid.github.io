@@ -168,7 +168,7 @@
       "1aa02234f2102240f25967c6dd986cefd07801256d0a3dbccbfe988c096f6b07"
     ],
     "tools/business-calculators/business-days/index.html": [
-      "28e6ff726ccd8c29bf381ac7bdc550d83f95b5f065c4f25aa99c5ddc07f95a08"
+      "d49e6e8848094f596f364c82c8c78589490dc14d1ba5fd6bd5c269f32c154985"
     ],
     "tools/business-calculators/business-use/index.html": [
       "9fa1e716a22f62dd19783f5d08472f5477fa0981886bad8c7ecb3555961f6a4c"
@@ -192,7 +192,7 @@
       "62276b4f16262f7962a4fccbbce79a8a9871799a04540477a769f6c85a9aff5b"
     ],
     "tools/business-calculators/consolidation-eliminations/index.html": [
-      "9c876569737bfa5a357e618ed2cf0a508b5a9e2628467911bae654e230b571bd"
+      "73decf740b39537d0d69c14497295973baad4c3a323d0852c5f47cf7c432ddc5"
     ],
     "tools/business-calculators/contractor-employee/index.html": [
       "360e6958a55616e2920a8e26d3387c3c32f05de40f84ce300b2df42f6f4cd7ce"
@@ -267,7 +267,7 @@
       "50e6e56b07010accc9d5ccad1e44b2e527073daf7cb0dde44a9c0bd6f891b927"
     ],
     "tools/business-calculators/foreign-resident-withholding/index.html": [
-      "ccab7f72d8cbd912c214faa5eb57f01cbd8387746c8ea9fc163be2c2a61172b3"
+      "6e0523cffee9be1d86a4b1983620c4332f61101f808b9ce45437de0637d696dd"
     ],
     "tools/business-calculators/foreign-surcharge/index.html": [
       "ab61208ae4fdcd5f5a03286db6774c020484510e37da7fd788e0cbecb078b903"
@@ -300,13 +300,13 @@
       "8676659f780631646cfc58c6cacd61342257f6ccd642f671c7475e152e03459e"
     ],
     "tools/business-calculators/help-to-buy/index.html": [
-      "d0f262a7ff786f3b75d8b9c2caeb86d6f48ed28f3420448a47cd7b7f305b0143"
+      "67499e6c0a21547e47123b3b6e4a052fba1f2d064a467b1d60ab993317dc51fa"
     ],
     "tools/business-calculators/hire-purchase/index.html": [
       "3b2b7e803370c6699db614ced6960cfaacc6245f8ed3e62a84f4a9d3270e7a85"
     ],
     "tools/business-calculators/home-guarantee/index.html": [
-      "7658032c29ebbff1eb1de9cb815ce9ee41fd8385d6470c3c0e34665ef125c0ff"
+      "05ea97da628778b729c9997e8dcfc5c374081f3b86cef76eab348928706ade67"
     ],
     "tools/business-calculators/hourly/index.html": [
       "d76df1628b6b82a0e4749fd799f597004b545508676f546ac877b47b1173f13b"
@@ -348,7 +348,7 @@
       "0ac9c31c90718952e8a566a65afb6e0ede2f1bba4b0ad26777892ecdb9498d6c"
     ],
     "tools/business-calculators/motor-vehicle-duty/index.html": [
-      "0468783851c5c64cd16e978bf894f3bab125340d0713d7648d0c43b0db846534"
+      "badc818cf9d664b717256fccc0a2efc44341f055e399a384ebd7c08f228116c5"
     ],
     "tools/business-calculators/non-resident-withholding/index.html": [
       "58225c233b163e62e51b4b2439b1efba9d376c4167bcaf6350dfe4211029827d"
@@ -408,7 +408,7 @@
       "04f1700525b054aca693b3427db36160dd5927591f176cb5aa59262787aa5e77"
     ],
     "tools/business-calculators/sgc-payday/index.html": [
-      "f6e0ccbc2f10d9b094ed35b89c04d4c9bb3824a00aa3a74cff3d0db30e15036e"
+      "9f6981c33fdaedb3836ac4dd5d688859487b36e77c4540aff9ec16ffb15256da"
     ],
     "tools/business-calculators/smsf-member-allocation/index.html": [
       "5298838488477f5a1d22a7af90c530f235b46f6d693e985ba55eba21204f43d6"
@@ -498,7 +498,7 @@
       "efc488fffd082779911462667c0864723e9938b8267f9429435c973996662816"
     ],
     "tools/individual-tax/ess-discount/index.html": [
-      "6b2bebed32f8f3f9a470d9432e4f5c38ca6de780c807713022485cd90c3141fe"
+      "4c894cbd09766280c5b84edb490ea5d5f67211720ac877275fbb20dbcc4c1d9e"
     ],
     "tools/individual-tax/fhss/index.html": [
       "e3583051f65ac172253555d11487ac9be09ee8dbe2a0c356867b682e607de7f3"
@@ -594,7 +594,7 @@
       "51c47b7f7a3f6401abab9c19ea10e05fb4971429659bd1d58cdc127c06c72063"
     ],
     "tools/payday-super/index.html": [
-      "88b3444f02c5b361484efda6c4f05c1541c0497dd6132eb74a76e2964c01b611"
+      "8c2a70ab9a4beeb965e0da61bf494210de028b67cd53b7269c3d28144104bb37"
     ],
     "tools/refusals/index.html": [
       "ec62f76727d0ab31006db8342fd85c73606b03c066e188e328977903c44b32cd"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "f7d7b8b2637572a8c98069029c185da0fa29da66ac7115dfcbf76bd9e941e5a0"
+    "sitemap.xml": "b8f381ec9ea0746e40d530149b0407a7e64b24a42c5b85e467a37e1d0485ea35"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

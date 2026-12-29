@@ -5419,7 +5419,7 @@ Source: https://duguid.com.au/tools/payday-super/
 
 # Payday Super receipt evidence
 
-The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time. To work out a due date, use the Payday Super due date and SGC calculator.
+The checker keeps each super contribution at risk until evidence proves the fund received it on time. For a due date, use the Payday Super due date and SGC calculator.
 
 Current release payday-super-checker v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
 
@@ -8588,7 +8588,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 29 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 30 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -17208,7 +17208,7 @@ Source: https://duguid.com.au/tools/business-calculators/consolidation-eliminati
 
 Consolidate a parent and its subsidiary under AASB 10, with each elimination journal.
 
-Published 30 November 2026. Last checked 1 December 2026.
+Published 30 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -17220,9 +17220,9 @@ Financial year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 Subsidiary Parent’s share of the subsidiary, as a fraction such as 0.8 Parent’s investment account for the subsidiary Consideration paid (AUD) Non-controlling interest at acquisition (AUD) Tax rate on eliminated unrealised profit, as a fraction
 
-One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side.
+One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side. A seller with no tax needs that line at 0.00.
 
-Parent’s trial balance: account | class | amountCash | asset | 46000.00 Investment in S Ltd | asset | 80000.00 Receivable from S Ltd | asset | 10000.00 Inventory | asset | 30000.00 Share capital | equity | 100000.00 Retained earnings | equity | 50000.00 Sales | income | 160000.00 Cost of sales | expense | 120000.00 Income tax expense | expense | 24000.00 Subsidiary’s trial balance: account | class | amountCash | asset | 33000.00 Inventory | asset | 15000.00 Plant | asset | 80000.00 Payable to P Ltd | liability | 10000.00 Share capital | equity | 60000.00 Retained earnings | equity | 30000.00 Sales | income | 100000.00 Cost of sales | expense | 60000.00 Income tax expense | expense | 12000.00 Subsidiary’s equity at acquisition: account | amountShare capital | 60000.00 Retained earnings | 20000.00 Intra-group balances: receivable entity | account | payable entity | account | amountP Ltd | Receivable from S Ltd | S Ltd | Payable to P Ltd | 10000.00 Intra-group income and expenses: income entity | account | expense entity | account | amountS Ltd | Sales | P Ltd | Cost of sales | 40000.00 Unrealised profit in closing inventory: seller | buyer | inventory account | cost of sales account | profit | income tax expense account | deferred tax accountS Ltd | P Ltd | Inventory | Cost of sales | 5000.00 | Income tax expense | Deferred tax asset
+Parent’s trial balance: account | class | amountCash | asset | 46000.00 Investment in S Ltd | asset | 80000.00 Receivable from S Ltd | asset | 10000.00 Inventory | asset | 30000.00 Share capital | equity | 100000.00 Retained earnings | equity | 50000.00 Sales | income | 160000.00 Cost of sales | expense | 120000.00 Income tax expense | expense | 24000.00 Subsidiary’s trial balance: account | class | amountCash | asset | 33000.00 Inventory | asset | 15000.00 Plant | asset | 80000.00 Payable to P Ltd | liability | 10000.00 Share capital | equity | 60000.00 Retained earnings | equity | 30000.00 Sales | income | 100000.00 Cost of sales | expense | 60000.00 Income tax expense | expense | 12000.00 Subsidiary’s equity at acquisition: account | amountShare capital | 60000.00 Retained earnings | 20000.00 Intra-group balances: receivable entity | account | payable entity | account | amountP Ltd | Receivable from S Ltd | S Ltd | Payable to P Ltd | 10000.00 Intra-group income and expenses: income entity | account | expense entity | account | amountS Ltd | Sales | P Ltd | Cost of sales | 40000.00 Unrealised profit in closing inventory: seller | buyer | inventory account | cost of sales account | profit | income tax expense or income account | deferred tax accountS Ltd | P Ltd | Inventory | Cost of sales | 5000.00 | Income tax expense | Deferred tax asset
 
 ## Facts outside the worksheet
 
@@ -17246,12 +17246,12 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 - Combining like items and the eliminations: AASB 10 Consolidated Financial Statements paragraphs 19 to 24 and B86 to B96 (compilation ACOMPnov24_01-26), read 26 November 2026, on the Australian Accounting Standards Board site.
 - Goodwill and the non-controlling interest at acquisition: AASB 3 Business Combinations paragraphs 18, 19, 32, 34 to 36 and 42, compilation 5 (F2023C00389), read 26 November 2026, and compilation 6 (F2026C01023), from 1 July 2026, read 1 December 2026: these paragraphs are the same in both.
-- The tax effect of eliminated unrealised profit, at the rate you state: AASB 10 paragraph B86(c), last sentence, and AASB 112 Income Taxes paragraphs 11, 24 and 47 and Illustrative Examples B item 11 (compilation AASB112_08-15_COMPsep23_01-23), read 30 November 2026.
+- The tax effect of eliminated unrealised profit, at the rate you state: AASB 10 paragraph B86(c), last sentence, and AASB 112 Income Taxes paragraphs 11, 24 and 47 and Illustrative Examples B item 11 (compilation AASB112_08-15_COMPsep23_01-23), read 30 November 2026. AASB 112 paragraph 58 takes that deferred tax to profit or loss and sets no limit at the seller’s own tax, read 30 December 2026.
 - Supplied by you: each trial balance, the acquisition, each intra-group balance, transaction and unrealised profit, and the facts outside the worksheet.
 
 ## How the consolidation eliminations calculator works
 
-The calculator combines the parent’s and the subsidiary’s trial balances line by line and posts the elimination journals AASB 10 requires. It eliminates the parent’s investment against the subsidiary’s equity at acquisition, recognising goodwill as the consideration and the non-controlling interest less that equity. It gives the non-controlling interest its share of each equity line’s movement since acquisition, removes intra-group balances, income and expenses in full and removes unrealised profit in the buyer’s closing inventory, with its deferred tax at your rate. Profit is split between the owners of the parent and the non-controlling interest, whose share is reduced by the subsidiary’s own after-tax unrealised profit. Each journal shows the paragraph it applies.
+The calculator combines the parent’s and the subsidiary’s trial balances line by line and posts the elimination journals AASB 10 requires. It eliminates the parent’s investment against the subsidiary’s equity at acquisition, recognising goodwill as the consideration and the non-controlling interest less that equity. It gives the non-controlling interest its share of each equity line’s movement since acquisition, removes intra-group balances, income and expenses in full and removes unrealised profit in the buyer’s closing inventory, with its deferred tax at your rate. That deferred tax reduces the seller’s tax expense line, below nil if it is the larger, or adds to its tax income line; a seller with no tax line needs one at 0.00. Profit is split between the owners of the parent and the non-controlling interest, whose share is reduced by the subsidiary’s own after-tax unrealised profit. Each journal shows the paragraph it applies.
 
 Enter the non-controlling interest at acquisition as AASB 3 paragraph 19 measures it, chosen for each business combination: at fair value, or at its proportionate share of the subsidiary’s recognised identifiable net assets. The 2 measures give different goodwill. The worksheet takes an amount above nil for a partly owned subsidiary and nil for a wholly owned one, so it refuses the nil or negative amount paragraph 19(b) gives when identifiable net assets are nil or negative, and any other component of non-controlling interest in a subsidiary whose ordinary shares the parent holds in full.
 
@@ -17311,6 +17311,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Australian Accounting Standards Board: https://standards.aasb.gov.au/aasb-10-nov-2024-0
 - F2023C00389: https://www.legislation.gov.au/F2023C00389/latest/text
 - F2026C01023: https://www.legislation.gov.au/F2026C01023/latest/text
+- AASB 112: https://standards.aasb.gov.au/aasb-112-sep-2023
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -18451,7 +18452,7 @@ Source: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/
 
 Duty on registering one passenger vehicle in any state or territory, for 2026-27.
 
-Published 27 November 2026. Last checked 24 November 2026.
+Published 27 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -18475,7 +18476,9 @@ ACT only: a new vehicle No Yes
 
 Tasmania only: a new vehicle with a manufacturer’s fleet discount No Yes
 
-Northern Territory only: an electric vehicle No Yes
+Northern Territory only: a battery electric vehicle or a plug-in hybrid No Yes
+
+Northern Territory: answer No for a hydrogen fuel cell vehicle, or for a hybrid that cannot be charged from an external source.
 
 Calculate
 
@@ -18492,11 +18495,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - South Australia: Schedule 2 clause 2 of the Stamp Duties Act 1923 (SA) (version 15.9.2026), read 24 November 2026.
 - Tasmania: section 197 of the Duties Act 2001 (Tas), read 24 November 2026.
 - ACT: section 208 of the Duties Act 1999 (ACT) and the motor vehicle duty determinations DI2025-152 and DI2026-154 (from 1 February 2027), read 24 November 2026.
-- Northern Territory: section 92A and Schedule 1 of the Stamp Duty Act 1978 (NT), read 24 November 2026.
+- Northern Territory: Schedule 1 of the Stamp Duty Act 1978 (NT), read 24 November 2026, and section 92A, as in force at 27 November 2026, read 30 December 2026. Under section 92A(5) an electric motor vehicle uses an electric motor for propulsion, with or without an internal combustion engine, takes and stores energy from an external source of electricity, and has no hydrogen fuel cell.
 
 ## How the motor vehicle duty calculator works
 
-The calculator works out the duty on registering, or transferring the registration of, one passenger vehicle with a duty date in 2026-27, on the dutiable value you enter in whole dollars. Each state and territory charges a rate for every $100, or part of $100 ($200 in Victoria), of the value or of the part over a threshold: New South Wales $3, and $1,350 plus $5 over $45,000; Victoria $8.40 to the luxury car tax threshold, then $10.40, $14 and $18, or $8.40 throughout for a green car or a primary producer’s car; Queensland by the engine row, $2 more above $100,000; South Australia’s banded scale with a $5 minimum; Tasmania’s scale or its fleet discount rate; the ACT’s rate for the emissions category under the determination in force on the duty date, used vehicles other than Category AAA paying Category C’s; and the Northern Territory’s $3, with the first $50,000 of an electric vehicle exempt. Western Australia charges 2.75% to $25,000, a rate rising to 6.5% at $50,000 and 6.5% above, rounded down to 5 cents. It is a port of the motor-vehicle-duty command in the australian-accounting repository, checked against that command case by case.
+The calculator works out the duty on registering, or transferring the registration of, one passenger vehicle with a duty date in 2026-27, on the dutiable value you enter in whole dollars. Each state and territory charges a rate for every $100, or part of $100 ($200 in Victoria), of the value or of the part over a threshold: New South Wales $3, and $1,350 plus $5 over $45,000; Victoria $8.40 to the luxury car tax threshold, then $10.40, $14 and $18, or $8.40 throughout for a green car or a primary producer’s car; Queensland by the engine row, $2 more above $100,000; South Australia’s banded scale with a $5 minimum; Tasmania’s scale or its fleet discount rate; the ACT’s rate for the emissions category under the determination in force on the duty date, used vehicles other than Category AAA paying Category C’s; and the Northern Territory’s $3, with the first $50,000 of a battery electric vehicle or a plug-in hybrid exempt. A hybrid that cannot be charged from an external source and a hydrogen fuel cell vehicle do not get that exemption. Western Australia charges 2.75% to $25,000, a rate rising to 6.5% at $50,000 and 6.5% above, rounded down to 5 cents. It is a port of the motor-vehicle-duty command in the australian-accounting repository, checked against that command case by case.
 
 ## What the motor vehicle duty calculator does not cover
 
@@ -18529,7 +18532,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ### How does the calculator handle Victorian green cars and NT electric vehicles in 2026-27?
 
-Victoria charges $8.40 per $200 (or part) throughout for a green or primary producer’s car, instead of stepping up to $10.40 above $80,809, $14 above $100,000 and $18 above $150,000. The Northern Territory exempts the first $50,000 of an electric vehicle before charging $3 per $100 (or part).
+Victoria charges $8.40 per $200 (or part) throughout for a green or primary producer’s car, instead of stepping up to $10.40 above $80,809, $14 above $100,000 and $18 above $150,000. The Northern Territory exempts the first $50,000 of a battery electric vehicle or a plug-in hybrid before charging $3 per $100 (or part).
 
 ### Which vehicles are excluded from the motor vehicle duty calculator?
 
@@ -19772,7 +19775,7 @@ Income tax, residency, study loans and shares Pay, deductions and lodgment Super
 
 Checks and publication dates
 
-Published 17 November 2026. Last checked 27 November 2026, the newest of the calculators’ source checks.
+Published 17 November 2026. Last checked 30 December 2026, the newest of the calculators’ source checks.
 
 ## Income tax, residency, study loans and shares
 
@@ -22533,7 +22536,7 @@ Source: https://duguid.com.au/tools/individual-tax/ess-discount/
 
 The taxable discount on employee shares and rights, 2020-21 to 2026-27.
 
-Published 27 November 2026. Last checked 27 November 2026.
+Published 27 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -22567,6 +22570,8 @@ Income test for the $1,000 reduction (s 83A-35)
 
 Taxable income Reportable fringe benefits Reportable super contributions Total net investment loss
 
+Enter taxable income with the whole discount included, before the $1,000 reduction, and without any assessable first home super saver released amount (s 83A-35(2)(b)).
+
 Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; share acquired 2025-09-01 for $0.00, worth $2,500.00. Discount on the interest $2,500.00 Treatment Taxed upfront, eligible for the reduction (s 83A-25) Upfront discounts eligible for the reduction (label D) $2,500.00 Other upfront discounts (label E) $0.00 Deferred discounts (label F) $0.00 Less the reduction (s 83A-35) $1,000.00 Assessable discount for 2025-26 (label B) $1,500.00 Amounts are rounded to the cent.
@@ -22576,6 +22581,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - The rules: Income Tax Assessment Act 1997 Division 83A (ss 83A-10 to 83A-45, 83A-105 to 83A-125 and 83A-305 to 83A-315), compilation 268 (1 October 2026), and Act No. 8 of 2022 Schedule 10, which ended cessation of employment as a taxing point from 1 July 2022; read 22 November 2026, the source the australian-accounting ess-discount command cites.
 - The tables for unlisted rights: Income Tax Assessment (1997 Act) Regulations 2021 ss 83A-315.01 to 83A-315.09, compilation 16 (27 June 2026), read 22 November 2026.
 - The calculator agrees with the command on 701 test cases, refusals included.
+- Taxable income for the income test: section 83A-35(2)(b)(i) counts any amount the reduction would take off and leaves out an assessable first home super saver released amount, read 30 December 2026.
 - Supplied by you: the year, each value, condition and date, and the income test amounts.
 
 ## How the employee share scheme discount calculator works
@@ -22632,6 +22638,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
+- section 83A-35(2)(b)(i): https://www.ato.gov.au/law/view/document?docid=PAC/19970038/83A-35
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/ess-discount/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
@@ -23994,7 +24001,7 @@ Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 Free, no sign-up: Payday Super due dates and the super guarantee charge for one employee, each step cited.
 
-Published 18 November 2026. Last checked 23 December 2026.
+Published 18 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -24027,11 +24034,12 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - Figures: the 12% charge percentage and the $270,830 maximum contributions base for 2026-27 (Table 23), and the quarterly maximum contribution bases of $60,220, $62,270, $65,070 and $62,500 for 2022-23 to 2025-26 (Table 24), and the Norfolk Island transitional rates it refuses (Table 21, read 19 November 2026), from ATO: Key superannuation rates and thresholds, super guarantee (last updated 17 April 2026), read 18 November 2026. GIC rates to March 2027 from ATO: General interest charge rates (last updated 7 December 2026), read 12 December 2026; each day’s rate is the annual rate divided by the days in its calendar year (section 8AAD of the Taxation Administration Act 1953).
 - Transition: Schedule 1 items 182 and 186 of the Treasury Laws Amendment (Payday Superannuation) Act 2025, read 18 November 2026: the new law applies to paydays from 1 July 2026, and the old law, as in force on a quarter’s last day, to quarters ending before then.
 - Quarterly super: sections 6(1) (ordinary time earnings), 17, 19, 23, 31, 32 and 46 of the Superannuation Guarantee (Administration) Act 1992 as at 27 March 2026 (Compilation No. 77), and regulation 13 of the Superannuation Guarantee (Administration) Regulations 2018 as at 18 October 2022 (Compilation No. 7), both read 18 November 2026. The shortfall is the charge percentage of salary or wages up to the quarterly base, with the percentage reduced by contributions as a share of ordinary time earnings; nominal interest is 10% a year from the quarter’s first day to the day the charge is payable, the later of the lodgment day (the 28th of the second month after the quarter) and the day the statement is lodged; the administration component is $20. The method and the Imogen example follow ATO: Module 6, rectifying late payments (last updated 16 March 2026) and the ATO: Guide to completing the super guarantee charge statement (last updated 25 June 2026), both read 18 November 2026.
+- Days in the year: each day of nominal interest is divided by the days in its own calendar year, 366 in a leap year. That is the ATO’s rule for a period inside 1 calendar year and across 2, in its instructions for the quarterly statement (QC 17278, last modified 2 December 2019, archived in 2020), read 30 December 2026. The calculator rounds only the total, whereas the ATO’s example across 2 years rounds each part of the year to 2 decimal places.
 - Supplied by you: the payday or quarter, the earnings, the contributions and when the fund received them in a form it could allocate to the employee (section 18A(1)), the assessment date, any approved disclosure date and whether an assessment or estimate disqualifies the employer from the history reduction. Amounts are worked exactly in cents; the SG amount, notional earnings, uplift, shortfall and interest each round half up to the cent once.
 
 ## How the Payday Super due date and SGC calculator works
 
-From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged after the due date and before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If a holiday with unresolved status (the 2026 WA King’s Birthday or Melbourne Cup Day, or the Christmas Eve or New Year’s Eve evening holiday) changes the due date, the calculator leads with the earliest possible date, because a contribution the fund receives by then is on time on every reading listed. It then lists the later possible dates and gives the charge only if it is the same on every date. If the assessment date is blank, or the late receipt or assessment date is too early for the due date, the result still shows the due date and shortfall and says which date to enter. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component.
+From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged after the due date and before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If a holiday with unresolved status (the 2026 WA King’s Birthday or Melbourne Cup Day, or the Christmas Eve or New Year’s Eve evening holiday) changes the due date, the calculator leads with the earliest possible date, because a contribution the fund receives by then is on time on every reading listed. It then lists the later possible dates and gives the charge only if it is the same on every date. If the assessment date is blank, or the late receipt or assessment date is too early for the due date, the result still shows the due date and shortfall and says which date to enter. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component. Each day of nominal interest is divided by the days in its own calendar year, 366 in a leap year.
 
 ## What the Payday Super due date and SGC calculator does not cover
 
@@ -24090,7 +24098,7 @@ ATO module 6: one of Imogen’s 30 employees, quarter 1 of 2025-26, statement lo
 Contributions of 6% of ordinary time earnings leave 6% of salary or wages, and interest runs to a late statement | Quarter 2 of 2025-26; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $600.00; lodged 10 March 2026 | Payable Tuesday 10 March 2026, charge percentage 6.00%, shortfall $720.00, 160 days, nominal interest $31.56, administration component $20.00, SG charge $771.56
 Salary or wages above the $62,500 quarterly base count only to it | Quarter 4 of 2025-26; salary or wages $80,000.00; ordinary time earnings $80,000.00; contributions $0.00; lodged 20 August 2026 | Payable Friday 28 August 2026, shortfall $7,500.00, 149 days, nominal interest $306.16, administration component $20.00, SG charge $7,826.16
 Contributions of 11.5% of ordinary time earnings in 2024-25 leave no charge | Quarter 2 of 2024-25; salary or wages $10,000.00; ordinary time earnings $10,000.00; contributions $1,150.00; lodged 1 March 2025 | Charge percentage 0.00%, shortfall $0.00, SG charge $0.00
-Interest across 29 February 2024 | Quarter 3 of 2023-24; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 20 May 2024 | Refused: the nominal interest period includes 29 February, and the ATO does not say whether that year has 365 or 366 days
+Interest across 29 February 2024 divides by 366 days | Quarter 3 of 2023-24; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 20 May 2024 | Payable Tuesday 28 May 2024, shortfall $1,320.00, 148 days, nominal interest $53.38, administration component $20.00, SG charge $1,393.38
 Contributions with no ordinary time earnings | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $0.00; contributions $100.00; lodged 20 November 2025 | Refused: enter the ordinary time earnings for the quarter: contributions reduce the charge percentage in proportion to them
 A statement lodged by the contribution due date | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 28 October 2025 | Refused: enter the day the statement was or will be lodged from 29 October 2025 to 30 June 2031
 
@@ -24134,6 +24142,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Superannuation Guarantee (Administration) Regulations 2018 as at 18 October 2022: https://www.legislation.gov.au/F2018L01289/2022-10-18/text
 - ATO: Module 6, rectifying late payments: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/quarterly-super-to-30-june-2026/super-guarantee-employer-obligations-online-course/module-6-rectifying-late-payments
 - ATO: Guide to completing the super guarantee charge statement: https://www.ato.gov.au/forms-and-instructions/guide-to-completing-the-super-guarantee-charge-statement
+- inside 1 calendar year: https://web.archive.org/web/20200922012919/https://www.ato.gov.au/Forms/Superannuation-guarantee-charge-statement---quarterly-form-and-instructions/?page=6
+- across 2: https://web.archive.org/web/20200812201144/https://www.ato.gov.au/Forms/Superannuation-guarantee-charge-statement---quarterly-form-and-instructions/?page=7
 - Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015: https://www.legislation.gov.au/C2015A00053/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
@@ -29644,7 +29654,7 @@ Source: https://duguid.com.au/tools/business-calculators/business-days/
 
 Business days between 2 dates, or the date a number of business days after or before one, skipping weekends and each state’s public holidays for 2026 and 2027.
 
-Published 18 November 2026. Last checked 6 December 2026.
+Published 18 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -29667,8 +29677,8 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - Public holidays in Tasmania: WorkSafe Tasmania, read 18 November 2026.
 - Public holidays in the Australian Capital Territory: the ACT Government, read 18 November 2026.
 - Public holidays in the Northern Territory: the Northern Territory Government, read 18 November 2026.
-- Victoria skips Melbourne Cup Day on 3 November 2026 and 2 November 2027. The count uses the main date even where a council or region observes another.
-- Western Australia skips the King’s Birthday on 28 September 2026 and 27 September 2027. The count uses the main date even where a council or region observes another.
+- Victoria skips Melbourne Cup Day on 3 November 2026 and 2 November 2027. The count uses the main date even where a council or region observes another. ‘Any state or territory’ counts both dates as business days and flags them, because a council outside Melbourne can arrange another day: Business Victoria’s 2027 page, read 30 December 2026.
+- Western Australia skips the King’s Birthday on 28 September 2026 and 27 September 2027. The count uses the main date even where a council or region observes another. ‘Any state or territory’ counts both dates as business days and flags them, because some regional areas hold the holiday on another date: the Western Australian Government’s page, read 30 December 2026.
 - Gazette S 229 of 19 August 2015 appoints the Friday before the AFL Grand Final as a public holiday across Victoria. The Victorian Government holiday list leaves the date to the AFL fixture, which sets the 2027 final for Saturday 2 October, making the holiday Friday 1 October. Gazette and fixture read 23 November 2026.
 - ATO tax lodgment and payment due dates: the ATO’s Lodgment and payment dates on weekends or public holidays tables (3 August 2026 to 14 June 2027), read 6 December 2026 alongside the BAS due dates holiday table: those tables count 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 and 31 December 2026 as holidays.
 - Supplied by you: what to work out, the state or territory, the dates and the number of business days.
@@ -29679,11 +29689,13 @@ The calculator skips Saturdays, Sundays and the public holidays of the state or 
 
 ‘Any state or territory’ skips confirmed full-day public holidays that apply throughout at least one state or territory. That choice counts 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 (Christmas Eve) and 31 December 2026 (New Year’s Eve) as business days, whilst flagging all 4 in the result. The site’s Payday Super business days table leaves all 4 unresolved under section 6(1) of the Superannuation Guarantee (Administration) Act 1992, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027, listed on the BAS due dates page) treat all 4 as holidays that move tax due dates under section 8AAZMB and Schedule 1 section 388-52 of the Taxation Administration Act 1953 (the ATO’s 25 September 2026 entry is internally inconsistent: it lists 28 September as the next business day, whilst the next row lists 28 September as WA King’s Birthday and gives 29 September as the next business day).
 
+It also counts and flags the same 4 holidays in 2027: 27 September (WA King’s Birthday) and 2 November (Melbourne Cup Day), because a local day can replace each in part of its state, and the evenings of 24 and 31 December. The ATO’s tables stop before all 4 dates.
+
 ## What the business days calculator does not cover
 
 Part-day holidays, such as the evenings of Christmas Eve and New Year’s Eve in Queensland, South Australia and the Northern Territory, count as business days here. So do regional holidays, among them the Royal Queensland Show in Brisbane, Tasmania’s Royal Hobart Regatta and Recreation Day, and show days, and days off for one group only, such as Tasmania’s Easter Tuesday for the public service. A council or region’s local substitute for Melbourne Cup Day or the WA King’s Birthday is not applied: the state date is still skipped.
 
-ATO tax lodgment and payment due dates follow a separate national rule from general business days: check the BAS due dates holiday table before relying on ‘Any state or territory’ or any state count around 28 September, 3 November, 24 December or 31 December 2026. The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate Payday Super due date and SGC calculator works out those due dates within its own coverage period.
+ATO tax lodgment and payment due dates follow a separate national rule from general business days: check the BAS due dates holiday table before relying on ‘Any state or territory’ or any state count around 28 September, 3 November, 24 December or 31 December 2026. That table stops before 27 September and 2 November 2027. The calculator covers dates through 31 December 2027. Check the applicable law for which days and which place count towards a deadline. The separate Payday Super due date and SGC calculator works out those due dates within its own coverage period.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -30091,7 +30103,7 @@ Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
 One fortnight’s Centrelink JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
-Published 2 December 2026. Last checked 24 December 2026.
+Published 2 December 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -30132,7 +30144,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 ## Sources applied
 
 - Benefit Rate Calculator B: section 1068 of the Social Security Act 1991 (compilation 234, in force from 20 September 2026): method statement 1068-A1 (daily rate equals fortnightly rate divided by 14), Module B Table B items 4A to 7 (point 1068-B5 exempt principal carer rate excluded), Module C energy supplement (points 1068-C1 and 1068-C3), Module D pharmaceutical allowance (points 1068-D1 to D10), and Module G income test (points 1068-G1, G2, G9 to G17).
-- Indexed benefit and energy supplement rates from 1 July 2026 to 19 March 2027 ($824.90 basic or $833.70 typical single no children from 20 September 2026, $883.30 or $892.80 with child, $755.10 or $763.00 partnered): DSS Social Security Guide 5.1.8.20 (reviewed 21 September 2026) and 5.1.10.20 (reviewed 2 January 2026), read 2 December 2026.
+- Indexed benefit and energy supplement rates from 1 July 2026 to 19 March 2027 ($824.90 basic or $833.70 typical single no children from 20 September 2026, $883.30 or $892.80 with child, $755.10 or $763.00 partnered): DSS Social Security Guide 5.1.8.20 (rates at 20 September 2026) and 5.1.10.20, read 30 December 2026.
 - Services Australia, How much JobSeeker Payment you can get (updated 29 October 2026), Income and assets tests for JobSeeker Payment (updated 1 July 2026), and A guide to Australian Government payments (1 July to 19 September 2026 and 20 September to 31 December 2026 editions), read 2 December 2026.
 - Services Australia, Income test for JobSeeker Payment (the tapers and the partner income free area), read 4 December 2026.
 - Pharmaceutical allowance: to 31 December 2026, the 20 September to 31 December 2026 edition of the payments guide (Pharmaceutical Allowance table); from 1 January 2027, the same table in the Department of Social Services’ 1 January 2027 indexation rates, read 24 December 2026.

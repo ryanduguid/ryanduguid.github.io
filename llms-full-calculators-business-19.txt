@@ -337,7 +337,7 @@ Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
 One fortnight’s Centrelink JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
-Published 2 December 2026. Last checked 24 December 2026.
+Published 2 December 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -378,7 +378,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 ## Sources applied
 
 - Benefit Rate Calculator B: section 1068 of the Social Security Act 1991 (compilation 234, in force from 20 September 2026): method statement 1068-A1 (daily rate equals fortnightly rate divided by 14), Module B Table B items 4A to 7 (point 1068-B5 exempt principal carer rate excluded), Module C energy supplement (points 1068-C1 and 1068-C3), Module D pharmaceutical allowance (points 1068-D1 to D10), and Module G income test (points 1068-G1, G2, G9 to G17).
-- Indexed benefit and energy supplement rates from 1 July 2026 to 19 March 2027 ($824.90 basic or $833.70 typical single no children from 20 September 2026, $883.30 or $892.80 with child, $755.10 or $763.00 partnered): DSS Social Security Guide 5.1.8.20 (reviewed 21 September 2026) and 5.1.10.20 (reviewed 2 January 2026), read 2 December 2026.
+- Indexed benefit and energy supplement rates from 1 July 2026 to 19 March 2027 ($824.90 basic or $833.70 typical single no children from 20 September 2026, $883.30 or $892.80 with child, $755.10 or $763.00 partnered): DSS Social Security Guide 5.1.8.20 (rates at 20 September 2026) and 5.1.10.20, read 30 December 2026.
 - Services Australia, How much JobSeeker Payment you can get (updated 29 October 2026), Income and assets tests for JobSeeker Payment (updated 1 July 2026), and A guide to Australian Government payments (1 July to 19 September 2026 and 20 September to 31 December 2026 editions), read 2 December 2026.
 - Services Australia, Income test for JobSeeker Payment (the tapers and the partner income free area), read 4 December 2026.
 - Pharmaceutical allowance: to 31 December 2026, the 20 September to 31 December 2026 edition of the payments guide (Pharmaceutical Allowance table); from 1 January 2027, the same table in the Department of Social Services’ 1 January 2027 indexation rates, read 24 December 2026.
