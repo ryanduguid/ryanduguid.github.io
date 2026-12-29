@@ -1526,6 +1526,13 @@ test('first home owner grant tool returns the page worked example, matches form 
   assert.match(tool.inputSchema.properties.capValue.description, /made from 22 October 2026 within 12 months after the land was acquired, on the day it was acquired/);
   assert.match(tool.description, /capTested: relay it with the grant/);
   assert.equal((await tool.execute({ place: 'AU-SA', contractDate: '2026-08-01', home: 'bought', value: 600000, facts })).capTested, 'none');
+  // Vic s 13(1A): the cap tests the contract price, and a price below the grant limits the grant (Qld s 20(1)).
+  const underContract = (place, value, contractPrice, home = 'built') => tool.execute({ place, contractDate: '2026-08-01', home, value, contractPrice, facts });
+  const vic = await underContract('AU-VIC', 900000, 750000);
+  assert.deepEqual([vic.grant, vic.capTested], ['10000.00', 'the building contract price']);
+  const low = await underContract('AU-QLD', 400000, 29999);
+  assert.deepEqual([low.grant, low.reason], ['29999.00', 'the grant cannot be more than the consideration']);
+  await assert.rejects(underContract('AU-QLD', 400000, 29999, 'bought'), /building contract price is taken only for a home built/);
   await assert.rejects(tool.execute({ place: 'AU-VIC', contractDate: '2026-08-01', home: 'bought', value: 590000, capValue: 600000, facts }),
     /taken only in New South Wales, Queensland and Western Australia/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', contractDate: '2026-08-01', home: 'bought', value: 600000, facts, extra: 1 }),
