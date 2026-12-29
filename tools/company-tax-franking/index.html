@@ -27,7 +27,7 @@ tool: company-tax-franking
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
           <p class="lead-note">The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule.</p>
-    {% include tool-meta.html published="24 August 2026" reviewed="23 December 2026" %}
+    {% include tool-meta.html published="24 August 2026" reviewed="30 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install the-exchequer-tally</a>
@@ -74,7 +74,7 @@ tool: company-tax-franking
       <li>Tests whether a company is a base rate entity for a given financial year, against the aggregated turnover threshold and the 80% passive income test.</li>
       <li>Tracks a franking account ledger and checks franking deficit tax and any offset reduction for supported debit types, subject to the conditions under Common questions.</li>
       <li>Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls. If distributions fall in both halves of the income year, it refuses until you state whether the company is private, because that sets the franking period.</li>
-      <li>Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one.</li>
+      <li>Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one. For a loss carry back claim, state <code>net_exempt_income</code> for the claim year and for each earlier year, even when it is nil.</li>
     </ul>
     <p>The rate test and the dividend statement take command-line options. The other worksheets read a JSON object, set out in the release instructions under <a href="#get-it">Get it</a>.</p>
     </section>
@@ -154,7 +154,7 @@ Applicable Tax Rate:     25.0%</code></pre>
       "description": "Inspect company tax and franking worksheets from operator-established facts. Have a registered tax agent review the tax position before relying on a result.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-30",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
