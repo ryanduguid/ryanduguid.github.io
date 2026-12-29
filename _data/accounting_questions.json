@@ -1489,7 +1489,8 @@
       "fact_sources": [
         "phone"
       ],
-      "fact_checked": "2026-12-29"
+      "fact_checked": "2026-12-29",
+      "keywords": "phone bill internet mobile"
     },
     {
       "id": 16,
@@ -1763,7 +1764,8 @@
       "fact_sources": [
         "sharing-economy"
       ],
-      "fact_checked": "2026-12-29"
+      "fact_checked": "2026-12-29",
+      "keywords": "Uber driver tax Airbnb rideshare online sales"
     },
     {
       "id": 30,
@@ -1838,7 +1840,8 @@
       "fact_sources": [
         "gst-register"
       ],
-      "fact_checked": "2026-12-29"
+      "fact_checked": "2026-12-29",
+      "keywords": "GST threshold turnover $75,000 registration"
     },
     {
       "id": 33,
@@ -1902,7 +1905,7 @@
       "id": 36,
       "topic": "gst-bas",
       "question": "How do I prepare a BAS from my accounting records?",
-      "keywords": "complete BAS",
+      "keywords": "complete BAS put on my BAS",
       "answer": "Reconcile source records to each BAS label before approval.",
       "steps": [
         "Check reporting period and GST basis, reconcile tax-coded transactions and investigate exceptions.",
@@ -2123,7 +2126,8 @@
       "source": "finalpay",
       "tool": "leave",
       "fact": "Final pay is the wages owing, including penalty rates and allowances, plus any unused annual leave with loading if it would have been paid during employment; it can also include accrued or pro rata long service leave. Sick and carer’s leave isn’t paid out, and most awards require final pay within 7 days after the last day of employment.",
-      "fact_checked": "2026-12-29"
+      "fact_checked": "2026-12-29",
+      "keywords": "fire dismiss resign termination employee"
     },
     {
       "id": 48,
@@ -2289,7 +2293,8 @@
       ],
       "boundary": "Do not post a balancing journal while the cause remains unknown.",
       "source": "records",
-      "tool": "close"
+      "tool": "close",
+      "keywords": "bank reconciliation"
     },
     {
       "id": 52,
@@ -2349,7 +2354,8 @@
         "fair-work-records",
         "company-records"
       ],
-      "fact_checked": "2026-12-29"
+      "fact_checked": "2026-12-29",
+      "keywords": "keep receipts records retention"
     },
     {
       "id": 56,

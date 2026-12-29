@@ -194,7 +194,9 @@ const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule
 
 const forms = [...document.querySelectorAll('form[data-calculator]')];
 // A share link opened over this page, or gone back to, only changes the fragment, and the forms read that as they start.
-window.addEventListener('hashchange', () => { if (/[#&]calc=/.test(location.hash)) location.reload(); });
+// The scenario this page already holds needs no reload, which would lose the visitor's own figures.
+let heldScenario = location.hash;
+window.addEventListener('hashchange', () => { if (/[#&]calc=/.test(location.hash) && location.hash !== heldScenario) location.reload(); });
 function inputMessage(error) {
   if (!(error instanceof Error) || error.constructor !== Error) {
     return 'Check the inputs and try again. If the problem continues, reload this page.';
@@ -606,7 +608,10 @@ function initialiseCalculators({
       }
       if (focusResult) focusOutput();
       // An address that came with a scenario follows the result, so a copy or bookmark of it opens these figures.
-      if (addressHoldsScenario()) history.replaceState(history.state, '', location.pathname + location.search + new URL(pageAddress()).hash);
+      if (addressHoldsScenario()) {
+        history.replaceState(history.state, '', location.pathname + location.search + new URL(pageAddress()).hash);
+        heldScenario = location.hash;
+      }
     });
 
     const schema = extractFormSchema(form);

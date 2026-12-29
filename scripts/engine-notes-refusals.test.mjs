@@ -115,7 +115,16 @@ test('an SG payday with only the payday and earnings gives the due date and the 
     + 'no disqualifying ATO assessment or estimate, no approved voluntary disclosure');
   // A blank amount is nil only where the form allows one: the earnings and a late amount's date are still asked for.
   assert.throws(() => calculations.sgcPaydayResult(page('sgc-payday', { ...only, earnings: '' }), aud));
-  assert.throws(() => calculations.sgcPaydayResult(page('sgc-payday', { ...only, late: '10' }), aud), /^Error: Enter the day the fund received the late contributions from /);
+  assert.throws(() => calculations.sgcPaydayResult(page('sgc-payday', { ...only, late: '10' }), aud), /^Error: Enter the day the fund received the late contributions\.$/);
+  // A blank amount counts as nil only for the due date alone.
+  const refused = (changes, field, words) => assert.throws(() => calculations.sgcPaydayResult(page('sgc-payday', { ...only, ...changes }), aud),
+    (error) => error.field === field && words.test(error.message), JSON.stringify(changes));
+  refused({ received: '2027-02-10' }, 'late', /^Enter the contributions received late, or 0 if there were none\.$/);
+  refused({ 'on-time': '0', assessment: '2027-03-01' }, 'late', /received late/);
+  refused({ late: '0', assessment: '2027-03-01' }, 'on-time', /received on time, or 0/);
+  refused({ late: '10' }, 'received', /^Enter the day the fund received the late contributions\.$/);
+  const charged = calculations.sgcPaydayResult(page('sgc-payday', { ...only, 'on-time': '0', late: '0', assessment: '2027-03-01' }), aud);
+  assert.ok(charged.rows.length > 3, JSON.stringify(charged.rows));
 });
 
 test('a capital gain shows the current and earlier capital losses applied', () => {

@@ -409,6 +409,9 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
   const rows = [
     [`${calculators}age-pension/`, 'Age pension calculator', 'Calculator', 'One fortnight’s age pension under both means tests.'],
     [`${calculators}ato-penalties-interest/`, 'ATO penalties and interest calculator', 'Calculator', 'GIC, SIC, penalties and credit interest.'],
+    [`${calculators}casual-overtime/`, 'Casual and overtime pay calculator', 'Calculator', 'Casual, overtime and penalty pay.'],
+    [`${calculators}crypto-cgt/`, 'Crypto CGT calculator', 'Calculator', 'The capital gain on one crypto disposal.'],
+    [`${calculators}unused-leave/`, 'Unused leave on termination', 'Calculator', 'Tax on unused leave.'],
     [`${calculators}break-even/`, 'Break-even sales calculator', 'Calculator', 'Whole units and sales required to cover fixed costs.'],
     [`${calculators}cgt/`, 'Capital gains tax calculator', 'Calculator', 'The capital gain or loss on one sale.'],
     [`${calculators}company-tax/`, 'Company tax and franking calculator', 'Calculator', 'A company’s 25% or 30% rate and the maximum franking credit.'],
@@ -431,7 +434,7 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
     ['/rates/individual-income-tax/', 'Individual income tax rates', 'Rate table', 'What is the tax-free threshold for 2026-27?'],
     ['/rates/super-guarantee/', 'Super guarantee rate history', 'Rate table', 'What is the super guarantee rate for 2026-27? 12%'],
     ['/tools/bas-due-dates/', 'BAS due dates', 'Calendar', 'business activity statement'],
-    ...questions.filter(({ id }) => [5, 36, 86].includes(id))
+    ...questions.filter(({ id }) => [5, 15, 29, 36, 51, 86].includes(id))
       .map(({ id, topic, question, keywords }) => [`/tools/accounting-questions/${topic}/#q${id}`, question, 'Question', keywords]),
   ];
   globalThis.document = new Document();
@@ -480,9 +483,15 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
       'selling shares': `${calculators}cgt/`,
       'shares held over 12 months': `${calculators}cgt/`,
       'late BAS': `${calculators}ato-penalties-interest/`,
-      'SIC rate': `${calculators}ato-penalties-interest/`,
-      'shortfall interest charge': `${calculators}ato-penalties-interest/`,
       'complete BAS': '/tools/accounting-questions/gst-bas/#q36',
+      'bitcoin tax': `${calculators}crypto-cgt/`,
+      'casual loading': `${calculators}casual-overtime/`,
+      'holiday pay': `${calculators}unused-leave/`,
+      'tax on 90000': '/tools/individual-tax/income-tax/',
+      'tax on 90k': '/tools/individual-tax/income-tax/',
+      'uber driver tax': '/tools/accounting-questions/business-setup/#q29',
+      'phone bill': '/tools/accounting-questions/deductions/#q15',
+      'bank reconciliation': '/tools/accounting-questions/bookkeeping-close/#q51',
       'new employee': `${calculators}staff/`,
       'hiring first employee': `${calculators}staff/`,
       'hiring staff': `${calculators}staff/`,

@@ -362,6 +362,22 @@ test('under a light contrast theme the dark site’s chart lines and labels take
   await context.close();
 });
 
+test('under a dark contrast theme the light site’s calculator chart line takes the theme’s text colour', async ({ browser }) => {
+  const context = await browser.newContext({ forcedColors: 'active', colorScheme: 'dark' });
+  const page = await context.newPage();
+  await page.goto('/tools/business-calculators/loan/');
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+  await waitForCalculators(page);
+  const figure = page.locator('[data-bklit-chart="calculator"]');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-bklit-mounted', 'true');
+  const line = figure.locator('.bklit-chart-surface svg path[stroke="var(--chart-line-primary)"]');
+  await expect(line).not.toHaveCount(0);
+  const text = await page.locator('body').evaluate((body) => getComputedStyle(body).color);
+  expect(await line.evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).stroke))])).toEqual([text]);
+  await context.close();
+});
+
 test('super projection prints the yearly balances its chart plots', async ({ page }) => {
   await page.goto('/tools/individual-tax/super-projection/');
   await waitForCalculators(page);

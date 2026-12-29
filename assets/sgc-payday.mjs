@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, number, ratioCents } from './money.mjs';
+import { cents, fieldError, number, ratioCents } from './money.mjs';
 // business-core.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
 import { GIC_QUARTERS } from './business-core.mjs';
 
@@ -392,6 +392,13 @@ export function sgcPaydayResult(value, aud) {
       : r.chargePercent === 0 ? 'Contributions counted for the quarter bring the charge percentage to nil, so there is no SG charge'
         : `Salary or wages of ${money('wages')} give no individual SG shortfall, so there is no SG charge` };
   }
+  // A blank amount counts as nil for a due date alone. A charge, or a late receipt date, needs it stated.
+  for (const [name, when] of [['on-time', 'on time'], ['late', 'late']]) {
+    if (!value(name) && (value('assessment') || (name === 'late' && value('received')))) {
+      throw fieldError(`Enter the contributions received ${when}, or 0 if there were none.`, name);
+    }
+  }
+  if (cents(amount('late')) > 0 && !value('received')) throw fieldError('Enter the day the fund received the late contributions.', 'received');
   const inputs = /** @type {PaydayCharge} */ ({ payday: value('payday'), timing: value('timing'), nextPayday: value('next-payday'),
     determination: value('determination'), earnings: value('earnings'), earlier: amount('earlier'), onTime: amount('on-time'),
     late: amount('late'), received: value('received'), assessment: value('assessment') || START, assessed: value('assessed'),

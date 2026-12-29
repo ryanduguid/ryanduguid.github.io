@@ -96,6 +96,11 @@ test('a second share link opened in the same tab replaces the first, and back re
   await page.evaluate(() => { location.hash = '#main'; });
   await expect(output).toContainText('Previous result. Inputs changed.');
   await expect(form.locator('[name=amount]')).toHaveValue('333333');
+  // Back from that heading returns to the scenario already open, so the figures stay.
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).hash).toContain('calc=');
+  await expect(form.locator('[name=amount]')).toHaveValue('333333');
+  await expect(output).toContainText('Previous result. Inputs changed.');
 });
 
 test('the address of a shared scenario follows a new result, and an address without one stays as it was', async ({ page }) => {
