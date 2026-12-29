@@ -84,8 +84,8 @@ function checkScope(x) {
       : 'Enter a sale contract from 1 July 2020 to 30 June 2027.');
   }
   if (acquired < '1985-09-20') {
-    throw new Error('An asset acquired before 20 September 1985 is a pre-CGT asset: the capital gain is disregarded '
-      + '(subsection 104-10(5)), so no concession is needed.');
+    throw fieldError('An asset acquired before 20 September 1985 is a pre-CGT asset: the capital gain is disregarded '
+      + '(subsection 104-10(5)), so no concession is needed.', 'acquired');
   }
   if (acquired >= event) throw fieldError('The sale contract must come after the purchase contract.', 'event');
   if (yearsLater(acquired, 15) === event) {

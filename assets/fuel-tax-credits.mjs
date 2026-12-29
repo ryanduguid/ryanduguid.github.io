@@ -464,7 +464,7 @@ export function fuelTaxCreditsResult(value, aud) {
     const line = [1, 2, 3, 4].filter((i) => value(`fuel-${i}`) !== '').at(Number(place) - 1);
     const acquired = line ? `acquired-${line}` : 'basic-acquired';
     throw Object.assign(/** @type {Error} */ (error), { message: `${line ? `Line ${line}` : 'The heavy vehicle’s diesel'}${rest}`,
-      field: rest.includes('the return is given') ? 'return-date' : rest.startsWith(' was acquired outside') ? acquired : undefined });
+      field: rest.includes('the return is given') ? 'return-date' : /^(?: was acquired outside|: no published rate is held)/.test(rest) ? acquired : undefined });
   }
   const rows = [];
   // workLine sets every heavy vehicle figure on a basic line and the quantity on every other line.

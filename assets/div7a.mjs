@@ -76,7 +76,7 @@ function yearMade(made) {
     && new Date(`${made}T00:00:00Z`).toISOString().startsWith(made);
   if (!valid) throw new Error('Enter the date the loan was made.');
   if (made < '1997-12-04') {
-    throw new Error('Division 7A reaches a loan made before 4 December 1997 only once its term or amount is varied (subsection 109D(5)); this page does not work one.');
+    throw fieldError('Division 7A reaches a loan made before 4 December 1997 only once its term or amount is varied (subsection 109D(5)); this page does not work one.', 'made');
   }
   if (made < `${FIRST_YEAR - 1}-07-01` || made > `${LAST_YEAR + 1}-06-30`) {
     throw fieldError(`Enter a loan made from 1 July ${FIRST_YEAR - 1} to 30 June ${LAST_YEAR + 1}: the ATO’s published rates start with ${yearLabel(FIRST_YEAR)}.`, 'made');

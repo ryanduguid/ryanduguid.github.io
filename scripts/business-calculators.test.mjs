@@ -11701,7 +11701,6 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
   }
   // A refusal the page has no better words for passes through, with no field to mark.
   for (const [page, name, change, code] of /** @type {[string, string, Record<string, string>, string][]} */ ([
-    ['alcohol-excise', 'alcoholExciseResult', { 'date-2': '2027-06-30' }, 'alcohol_excise.rate_unpublished'],
     ['borrowing-expenses', 'borrowingResult', { 'other-amount': '-1' }, 'borrowing.other_expenses_invalid'],
     ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'amount-1': '200' }, 'accounting.costs_exceed_amount'],
     ['deferred-revenue', 'deferredRevenueResult', { variable: 'yes' }, 'deferred_revenue.variable_consideration'],

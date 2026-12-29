@@ -324,8 +324,8 @@ function exciseRefusal(error, value) {
   // The command counts only the lines with a volume.
   const n = [1, 2, 3].filter((line) => value(`volume-${line}`).trim() !== '')[Number(at) - 1];
   if (!why.startsWith('pressurised_system is')) {
-    const field = why.startsWith('date is') ? `date-${n}` : why.includes('must contain more than') ? `strength-${n}` : undefined;
-    return Object.assign(/** @type {Error} */ (error), { message: `line ${n}: ${why.replace(/\d{4}-\d{2}-\d{2}/g, (day) => longDay(day))}`, field });
+    const field = /^(?:date is|no rate is held)/.test(why) ? `date-${n}` : why.includes('must contain more than') ? `strength-${n}` : undefined;
+    return Object.assign(/** @type {Error} */ (error), { message: `Line ${n}: ${why.replace(/\d{4}-\d{2}-\d{2}/g, (day) => longDay(day))}`, field });
   }
   return fieldError(why.startsWith('pressurised_system is required') ? `Choose Yes or No for whether the containers on line ${n} are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.`
     : `Choose ‘Not applicable’ for the pressurised gas or pump system on line ${n}: only containers of 8 to 48 litres take it.`, `pressurised-${n}`);
