@@ -938,7 +938,21 @@ test('the take-home and salary packaging results word a study loan, no cover and
 test('the novated lease form asks how long the employer has held the car', () => {
   const html = readInclude('novated-lease');
   assert.match(html, /<legend>Has your employer, or its associate, owned or leased this car for more than 4 years before this FBT year\?<\/legend>/);
-  assert.match(html, /id="novated-lease-input-help">[^<]*new, unrelated employer, the 4 years start again and the price to enter is the car’s market value at the transfer\./);
+  assert.match(html, /id="novated-lease-input-help">[^<]*new, unrelated employer, the 4 years start again and the price to enter is the car’s market value at the transfer\. [^<]*above that year’s threshold, answer Yes to luxury car tax on another supply/);
+});
+
+// s 9(2)(a): the FBT year must start after the fourth anniversary of the employer first holding the car.
+test('the novated lease result questions 4 years held for a car first used within them', async () => {
+  const { result } = await import('../assets/individual-novated-lease-result.mjs');
+  const fields = { year: '2026-27', residency: 'resident', salary: '120000', 'study-loan': 'no', cover: 'yes', kind: 'other', 'first-used': '2024-01-01',
+    commitment: 'no', 'sale-year': '2023-24', price: '60000', 'other-supply': 'no', 'lct-timing': 'mixed-or-unknown', reduced: 'yes', days: '365',
+    'gst-costs': '12000', 'other-costs': '0' };
+  const note = (/** @type {Record<string, string>} */ change) => result((/** @type {string} */ name) => ({ ...fields, ...change })[name] ?? '', String).note;
+  assert.equal(note({}), 'Your employer can have held a car first used on 1 January 2024 for more than 4 years before 1 April 2026 only if it held the car unused first, so check that answer');
+  assert.match(note({ 'first-used': '2022-04-01' }), /first used on 1 April 2022 /);
+  assert.equal(note({ 'first-used': '2022-03-31' }), undefined);
+  assert.equal(note({ reduced: 'no' }), undefined);
+  assert.match(note({ kind: 'bev' }), /other income tests\. Your employer can have held /);
 });
 
 test('a form that is not an individual tax calculator gets no result, whatever its name', () => {

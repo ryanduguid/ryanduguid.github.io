@@ -52,11 +52,17 @@ export function result(value, aud) {
       [`${r.exempt ? 'Were it not exempt' : 'Employee contribution method'}: saving`, aud(r.contribution.saving)]);
     if (!r.exempt) principal = rows.length - 1;
   }
-  const note = r.exemptCase?.reportable
-    ? `The exempt car’s ${aud(r.exemptCase.reportable)} reportable amount is not taxed, but it counts for the Medicare levy `
-      + 'surcharge, study loan repayments and other income tests'
-    : undefined;
   const firstUsed = new Date(value('first-used')).toLocaleDateString('en-AU', { dateStyle: 'long', timeZone: 'UTC' });
+  const starts = Number(value('year').slice(0, 4));
+  const notes = r.exemptCase?.reportable
+    ? [`The exempt car’s ${aud(r.exemptCase.reportable)} reportable amount is not taxed, but it counts for the Medicare levy `
+      + 'surcharge, study loan repayments and other income tests']
+    : [];
+  // s 9(2)(a) counts from the day the employer first held the car, which can come before the day it was first used.
+  if (flag('reduced') && value('first-used') >= `${starts - 4}-04-01`) {
+    notes.push(`Your employer can have held a car first used on ${firstUsed} for more than 4 years before 1 April ${starts} only if it held the car unused first, so check that answer`);
+  }
+  const note = notes.join('. ') || undefined;
   return { inputs: `${r.year}, ${value('residency') === 'resident' ? 'Australian resident' : 'foreign resident'}, salary `
     + `${aud(Number(value('salary')))}, ${CAR[value('kind')]} first held and used on ${firstUsed}`
     + `${value('kind') === 'phev' ? `, ${flag('commitment') ? 'with' : 'without'} a commitment from before 1 April 2025` : ''}, `
