@@ -94,10 +94,10 @@ function benefitRefusal(error, value) {
 /** The return page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function fbtReturnResult(value, aud) {
   const input = fbtFormInput(value);
-  // Chapter 8 of the ATO's guide for employers: loans (23C) and debt waivers (23D) are always grossed up at the type 2 rate.
+  // Chapters 8 and 13 of the ATO's guide for employers: loans (23C), debt waivers (23D) and board (23J) are always type 2.
   for (let n = 1; n <= FBT_RETURN_ROWS; n += 1) {
-    if (value(`b${n}-employee`).trim() && ['23C', '23D'].includes(value(`b${n}-label`)) && value(`b${n}-type`) === 'type_1') {
-      throw fieldError(`Set the GST type of benefit ${n} to Type 2: loan and debt waiver benefits are always Type 2.`, `b${n}-type`);
+    if (value(`b${n}-employee`).trim() && ['23C', '23D', '23J'].includes(value(`b${n}-label`)) && value(`b${n}-type`) === 'type_1') {
+      throw fieldError(`Set the GST type of benefit ${n} to Type 2: loan, debt waiver and board benefits are always Type 2.`, `b${n}-type`);
     }
   }
   let r;

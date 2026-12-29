@@ -338,22 +338,26 @@ test('a Payday Super disclosure counts only from the day after the due date', ()
   const result = (changes) => calculations.sgcPaydayResult(page('sgc-payday', { late: '0', disclosure: 'lodged', ...changes }), aud);
   const uplift = (r) => r.rows.find(([label]) => label.startsWith('Administrative uplift'))[0];
   for (const disclosed of ['2026-07-30', '2026-08-11']) {
-    assert.throws(() => result({ disclosed }), { message: 'Enter the day the approved voluntary disclosure statement was lodged from 12 August 2026 to 30 November 2026.' });
+    assert.throws(() => result({ disclosed }), { message: 'Enter the day the approved voluntary disclosure statement was lodged from 12 August 2026 to 30 November 2026. One lodged on any other day does not count: choose ‘None’.', field: 'disclosed' });
   }
   assert.equal(uplift(result({ disclosed: '2026-08-12' })), 'Administrative uplift, 0%');
   assert.equal(uplift(result({ disclosure: 'none' })), 'Administrative uplift, 40%');
   assert.throws(() => result({ assessment: '2026-08-12', disclosed: '2026-08-12' }), (error) => error.field === 'disclosure' && /leave no such day/.test(error.message));
+  // With 1 valid day the message names it, and advice to change the assessment date leaves room for a disclosure.
+  assert.throws(() => result({ assessment: '2026-08-13', disclosed: '2026-08-13' }), { message: /was lodged as 12 August 2026\. One lodged/ });
+  assert.match(result({ received: '', assessment: '2026-08-11' }).note, /enter an assessment date from 13 August 2026/);
+  assert.match(result({ received: '', assessment: '2026-08-11', disclosure: 'none' }).note, /enter an assessment date from 12 August 2026/);
   // The payday of 22 December 2026 has 3 possible due dates, 5 to 7 January 2027, and a statement lodged between them counts for only some.
   const between = result({ payday: '2026-12-22', received: '', assessment: '2027-02-01', disclosed: '2027-01-06' });
   assert.match(between.note, /The charge is not worked out, because it is not the same on every possible due date/);
 });
 
-// ATO, Fringe benefits tax: a guide for employers, chapter 8: loans and debt waivers 'are always grossed up at the type 2 rate'.
-test('the FBT return page refuses a type 1 loan or debt waiver', () => {
-  for (const label of ['23C', '23D']) {
+// ATO, Fringe benefits tax: a guide for employers, chapters 8 and 13: loans, debt waivers and board are always grossed up at the type 2 rate.
+test('the FBT return page refuses a type 1 loan, debt waiver or board benefit', () => {
+  for (const label of ['23C', '23D', '23J']) {
     const form = { 'b1-label': label, 'b1-gross': '5000', 'b1-taxable': '5000', 'b2-employee': '', 'b3-employee': '', 'b4-employee': '' };
     assert.throws(() => calculations.fbtReturnResult(page('fbt-return', { ...form, 'b1-type': 'type_1' }), aud),
-      (error) => { assert.deepEqual([error.message, error.field], ['Set the GST type of benefit 1 to Type 2: loan and debt waiver benefits are always Type 2.', 'b1-type']); return true; });
+      (error) => { assert.deepEqual([error.message, error.field], ['Set the GST type of benefit 1 to Type 2: loan, debt waiver and board benefits are always Type 2.', 'b1-type']); return true; });
     assert.ok(calculations.fbtReturnResult(page('fbt-return', { ...form, 'b1-type': 'type_2' }), aud).rows.some((row) => row.includes('$9,434.00')), label);
   }
 });

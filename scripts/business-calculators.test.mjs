@@ -5231,12 +5231,12 @@ test('a real late receipt or assessment date too early for the due date withhold
   // A statement lodged before the due date of 23 December 2026 has passed is invalid.
   for (const date of ['', '2026-02-30', '2026-12-14', '2026-12-23']) {
     assert.throws(() => lodged(date),
-      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 30 June 2031.' }, date);
+      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 30 June 2031. One lodged on any other day does not count: choose ‘None’.', field: 'disclosed' }, date);
   }
   assert.match(lodged('2026-12-24').withheld, /^To work out the charge, /);
   // An assessment date that can stand still limits it, though the receipt date has to change.
   assert.throws(() => charge({ received: '2026-12-23', disclosure: 'lodged', lodged: '2027-02-01' }),
-    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 31 January 2027.' });
+    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 31 January 2027. One lodged on any other day does not count: choose ‘None’.', field: 'disclosed' });
   assert.throws(() => charge({ payday: '2026-12-22', assessment: '' }), { message: 'Enter the assessment date from 8 January 2027 to 30 June 2031.' });
   // A date that is missing, not real or outside the form's range is still refused.
   for (const assessment of ['', '2026-12-32', '2026-06-30', '2031-07-01']) {

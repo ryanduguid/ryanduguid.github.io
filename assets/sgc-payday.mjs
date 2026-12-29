@@ -245,7 +245,10 @@ export function paydaySuperCharge(inputs) {
       + (assessment <= latest + 1 ? ` and an assessment date from ${plainDay(latest + 2)}` : '');
   } else if (received !== null && assessment > latest && received >= assessment) {
     throw new Error('A contribution the fund receives on or after the assessment day does not count for it: leave it out.');
-  } else if (assessment < assessableFrom) advice = `enter an assessment date from ${plainDay(assessableFrom)}`;
+  } else if (assessment < assessableFrom) {
+    // A disclosure needs a day of its own between the due date and the assessment.
+    advice = `enter an assessment date from ${plainDay(inputs.disclosure === 'lodged' ? Math.max(assessableFrom, earliest + 2) : assessableFrom)}`;
+  }
 
   const startPercent = 60 - (inputs.assessed === 'no' ? 20 : 0);
   let [disclosed, reduction] = [Infinity, 0];
@@ -255,8 +258,12 @@ export function paydaySuperCharge(inputs) {
       throw fieldError('A disclosure counts only if it is lodged after the due date and before the assessment day, and these dates leave no such day. Choose ‘None’.', 'disclosure');
     }
     // An assessment date that has to change sets no limit on the disclosure.
-    disclosed = dateField(inputs.lodged, 'the day the approved voluntary disclosure statement was lodged', isoOf(earliest + 1),
-      advice && assessment <= latest + 1 ? LATEST : isoOf(assessment - 1));
+    const lastDay = advice && assessment <= latest + 1 ? dayOf(LATEST) : assessment - 1;
+    disclosed = realDay(inputs.lodged);
+    if (!(disclosed > earliest && disclosed <= lastDay)) {
+      const days = lastDay === earliest + 1 ? `as ${plainDay(lastDay)}` : `from ${plainDay(earliest + 1)} to ${plainDay(lastDay)}`;
+      throw fieldError(`Enter the day the approved voluntary disclosure statement was lodged ${days}. One lodged on any other day does not count: choose ‘None’.`, 'disclosed');
+    }
     // DISCLOSURE ends at Infinity, so a band always matches.
     reduction = /** @type {number[]} */ (DISCLOSURE.find(([upTo]) => disclosed - qe <= upTo))[1];
   } else if (inputs.disclosure !== 'none') {
