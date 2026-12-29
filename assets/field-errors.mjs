@@ -62,7 +62,7 @@ export function watchPastedNumbers(form) {
     const control = event.target;
     if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-money]')) return;
     const text = event.clipboardData?.getData('text/plain').trim();
-    if (!text || /^[+-]?\d*(?:\.\d*)?$/.test(text)) return;
+    if (!text || (/^[+-]?[\d.]+$/.test(text) && text.indexOf('.') === text.lastIndexOf('.'))) return;
     // A text field may take a fraction or a term in other units, so it keeps any unit for its form to refuse.
     const digits = pastedNumber(text, control.type === 'number' ? control.labels?.[0]?.textContent : undefined);
     if (digits === null && control.type !== 'number') return;
