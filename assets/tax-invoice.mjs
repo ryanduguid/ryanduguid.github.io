@@ -13,7 +13,7 @@
 // The ABN check digit is ABN Lookup's published test ('Format of the ABN'), as `validate_abn` in
 // ryanduguid/australian-accounting (apps/aus-accounting-mcp/src/identifiers.rs) applies it.
 
-import { number, ratioCents } from './money.mjs';
+import { fieldError, number, parseField, ratioCents } from './money.mjs';
 
 const ABN_WEIGHTS = [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
 /** The total price (cents) from which the recipient's identity or ABN is required: s 29-70(1)(c)(ii). */
@@ -24,7 +24,8 @@ const TREATMENT_WORDS = { taxable: 'Taxable', 'gst-free': 'GST-free', 'input-tax
 const RULE_WORDS = { invoice: 'total invoice rule', supply: 'taxable supply rule' };
 
 /**
- * @typedef {{ description: string, quantity: string, unit_price: string, treatment: string }} TaxInvoiceLineInput
+ * @typedef {{ description: string, quantity: string, unit_price: string, treatment: string, row?: number }} TaxInvoiceLineInput
+ *   `row` is the form row a line was typed in, where empty rows above it make that differ from its place in the list.
  * @typedef {{ issuer: string, supplier_name: string, supplier_business_number: string, supplier_address?: string,
  *   recipient_name?: string, recipient_business_number?: string, recipient_address?: string, invoice_number?: string, issued: string,
  *   prices: string, rounding: string, rcti_conditions_met?: boolean, lines: TaxInvoiceLineInput[] }} TaxInvoiceInput
@@ -72,21 +73,34 @@ function checkSettings(x) {
   if (x.issuer === 'recipient' && x.issued < '2023-06-15') throw new Error('This calculator applies the Recipient Created Tax Invoice Determination 2023, in force from 15 June 2023: enter an issue date from then.');
 }
 
+/**
+ * A number on a line. A refusal names the figure and the line, and marks its field.
+ * @param {string} given @param {number} row @param {string} name the end of the field's name @param {string} what
+ * @param {Parameters<typeof number>[1]} options
+ */
+function lineNumber(given, row, name, what, options) {
+  return parseField(`line-${row}-${name}`, () => {
+    const asked = `Enter the ${what} on line ${row}`;
+    if (!String(given ?? '').trim()) throw new Error(`${asked}.`);
+    try {
+      return number(given, options);
+    } catch (error) {
+      throw new Error(/** @type {Error} */ (error).message.replace(/^Enter/, `${asked} as`));
+    }
+  });
+}
+
 /** Each line as entered: description, quantity, unit price in cents, amount and treatment. @param {TaxInvoiceInput} x */
 function invoiceLines(x) {
   if (!Array.isArray(x.lines) || !x.lines.length) throw new Error('Enter at least one line: what is supplied, its quantity and price.');
   if (x.lines.length > MAX_LINES) throw new Error(`Enter no more than ${MAX_LINES} lines.`);
   return x.lines.map((line, i) => {
-    const description = words(line.description, `line ${i + 1}’s description`, 200);
-    if (!description) throw new Error(`Describe what line ${i + 1} supplies.`);
-    if (!TREATMENTS.includes(/** @type {any} */ (line.treatment))) throw new Error(`Choose whether line ${i + 1} is taxable, GST-free or input taxed.`);
-    let quantity, unit;
-    try {
-      quantity = number(line.quantity, { min: 0.001, max: 100000, places: 3 });
-      unit = Math.round(number(line.unit_price, { max: 10000000, money: true }) * 100);
-    } catch (error) {
-      throw new Error(`Line ${i + 1}: ${/** @type {Error} */ (error).message}`);
-    }
+    const row = line.row ?? i + 1;
+    const description = parseField(`line-${row}-description`, () => words(line.description, `line ${row}’s description`, 200));
+    if (!description) throw fieldError(`Describe what line ${row} supplies.`, `line-${row}-description`);
+    if (!TREATMENTS.includes(/** @type {any} */ (line.treatment))) throw fieldError(`Choose whether line ${row} is taxable, GST-free or input taxed.`, `line-${row}-treatment`);
+    const quantity = lineNumber(line.quantity, row, 'quantity', 'quantity', { min: 0.001, max: 100000, places: 3 });
+    const unit = Math.round(lineNumber(line.unit_price, row, 'price', 'unit price', { max: 10000000, money: true }) * 100);
     // The amount is the quantity times the unit price, rounded half up to the cent.
     const amount = ratioCents(BigInt(Math.round(quantity * 1000)) * BigInt(unit), 1000n);
     return { description, quantity: String(quantity), unit: BigInt(unit), amount, treatment: line.treatment };
@@ -229,12 +243,16 @@ const dollarsText = (value) => plainDollars.format(money(value));
 
 /** The form's fields as the engine's input. @param {(name: string) => string} value @param {number} [rows] */
 export function taxInvoiceFormInput(value, rows = 5) {
+  /** @type {TaxInvoiceLineInput[]} */
   const lines = [];
   for (let i = 1; i <= rows; i += 1) {
+    /** @type {TaxInvoiceLineInput} */
     const line = { description: value(`line-${i}-description`), quantity: value(`line-${i}-quantity`), unit_price: value(`line-${i}-price`),
       treatment: value(`line-${i}-treatment`) };
     // A row with nothing typed in it is not a line.
-    if ([line.description, line.quantity, line.unit_price].some((text) => text.trim())) lines.push(line);
+    if (![line.description, line.quantity, line.unit_price].some((text) => text.trim())) continue;
+    if (i !== lines.length + 1) line.row = i;
+    lines.push(line);
   }
   return { issuer: value('issuer'), supplier_name: value('supplier-name'), supplier_business_number: value('supplier-abn'),
     supplier_address: value('supplier-address'), recipient_name: value('recipient-name'), recipient_business_number: value('recipient-abn'),

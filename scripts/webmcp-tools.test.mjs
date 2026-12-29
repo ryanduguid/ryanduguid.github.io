@@ -3069,6 +3069,8 @@ test('tax invoice tool returns the page example, a mixed invoice and an RCTI, an
   await assert.rejects(tool.execute({ ...base, lines: [{ ...base.lines[0], unitPrice: 1.1 }] }), /unitPrice does not match its description/);
   await assert.rejects(tool.execute({ ...base, lines: [{ ...base.lines[0], treatment: 'exempt' }] }), /treatment does not match its description/);
   await assert.rejects(tool.execute({ ...base, extra: 1 }), /extra is not an input of this tool/);
+  await assert.rejects(tool.execute({ ...base, lines: [base.lines[0], { ...base.lines[1], quantity: '0' }] }),
+    { message: 'Enter the quantity on line 2 as an amount between 0.001 and 100000.' });
 });
 
 test('trust streaming tool returns the ATO Lang Trust example and the trustee’s s 99A tax, and refuses invalid inputs', async () => {

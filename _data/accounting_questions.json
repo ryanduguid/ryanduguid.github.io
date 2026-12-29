@@ -226,6 +226,10 @@
       "label": "Land tax thresholds and rates, Revenue NSW",
       "url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/thresholds-and-rates"
     },
+    "land-overview": {
+      "label": "What is land tax?, Revenue NSW",
+      "url": "https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/what-is-land-tax"
+    },
     "coallsl": {
       "label": "Coal LSL levy returns and payments",
       "url": "https://coallsl.com.au/employer/administer-lsl/levy"
@@ -3046,9 +3050,10 @@
       "boundary": "Purchase price and one property’s value alone do not establish the full land tax position.",
       "source": "land",
       "tool": "land-tax",
-      "fact": "For owners entitled to the general threshold, NSW land tax for the 2026 and 2027 land tax years applies when the combined taxable value of their non-exempt NSW land exceeds $1,075,000. Some trusts and related companies do not qualify for that threshold, and foreign-owner surcharge land tax has no tax-free threshold.",
-      "fact_checked": "2026-12-24",
+      "fact": "NSW land tax is charged on the non-exempt land you own in NSW at midnight on 31 December each year, for the full year that follows. For owners entitled to the general threshold, NSW land tax for the 2026 and 2027 land tax years applies when the combined taxable value of their non-exempt NSW land exceeds $1,075,000. Some trusts and related companies do not qualify for that threshold, and foreign-owner surcharge land tax has no tax-free threshold.",
+      "fact_checked": "2026-12-29",
       "fact_sources": [
+        "land-overview",
         "land-2027",
         "land-thresholds"
       ]

@@ -9,6 +9,7 @@ import { isDeepStrictEqual } from 'node:util';
 import * as aaCommand from '../assets/aa-command.mjs';
 import * as calculations from '../assets/business-calculators.mjs';
 import { AGE_PENSION_LAST } from '../assets/age-pension.mjs';
+import { JOBSEEKER_LAST } from '../assets/jobseeker-payment.mjs';
 import { useFraction, usePercent } from '../assets/instant-asset-write-off.mjs';
 import * as aa from '../assets/aa-port.mjs';
 import { DIVISION_296_LIABILITY } from '../assets/division-296.mjs';
@@ -9947,13 +9948,32 @@ test('the tax invoice generator refuses what section 29-70(1) needs and the inpu
   assert.throws(() => invoice({ lines: Array.from({ length: 21 }, () => invoiceLine('1.00')) }), /no more than 20 lines/);
   assert.throws(() => invoice({ lines: [{ ...invoiceLine('1.00'), description: '' }] }), /Describe what line 1 supplies/);
   assert.throws(() => invoice({ lines: [invoiceLine('1.00', 'exempt')] }), /line 1 is taxable, GST-free or input taxed/);
-  assert.throws(() => invoice({ lines: [invoiceLine('1.001')] }), /Line 1: Enter a number with no more than 2 decimal places/);
-  assert.throws(() => invoice({ lines: [invoiceLine('-1.00')] }), /Line 1:/);
-  assert.throws(() => invoice({ lines: [invoiceLine('1.00', 'taxable', '0')] }), /Line 1:/);
+  assert.throws(() => invoice({ lines: [invoiceLine('1.001')] }), /^Error: Enter the unit price on line 1 as a number with no more than 2 decimal places\.$/);
+  assert.throws(() => invoice({ lines: [invoiceLine('-1.00')] }), /^Error: Enter the unit price on line 1 as an amount between 0 and 10000000\.$/);
+  assert.throws(() => invoice({ lines: [invoiceLine('1.00', 'taxable', '0')] }), /^Error: Enter the quantity on line 1 as an amount between 0.001 and 100000\.$/);
   assert.throws(() => invoice({ issued: '2026-02-30' }), /date the invoice is issued/);
   assert.throws(() => invoice({ issued: '2000-06-30' }), /GST started on 1 July 2000/);
   assert.throws(() => invoice({ prices: 'both' }), /whether prices include GST/);
   assert.throws(() => invoice({ rounding: 'nearest' }), /rounding rule/);
+});
+
+test('a tax invoice line refusal names the figure and the row the visitor sees, and marks its field', () => {
+  // Row 2 is left empty, so the second line of the invoice is row 3 of the form.
+  const fields = { ...formDefaults(invoiceHtmlSource), 'line-2-description': '', 'line-2-quantity': '', 'line-2-price': '' };
+  for (const [name, given, message] of [
+    ['line-1-quantity', '', 'Enter the quantity on line 1.'],
+    ['line-3-quantity', ' ', 'Enter the quantity on line 3.'],
+    ['line-3-quantity', 'four', 'Enter the quantity on line 3 as a number using digits only.'],
+    ['line-3-price', '', 'Enter the unit price on line 3.'],
+    ['line-3-price', '1e3', 'Enter the unit price on line 3 as a number using digits only.'],
+    ['line-3-description', '', 'Describe what line 3 supplies.'],
+    ['line-3-description', 'x'.repeat(201), 'Keep line 3’s description to 200 characters.'],
+    ['line-3-treatment', '', 'Choose whether line 3 is taxable, GST-free or input taxed.'],
+  ]) {
+    assert.ok(invoiceHtmlSource.includes(` name="${name}"`), name);
+    const changed = { ...fields, [name]: given };
+    assert.throws(() => calculations.taxInvoiceResult((key) => changed[key] ?? '', invoiceAud), { message, field: name });
+  }
 });
 
 test('the downloaded invoice escapes every entered text and loads nothing', () => {
@@ -12212,6 +12232,27 @@ test('the JobSeeker payment page opens on its example and dates its rates and so
     'resource/indexation-rates-january-2027',
     '$824.90 basic or $833.70 typical']) {
     assert.ok(jsHtml.includes(cited), cited);
+  }
+});
+
+// The table is a second copy of the rates, so each cell is held to the module on the first and last day the heading gives.
+test('the JobSeeker maximum rates table shows the module’s rates for every family situation', () => {
+  const from = calculations.JOBSEEKER_RATES.at(-1)[0];
+  const last = JOBSEEKER_LAST;
+  const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const section = jsHtml.match(/<h2>JobSeeker maximum rates to [\s\S]*?<\/table>/)[0];
+  assert.ok(section.startsWith(`<h2>JobSeeker maximum rates to ${day(last)}</h2>`));
+  assert.ok(section.includes(`from ${day(from)} to ${day(last)}`));
+  assert.ok(section.includes(`aria-label="JobSeeker maximum rates to ${day(last)}"`));
+  const shown = [...section.matchAll(/<tr><th scope="row">(.*?)<\/th><td>\$(.*?)<\/td><td>\$(.*?)<\/td><\/tr>/g)].map(([, ...cells]) => cells);
+  const options = [...jsHtml.match(/<select name="situation"[\s\S]*?<\/select>/)[0].matchAll(/<option value="(.*?)"(?: selected)?>(.*?)<\/option>/g)];
+  assert.deepEqual(options.map(([, value]) => value), calculations.JOBSEEKER_SITUATIONS.map(([name]) => name));
+  for (const date of [from, last]) {
+    assert.deepEqual(shown, options.map(([, situation, name]) => {
+      const r = calculations.jobseekerPayment({ ...jsBase(), date, situation, partner: situation === 'partnered' ? 'not_receiving' : 'none',
+        pharmaceutical_allowance: false, ordinary_income: '0.00', partner_income: '0.00' });
+      return [name, r.rates.maximum_basic_rate, r.rate];
+    }), date);
   }
 });
 
