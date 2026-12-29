@@ -355,7 +355,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-16 of 16 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+16 of 16 answers checked between 27 September 2026 and 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 29 December 2026.
 
 Search or build a checklist
 
@@ -447,16 +447,16 @@ Link to question 4
 
 ### What dates govern the annual tax cycle?
 
-The income year runs from 1 July to 30 June. A return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July. Build a calendar from the dates that apply to your return, activity statements, payroll and entity obligations.
+The income year runs from 1 July to 30 June. An individual, partnership or trust return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July. Build a calendar from the dates that apply to your return, activity statements, payroll and entity obligations.
 
 1. Record the period, lodgement date, payment date and responsible person for each obligation.
 2. Confirm the dates in your ATO account or with your registered agent; record any approved extension.
 
 An agent’s program or a particular account can have different dates from a general calendar.
 
-Your tax return · Preparing your tax return · Due dates for lodging and paying your BAS · Finalise your STP data by 14 July
+Your tax return · Preparing your tax return · Income tax return · Due dates for lodging and paying your BAS · Finalise your STP data by 14 July
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 5
 
@@ -681,6 +681,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Apply for a TFN: https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn
 - Lost or stolen TFN: https://www.ato.gov.au/individuals-and-families/tax-file-number/lost-or-stolen-tfn
 - Link to question 4: https://duguid.com.au/tools/accounting-questions/general-tax/#q4
+- Income tax return: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Finalise your STP data by 14 July: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/finalise-your-stp-data-by-14-july
 - Link to question 5: https://duguid.com.au/tools/accounting-questions/general-tax/#q5

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, ratioCents } from './money.mjs';
+import { number, cents, fieldError, parseField, ratioCents } from './money.mjs';
 import { FREQUENCIES, financeSchedule, interestByIncomeYear, longDate, periodsAfter, presentValue, shortDate, yearStarting } from './finance-schedule.mjs';
 import { parseLife, schedule as declineInValue } from './depreciation-rates.mjs';
 
@@ -295,14 +295,6 @@ export function leaseComparison(terms, purchase, remeasurement = null) {
  * @typedef {{start: number, count: number, frequency: FinanceFrequency, byLife: boolean,
  *   months: number | null, fromPeriod: number, remeasureDate: number}} DepSchedule
  */
-
-/** @param {string} message @param {string} field */
-const fieldError = (message, field) => Object.assign(new Error(message), { field });
-
-/** @template T @param {string} field @param {() => T} fn @returns {T} */
-function parseField(field, fn) {
-  try { return fn(); } catch (err) { throw fieldError(/** @type {Error} */ (err).message, field); }
-}
 
 /** Split an amount accruing over `[from, to)` across income years by days, half up before 1 July.
  * @param {Map<string, bigint>} map @param {number} from @param {number} to @param {bigint} value */

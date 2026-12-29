@@ -456,6 +456,19 @@ For the average price, read the Australian Institute of Petroleum’s weekly ave
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; line 1: 10,000 litres of diesel acquired 15 September 2026, heavy vehicle on a public road; line 2: 2,000 litres of diesel acquired 15 September 2026, other business use. Line 1: 10,000 litres, heavy vehicle on a public road, at 21.3 cents a litre from 3 August 2026 $2,130.00 Line 2: 2,000 litres, other business use, at 53.7 cents a litre from 3 August 2026 $1,074.00 Fuel tax credits $3,204.00 Label 7D on the BAS, in whole dollars $3,204.00
 
+## Fuel tax credit rates from 3 August 2026
+
+For fuel acquired from 3 August 2026, diesel and petrol earn 53.7 cents a litre for most business uses and 21.3 cents a litre in a heavy vehicle on a public road. Fuel for a vehicle of 4.5 tonnes or less on a public road earns nothing. Rates are indexed in February, so check the ATO’s rates page for fuel acquired from 1 February 2027.
+
+Fuel tax credit rates from 3 August 2026 (cents a litre; LNG and CNG, cents a kilogram)
+
+Fuel | Heavy vehicle on a public road | Other business use
+Diesel, petrol, B5, B20 and E10 | 21.3 | 53.7
+E85 | 0 | 23.015
+LPG | 0 | 17.5
+LNG or CNG | 0 | 36.8
+B100 | 0 | 19.7
+
 ## How the fuel tax credit calculator works
 
 The fuel tax credit calculator works out a business’s fuel tax credits for fuel acquired in one income year from 2022-23 to 2026-27. Each line takes the rate the ATO published for the day the fuel was acquired, for its fuel and its use: a heavy vehicle travelling on a public road (fuel for a bus’s or coach’s passenger air-conditioning included) takes the rate net of the road user charge, every other business use takes the full rate, and a light vehicle on a public road gets nothing. The page adds the lines and gives the whole dollar amount for label 7D on the business activity statement, with the rate, its period and its ATO page for each line.
@@ -521,6 +534,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Australian Institute of Petroleum’s weekly average retail (pump) prices: https://aip.com.au/pricing/pump-prices-retail/
+- ATO’s rates page: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/fuel-schemes/fuel-tax-credits-business/rates-business/from-1-july-2026-to-30-june-2027
 - fuel tax credit tools: https://www.ato.gov.au/calculators-and-tools/fuel-tax-credit-tools
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fuel-tax-credits/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

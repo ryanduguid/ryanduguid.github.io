@@ -2880,6 +2880,8 @@ For an asset that an Australian resident individual or a trust holds across 1 Ju
 
 On 2 December 2026, the Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Act No. 112 of 2026), the Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026 (Act No. 113 of 2026) and the Private Health Insurance Amendment (Modernising the Private Health Insurance Rebate) Act 2026 (Act No. 116 of 2026) received Royal Assent. Schedules 1 to 3 of Act No. 112 and Act No. 113 commence on 1 January 2027: the trust restructure roll-over (Subdivision 126-Z of the Income Tax (Transitional Provisions) Act 1997) applies from 1 July 2027 to 30 June 2030, and the discretionary trust minimum tax (Division 6F and section 101AA of the Income Tax Assessment Act 1936; section 12AB of the Income Tax Rates Act 1986) applies from income years starting on or after 1 July 2028. Schedules 4 and 6 of Act No. 112 also commence on 1 January 2027: Schedule 4 amends CGT and AMIT provisions from income years including 1 July 2027 (with item 102(2) applying section 276-345(6) to discovery years from 2027-28), and Schedule 6 inserts Subdivision 291-B (section 291-25) into the Income Tax (Transitional Provisions) Act 1997 for 2026-27 Payday Super July 2026 transitional concessional cap relief (excluding salary sacrificed contributions and capped at the excess over the basic cap). Schedule 1 of Act No. 116 commences on 1 April 2027 and applies to premiums paid on or after 1 April 2027 for days on or after that date.
 
+The private health Act narrows the higher rebate for policies covering someone aged 65 or over. From 1 April 2027 the higher percentages apply only if age pension is paid or payable to someone insured under the policy, or would be if they did not already receive a payment such as a service pension or veteran payment (section 22-15(1A) of the Private Health Insurance Act 2007). Other policies move to the percentages for people under 65. A premium paid before 1 April 2027 is not affected.
+
 ## Legislated: earlier application
 
 For these 11 measures the ATO summary names an Act or instrument and an application date on or before 22 September 2026. This table reproduces that summary; it does not independently establish every eligibility condition, application rule or transitional exception. Read the measure and legislation for the period being calculated.
@@ -5680,9 +5682,11 @@ Source: https://duguid.com.au/tools/bas-due-dates/
 
 The ATO’s lodgment and payment due dates for monthly and quarterly BAS covering 2026-27, with the dates for lodging online yourself and through a registered BAS agent. Each BAS date was checked at its ATO page on 15 November 2026.
 
+The quarterly BAS for October to December 2026 is due on 28 February 2027, whether you lodge it yourself or through a registered agent. That is a Sunday and Monday 1 March is a public holiday throughout Western Australia, so by this page’s reading of the ATO rule you have until Tuesday 2 March 2027.
+
 The dates for tax returns through a tax agent follow.
 
-Published 15 November 2026. Last reviewed 24 December 2026. BAS sources checked 6 December 2026; tax return sources checked 24 December 2026.
+Published 15 November 2026. Last reviewed 29 December 2026. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
 
 ## Monthly BAS due dates for 2026-27
 
@@ -5790,6 +5794,10 @@ For an individual or trust whose return is not due on 15 May, a notice of assess
 
 The table leaves out companies and super funds the ATO requires to lodge early, companies that are not full self-assessment taxpayers, members leaving a consolidated group and clients with a substituted accounting period. Someone who lodges their own return does not get these dates.
 
+### Returns you lodge yourself
+
+For 2025-26, an SMSF that lodges its own annual return must lodge by 28 February 2027, unless the ATO set another date. A small company that lodges its own return generally must lodge and pay by the same day. That day is a Sunday, so by this page’s reading of the ATO rule both have until Tuesday 2 March 2027. The return of a new SMSF, or of a fund or company with an earlier return outstanding, was due by 31 October 2026.
+
 ## What the BAS tables cover
 
 The BAS tables cover the BAS periods from 1 July 2026 to 30 June 2027 for businesses that report GST monthly or quarterly. The ATO shows the due date for lodging and paying on each activity statement, so check it there before relying on a date here.
@@ -5799,6 +5807,7 @@ They do not cover:
 - annual GST reporting, due on 31 October, or 28 February when no tax return is required
 - quarter 4 of 2025-26, due on 28 July 2026, or 25 August 2026 through an agent
 - a deferral the ATO grants, including extra time after a natural disaster
+- super guarantee, which since 1 July 2026 has a due date for each payday, not a quarterly one such as 28 January
 
 ## Sources
 
@@ -5829,8 +5838,16 @@ Each ATO page below was read on 24 December 2026.
 - ATO, Ensure clients are covered by your lodgment program, last updated 1 July 2026: the last days for an agent to add a client for income tax and FBT, and electronic lodgment.
 - ATO, Taxpayers with overdue tax returns, last updated 1 July 2026: the 31 October 2026 date and when the normal program dates apply instead.
 
+### Sources for returns you lodge yourself
+
+Each ATO page below was read on 29 December 2026.
+
+- ATO, Your SMSF annual return is due on 28 February 2027, last updated 24 November 2026: the 28 February and 31 October dates for a fund that prepares its own return.
+- ATO, Income tax return, last updated 27 May 2026: the lodgment and payment date for small companies.
+
 ## Links
 
+- Tuesday 2 March 2027: https://duguid.com.au/tools/bas-due-dates/#weekends
 - tax returns through a tax agent: https://duguid.com.au/tools/bas-due-dates/#tax-agent-returns
 - Download both tables as CSV: https://duguid.com.au/tools/bas-due-dates/bas-due-dates-2026-27.csv
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
@@ -5840,6 +5857,9 @@ Each ATO page below was read on 24 December 2026.
 - Individuals and trusts: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-for-tax-returns-by-client-type/individuals-and-trusts
 - Companies and super funds: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-for-tax-returns-by-client-type/companies-and-super-funds
 - FBT return: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-by-obligation-type/fbt-return
+- lodge by 28 February 2027: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/smsf-newsroom/your-smsf-annual-return-is-due-on-28-february-2027
+- generally must lodge and pay by the same day: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return
+- a due date for each payday: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/due-dates-for-lodging-and-paying/due-dates-by-topic/activity-statements
 - Two week lodgment concession: terms and conditions: https://www.ato.gov.au/online-services/businesses-and-organisations-online-services/lodgments-in-online-services-for-business/two-week-lodgment-concession-terms-and-conditions
@@ -6019,7 +6039,7 @@ Source: https://duguid.com.au/tools/trust-distributions/
 
 The software compares supplied flags with its implemented PCG 2022/2 zone criteria and calculates conditional Division 6 and section 99B amounts.
 
-Current release solomons-sword v1.1.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release solomons-sword v1.1.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 29 December 2026.
 
 Delivery
 
@@ -6052,6 +6072,8 @@ Section 100A can treat a trust distribution as a reimbursement agreement and tax
 The white zone, for income years ending before 1 July 2014, is out of scope because the section 100A check does not take an income year. Division 6 shares follow the High Court’s decision in Bamford.
 
 Where the tool does not implement a rule, such as trust capital gains and franked dividends, streamed or not, under the Division 6E carve-out, it refuses the input rather than returning a number it cannot stand behind.
+
+For a discretionary trust’s capital gains and franked distributions, streamed or not, use the trust streaming calculator.
 
 ## What this tool does
 
@@ -6144,6 +6166,7 @@ Anything it does not implement, including trust capital gains and franked divide
 - Install solomons-sword: https://duguid.com.au/tools/trust-distributions/#get-it
 - Read the worked example: https://duguid.com.au/tools/trust-distributions/#worked-example
 - guideline PCG 2022/2: https://www.ato.gov.au/law/view/view.htm?docid=COG%2FPCG20222%2FNAT%2FATO%2F00001
+- trust streaming calculator: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Published package: https://crates.io/crates/solomons-sword/1.1.2
 - release instructions: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/README.md
 - uv installed: https://docs.astral.sh/uv/
@@ -6431,7 +6454,7 @@ Source: https://duguid.com.au/tools/wip-schedule/
 
 TheWIPTally reads one row per unit of account and produces a cost-to-cost work-in-progress schedule: earned revenue after AASB 15 para B19 exclusions, constrained unapproved variations, and a contract asset or contract liability per job.
 
-Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
+Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 29 December 2026.
 
 Delivery
 
@@ -6528,9 +6551,9 @@ Software issue using fictional data? Open an issue or email with the tool named 
 
 ## Common questions
 
-### What is a contract asset versus a contract liability?
+### How do I calculate over-billings and under-billings (contract liabilities and contract assets)?
 
-Revenue to date less certified billings, per contract. A positive amount is a contract asset and a negative amount a contract liability. The engine never offsets one job against another.
+Divide costs to date by total estimated costs, leaving waste and uninstalled materials out of both, to get progress. Multiply the transaction price less the cost of uninstalled materials by progress, then add that cost back to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another.
 
 ### Does wasted cost accelerate percentage complete?
 
@@ -8832,7 +8855,15 @@ On this page: find an asset, browse the tables, work out a year’s deduction, w
 
 ## Browse the tables
 
-Open an industry in Table A or a letter in Table B to read its rows in the determination’s order. A row with no life is a heading for the rows indented under it, or points to another row.
+Open a table, then an industry in Table A or a letter in Table B, to read its rows in the determination’s order. A row with no life is a heading for the rows indented under it, or points to another row.
+
+Table A: industry categories
+
+These rows load with the page’s script.
+
+Table B: asset categories
+
+These rows load with the page’s script.
 
 ## A page for every life
 
@@ -9283,7 +9314,7 @@ Once you pool one low-cost asset, each later one goes in too, and an asset stays
 
 ### Small business pool and instant asset write-off
 
-A small business entity, with aggregated turnover under $10 million, that chooses simplified depreciation deducts the taxable purpose proportion of an asset costing less than $20,000 in the year it is first used or installed ready for use (sections 328-110 and 328-180). It must be a small business entity, and have chosen simplified depreciation, both for that year and for the year it started to hold the asset. The $20,000 threshold is permanent for assets first used or installed ready for use on or after 1 July 2026, under the Treasury Laws Amendment (Tax Reform No. 2) Act 2026.
+A small business entity, with aggregated turnover under $10 million, that chooses simplified depreciation deducts the taxable purpose proportion of an asset costing less than $20,000 in the year it is first used or installed ready for use (sections 328-110 and 328-180). It must be a small business entity, and have chosen simplified depreciation, both for that year and for the year it started to hold the asset. The $20,000 threshold is permanent for assets first used or installed ready for use on or after 1 July 2026, under the Treasury Laws Amendment (Tax Reform No. 2) Act 2026. The instant asset write-off calculator checks one asset for 2020-21 to 2026-27.
 
 A temporary rule gives the same $20,000 for assets first acquired at or after the 2015 budget time and first used or installed ready for use from 1 July 2023 to 30 June 2026 (section 328-180 of the Income Tax (Transitional Provisions) Act 1997). Other assets go to the general small business pool, deducted at 15% in their first year and 30% of the opening balance after that (section 328-190). Where the pool’s balance before that year’s deduction is under $20,000, the whole balance is deducted (section 328-210).
 
@@ -9615,6 +9646,7 @@ The calculator leaves out balancing adjustments, second elements of cost, a taxa
 - TR 2022/1W: https://www.ato.gov.au/law/view/document?docid=TXR/TR20221W/NAT/ATO/00001
 - LI 2025/20: https://www.ato.gov.au/law/view/document?docid=OPS/LI202520/00001
 - depreciation pools calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
+- instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - Federal Register of Legislation: https://www.legislation.gov.au
 - Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/
@@ -9638,7 +9670,7 @@ Source: https://duguid.com.au/tools/accounting-questions/general-tax/
 
 Practical steps, records and official guidance on tax returns.
 
-16 of 16 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+16 of 16 answers checked between 27 September 2026 and 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 29 December 2026.
 
 Search or build a checklist
 
@@ -9730,16 +9762,16 @@ Link to question 4
 
 ### What dates govern the annual tax cycle?
 
-The income year runs from 1 July to 30 June. A return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July. Build a calendar from the dates that apply to your return, activity statements, payroll and entity obligations.
+The income year runs from 1 July to 30 June. An individual, partnership or trust return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July. Build a calendar from the dates that apply to your return, activity statements, payroll and entity obligations.
 
 1. Record the period, lodgement date, payment date and responsible person for each obligation.
 2. Confirm the dates in your ATO account or with your registered agent; record any approved extension.
 
 An agent’s program or a particular account can have different dates from a general calendar.
 
-Your tax return · Preparing your tax return · Due dates for lodging and paying your BAS · Finalise your STP data by 14 July
+Your tax return · Preparing your tax return · Income tax return · Due dates for lodging and paying your BAS · Finalise your STP data by 14 July
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 5
 
@@ -9964,6 +9996,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Apply for a TFN: https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn
 - Lost or stolen TFN: https://www.ato.gov.au/individuals-and-families/tax-file-number/lost-or-stolen-tfn
 - Link to question 4: https://duguid.com.au/tools/accounting-questions/general-tax/#q4
+- Income tax return: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Finalise your STP data by 14 July: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/finalise-your-stp-data-by-14-july
 - Link to question 5: https://duguid.com.au/tools/accounting-questions/general-tax/#q5
@@ -14038,6 +14071,7 @@ Yes. For 2020-21 to 2026-27 it calculates Division 43 capital works at 2.5% or 4
 - Depreciation rates and effective lives
 - Car limit for depreciation
 - Rental property calculator
+- Instant asset write-off calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -14050,6 +14084,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
+- Instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 
 ---
 
@@ -17308,6 +17343,7 @@ A receipt delayed past week 13 is reported separately and excluded from weekly c
 - Profit vs cash flow worked example
 - Cash flow questions
 - 2026-27 BAS due dates
+- Payday Super cashflow calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -17321,6 +17357,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Cash flow questions: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
+- Payday Super cashflow calculator: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 
 ---
 
@@ -17390,9 +17427,9 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ## Common questions
 
-### What objection periods apply under section 14ZW of the Taxation Administration Act 1953?
+### How long do I have to object to a tax assessment or an amended assessment?
 
-Income tax assessments allow 2 years under ITAA 1936 subsection 170(1) items 1, 2, 3 or 3A and 4 years otherwise; FBT assessments allow 4 years; other decisions allow 60 days. Amended assessments allow the later of 60 days after the amendment notice and the original period (from the first assessment for 4-year periods, or the assessment amended for 2-year periods).
+Under section 14ZW of the Taxation Administration Act 1953, income tax assessments allow 2 years under ITAA 1936 subsection 170(1) items 1, 2, 3 or 3A and 4 years otherwise. FBT and GST assessments allow 4 years. Decisions for which the section sets no other period allow 60 days. Amended assessments allow the later of 60 days after the amendment notice and the original period (from the first assessment for 4-year periods, or the assessment amended for 2-year periods).
 
 ### What happens if an objection deadline lands on a weekend or public holiday?
 
@@ -18091,9 +18128,56 @@ The surcharge value is the land value the New South Wales or Tasmanian surcharge
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 and 2027 land tax years, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
 
+## Land tax rates by state, 2026-27
+
+The table gives the general land tax rates for an owner who is not a trust or a foreign owner (or, in Queensland, a company or, in New South Wales, a company that is not its group’s concessional company), before any exemption. New South Wales and Victoria show the 2026 and 2027 land tax years and the others 2026-27; the Northern Territory has no land tax. Trust rates and foreign owner surcharges are not in the table; the calculator applies them where it holds them.
+
+General land tax rates for a full year (AUD)
+
+State | Taxable land value | Land tax
+New South Wales | Up to $1,075,000 | Nil
+New South Wales | Over $1,075,000 to $6,571,000 | $100 plus 1.6% of the value over $1,075,000
+New South Wales | Over $6,571,000 | $88,036 plus 2% of the value over $6,571,000
+Victoria | Under $50,000 | Nil
+Victoria | $50,000 to under $100,000 | $500
+Victoria | $100,000 to under $300,000 | $975
+Victoria | $300,000 to under $600,000 | $1,350 plus 0.3% of the value over $300,000
+Victoria | $600,000 to under $1,000,000 | $2,250 plus 0.6% of the value over $600,000
+Victoria | $1,000,000 to under $1,800,000 | $4,650 plus 0.9% of the value over $1,000,000
+Victoria | $1,800,000 to under $3,000,000 | $11,850 plus 1.65% of the value over $1,800,000
+Victoria | $3,000,000 or more | $31,650 plus 2.65% of the value over $3,000,000
+Queensland | Under $600,000 | Nil
+Queensland | $600,000 to under $1,000,000 | $500 plus 1% of the value over $600,000
+Queensland | $1,000,000 to under $3,000,000 | $4,500 plus 1.65% of the value over $1,000,000
+Queensland | $3,000,000 to under $5,000,000 | $37,500 plus 1.25% of the value over $3,000,000
+Queensland | $5,000,000 to under $10,000,000 | $62,500 plus 1.75% of the value over $5,000,000
+Queensland | $10,000,000 or more | $150,000 plus 2.25% of the value over $10,000,000
+Western Australia | Up to $300,000 | Nil
+Western Australia | Over $300,000 to $420,000 | $300
+Western Australia | Over $420,000 to $1,000,000 | $300 plus 0.25% of the value over $420,000
+Western Australia | Over $1,000,000 to $1,800,000 | $1,750 plus 0.9% of the value over $1,000,000
+Western Australia | Over $1,800,000 to $5,000,000 | $8,950 plus 1.8% of the value over $1,800,000
+Western Australia | Over $5,000,000 to $11,000,000 | $66,550 plus 2% of the value over $5,000,000
+Western Australia | Over $11,000,000 | $186,550 plus 2.67% of the value over $11,000,000
+South Australia | Up to $936,000 | Nil
+South Australia | Over $936,000 to $1,504,000 | $0.50 for every $100, or part of $100, over $936,000
+South Australia | Over $1,504,000 to $2,188,000 | $2,840 plus $1.00 for every $100, or part of $100, over $1,504,000
+South Australia | Over $2,188,000 to $3,504,000 | $9,680 plus $2.00 for every $100, or part of $100, over $2,188,000
+South Australia | Over $3,504,000 | $36,000 plus $2.40 for every $100, or part of $100, over $3,504,000
+Tasmania | Under $125,000 | Nil
+Tasmania | $125,000 to under $500,000 | $50 plus 0.45% of the value over $125,000
+Tasmania | $500,000 or more | $1,737.50 plus 1.5% of the value over $500,000
+Australian Capital Territory | Up to $150,000 | $1,778 fixed charge plus 0.54% of the value
+Australian Capital Territory | Over $150,000 to $275,000 | $1,778 fixed charge plus $810 plus 0.64% of the value over $150,000
+Australian Capital Territory | Over $275,000 to $1,000,000 | $1,778 fixed charge plus $1,610 plus 1.24% of the value over $275,000
+Australian Capital Territory | Over $1,000,000 to $2,000,000 | $1,778 fixed charge plus $10,600 plus 1.25% of the value over $1,000,000
+Australian Capital Territory | Over $2,000,000 | $1,778 fixed charge plus $23,100 plus 1.26% of the value over $2,000,000
+
+Western Australia also charges metropolitan region improvement tax of 0.14% of the value over $300,000 on land in the Perth metropolitan region, which the table leaves out. South Australian land tax under $20 is nil. Tasmania rounds land tax to the nearest 10 cents, with exactly 5 cents rounded down. In the Australian Capital Territory the value is one parcel’s average unimproved value, there is no threshold and the $1,778 fixed charge applies at every value.
+
 ## How the land tax calculator works
 
-The calculator applies one state or territory’s general or trust scale to a total taxable land value for a full year. Below the threshold tax is nil; the Australian Capital Territory and New South Wales special trusts have no threshold. Above it, each scale charges a base amount plus a percentage over the band threshold, except Victoria’s flat $500 from $50,000 and $975 from $100,000 up to $300,000. South Australia rounds each excess up to the next $100 and makes land tax under $20 nil (Land Tax Act 1936 (SA) s 6). Tasmania rounds to 10 cents, rounding up only if over 5 cents remain (Land Tax Rating Act 2000 (Tas) s 7). The Australian Capital Territory adds its $1,778 fixed charge to the valuation charge for the full-year amount. Scales cover the 2026 and 2027 land tax years in New South Wales and Victoria, with the same rates in both years, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory.
+The calculator applies one state or territory’s general or trust scale to a total taxable land value for a full year. Below the threshold tax is nil; the Australian Capital Territory and New South Wales special trusts have no threshold. Above it, each scale charges a base amount plus a percentage over the band threshold, except Victoria’s flat $500 from $50,000 and $975 from $100,000 up to $300,000, and Western Australia’s flat $300 over $300,000 to $420,000. South Australia rounds each excess up to the next $100 and makes land tax under $20 nil (Land Tax Act 1936 (SA) s 6). Tasmania rounds to 10 cents, rounding up only if over 5 cents remain (Land Tax Rating Act 2000 (Tas) s 7). The Australian Capital Territory adds its $1,778 fixed charge to the valuation charge for the full-year amount. Scales cover the 2026 and 2027 land tax years in New South Wales and Victoria, with the same rates in both years, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory.
 
 Worked figures match published revenue-office examples. Revenue NSW gives $500 on $1,100,000, $9,600 for a special trust on $600,000, and $2,100 land tax plus $60,000 surcharge on $1,200,000. Victoria’s State Revenue Office gives $5,550 on $1,100,000, and $44,650 on $1,000,000 at general absentee rates. Queensland Revenue Office gives $1,300 on $680,000 and $87,000 on $6,400,000 for an individual, $106,500 on $6,400,000 for a company, $8,420 on $760,000 for a self-managed super fund trustee, and on $400,000 for an absentee or foreign company the statutory surcharge over $349,999 is $1,500.03 ($3,800.03 total). RevenueSA gives $2,670 on $1,470,000, and Tasmania’s surcharge guideline gives $8,000 on $400,000. Hand-worked checks cover the rest: $6,250 on $1,500,000 in Western Australia with $1,680 metropolitan region improvement tax, $2,500 at South Australia’s trust rates on $500,000, $3,237.50 on $600,000 in Tasmania and $7,418 on an average unimproved value of $600,000 in the Australian Capital Territory with $4,500 foreign ownership surcharge.
 
@@ -21852,6 +21936,8 @@ The FBT exemption for electric cars decides how the costs are split. If you are 
 
 Without the exemption, the usual approach is the employee contribution method: you pay the car’s taxable value from your after-tax pay, which leaves no FBT, and the rest of the cost from your pre-tax salary. The calculator works both ways for an exempt car, so you can see what the exemption is worth, and says which condition fails when it does not apply.
 
+The exemption may shrink for new leases. A Bill before the Senate would give an electric car costing more than $75,000, but below the luxury car tax threshold for fuel-efficient cars, a 25% discount on FBT instead of the full exemption for a lease entered into from 1 April 2027, and would do the same for every electric car below that threshold for a lease entered into from 1 April 2029. The ATO says existing leases won’t be affected and that the measure is not yet law (read 29 December 2026). Refinancing or changing employer may count as a new lease. This calculator works the current law to 31 March 2027.
+
 ## What the novated lease calculator does not compute
 
 The calculator covers the FBT years ending 31 March 2024 to 2027, for one car and one employer, with the salary as your only income. It does not compute:
@@ -21920,6 +22006,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- the measure is not yet law: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/electric-car-discount-more-sustainable-fbt-treatment-of-electric-cars
+- may count as a new lease: https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/bd/bd2627/27bd028
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/novated-lease/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
@@ -22531,7 +22619,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ### When is super guarantee due under Payday Super from 1 July 2026?
 
-From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1.
+From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1. The old quarterly due dates cover only pay up to 30 June 2026, so super for October to December 2026 is not due on 28 January 2027: each payday has its own due date.
 
 ### What does the Payday Super due date and SGC calculator include when a payment is late?
 
@@ -22542,6 +22630,7 @@ The Payday Super due date and SGC calculator finds the due date from the Payday 
 - Super guarantee rate history
 - Payday Super business days
 - Maximum super contribution base
+- Payday Super cashflow calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -22556,6 +22645,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
+- Payday Super cashflow calculator: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 
 ---
 
@@ -23118,6 +23208,19 @@ For the average price, read the Australian Institute of Petroleum’s weekly ave
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; line 1: 10,000 litres of diesel acquired 15 September 2026, heavy vehicle on a public road; line 2: 2,000 litres of diesel acquired 15 September 2026, other business use. Line 1: 10,000 litres, heavy vehicle on a public road, at 21.3 cents a litre from 3 August 2026 $2,130.00 Line 2: 2,000 litres, other business use, at 53.7 cents a litre from 3 August 2026 $1,074.00 Fuel tax credits $3,204.00 Label 7D on the BAS, in whole dollars $3,204.00
 
+## Fuel tax credit rates from 3 August 2026
+
+For fuel acquired from 3 August 2026, diesel and petrol earn 53.7 cents a litre for most business uses and 21.3 cents a litre in a heavy vehicle on a public road. Fuel for a vehicle of 4.5 tonnes or less on a public road earns nothing. Rates are indexed in February, so check the ATO’s rates page for fuel acquired from 1 February 2027.
+
+Fuel tax credit rates from 3 August 2026 (cents a litre; LNG and CNG, cents a kilogram)
+
+Fuel | Heavy vehicle on a public road | Other business use
+Diesel, petrol, B5, B20 and E10 | 21.3 | 53.7
+E85 | 0 | 23.015
+LPG | 0 | 17.5
+LNG or CNG | 0 | 36.8
+B100 | 0 | 19.7
+
 ## How the fuel tax credit calculator works
 
 The fuel tax credit calculator works out a business’s fuel tax credits for fuel acquired in one income year from 2022-23 to 2026-27. Each line takes the rate the ATO published for the day the fuel was acquired, for its fuel and its use: a heavy vehicle travelling on a public road (fuel for a bus’s or coach’s passenger air-conditioning included) takes the rate net of the road user charge, every other business use takes the full rate, and a light vehicle on a public road gets nothing. The page adds the lines and gives the whole dollar amount for label 7D on the business activity statement, with the rate, its period and its ATO page for each line.
@@ -23183,6 +23286,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Australian Institute of Petroleum’s weekly average retail (pump) prices: https://aip.com.au/pricing/pump-prices-retail/
+- ATO’s rates page: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/fuel-schemes/fuel-tax-credits-business/rates-business/from-1-july-2026-to-30-june-2027
 - fuel tax credit tools: https://www.ato.gov.au/calculators-and-tools/fuel-tax-credit-tools
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fuel-tax-credits/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
@@ -25651,7 +25755,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the SMSF tax calculator works
 
-The calculator works the income tax calculation statement at item 13 of a complying self managed superannuation fund’s annual return for an income year from 2020-21 to 2026-27. Gross income is the assessable contributions, net non-arm’s length income and the fund’s other income. Exempt current pension income is the income from segregated current pension assets plus the actuary’s proportion of the other income, rounded down to the dollar. Taxable income is the assessable income less deductions; a loss gives nil. The non-arm’s length component is the lesser of the non-arm’s length income and the taxable income less the assessable contributions and plus the deductions attributable to them (section 295-545(2A)), taxed at 45%; the rest of the taxable income is the low tax component, taxed at 15%. No-TFN contributions income is taxed at a further 32%. Non-refundable, carry forward and refundable offsets come off in that order, and the $259 supervisory levy, the interest charge, credits and PAYG instalments give the amount due or refundable at label S. A newly registered fund also pays the levy for its first year (label N); an existing fund wound up in the year pays none for the next (label M). Each amount is worked exactly and rounded to the cent once.
+The calculator works the income tax calculation statement at item 13 of a complying self managed superannuation fund’s annual return for an income year from 2020-21 to 2026-27. Gross income is the assessable contributions, net non-arm’s length income and the fund’s other income. Exempt current pension income is the income from segregated current pension assets plus the actuary’s proportion of the other income, rounded down to the dollar. Taxable income is the assessable income less deductions; a loss gives nil. The non-arm’s length component is the lesser of the non-arm’s length income and the taxable income less the assessable contributions and plus the deductions attributable to them (section 295-545(2A)), taxed at 45%; the rest of the taxable income is the low tax component, taxed at 15%. No-TFN contributions income is taxed at a further 32%. Non-refundable, carry forward and refundable offsets come off in that order, and the $259 supervisory levy, the interest charge, credits and PAYG instalments give the amount due or refundable at label S. A newly registered fund also pays the levy for its first year (label N); an existing fund wound up in the year pays none for the next (label M). Each amount is worked exactly and rounded to the cent once. If the fund lodges its own 2025-26 annual return, it is generally due by 28 February 2027; see the due dates.
 
 ## What the SMSF tax calculator does not cover
 
@@ -25699,6 +25803,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- see the due dates: https://duguid.com.au/tools/bas-due-dates/#own-returns
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/smsf-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -27577,6 +27682,20 @@ Calculate
 Enter each fact as established. A ‘Yes’ the calculator does not work, such as an advance deduction, stops it with the provision that changes the rate.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00. Age pension a fortnight $1,036.70 Maximum rate a fortnight $1,237.70 Deemed income a fortnight $92.85 Income test reduction $83.42 Assets test reduction $201.00 Rates applied indexed 20 September 2026, limits and thresholds for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
+
+## Age pension limits to 19 March 2027
+
+The table gives the age pension limits for a full pension and the points where a part pension stops, from 20 September 2026 to 19 March 2027, without rent assistance or the work bonus. Income includes the income your financial assets are deemed to earn. The test that gives the lower pension applies. A couple’s figures are combined, for 2 partners who live together and both get the age pension.
+
+Age pension income and assets limits (AUD)
+
+Test | Full pension up to | Pension stops at
+Assets, single homeowner | $333,000 | $745,750
+Assets, single non-homeowner | $600,000 | $1,012,750
+Assets, couple homeowners | $499,000 | $1,121,000
+Assets, couple non-homeowners | $766,000 | $1,388,000
+Income a fortnight, single | $226 | $2,701.40
+Income a fortnight, couple | $396 | $4,128.00
 
 ## How the age pension calculator works
 

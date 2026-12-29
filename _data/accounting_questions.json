@@ -126,6 +126,10 @@
       "label": "Preparing your tax return",
       "url": "https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return"
     },
+    "business-return": {
+      "label": "Income tax return",
+      "url": "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return"
+    },
     "wfh": {
       "label": "Working from home fixed rate method",
       "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/working-from-home-expenses/fixed-rate-method"
@@ -1146,9 +1150,12 @@
       "boundary": "An agent’s program or a particular account can have different dates from a general calendar.",
       "source": "returns",
       "tool": "",
-      "fact": "The income year runs from 1 July to 30 June. A return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July.",
+      "keywords": "tax return deadline due date",
+      "fact": "The income year runs from 1 July to 30 June. An individual, partnership or trust return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July.",
+      "fact_checked": "2026-12-29",
       "fact_sources": [
         "ato-lodge",
+        "business-return",
         "bas-due",
         "stp-14-july"
       ]
@@ -2717,6 +2724,7 @@
       "boundary": "The tool cannot validate a deed or cure a late or ineffective trustee decision.",
       "source": "trust-source",
       "tool": "trust",
+      "keywords": "trust resolution trustee resolutions",
       "fact": "A resolution making beneficiaries presently entitled to trust income is only effective for tax if it is made by 30 June, or earlier if the deed requires. If it isn’t effective, the trustee or other beneficiaries may be assessed instead, and a trustee may be taxed at the top rate.",
       "fact_sources": [
         "trust-resolutions",

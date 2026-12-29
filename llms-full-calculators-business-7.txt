@@ -239,9 +239,56 @@ The surcharge value is the land value the New South Wales or Tasmanian surcharge
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 and 2027 land tax years, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
 
+## Land tax rates by state, 2026-27
+
+The table gives the general land tax rates for an owner who is not a trust or a foreign owner (or, in Queensland, a company or, in New South Wales, a company that is not its group’s concessional company), before any exemption. New South Wales and Victoria show the 2026 and 2027 land tax years and the others 2026-27; the Northern Territory has no land tax. Trust rates and foreign owner surcharges are not in the table; the calculator applies them where it holds them.
+
+General land tax rates for a full year (AUD)
+
+State | Taxable land value | Land tax
+New South Wales | Up to $1,075,000 | Nil
+New South Wales | Over $1,075,000 to $6,571,000 | $100 plus 1.6% of the value over $1,075,000
+New South Wales | Over $6,571,000 | $88,036 plus 2% of the value over $6,571,000
+Victoria | Under $50,000 | Nil
+Victoria | $50,000 to under $100,000 | $500
+Victoria | $100,000 to under $300,000 | $975
+Victoria | $300,000 to under $600,000 | $1,350 plus 0.3% of the value over $300,000
+Victoria | $600,000 to under $1,000,000 | $2,250 plus 0.6% of the value over $600,000
+Victoria | $1,000,000 to under $1,800,000 | $4,650 plus 0.9% of the value over $1,000,000
+Victoria | $1,800,000 to under $3,000,000 | $11,850 plus 1.65% of the value over $1,800,000
+Victoria | $3,000,000 or more | $31,650 plus 2.65% of the value over $3,000,000
+Queensland | Under $600,000 | Nil
+Queensland | $600,000 to under $1,000,000 | $500 plus 1% of the value over $600,000
+Queensland | $1,000,000 to under $3,000,000 | $4,500 plus 1.65% of the value over $1,000,000
+Queensland | $3,000,000 to under $5,000,000 | $37,500 plus 1.25% of the value over $3,000,000
+Queensland | $5,000,000 to under $10,000,000 | $62,500 plus 1.75% of the value over $5,000,000
+Queensland | $10,000,000 or more | $150,000 plus 2.25% of the value over $10,000,000
+Western Australia | Up to $300,000 | Nil
+Western Australia | Over $300,000 to $420,000 | $300
+Western Australia | Over $420,000 to $1,000,000 | $300 plus 0.25% of the value over $420,000
+Western Australia | Over $1,000,000 to $1,800,000 | $1,750 plus 0.9% of the value over $1,000,000
+Western Australia | Over $1,800,000 to $5,000,000 | $8,950 plus 1.8% of the value over $1,800,000
+Western Australia | Over $5,000,000 to $11,000,000 | $66,550 plus 2% of the value over $5,000,000
+Western Australia | Over $11,000,000 | $186,550 plus 2.67% of the value over $11,000,000
+South Australia | Up to $936,000 | Nil
+South Australia | Over $936,000 to $1,504,000 | $0.50 for every $100, or part of $100, over $936,000
+South Australia | Over $1,504,000 to $2,188,000 | $2,840 plus $1.00 for every $100, or part of $100, over $1,504,000
+South Australia | Over $2,188,000 to $3,504,000 | $9,680 plus $2.00 for every $100, or part of $100, over $2,188,000
+South Australia | Over $3,504,000 | $36,000 plus $2.40 for every $100, or part of $100, over $3,504,000
+Tasmania | Under $125,000 | Nil
+Tasmania | $125,000 to under $500,000 | $50 plus 0.45% of the value over $125,000
+Tasmania | $500,000 or more | $1,737.50 plus 1.5% of the value over $500,000
+Australian Capital Territory | Up to $150,000 | $1,778 fixed charge plus 0.54% of the value
+Australian Capital Territory | Over $150,000 to $275,000 | $1,778 fixed charge plus $810 plus 0.64% of the value over $150,000
+Australian Capital Territory | Over $275,000 to $1,000,000 | $1,778 fixed charge plus $1,610 plus 1.24% of the value over $275,000
+Australian Capital Territory | Over $1,000,000 to $2,000,000 | $1,778 fixed charge plus $10,600 plus 1.25% of the value over $1,000,000
+Australian Capital Territory | Over $2,000,000 | $1,778 fixed charge plus $23,100 plus 1.26% of the value over $2,000,000
+
+Western Australia also charges metropolitan region improvement tax of 0.14% of the value over $300,000 on land in the Perth metropolitan region, which the table leaves out. South Australian land tax under $20 is nil. Tasmania rounds land tax to the nearest 10 cents, with exactly 5 cents rounded down. In the Australian Capital Territory the value is one parcel’s average unimproved value, there is no threshold and the $1,778 fixed charge applies at every value.
+
 ## How the land tax calculator works
 
-The calculator applies one state or territory’s general or trust scale to a total taxable land value for a full year. Below the threshold tax is nil; the Australian Capital Territory and New South Wales special trusts have no threshold. Above it, each scale charges a base amount plus a percentage over the band threshold, except Victoria’s flat $500 from $50,000 and $975 from $100,000 up to $300,000. South Australia rounds each excess up to the next $100 and makes land tax under $20 nil (Land Tax Act 1936 (SA) s 6). Tasmania rounds to 10 cents, rounding up only if over 5 cents remain (Land Tax Rating Act 2000 (Tas) s 7). The Australian Capital Territory adds its $1,778 fixed charge to the valuation charge for the full-year amount. Scales cover the 2026 and 2027 land tax years in New South Wales and Victoria, with the same rates in both years, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory.
+The calculator applies one state or territory’s general or trust scale to a total taxable land value for a full year. Below the threshold tax is nil; the Australian Capital Territory and New South Wales special trusts have no threshold. Above it, each scale charges a base amount plus a percentage over the band threshold, except Victoria’s flat $500 from $50,000 and $975 from $100,000 up to $300,000, and Western Australia’s flat $300 over $300,000 to $420,000. South Australia rounds each excess up to the next $100 and makes land tax under $20 nil (Land Tax Act 1936 (SA) s 6). Tasmania rounds to 10 cents, rounding up only if over 5 cents remain (Land Tax Rating Act 2000 (Tas) s 7). The Australian Capital Territory adds its $1,778 fixed charge to the valuation charge for the full-year amount. Scales cover the 2026 and 2027 land tax years in New South Wales and Victoria, with the same rates in both years, and the 2026-27 financial year in Queensland, Western Australia, South Australia, Tasmania and the Australian Capital Territory.
 
 Worked figures match published revenue-office examples. Revenue NSW gives $500 on $1,100,000, $9,600 for a special trust on $600,000, and $2,100 land tax plus $60,000 surcharge on $1,200,000. Victoria’s State Revenue Office gives $5,550 on $1,100,000, and $44,650 on $1,000,000 at general absentee rates. Queensland Revenue Office gives $1,300 on $680,000 and $87,000 on $6,400,000 for an individual, $106,500 on $6,400,000 for a company, $8,420 on $760,000 for a self-managed super fund trustee, and on $400,000 for an absentee or foreign company the statutory surcharge over $349,999 is $1,500.03 ($3,800.03 total). RevenueSA gives $2,670 on $1,470,000, and Tasmania’s surcharge guideline gives $8,000 on $400,000. Hand-worked checks cover the rest: $6,250 on $1,500,000 in Western Australia with $1,680 metropolitan region improvement tax, $2,500 at South Australia’s trust rates on $500,000, $3,237.50 on $600,000 in Tasmania and $7,418 on an average unimproved value of $600,000 in the Australian Capital Territory with $4,500 foreign ownership surcharge.
 

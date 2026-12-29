@@ -7,6 +7,10 @@
 // Served as an external module so every page can run under a script-src
 // 'self' Content Security Policy with no inline script.
 
+import { pastedNumber } from './calculator-state-validate.mjs';
+
+export { pastedNumber };
+
 let generatedFieldId = 0;
 
 export function ensureControlId(control) {
@@ -26,33 +30,11 @@ export function isMoneyField(control) {
   return control.getAttribute('data-money') !== null || /\bAUD\b|\$/.test(control.labels?.[0]?.textContent ?? '');
 }
 
-// Accounts write a loss as '(1,250.50)', and results here print U+2212 for a minus. A browser drops
-// what a number field cannot hold, so either one would arrive as a positive amount. A unit is dropped
-// only if the field's label names it: '5 years' is not 5 monthly payments.
-export function pastedNumber(text, label = '') {
-  if (text.length > 200) return null;
-  const last = text.match(/[a-z]{2,}|%/gi)?.at(-1) ?? '';
-  const unit = text.trim().endsWith(last) ? last.toLowerCase() : '';
-  if (unit && unit !== 'aud' && !label.toLowerCase().replace('dollars and cents', 'dollars').replace(/per ?cent(age)?/g, '%').split(/[^a-z%]+/).includes(unit)) return null;
-  const value = text.trim().slice(0, -unit.length || undefined).trim()
-    .replace(/^AUD\s*|^AU?(?=\$)/i, '')
-    .replace(/\s+/g, ' ').replace(/([-+\u2212\u2013$(]) | (?=\))/g, '$1')
-    .replace(/^\$\(/, '($')
-    .replace(/^\((.+)\)$/, '-$1')
-    .replace(/^(\$?)[-\u2212\u2013]/, '-$1')
-    .replace(/^\+(?=[$\d.])/, '');
-  const parts = value.replace(/^-?\$?/, '').replace(/^\./, '0.').split('.', 3);
-  if (parts.length > 2 || (parts.length === 2 && !/^\d+$/.test(parts[1]))) return null;
-  const [first, ...groups] = parts[0].split(',');
-  if (!/^\d+$/.test(first) || (groups.length && first.length > 3) || groups.some(group => !/^\d{3}$/.test(group))) return null;
-  return value.replace(/[$,]/g, '').replace(/^-?(?=\.)/, '$&0');
-}
-
 /** Reads a pasted figure as written. A number field that cannot hold it says so; a text field takes the text. */
 export function watchPastedNumbers(form) {
   form.addEventListener('paste', event => {
     const control = event.target;
-    if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-money]')) return;
+    if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-decimal], input[data-money]')) return;
     const text = event.clipboardData?.getData('text/plain').trim();
     if (!text || (/^[+-]?[\d.]+$/.test(text) && text.indexOf('.') === text.lastIndexOf('.'))) return;
     // A text field may take a fraction or a term in other units, so it keeps any unit for its form to refuse.
@@ -68,6 +50,14 @@ export function watchPastedNumbers(form) {
   });
 }
 
+/** Opens a phone's number pad for each number field that takes no minus sign, which the pad may lack. */
+export function showKeypads(form) {
+  for (const control of form.elements) {
+    if (control.type !== 'number' || control.inputMode || !(Number.parseFloat(control.min) >= 0)) continue;
+    control.inputMode = Number.isInteger(Number(control.step)) ? 'numeric' : 'decimal';
+  }
+}
+
 // A browser without date or month inputs reports type 'text' for them, so the
 // attribute decides, and the ISO value is then range-checked below.
 const CALENDAR_VALUES = { date: /^\d{4}-\d{2}-\d{2}$/, month: /^\d{4}-\d{2}$/ };
@@ -78,6 +68,9 @@ function calendarType(control) {
   );
 }
 
+// A year is written without a thousands comma. The depreciation schedule takes one up to 2300.
+const isYear = ({ min, max }) => Number(min) >= 1900 && max !== '' && Number(max) <= 2300;
+
 function formatBound(control, bound) {
   const calendar = calendarType(control);
   if (calendar) {
@@ -87,6 +80,7 @@ function formatBound(control, bound) {
       ...parts, month: 'long', year: 'numeric',
     });
   }
+  if (isYear(control)) return bound;
   const value = Number(bound);
   if (isMoneyField(control)) {
     return value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
@@ -94,12 +88,10 @@ function formatBound(control, bound) {
   return value.toLocaleString('en-AU', { maximumFractionDigits: 15 });
 }
 
-// Dates and months read "or later" and "or earlier"; amounts read "or more" and "or less".
+// Dates, months and years read "or later" and "or earlier"; amounts read "or more" and "or less".
 function rangeMessage(control, bound, direction) {
-  const dateWords = { min: 'later', max: 'earlier' };
-  const numberWords = { min: 'more', max: 'less' };
-  const word = (calendarType(control) ? dateWords : numberWords)[direction];
-  return `Enter ${formatBound(control, bound)} or ${word}.`;
+  const [atLeast, atMost] = calendarType(control) || isYear(control) ? ['later', 'earlier'] : ['more', 'less'];
+  return `Enter ${formatBound(control, bound)} or ${direction === 'min' ? atLeast : atMost}.`;
 }
 
 // A browser without date or month inputs enforces neither min nor max, so an ISO

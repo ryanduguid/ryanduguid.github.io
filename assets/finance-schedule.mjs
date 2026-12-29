@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, ratioCents } from './money.mjs';
+import { number, cents, parseField, ratioCents } from './money.mjs';
 
 // An amortisation schedule for a loan, a hire purchase agreement or a chattel mortgage: level
 // payments weekly to yearly, in arrears or in advance, with an optional balloon, solving for
@@ -195,10 +195,10 @@ export function financeSchedule(terms) {
   const given = (/** @type {FinanceSolve} */ field) => solve !== field;
   let amount = given('amount') ? BigInt(cents(terms.amount, 0.01)) : 0n;
   const rateUnits = given('rate') ? BigInt(Math.round(number(terms.rate, { max: 100, places: 4 }) * 10000)) : 0n;
-  let count = given('term') ? number(terms.payments, { min: 1, max: most, integer: true }) : null;
+  let count = given('term') ? parseField('payments', () => number(terms.payments, { min: 1, max: most, integer: true })) : null;
   let payment = given('payment') ? BigInt(cents(terms.payment, 0.01)) : 0n;
   // A percentage balloon is whole hundredths of 1% of the amount financed.
-  const share = balloonKind === 'percent' ? BigInt(Math.round(number(terms.balloon, { max: 100 }) * 100)) : null;
+  const share = balloonKind === 'percent' ? parseField('balloon', () => BigInt(Math.round(number(terms.balloon, { max: 100 }) * 100))) : null;
   const balloonOf = (/** @type {bigint} */ financed) => (share === null ? BigInt(cents(terms.balloon)) : ratioCents(financed * share, 10000n));
   /** @type {PeriodRate} */
   let rate = { num: rateUnits, den: BigInt(perYear) * ENTERED_ONE };
