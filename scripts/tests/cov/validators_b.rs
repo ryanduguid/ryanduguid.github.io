@@ -116,6 +116,9 @@ fn check_links_covers_classification_retries_fallbacks_and_checker_flows() {
     assert!(!check_links::is_transient(&NetError::Url(
         "io: failed to lookup address information: Name or service not known".into()
     )));
+    assert!(!check_links::is_transient(&NetError::Other(
+        "invalid header".into()
+    )));
     assert!(check_links::is_inconclusive(
         "https://web.archive.org/web/2026/https://a.com",
         &NetError::Url("refused".into())
