@@ -22,7 +22,7 @@ Allocation method Daily weighted balance
 
 Member accounts (label | kind | opening | age on 1 July | minimum exception)Member A | account_based_pension | 400000 | 70 Member B | accumulation | 200000 Transactions (account label | YYYY-MM-DD | type | amount)Member A | 2025-12-31 | pension_payment | 20000 Member B | 2025-07-01 | concessional_contribution | 20000
 
-Account kinds: accumulation (omit age), account_based_pension or transition_to_retirement (age on 1 July required; optional fifth cell yes only after self-assessing or receiving the ATO pension shortfall exception).
+Account kinds: accumulation (omit age), account_based_pension or transition_to_retirement (age on 1 July required; optional fifth cell yes only after self-assessing or receiving the ATO pension shortfall exception). Use transition_to_retirement only for a TRIS that is not in the retirement phase. Enter a TRIS as account_based_pension if it was in the retirement phase by 1 July: the member had reached 65, it was being paid to a reversionary beneficiary, or the member had retired, was permanently incapacitated or was terminally ill and had told the fund. A TRIS that enters that phase during the year is not covered.
 
 Transaction types: concessional_contribution, non_concessional_contribution, rollover_in (accumulation only), pension_payment (pension or TRIS only), lump_sum and rollover_out. Leave transactions blank if none occurred.
 
@@ -36,7 +36,7 @@ Before allocating fund income tax, the calculator reserves 15% of each account�
 
 ## What the SMSF member allocation calculator does not cover
 
-The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), TRIS recipients aged 64 or over on 1 July under section 307-80(3), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
+The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), accounts entered as transition_to_retirement for a member aged 64 or over on 1 July (section 307-80(3)), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 

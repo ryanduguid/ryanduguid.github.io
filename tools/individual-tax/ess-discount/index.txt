@@ -44,7 +44,7 @@ Taxable income Reportable fringe benefits Reportable super contributions Total n
 
 Calculate
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; share acquired 2025-09-01 for $0.00, worth $2,500.00. Discount on the interest $2,500.00 Treatment Taxed upfront, eligible for the reduction (s 83A-25) Upfront discounts eligible for the reduction (label D) $2,500.00 Other upfront discounts (label E) $0.00 Deferred discounts (label F) $0.00 Less the reduction (s 83A-35) $1,000.00 Assessable discount for 2025-26 (label B) $1,500.00 Amounts are rounded to the cent.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; share acquired 1 September 2025 for $0.00, worth $2,500.00. Discount on the interest $2,500.00 Treatment Taxed upfront, eligible for the reduction (s 83A-25) Upfront discounts eligible for the reduction (label D) $2,500.00 Other upfront discounts (label E) $0.00 Deferred discounts (label F) $0.00 Less the reduction (s 83A-35) $1,000.00 Assessable discount for 2025-26 (label B) $1,500.00 Amounts are rounded to the cent.
 
 ## How the employee share scheme discount calculator works
 
@@ -73,10 +73,10 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Employee share scheme discount calculator
 
 Case | Inputs | Result
-$2,500 of shares for nothing under a scheme meeting the reduction’s conditions: $1,000 off, $1,500 assessable (the form’s example) | 2025-26, share acquired 2025-09-01 worth $2,500.00 | Labels D $2,500.00, E $0.00, F $0.00, reduction $1,000.00, B $1,500.00
-The same shares with $180,000.01 for the income test: no reduction (s 83A-35(2)(b)) | 2025-26, share acquired 2025-09-01 worth $2,500.00 | Labels D $2,500.00, E $0.00, F $0.00, reduction $0.00, B $2,500.00
-At a real risk of forfeiture the discount waits for the taxing point: restrictions end on 1 December 2025 and a sale on 20 December moves it there (s 83A-115(3)) | 2025-26, share acquired 2025-09-01 worth $2,500.00 | Labels D $0.00, E $0.00, F $4,000.00, reduction $0.00, B $4,000.00
-A start-up’s shares at a 10% discount include nothing (s 83A-33) | 2025-26, share acquired 2025-09-01 worth $100.00 | Labels D $0.00, E $0.00, F $0.00, reduction $0.00, B $0.00
+$2,500 of shares for nothing under a scheme meeting the reduction’s conditions: $1,000 off, $1,500 assessable (the form’s example) | 2025-26, share acquired 1 September 2025 worth $2,500.00 | Labels D $2,500.00, E $0.00, F $0.00, reduction $1,000.00, B $1,500.00
+The same shares with $180,000.01 for the income test: no reduction (s 83A-35(2)(b)) | 2025-26, share acquired 1 September 2025 worth $2,500.00 | Labels D $2,500.00, E $0.00, F $0.00, reduction $0.00, B $2,500.00
+At a real risk of forfeiture the discount waits for the taxing point: restrictions end on 1 December 2025 and a sale on 20 December moves it there (s 83A-115(3)) | 2025-26, share acquired 1 September 2025 worth $2,500.00 | Labels D $0.00, E $0.00, F $4,000.00, reduction $0.00, B $4,000.00
+A start-up’s shares at a 10% discount include nothing (s 83A-33) | 2025-26, share acquired 1 September 2025 worth $100.00 | Labels D $0.00, E $0.00, F $0.00, reduction $0.00, B $0.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

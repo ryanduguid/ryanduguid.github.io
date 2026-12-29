@@ -147,7 +147,7 @@
       "dd9569a1f7627074d969a4752ba71ee2acabdffa6996b63b972064aba31b1f5a"
     ],
     "tools/business-calculators/alcohol-excise/index.html": [
-      "8d47f26fdb18530453ed3c8121e81db7413b327158d274089602319e2e52e3ec"
+      "c9608c291639d19cbd33b9fa37ad33d9d958cce6d4eb87e46e91325b13354f13"
     ],
     "tools/business-calculators/asic-fees/index.html": [
       "13b3bc6a1a4d1e925e170ed0f848180d1748eb2d042eb118fca98e17d5295e1d"
@@ -156,7 +156,7 @@
       "ac510d8069c161bc68605caf29cefe43b9b78a3689ee2ec6e7204377e0bf2ae3"
     ],
     "tools/business-calculators/blackhole-expenditure/index.html": [
-      "12c5ab53a69e7756880ebef9e1e0a4cf72f586317452665b3d6602452ce1e77c"
+      "08471ce865de2e763365211f6410bf6e005465f8f736e5b8dd42c0954a7fdf66"
     ],
     "tools/business-calculators/book-to-tax/index.html": [
       "a3771198892f3f8473f82277547abf6382916d87d8c031f08b29a197ecdfa025"
@@ -273,7 +273,7 @@
       "ab61208ae4fdcd5f5a03286db6774c020484510e37da7fd788e0cbecb078b903"
     ],
     "tools/business-calculators/franking-account/index.html": [
-      "3bbb994166b0219bf46384035038a1373a7aaea058355f5b5af10c78d51a2ce9"
+      "22c572f82063f31707d4f9f4bf034d9be5036a28782928f7a0301c50cc11a048"
     ],
     "tools/business-calculators/ftb-part-b/index.html": [
       "e15606390316b8aaa394a9a6bcb1b951628ff9a2e86db14b6eb780ef8d1df23d"
@@ -318,7 +318,7 @@
       "5e4af3946271dde1a92ef5a7d5caeb0a260a0dfe6d10edc0f31405c2b22584d7"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
-      "7760b956a7a04ae1a9b180d02d914aca9c5c49ce76af51da4601d629a46e5630"
+      "cef3a055fd85eb69e5a7c17cd387176a6732be8579a57c0bfdc14497c76c0281"
     ],
     "tools/business-calculators/insurance-duty/index.html": [
       "32a488011b3b2ab16ac7d69d35488c2a6e362a4ab51435dae2c0b0f1e1bd5b44"
@@ -369,13 +369,13 @@
       "531eab0afc4f4d45e80cfbfab06e181dcf5cd7754e05a594ad3418c0e6c4d92e"
     ],
     "tools/business-calculators/payroll-tax-monthly/index.html": [
-      "5c6b0a7b6d85362cc482f2a3bf4be593c1a3e02837b81186a3b8ceb37a5dca9e"
+      "2991c7cdf8bd2e8de02fbc607a7ade34aa4a615abe600a251e8c75c250f2f062"
     ],
     "tools/business-calculators/payroll-tax-reconcile/index.html": [
-      "26bf675c253a56bc98a817fae517048702dbafc113e46303856a58cd5d1f062d"
+      "b16206e04af997f284040fda5c20aaaad572f478adc3f41c6071ab476c987072"
     ],
     "tools/business-calculators/payroll-tax/index.html": [
-      "95ce361fca23b66968090683226ffe62f3e362be410554f169ef2638ac8be8ce"
+      "f9aea87fa416c1e430cd729e33ba99ce72c693f4fa5a809148416ffbd8d3ac22"
     ],
     "tools/business-calculators/pcg-2021-4-allocation/index.html": [
       "81d725e630a03eef1ccf7bf578d56a999170075ab50d7510e105c92f491174ba"
@@ -384,10 +384,10 @@
       "2d70a3c18291a6d5466cf16e1050f1b63573b324f2fe1d8f00b98a06e821baa3"
     ],
     "tools/business-calculators/portable-lsl-levy/index.html": [
-      "9119ef06a965cc7c2b7bdd2895bd8d47db1a377c9b7bf044c4a4f6d3888cb54b"
+      "5d44101ee1b22889b118546bcab50b17862ad4e54493fc89e89dfe4e88e98313"
     ],
     "tools/business-calculators/prepayments/index.html": [
-      "83781400fec09ebf8ee568b5950d3240f78f89b0b2a792c56362d15cf8c20148"
+      "e01328374633dcf87f67e93137cc24e5edb71d3e4354a1d8b85a6b11020fb9e3"
     ],
     "tools/business-calculators/psi-determination/index.html": [
       "289fa1de8f0d30db35a8cf5890f25f22fcd03795c905c6613f77b259be054f0d"
@@ -411,7 +411,7 @@
       "b0c52836f811c284ce4e3760bab4f3193c40bedd7376c845eb20c96ca8de1d57"
     ],
     "tools/business-calculators/smsf-member-allocation/index.html": [
-      "5298838488477f5a1d22a7af90c530f235b46f6d693e985ba55eba21204f43d6"
+      "4e54f2b1b08afe9ecaad774df61646752e43007894962164138b8208790438b2"
     ],
     "tools/business-calculators/smsf-tax/index.html": [
       "52f2c968de2ed90acba23ee54eee59667f2730e4625e25af71242e5ba843e787"
@@ -432,10 +432,10 @@
       "8f031a6e7497008bc2786d9f71dd96d34c99160c8d0a40831226b4674fceb062"
     ],
     "tools/business-calculators/thin-capitalisation-financial-adi/index.html": [
-      "481d89c15cf7d64efeae6f8fd651f3f9ddb45e85f08c70729d8379ed1f77e68d"
+      "ae62123ed8fedc388ee1c1e72549a3ecb9d328f8491381324234ab967abf709d"
     ],
     "tools/business-calculators/thin-capitalisation/index.html": [
-      "592cfc3e03121bb68ad46bc1c29e449b52260935b7447a4fc8611195acd896de"
+      "25fdb3f7c401cb4e7da05fe2804b81d2664fc03b12cb2fc8c0530ba0c1450fb2"
     ],
     "tools/business-calculators/tofa-accruals/index.html": [
       "5f295c8a7fee06dad5eacf08c7b17466244fce6ff91e14ff53eeddd29b299015"
@@ -447,7 +447,7 @@
       "dd41bc80c00cdaf33e46227f4484baad6cca357f58432fe3adba01c1359f5e1c"
     ],
     "tools/business-calculators/transfer-duty/index.html": [
-      "5beef6a86b1dfeba5196888cb5c36b83be9423299d89b8108c8a9958e7954420"
+      "13882f791176c6f5e937746b3dbfc60c51c7cab485f81bf86d128eebe2cd6673"
     ],
     "tools/business-calculators/trust-loss-tests/index.html": [
       "e766e23d3313a3e9ca5e3c68d57a18495fa11a0cf347eff660bd9825f99df2a8"
@@ -492,7 +492,7 @@
       "52c8846928e67db6baca95e33804a3c8a888d32d6aa7392605fe55597eef7fa4"
     ],
     "tools/individual-tax/defined-benefit-income-cap/index.html": [
-      "e715107aec53bbaadc3dba51dcbdd7aab98662075bbfaf3c3af0d557617c7753"
+      "778c76b614479eb8fa638d60dc80777da5f19a35211ea4900826e6ae75554270"
     ],
     "tools/individual-tax/division-293/index.html": [
       "efc488fffd082779911462667c0864723e9938b8267f9429435c973996662816"
@@ -510,10 +510,10 @@
       "a548a0f10581df463e9bcb058d8b3762c8efc67b82e99ef001c3d616eef84198"
     ],
     "tools/individual-tax/help-indexation/index.html": [
-      "09766a67ef94e6181d37fc457582d4ac9e9634e3cdf9cda7b1e488bf9f9be39b"
+      "b9d08e5ab652a41e848477de4fe1b9c55695fc5518a2d0f8e4748a2e77065669"
     ],
     "tools/individual-tax/income-tax/index.html": [
-      "28a17f1ba323387d151a06fb6915859ebb97b26d60c3c502b8b2da4be6b395bb"
+      "fbb638fe73529ade2c8bc2363c9009fbff5846bbecbaee5982fbb8998c06eb7c"
     ],
     "tools/individual-tax/income-tests/index.html": [
       "717e104c51d214a15350026438a9d52d2eb789d06621bbd919abbe6c32491d63"
@@ -522,7 +522,7 @@
       "6565fe4d6a2a29672aef4d7b93a60d64e6b6d4e29849a7fcfd0f96dedd0c332b"
     ],
     "tools/individual-tax/lodgment-required/index.html": [
-      "4110e1c7373b81c272ec7d66c3be58d6339240cc59cbf41bf76bac3323a115a7"
+      "2d0b84c7c6527b4eef59435411d9a5dc91a4c99d626ba1d5a381ccf376200309"
     ],
     "tools/individual-tax/lump-sum-arrears/index.html": [
       "cd7927e68d20274ce3f2421fc4bb76d48fcbbba678fd67e3ce3c408c8e617c28"
@@ -531,7 +531,7 @@
       "1962e68b2eaebdd0a5eddb0b0fa4714855c9d44e1c3281bb7c3969963ac6d6ac"
     ],
     "tools/individual-tax/pension-minimum/index.html": [
-      "3f795d246f0db320221b9928026e48b675a19c98697f2f6e0ec7ddf2b3ef0580"
+      "ff2e11d82fc0c9255a28bc4f3a74853565b8d4b8f85db5af2ad0f51df258f181"
     ],
     "tools/individual-tax/residency-days/index.html": [
       "c5c2aeafa60144e9e8621dd16f6e482671359e4dcba9804445802985e7cb5ac9"
@@ -540,7 +540,7 @@
       "e26d15597114cb04d3e8695ff717c65ca744d41ba2505ce02a576f744c9b81d6"
     ],
     "tools/individual-tax/scholarship-exemption/index.html": [
-      "aeb6717ed2fbde5fe6bdfce0677294053ad681eed7b435805b3d57f4a645ab7b"
+      "4d40d4949d0bc58fe1eec2f0cca847f92f61392985f85910151a63e06a61852c"
     ],
     "tools/individual-tax/sole-trader/index.html": [
       "6ef79b931cd193e795680fd81f8b56b1cd3967c82371294ec803ee9d2ba9155f"
@@ -555,7 +555,7 @@
       "96a8a4f029302142ba1b531e5c7497132df89585897d9db12efe27e52b17da89"
     ],
     "tools/individual-tax/take-home-pay/index.html": [
-      "30c54c807b4e05cf2ba9433de3a2d4b06fba0d4334fd22fd1b1b443d5deab879"
+      "84e806f533b0c78f47b6e7c4928912e3e970345f21e6f0e71beff8884e39d6fd"
     ],
     "tools/individual-tax/transfer-balance/index.html": [
       "5d985cf892a3a0b1b71d9a847ea14127b4c03f393462ec7cb1d5a2c4faa5f75a"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "583f8543b8755aef89bc27fc9e5bdebfeed3f7eaf3a3c7f81e2c5924a255b42c"
+    "sitemap.xml": "9fbd0c78a995b66a8e667c38e2dcbd9f90152420608398a62b8253ee0b5de03d"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

@@ -67,13 +67,13 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: 183-day residency day count
 
 Case | Inputs | Result
-Two stays in 2025-26, 1 July to 30 September and 15 November to 31 March: 92 + 137 = 229 days (the form’s example) | 2025-26, 2025-07-01 to 2025-09-30, 2025-11-15 to 2026-03-31 | 229 days, 183 needed: met
-TR 2023/1 example 5, Conchita: 9 months on holiday with her abode in Mexico, 273 days, the exception applies | 2025-26, 2025-08-01 to 2026-04-30, usual abode outside Australia | 273 days, 183 needed, exception applies: not met
-Abode outside Australia but intending to take up residence: the exception needs both, so 273 days meet the test | 2025-26, 2025-08-01 to 2026-04-30, usual abode outside Australia, intends to take up residence | 273 days, 183 needed: met
-183 days in 2025-26, 1 July to 30 December: more than one-half of 365 | 2025-26, 2025-07-01 to 2025-12-30 | 183 days, 183 needed: met
-182 days in 2025-26, 1 July to 29 December: one short | 2025-26, 2025-07-01 to 2025-12-29 | 182 days, 183 needed: not met
-183 days in 2023-24, which includes 29 February 2024: 184 needed (TR 2023/1 footnote 51) | 2023-24, 2023-07-01 to 2023-12-30 | 183 days, 184 needed: not met
-A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July falls in the year; an overlapping stay counts once | 2024-25, 2024-01-01 to 2024-07-31, 2024-07-15 to 2024-07-20 | 31 days, 183 needed: not met
+Two stays in 2025-26, 1 July to 30 September and 15 November to 31 March: 92 + 137 = 229 days (the form’s example) | 2025-26, 1 July 2025 to 30 September 2025, 15 November 2025 to 31 March 2026 | 229 days, 183 needed: met
+TR 2023/1 example 5, Conchita: 9 months on holiday with her abode in Mexico, 273 days, the exception applies | 2025-26, 1 August 2025 to 30 April 2026, usual abode outside Australia | 273 days, 183 needed, exception applies: not met
+Abode outside Australia but intending to take up residence: the exception needs both, so 273 days meet the test | 2025-26, 1 August 2025 to 30 April 2026, usual abode outside Australia, intends to take up residence | 273 days, 183 needed: met
+183 days in 2025-26, 1 July to 30 December: more than one-half of 365 | 2025-26, 1 July 2025 to 30 December 2025 | 183 days, 183 needed: met
+182 days in 2025-26, 1 July to 29 December: one short | 2025-26, 1 July 2025 to 29 December 2025 | 182 days, 183 needed: not met
+183 days in 2023-24, which includes 29 February 2024: 184 needed (TR 2023/1 footnote 51) | 2023-24, 1 July 2023 to 30 December 2023 | 183 days, 184 needed: not met
+A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July falls in the year; an overlapping stay counts once | 2024-25, 1 January 2024 to 31 July 2024, 15 July 2024 to 20 July 2024 | 31 days, 183 needed: not met
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -132,7 +132,7 @@ Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 2019-20 2018
 
 First day, if it fell in this year
 
-Enter the year’s defined benefit income in dollars. The tax free and taxed amounts are the tax free components and taxed elements of the income that is concessionally treated: you are 60 or over, or it is a death benefit from someone who died at 60 or over. The untaxed elements are those of the same income. Other defined benefit income is income without that treatment, and it reduces the cap.
+Enter the year’s defined benefit income in dollars. The tax free and taxed amounts are the tax free components and taxed elements of the income that is concessionally treated: you are 60 or over, or it is a death benefit from someone who died at 60 or over. The untaxed elements are those of the same income. Other defined benefit income is income without that treatment, and it reduces the cap. If you enter a first day, count only the other income you received after that day.
 
 Leave the first day blank if the concessional treatment already applied before the year began; otherwise the cap is pro-rated from that day to 30 June.
 
@@ -170,7 +170,7 @@ Case | Inputs | Result
 The form’s example | 2025-26, tax free and taxed $140,000.00, untaxed $0.00, other $0.00 | Cap $125,000.00, assessable $7,500.00, offset $0.00
 A full year at the 2026-27 cap of $131,250 exactly: nothing over it | 2026-27, tax free and taxed $131,250.00, untaxed $0.00, other $0.00 | Cap $131,250.00, assessable $0.00, offset $0.00
 A dollar over the 2017-18 cap of $100,000: 50 cents assessable | 2017-18, tax free and taxed $100,001.00, untaxed $0.00, other $0.00 | Cap $100,000.00, assessable $0.50, offset $0.00
-Concessional treatment from 1 January 2024 in a 366-day year: the cap is pro-rated and rounded up | 2023-24, tax free and taxed $100,000.00, untaxed $0.00, other $0.00, first day 2024-01-01 | Cap $59,051.00, assessable $20,474.50, offset $0.00
+Concessional treatment from 1 January 2024 in a 366-day year: the cap is pro-rated and rounded up | 2023-24, tax free and taxed $100,000.00, untaxed $0.00, other $0.00, first day 1 January 2024 | Cap $59,051.00, assessable $20,474.50, offset $0.00
 Untaxed elements of $50,000 under the cap keep the full $5,000 offset | 2025-26, tax free and taxed $50,000.00, untaxed $50,000.00, other $0.00 | Cap $125,000.00, assessable $0.00, offset $5,000.00
 Other defined benefit income above the cap reduces it to nil | 2025-26, tax free and taxed $10,000.00, untaxed $10,000.00, other $200,000.00 | Cap $0.00, assessable $5,000.00, offset $0.00
 
@@ -356,7 +356,7 @@ A scholarship, bursary, educational allowance or educational assistance paid to 
 
 ## What the scholarship exemption check does not cover
 
-The check refuses the Commonwealth payments s 51-35 excludes (assistance for secondary education or isolated children, education or training payments such as Austudy, ABSTUDY and Youth Allowance, and the education entry payment), which other provisions may exempt in whole or part. It also refuses friendly society scholarship plans, which can be taxable. It does not test a prize or award, decide whether you are a full-time student, or work out tax or withholding on a payment that is not exempt. Confirm your answers with the provider, the ATO or a registered tax agent.
+The check refuses the Commonwealth payments s 51-35 excludes (assistance for secondary education or isolated children, education or training payments such as Austudy, ABSTUDY and Youth Allowance, and the education entry payment), which other provisions may exempt in whole or part. It also refuses friendly society scholarship plans, which can be taxable. It does not test the other items of s 51-10: a grant by the Australian-American Educational Foundation (the Fulbright Commission) from funds made available under the agreement establishing it is exempt under item 2.1, and an Endeavour research fellowship or Executive Award under item 2.5. It does not test a prize or other award, decide whether you are a full-time student, or work out tax or withholding on a payment that is not exempt. Confirm your answers with the provider, the ATO or a registered tax agent.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -439,7 +439,7 @@ Enter the components as your fund held them just before 1 July 2007. The eligibl
 
 Calculate
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Service from 1975-03-01; interest $500,000.00 at 30 June 2007. Pre-July 83 component $128,873.84 Crystallised segment (tax free component) $178,873.84 Taxable component left $321,126.16 3044 of 11810 days of eligible service fall before 1 July 1983.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Service from 1 March 1975; interest $500,000.00 at 30 June 2007. Pre-July 83 component $128,873.84 Crystallised segment (tax free component) $178,873.84 Taxable component left $321,126.16 Days of eligible service before 1 July 1983: 3044 of 11810.
 
 ## How the super crystallisation calculator works
 
@@ -468,11 +468,11 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Super crystallisation calculator
 
 Case | Inputs | Result
-The form’s example | service from 1975-03-01, value $500,000.00, undeducted $50,000.00 | Pre-July 83 $128,873.84, segment $178,873.84
-Service starting on 1 July 1983: no pre-July 83 component | service from 1983-07-01, value $300,000.00, undeducted $20,000.00 | Pre-July 83 $0.00, segment $20,000.00
-Service from 30 June 1983: 1 day before 1 July 1983 counts | service from 1983-06-30, value $876,800.00, undeducted $0.00 | Pre-July 83 $100.01, segment $100.01
-The day count would give more than the base less undeducted contributions: the lesser is used | service from 1960-07-01, value $400,000.00, undeducted $300,000.00 | Pre-July 83 $100,000.00, segment $400,000.00
-A CGT exempt component comes off the base and adds to the segment | service from 1990-01-01, value $250,000.00, undeducted $0.00, CGT exempt $50,000.00 | Pre-July 83 $0.00, segment $50,000.00
+The form’s example | service from 1 March 1975, value $500,000.00, undeducted $50,000.00 | Pre-July 83 $128,873.84, segment $178,873.84
+Service starting on 1 July 1983: no pre-July 83 component | service from 1 July 1983, value $300,000.00, undeducted $20,000.00 | Pre-July 83 $0.00, segment $20,000.00
+Service from 30 June 1983: 1 day before 1 July 1983 counts | service from 30 June 1983, value $876,800.00, undeducted $0.00 | Pre-July 83 $100.01, segment $100.01
+The day count would give more than the base less undeducted contributions: the lesser is used | service from 1 July 1960, value $400,000.00, undeducted $300,000.00 | Pre-July 83 $100,000.00, segment $400,000.00
+A CGT exempt component comes off the base and adds to the segment | service from 1 January 1990, value $250,000.00, undeducted $0.00, CGT exempt $50,000.00 | Pre-July 83 $0.00, segment $50,000.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -530,7 +530,7 @@ Debts and repayments
 
 Debt incurred from 1 January to 30 June a year before Day it was incurred (the census date) Debt incurred from 1 July to 31 December Day it was incurred Voluntary repayment from the earlier 1 June to 31 May Day it was made Compulsory repayments assessed in that period A voluntary repayment you are thinking of making
 
-Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after.
+Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after. The rate for 1 June 2027 comes after the December 2026 CPI and WPI are released; until it is added here, the result compares a planned repayment at an earlier year’s rate.
 
 Calculate
 
@@ -564,10 +564,10 @@ Boundary cases: HELP indexation calculator
 
 Case | Inputs | Result
 $30,000 on 1 June 2025 indexed by 2.8% on 1 June 2026 (the form’s example) | 2025-26, debt $30,000.00 | Indexation $840.00, debt on 1 June $30,840.00
-1 June 2025: 20% off the $30,000 before 3.2% indexation, and 20% off a debt of August 2024 (HESA s 140-26) | 2024-25, debt $30,000.00, current debt $1,000.00 on 2024-08-31 | Indexation $768.00, debt on 1 June $25,568.00
-A debt incurred on 1 June 2025 is 20% less (s 137-19A); one of 2 June 2025 is not | 2025-26, debt $0.00, earlier debt $1,000.00 on 2025-06-01, earlier debt $1,000.00 on 2025-06-02 | Indexation $50.40, debt on 1 June $1,850.00
+1 June 2025: 20% off the $30,000 before 3.2% indexation, and 20% off a debt of August 2024 (HESA s 140-26) | 2024-25, debt $30,000.00, current debt $1,000.00 on 31 August 2024 | Indexation $768.00, debt on 1 June $25,568.00
+A debt incurred on 1 June 2025 is 20% less (s 137-19A); one of 2 June 2025 is not | 2025-26, debt $0.00, earlier debt $1,000.00 on 1 June 2025, earlier debt $1,000.00 on 2 June 2025 | Indexation $50.40, debt on 1 June $1,850.00
 $2,000 repaid before 1 June 2026 avoids $56 of indexation on a $10,000 debt | 2025-26, debt $10,000.00, proposed $2,000.00 | Indexation $280.00, debt on 1 June $10,280.00; paid before 1 June $8,224.00, after $8,280.00
-A repayment made on 31 May 2026 comes off before indexation; cents are dropped (s 140-30) | 2025-26, debt $5,000.99, repaid $1,000.00 on 2026-05-31 | Indexation $112.03, debt on 1 June $4,113.00
+A repayment made on 31 May 2026 comes off before indexation; cents are dropped (s 140-30) | 2025-26, debt $5,000.99, repaid $1,000.00 on 31 May 2026 | Indexation $112.03, debt on 1 June $4,113.00
 2023 used the lower of CPI and WPI: 3.2%, not the 7.1% first published | 2022-23, debt $20,000.00 | Indexation $640.00, debt on 1 June $20,640.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
@@ -646,7 +646,7 @@ Taxable income Reportable fringe benefits Reportable super contributions Total n
 
 Calculate
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; share acquired 2025-09-01 for $0.00, worth $2,500.00. Discount on the interest $2,500.00 Treatment Taxed upfront, eligible for the reduction (s 83A-25) Upfront discounts eligible for the reduction (label D) $2,500.00 Other upfront discounts (label E) $0.00 Deferred discounts (label F) $0.00 Less the reduction (s 83A-35) $1,000.00 Assessable discount for 2025-26 (label B) $1,500.00 Amounts are rounded to the cent.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; share acquired 1 September 2025 for $0.00, worth $2,500.00. Discount on the interest $2,500.00 Treatment Taxed upfront, eligible for the reduction (s 83A-25) Upfront discounts eligible for the reduction (label D) $2,500.00 Other upfront discounts (label E) $0.00 Deferred discounts (label F) $0.00 Less the reduction (s 83A-35) $1,000.00 Assessable discount for 2025-26 (label B) $1,500.00 Amounts are rounded to the cent.
 
 ## How the employee share scheme discount calculator works
 
@@ -675,10 +675,10 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Employee share scheme discount calculator
 
 Case | Inputs | Result
-$2,500 of shares for nothing under a scheme meeting the reduction’s conditions: $1,000 off, $1,500 assessable (the form’s example) | 2025-26, share acquired 2025-09-01 worth $2,500.00 | Labels D $2,500.00, E $0.00, F $0.00, reduction $1,000.00, B $1,500.00
-The same shares with $180,000.01 for the income test: no reduction (s 83A-35(2)(b)) | 2025-26, share acquired 2025-09-01 worth $2,500.00 | Labels D $2,500.00, E $0.00, F $0.00, reduction $0.00, B $2,500.00
-At a real risk of forfeiture the discount waits for the taxing point: restrictions end on 1 December 2025 and a sale on 20 December moves it there (s 83A-115(3)) | 2025-26, share acquired 2025-09-01 worth $2,500.00 | Labels D $0.00, E $0.00, F $4,000.00, reduction $0.00, B $4,000.00
-A start-up’s shares at a 10% discount include nothing (s 83A-33) | 2025-26, share acquired 2025-09-01 worth $100.00 | Labels D $0.00, E $0.00, F $0.00, reduction $0.00, B $0.00
+$2,500 of shares for nothing under a scheme meeting the reduction’s conditions: $1,000 off, $1,500 assessable (the form’s example) | 2025-26, share acquired 1 September 2025 worth $2,500.00 | Labels D $2,500.00, E $0.00, F $0.00, reduction $1,000.00, B $1,500.00
+The same shares with $180,000.01 for the income test: no reduction (s 83A-35(2)(b)) | 2025-26, share acquired 1 September 2025 worth $2,500.00 | Labels D $2,500.00, E $0.00, F $0.00, reduction $0.00, B $2,500.00
+At a real risk of forfeiture the discount waits for the taxing point: restrictions end on 1 December 2025 and a sale on 20 December moves it there (s 83A-115(3)) | 2025-26, share acquired 1 September 2025 worth $2,500.00 | Labels D $0.00, E $0.00, F $4,000.00, reduction $0.00, B $4,000.00
+A start-up’s shares at a 10% discount include nothing (s 83A-33) | 2025-26, share acquired 1 September 2025 worth $100.00 | Labels D $0.00, E $0.00, F $0.00, reduction $0.00, B $0.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -758,7 +758,7 @@ Unknown Ordinary purchase, recontribution and FHSS tax rules apply Release after
 
 Calculate
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Amounts from the ATO determination, determination 2025-06-20 (2024-25), 17% because the Commissioner cannot estimate the rate. Concessional component (85%) $8,500.00 Non-concessional component (100%) $5,000.00 Associated earnings on the determination $850.00 Maximum release amount $14,350.00 Amount assumed requested $14,350.00 Assumed gross release $14,350.00 Assessable FHSS released amount $9,350.00 Income year of the release request Release request date needed Estimated PAYG withholding $1,589.00 Release after withholding $12,761.00 Commonwealth debt offset $0.00 Estimated amount paid to you $12,761.00 Non-refundable FHSS tax offset (30%) $2,805.00 FHSS tax if no qualifying contract or recontribution $1,870.00 Minimum recontribution if that option is used $7,761.00 The assessable amount uses the assumed gross release. Recalculate when the actual gross release is available. PAYG withholding is an estimate.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Amounts from the ATO determination, determination 20 June 2025 (2024-25), 17% because the Commissioner cannot estimate the rate. Concessional component (85%) $8,500.00 Non-concessional component (100%) $5,000.00 Associated earnings on the determination $850.00 Maximum release amount $14,350.00 Amount assumed requested $14,350.00 Assumed gross release $14,350.00 Assessable FHSS released amount $9,350.00 Income year of the release request Release request date needed Estimated PAYG withholding $1,589.00 Release after withholding $12,761.00 Commonwealth debt offset $0.00 Estimated amount paid to you $12,761.00 Non-refundable FHSS tax offset (30%) $2,805.00 FHSS tax if no qualifying contract or recontribution $1,870.00 Minimum recontribution if that option is used $7,761.00 The assessable amount uses the assumed gross release. Recalculate when the actual gross release is available. PAYG withholding is an estimate.
 
 ## Use your ATO determination
 
@@ -802,7 +802,7 @@ Boundary cases: First home super saver calculator
 
 Case | Inputs | Result
 Sue: ATO GN 2024/1 example 11, with a fictional determination date | ATO determination: concessional $8,500.00, non-concessional $5,000.00, earnings $850.00 | Maximum release $14,350.00, assessable $9,350.00, PAYG $1,589.00, after withholding $12,761.00, offset $2,805.00
-Partial release in the income year after determination | ATO determination: concessional $8,500.00, non-concessional $10,000.00, earnings $1,500.00, requested $15,000.00 on 2025-07-01, gross released $12,000.00 | Maximum release $20,000.00, assessable $2,000.00, PAYG $340.00, after withholding $11,660.00, offset $600.00
+Partial release in the income year after determination | ATO determination: concessional $8,500.00, non-concessional $10,000.00, earnings $1,500.00, requested $15,000.00 on 1 July 2025, gross released $12,000.00 | Maximum release $20,000.00, assessable $2,000.00, PAYG $340.00, after withholding $11,660.00, offset $600.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -1054,7 +1054,7 @@ Below the tax-free threshold the payment adds no withholding | weekly, scale 2, 
 Foreign resident, scale 3, fortnightly | fortnightly, scale 3, $3,000.00 this pay; Method A: $5,000.00 over 26 pays | Withheld $2,408.00: $900.00 on earnings, $1,508.00 on the payment (limit $2,350.00); adds $1,500.00 to a year
 ATO example 2: Robyn’s back pay by Method B(i) | weekly, scale 2, $1,700.00 this pay; B(i): $100.00 for each of 8 pays of $1,600.00 that had $331.00 withheld | Withheld $619.00: $363.00 on earnings, $256.00 by B(i)
 ATO example 2 with HELP | weekly, scale 2, study loan, $1,700.00 this pay; B(i): $100.00 for each of 8 pays of $1,600.00 that had $371.00 withheld | Withheld $794.00: $418.00 on earnings, $376.00 by B(i)
-B(i): more was withheld than the pay worked again gives, so nil | weekly, scale 2, $1,700.00 this pay; B(i): $1.00 for each of 1 pays of $1,600.00 that had $400.00 withheld | Withheld $363.00: $363.00 on earnings, $0.00 by B(i)
+B(i): more was withheld than the pay worked again gives, so nil | weekly, scale 2, $1,700.00 this pay; B(i): $1.00 for 1 pay of $1,600.00 that had $400.00 withheld | Withheld $363.00: $363.00 on earnings, $0.00 by B(i)
 ATO example 3: Laura’s lump sum in arrears by Method B(ii) | fortnightly, scale 2, $1,800.00 this pay; B(ii): $2,480.00, $18,000.00 over 10 pays to date | Withheld $992.00: $212.00 on earnings, $780.00 by B(ii) (limit $1,165.60)
 B(ii): what earlier B(ii) payments had withheld comes off | fortnightly, scale 2, $1,800.00 this pay; B(ii): $2,480.00, $18,000.00 over 10 pays to date, earlier $1,000.00 with $500.00 withheld | Withheld $804.00: $212.00 on earnings, $592.00 by B(ii) (limit $1,165.60)
 B(ii): earlier withholding beyond the amount gives nil | fortnightly, scale 2, $1,800.00 this pay; B(ii): $2,480.00, $18,000.00 over 10 pays to date, earlier $1,000.00 with $9,999.00 withheld | Withheld $212.00: $212.00 on earnings, $0.00 by B(ii) (limit $1,165.60)

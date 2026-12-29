@@ -142,7 +142,7 @@ South Australian trust rates, worked by hand | South Australia, trust rates, $50
 Tasmania’s foreign investor land tax surcharge guideline, example 1 | Tasmania, foreign or absentee owner, $400,000.00, surcharge value $400,000.00 | Land tax $1,287.50, surcharge $8,000.00, total $9,287.50
 The ACT’s foreign ownership surcharge, worked by hand | Australian Capital Territory, foreign or absentee owner, $600,000.00 | Land tax $7,418.00, surcharge $4,500.00, total $11,918.00
 Western Australia has no trust rates here | Western Australia, trust rates, $1,500,000.00 | Refused: this calculator has no trust rates for Western Australia
-Cents are refused | New South Wales, $1,100,000.50 | Refused: enter a whole number between 0 and 1000000000
+Cents are refused | New South Wales, $1,100,000.50 | Refused: enter a whole number between 0 and 1,000,000,000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

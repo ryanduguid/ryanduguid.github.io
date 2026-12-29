@@ -28,7 +28,7 @@ A small business entity has aggregated turnover under $10 million and has chosen
 
 The limits turn on the dates: the asset is written off in the income year it is first used or installed ready for use, and some limits apply only to an asset first acquired after a budget’s 7.30 pm announcement. Where the limit turns on acquisition after a budget, an asset acquired on that budget day itself (12 May 2015, 2 April 2019 or 6 October 2020) is refused, as the calculator takes dates, not times.
 
-The cost is the asset’s whole cost; it must be less than the limit. The deduction is the cost times the share of use for a taxable purpose. An asset at or above the limit goes into the small business pool, or for other entities is depreciated under Division 40.
+The cost is the asset’s whole cost; it must be less than the limit. Leave out any GST you can claim as a credit; include GST you cannot claim. The deduction is the cost times the share of use for a taxable purpose. An asset at or above the limit goes into the small business pool, or for other entities is depreciated under Division 40.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; a small business entity using simplified depreciation; first acquired 18 November 2025, first used 18 November 2025; cost $6,800.00, taxable use 80%. Taxable purpose proportion of the cost $5,440.00 Instant asset write-off deduction $5,440.00 Cost limit less than $20,000.00 IT(TP)A 1997 s 328-180(4)(d): less than $20,000 for an asset first acquired from 7.30 pm on 12 May 2015 and first used or installed ready for use from 1 July 2023 to 30 June 2026.
 

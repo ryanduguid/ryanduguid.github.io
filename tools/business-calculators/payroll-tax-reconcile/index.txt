@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability.
 
-Published 2 December 2026. Last checked 24 December 2026.
+Published 2 December 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -40,7 +40,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the annual payroll tax reconciliation calculator works
 
-The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and Victoria and Queensland those of the deduction and each surcharge or levy.
+The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and Victoria and Queensland those of the deduction and each surcharge or levy. The Northern Territory’s tax is rounded down to a multiple of 5 cents.
 
 Against periodic returns, a shortfall between the annual liability and periodic tax paid is payable as the annual adjustment. Under Payroll Tax Act 2011 (ACT) s 83(3), an ACT shortfall under $20.00 is determined to be $0.00. In New South Wales, Victoria, South Australia, Tasmania, the ACT and the Northern Territory, any excess paid above the annual liability is reduced under s 83 by other payroll tax refunds already made for the year; Queensland reconciles payroll tax (ss 30 and 31) and the mental health levy (ss 43J and 43K) separately, and Western Australia (s 16) compares progressive return totals directly without deducting prior refunds.
 

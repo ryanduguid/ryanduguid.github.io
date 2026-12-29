@@ -34,7 +34,7 @@ Proposed business: reasonable to conclude it will start within a reasonable time
 
 Proposed business: a start-up cost (section 40-880(2A)(b)) Neither Advice or services on its proposed structure or operation Fees, taxes or charges to an Australian government agency to establish it
 
-Start-up cost: who you are in the year incurred (section 40-880(2A)(c)) A small business entity Covered by section 40-880(2B): turnover under $50 million Not in business, and not connected with or an affiliate of a business None of these
+Start-up cost: who you are in the year incurred (section 40-880(2A)(c)) A small business entity Covered by section 40-880(2B): turnover under $50 million Not in business, and any business you are connected with or an affiliate of is a small business entity or covered by section 40-880(2B) None of these
 
 Income year to work out 2020-21 2021-22 2022-23 2023-24 2024-25 2025-26 2026-27 2027-28
 
@@ -62,7 +62,7 @@ Proposed business: reasonable to conclude it will start within a reasonable time
 
 Proposed business: a start-up cost (section 40-880(2A)(b)) Neither Advice or services on its proposed structure or operation Fees, taxes or charges to an Australian government agency to establish it
 
-Start-up cost: who you are in the year incurred (section 40-880(2A)(c)) A small business entity Covered by section 40-880(2B): turnover under $50 million Not in business, and not connected with or an affiliate of a business None of these
+Start-up cost: who you are in the year incurred (section 40-880(2A)(c)) A small business entity Covered by section 40-880(2B): turnover under $50 million Not in business, and any business you are connected with or an affiliate of is a small business entity or covered by section 40-880(2B) None of these
 
 Calculate
 
@@ -72,7 +72,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the blackhole expenditure calculator works
 
-Section 40-880 of the Income Tax Assessment Act 1997 lets a business deduct capital expenditure that no other provision deals with, often called blackhole expenditure: the costs of setting up, restructuring or winding up a business. The calculator ports the business-capital-expenditure command of australian-accounting. For each item it takes the expenditure to the extent of the business’s taxable purpose (subsections (3) and (4)), then deducts a fifth in the year incurred and in each of the next 4 income years (subsection (2)). A start-up cost of a proposed business, meaning advice or services on its structure or operation or a government agency’s fee, tax or charge, is deducted in full in the year incurred by a small business entity, an entity covered by subsection (2B), or an entity not in business and not connected with one (subsection (2A)).
+Section 40-880 of the Income Tax Assessment Act 1997 lets a business deduct capital expenditure that no other provision deals with, often called blackhole expenditure: the costs of setting up, restructuring or winding up a business. The calculator ports the business-capital-expenditure command of australian-accounting. For each item it takes the expenditure to the extent of the business’s taxable purpose (subsections (3) and (4)), then deducts a fifth in the year incurred and in each of the next 4 income years (subsection (2)). A start-up cost of a proposed business, meaning advice or services on its structure or operation or a government agency’s fee, tax or charge, is deducted in full in the year incurred by a small business entity, an entity covered by subsection (2B), or an entity not in business and not connected with, or an affiliate of, a business other than a small business entity or one covered by subsection (2B) (subsection (2A)).
 
 An item for another entity’s former or proposed business, or for winding up a company, partnership or trust, is deductible only in connection with deriving your assessable income from that business (subsection (4)(b)). A proposed business must be reasonably expected to start within a reasonable time (subsection (7)). An exclusion in subsection (5), (8) or (9) leaves nothing to deduct, except that subsection (6) lifts paragraphs (5)(d) and (f) for expenditure preserving goodwill. The result gives each item’s deduction for the year you choose and what is left for later years.
 

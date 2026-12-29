@@ -63,17 +63,17 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Loan repayment schedule calculator
 
 Case | Inputs | Result
-A 30% balloon on a 5-year vehicle loan | $60,000.00 financed, 7.5% a year, 60 monthly payments, balloon $18,000.00, from 2026-07-01; working out the payment | Payment $954.09, last payment $954.35, total interest $15,245.66
-A 30-year amortising loan; the last payment takes the cents of rounding | $100,000.00 financed, 6% a year, 360 monthly payments, from 2026-07-01; working out the payment | Payment $599.55, last payment $600.00, total interest $115,838.45
-One payment repays the balance and one month’s interest | $1,000.00 financed, 12% a year, 1 monthly payments, from 2026-07-01; working out the payment | Payment $1,010.00, last payment $1,010.00, total interest $10.00
-Nil interest divides the balance; the last payment is a cent less | $20.15 financed, 0% a year, 2 monthly payments, from 2026-07-01; working out the payment | Payment $10.08, last payment $10.07, total interest $0.00
-Paid in advance, the first payment carries no interest | $60,000.00 financed, 7.5% a year, 60 monthly payments in advance, balloon $18,000.00, from 2026-07-01; working out the payment | Payment $948.17, last payment $948.00, total interest $14,890.03
-Weekly payments take the annual rate over 52 | $10,000.00 financed, 5.2% a year, 52 weekly payments, from 2026-07-01; working out the payment | Payment $197.45, last payment $197.30, total interest $267.25
-Working out the rate an agreement’s payments imply | $50,000.00 financed, 60 monthly payments, $850.00 each, balloon $10,000.00, from 2025-09-15; working out the rate | Rate 6.9860%, last payment $849.95, total interest $10,999.95
-Working out the amount the payments repay | 7.5% a year, 60 monthly payments, $954.09 each, balloon $18,000.00, from 2026-07-01; working out the amount financed | Amount financed $59,999.81, last payment $954.10
-Working out the number of payments | $60,000.00 financed, 7.5% a year, monthly payments, $1,202.28 each, from 2026-07-01; working out the number of payments | 60 payments, last payment $1,202.06
-A balloon above the amount financed is refused | $1,000.00 financed, 12% a year, 12 monthly payments, balloon $1,000.01, from 2026-07-01; working out the payment | Refused: the balloon cannot be more than the amount financed
-Payments that add up to less than the amount financed have no rate | $1,000.00 financed, 12 monthly payments, $80.00 each, from 2026-07-01; working out the rate | Refused: the payments and balloon add up to less than the amount financed, so no rate of nil or more fits
+A 30% balloon on a 5-year vehicle loan | $60,000.00 financed, 7.5% a year, 60 monthly payments, balloon $18,000.00, from 1 July 2026; working out the payment | Payment $954.09, last payment $954.35, total interest $15,245.66
+A 30-year amortising loan; the last payment takes the cents of rounding | $100,000.00 financed, 6% a year, 360 monthly payments, from 1 July 2026; working out the payment | Payment $599.55, last payment $600.00, total interest $115,838.45
+One payment repays the balance and one month’s interest | $1,000.00 financed, 12% a year, 1 monthly payment, from 1 July 2026; working out the payment | Payment $1,010.00, last payment $1,010.00, total interest $10.00
+Nil interest divides the balance; the last payment is a cent less | $20.15 financed, 0% a year, 2 monthly payments, from 1 July 2026; working out the payment | Payment $10.08, last payment $10.07, total interest $0.00
+Paid in advance, the first payment carries no interest | $60,000.00 financed, 7.5% a year, 60 monthly payments in advance, balloon $18,000.00, from 1 July 2026; working out the payment | Payment $948.17, last payment $948.00, total interest $14,890.03
+Weekly payments take the annual rate over 52 | $10,000.00 financed, 5.2% a year, 52 weekly payments, from 1 July 2026; working out the payment | Payment $197.45, last payment $197.30, total interest $267.25
+Working out the rate an agreement’s payments imply | $50,000.00 financed, 60 monthly payments, $850.00 each, balloon $10,000.00, from 15 September 2025; working out the rate | Rate 6.9860%, last payment $849.95, total interest $10,999.95
+Working out the amount the payments repay | 7.5% a year, 60 monthly payments, $954.09 each, balloon $18,000.00, from 1 July 2026; working out the amount financed | Amount financed $59,999.81, last payment $954.10
+Working out the number of payments | $60,000.00 financed, 7.5% a year, monthly payments, $1,202.28 each, from 1 July 2026; working out the number of payments | 60 payments, last payment $1,202.06
+A balloon above the amount financed is refused | $1,000.00 financed, 12% a year, 12 monthly payments, balloon $1,000.01, from 1 July 2026; working out the payment | Refused: the balloon cannot be more than the amount financed
+Payments that add up to less than the amount financed have no rate | $1,000.00 financed, 12 monthly payments, $80.00 each, from 1 July 2026; working out the rate | Refused: the payments and balloon add up to less than the amount financed, so no rate of nil or more fits
 
 Official comparison on 5 November 2026, on one fictional input: for $100,000 at 6% over 30 years, repaid monthly, no fees, the Moneysmart mortgage calculator gave repayments of $600 a month, total repayments $215,838, and this calculator gave payment $599.55, total interest $115,838.45 on the $100,000.00 borrowed. Moneysmart shows whole dollars, and the 2 agree to the dollar on this input. This records that date only and is not a standing match.
 
