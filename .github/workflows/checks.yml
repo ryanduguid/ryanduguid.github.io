@@ -1170,7 +1170,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/site-tools/site-tools"
           "$RUNNER_TEMP/site-tools/site-tools" check_deployment "$RUNNER_TEMP/validated-site/.well-known/deployment.json" "$GITHUB_SHA"
           "$RUNNER_TEMP/site-tools/site-tools" check_production --source-root "$RUNNER_TEMP/validated-site" --source-only --check-embed
-      - name: Snapshot public sitemaps for IndexNow
+      - name: Snapshot public sitemaps and page text for IndexNow
         id: indexnow
         continue-on-error: true
         shell: bash
@@ -1182,6 +1182,13 @@ jobs:
               --create-dirs -o "$RUNNER_TEMP/previous/$path" \
               "https://duguid.com.au/$path?before=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           done
+          # The text copies show a second change under one date. Only the main sitemap's
+          # pages are fetched, and a page without a copy is still compared by date.
+          cd "$RUNNER_TEMP/previous"
+          sed -nE "s|^ *<loc>(https://duguid\.com\.au/([a-z0-9/-]*))</loc>$|url = \"\1index.txt?before=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT\"\noutput = \"\2index.txt\"|p" sitemap.xml |
+            curl --config - --parallel --fail --silent --show-error --remove-on-error \
+              --max-time 10 --max-filesize 8388608 --create-dirs ||
+            echo "::warning::IndexNow compares some pages by date only because their previous text was unavailable"
       - name: Revalidate main and external results after environment admission
         env:
           GH_TOKEN: ${{ github.token }}

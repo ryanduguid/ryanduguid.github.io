@@ -510,9 +510,9 @@ fn run_checks(
         .filter(|step| part.is_none_or(|part| step.runs_under(part)))
         .collect();
     for step in &steps {
-        // A pull request warns on links still failing with HTTP 429, 5xx or a timeout
-        // after their retries, and on unanswered web.archive.org snapshots; the weekly
-        // schedule and manual runs keep them strict.
+        // A pull request warns on links still failing with HTTP 429, 5xx, a timeout or a
+        // temporary name lookup failure after their retries, and on unanswered
+        // web.archive.org snapshots; the weekly schedule and manual runs keep them strict.
         let extra: &[&str] = match step {
             Check::Tool(["check_links"]) if offline => &["--offline"],
             Check::Tool(["check_links"]) if warn => &["--transient-warnings"],

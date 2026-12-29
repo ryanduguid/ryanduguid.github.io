@@ -538,7 +538,8 @@
 /* Hold the space of the example and share buttons until the script adds them,
    and show the loading line in the second, so that the page does not move. The
    cash forecast and embedded calculators have no share buttons. Each second
-   height is for the widths where the buttons take 2 rows. */
+   height is for the widths where the buttons take 2 rows. The buttons keep it
+   too, as a narrower fallback font can fit them on 1 row. */
 @media screen and (scripting: enabled) {
   .accounting-page form[data-calculator] > fieldset:first-of-type:not(:has(> .calc-example-actions))::after {
     content: "";
@@ -570,11 +571,19 @@
   .accounting-page form[data-calculator] > fieldset:first-of-type:not(:has(> .calc-example-actions))::after {
     block-size: calc(88px + var(--space-2));
   }
+
+  .accounting-page .calc-example-actions {
+    min-block-size: calc(88px + var(--space-2));
+  }
 }
 
 @media screen and (scripting: enabled) and (max-width: 24.625rem) {
   .site-header ~ .accounting-page form[data-calculator]:not([data-calculator="cash"], :has(> .calc-utility-bar))::after {
     block-size: 8.5rem;
+  }
+
+  .accounting-page .calc-utility-bar {
+    min-block-size: 8.5rem;
   }
 }
 

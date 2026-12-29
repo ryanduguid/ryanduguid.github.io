@@ -7,7 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { COAL_LSL_PROOF } from '../../scripts/coal-lsl-proof-fixture.mjs';
 import { waitForCalculator } from './calculator-ready.mjs';
 import { observePageHealth } from './health.mjs';
-import { gotoForVisualSnapshot, waitForVisualFonts } from './visual.mjs';
+import { gotoForVisualSnapshot, waitForPendingFonts, waitForVisualFonts } from './visual.mjs';
 import { firstScreen, projectKind } from './project-kind.mjs';
 
 async function calculateFormulaB(page, { visualSnapshot = false } = {}) {
@@ -997,8 +997,10 @@ test('editing during the GST engine download keeps the new amount', async ({ pag
   await expect(form.locator('output')).toContainText('GST: $20.00');
 });
 
-for (const calculator of ['gst', 'div7a']) for (const width of [390, 1280]) test(`the ${calculator} page does not move when its calculator loads at ${width} pixels`, async ({ page }) => {
+// The fonts are optional, so a slow first visit keeps the fallback font, whose narrower buttons can take fewer rows.
+for (const calculator of ['gst', 'div7a']) for (const [width, font] of [[390, ''], [390, ' in the fallback font'], [1280, '']]) test(`the ${calculator} page does not move when its calculator loads at ${width} pixels${font}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
+  if (font) await page.route('**/*.woff2', route => route.abort());
   let release;
   const held = new Promise(resolve => { release = resolve; });
   await page.route('**/assets/field-errors.mjs', async route => {
@@ -1013,6 +1015,7 @@ for (const calculator of ['gst', 'div7a']) for (const width of [390, 1280]) test
     await page.goto(`/tools/business-calculators/${calculator}/`, { waitUntil: 'commit' });
     await expect(form.locator('output')).toContainText('Loading calculator');
     await expect(page.locator('#boundary-cases')).toBeAttached();
+    await waitForPendingFonts(page);
     before = await tops();
   } finally {
     release();

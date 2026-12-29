@@ -93,6 +93,44 @@ fn changes_include_removed_added_and_redated_pages_once_in_url_order() {
 }
 
 #[test]
+fn changed_text_is_announced_under_an_unchanged_date() {
+    let dir = fixture();
+    let root = dir.path();
+    let pages = ["", "changed/", "same/", "new-copy/", "garbled/", "gone/"];
+    let rows: String = pages.iter().map(|page| row(page, "1")).collect();
+    sitemap(&root.join("previous/sitemap.xml"), &rows);
+    let rows = rows.replace(&row("gone/", "1"), "");
+    sitemap(&root.join("validated-site/sitemap.xml"), &rows);
+    let copy = |side: &str, page: &str, text: &[u8]| {
+        let folder = root.join(side).join(page);
+        fs::create_dir_all(&folder).unwrap();
+        fs::write(folder.join("index.txt"), text).unwrap();
+    };
+    for (page, old, new) in [
+        ("", "11.51%", "11.93%"),
+        ("changed/", "11.51%", "11.93%"),
+        ("same/", "12%", "12%"),
+        ("unlisted/", "old", "new"),
+    ] {
+        copy("previous", page, old.as_bytes());
+        copy("validated-site", page, new.as_bytes());
+    }
+    copy("validated-site", "new-copy/", b"no live copy was fetched");
+    copy("previous", "garbled/", b"\xff");
+    copy("validated-site", "garbled/", b"text");
+    copy("previous", "gone/", b"text");
+    assert_eq!(prepare(root), Ok(0));
+    assert_eq!(
+        payload(root, 0)["urlList"],
+        json!([
+            format!("{ORIGIN}/"),
+            format!("{ORIGIN}/changed/"),
+            format!("{ORIGIN}/gone/")
+        ])
+    );
+}
+
+#[test]
 fn changes_are_split_at_the_request_limit() {
     let dir = fixture();
     let root = dir.path();
