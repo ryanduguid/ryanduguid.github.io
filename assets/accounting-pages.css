@@ -208,6 +208,12 @@
   grid-column: 1 / -1;
 }
 
+/* A refused field scrolls into view by its label, so keep room below it for the box and the message. */
+.accounting-page .field,
+.accounting-page .field > label {
+  scroll-margin-bottom: 9rem;
+}
+
 :where(.accounting-page) .question {
   border-top: var(--rule-thin) solid var(--colour-rule);
 }

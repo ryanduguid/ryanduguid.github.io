@@ -185,8 +185,8 @@ export function reportFirstInvalid(form) {
   }
   if (!first) return true;
   for (const drawer of form.querySelectorAll('details')) if (drawer.contains(first)) drawer.open = true;
-  // Safari puts the field at the very top, which hides its label, so centre the label instead.
+  // Safari puts the field at the very top, which hides its label, so bring the label into view instead.
   first.focus({ preventScroll: true });
-  (first.labels?.[0] ?? first).scrollIntoView({ behavior: 'instant', block: 'center' });
+  (first.labels?.[0] ?? first).scrollIntoView({ behavior: 'instant', block: 'nearest' });
   return false;
 }

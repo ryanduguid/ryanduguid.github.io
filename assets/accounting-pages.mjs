@@ -476,7 +476,7 @@ function initialiseCalculators({
         const drawer = control.closest('details');
         if (drawer) drawer.open = true;
         control.focus({ preventScroll: true });
-        (control.labels?.[0] ?? control).scrollIntoView({ behavior: 'instant', block: 'center' });
+        (control.labels?.[0] ?? control).scrollIntoView({ behavior: 'instant', block: 'nearest' });
       } else {
         fallback?.();
       }
