@@ -2126,7 +2126,7 @@ test('company tax tool works the return statement and the 2026-27 loss carry bac
   const split = { ...back, carryBacks: [{ lossYear: 2027, earlierYear: 2026, amount: '247500' }, { lossYear: 2027, earlierYear: 2026, amount: '247500' }],
     earlierYears: [back.earlierYears[1]] };
   await assert.rejects(tool.execute({ ...company, returnStatement: { incomeYear: '2026-27', deductions: '1000000', lossCarryBack: split } }),
-    /carry_backs lists a loss year and earlier year pair twice/);
+    /carryBacks lists a loss year and earlier year pair twice/);
 });
 
 test('instant asset write-off tool returns Fiona’s computer and Daryl’s ute and refuses a budget day', async () => {
@@ -2159,7 +2159,7 @@ test('leave provisions tool returns the page example and refuses a defined benef
     projectedValue: '5415.85', provision: '1759.33', classification: 'non_current' });
   assert.equal(r.lines[0].projectedValue, null);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', lines: [{ ...annual, leave: 'sick' }] }), /leave/);
-  await assert.rejects(tool.execute({ incomeYear: '2025-26', lines: [{ ...annual, yearsToSettlement: 2 }] }), /years_to_settlement is for a line not expected/);
+  await assert.rejects(tool.execute({ incomeYear: '2025-26', lines: [{ ...annual, yearsToSettlement: 2 }] }), /yearsToSettlement is for a line not expected/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', lines: [{ ...annual, probability: '0.1234567' }] }), /at most 6 places/);
 });
 
@@ -2766,7 +2766,7 @@ test('GST adjustments tool runs all 6 worksheets and refuses mismatched, conditi
     worksheet: 'creditable-purpose', year: '2021-22', gstExclusiveValue: '3000', relatesToBusinessFinance: false,
     fullInputTaxCredit: '300', intendedOrFormerApplicationPercent: '90', actualApplicationPercent: '60',
     applicationBasis: 'Logbook', attributedPeriodEnd: '2021-02-29', taxPeriodMonths: 3,
-  }), /attributed_period_end must be/);
+  }), /attributedPeriodEnd must be/);
   await assert.rejects(tool.execute({
     worksheet: 'creditable-purpose', year: '2021-22', gstExclusiveValue: '3000', relatesToBusinessFinance: false,
     fullInputTaxCredit: '300', intendedOrFormerApplicationPercent: '90', actualApplicationPercent: '60',
@@ -2875,8 +2875,39 @@ test('HELP indexation tool returns the page example, the 2025 reduction and the 
   await assert.rejects(tool.execute({ incomeYear: '2025-26', previousAccumulatedDebt: '1', locationPreferred: true }), /locationPreferred is not an input/);
 });
 
+test('a refusal says what to send and names the tool’s own inputs', async () => {
+  await assert.rejects(tools['asic-fees'].execute({ fee: 'Annual review fee' }), /^Error: fee does not match its description: .* Use one of: [\w-]+(?:, [\w-]+){10}\.$/);
+  const amount = / Send the number alone, as text, with no dollar sign or commas, for example "23640\.00"\.$/;
+  await assert.rejects(tool.execute({ amount: '$23,640' }), amount);
+  await assert.rejects(tool.execute({ amount: 1100 }), amount);
+  await assert.rejects(tools['company-tax'].execute({ turnover: '1', assessableIncome: '1', passiveIncome: '0', taxableIncome: '1', existedLastYear: false,
+    dividend: '0', frankingPercent: '$5', marginalRate: '0' }), (error) => /frankingPercent does not match/.test(error.message) && !amount.test(error.message));
+  // The refusal keeps its code, and its names are inputs the tool takes.
+  const penalties = tools['ato-penalties-interest'];
+  await assert.rejects(penalties.execute({ question: 'failure_to_lodge', incomeYear: '2026-27', dueDate: '2026-07-15', givenOn: '2026-08-20' }),
+    { code: 'input.missing_field', message: 'question failure_to_lodge: entitySize is required.' });
+  await assert.rejects(penalties.execute({ question: 'overpayment_interest', incomeYear: '2025-26', payments: [{ date: '2025-02-30', amount: '1' }],
+    refunded: '1', refundedOn: '2026-01-01', noticeIssued: '2025-12-01', relevantTax: true, decisionToWhichActApplies: true }), /payment 1: date must be a date/);
+  await assert.rejects(tools['payroll-tax-monthly'].execute({ year: '2026-27', jurisdiction: 'vic', month: '2026-08', taxableWages: '100000',
+    interstateWages: '0', estimatedTaxableWages: '1200000', estimatedInterstateWages: '0', groupMember: false, employedAllYear: true }), /^Error: regionalEmployer is required/);
+  await assert.rejects(tools['rental-property'].execute({ incomeYear: '2025-26', ownershipShare: '1', acquiredDate: '2025-07-20', daysAvailable: 346,
+    borrowingLoans: [{ borrowingExpenses: '500', firstBorrowed: '2025-02-30', incomeUse: '1' }] }), /firstBorrowed must be/);
+  // An option keeps its spelling where an input has the same words.
+  const { TOOL_KIT } = await import('../assets/webmcp-kit.mjs');
+  const refusing = TOOL_KIT.tool({ name: 'test_names', title: 'Test', description: 'Names',
+    inputSchema: TOOL_KIT.record({ basis: TOOL_KIT.choice(['market_value'], 'Basis.'), marketValue: TOOL_KIT.text('amount', 'Value.'), kept_name: TOOL_KIT.flag('Kept.'),
+      keptName: TOOL_KIT.flag('Other.'), otherName: TOOL_KIT.flag('Renamed.') }, []),
+    run() { throw new Error('market_value, kept_name, unknown_name and other_name'); } });
+  await assert.rejects(refusing.execute({}), { message: 'market_value, kept_name, unknown_name and otherName' });
+});
+
 test('employee share scheme tool returns the page example, a deferred right and a forfeiture, and refuses what the command refuses', async () => {
   const confirmed = individual['ess-discount'];
+  const { interests: list, incomeTest: test83A35 } = confirmed.inputSchema.properties;
+  // The turnover is the company's and the income test amounts the person's, so neither is described as the parcel's.
+  for (const { description } of [list.items.properties.startUp.properties.aggregatedTurnover, ...Object.values(test83A35.properties)]) {
+    assert.doesNotMatch(description, /parcel/);
+  }
   const tool = { execute: (input) => confirmed.execute({ scopeConfirmed: true, ...input }) };
   await assert.rejects(confirmed.execute({ incomeYear: '2025-26', interests: [] }), /scopeConfirmed is required/);
   const conditions = { employed: true, ordinarySharesOnly: true, notShareTradingCompany: true, minimumHoldingPeriod: true,
@@ -2903,11 +2934,6 @@ test('employee share scheme tool returns the page example, a deferred right and 
   /conditions cannot be given with forfeiture/);
   // Acquired after 30 June 2022 with no day passed: no cessation fact, no value asked for, the 15-year point.
   const pending = await tool.execute({ incomeYear: '2025-26', interests: [{ ...shares, acquired: '2023-09-01',
-  const { interests: list, incomeTest: test83A35 } = confirmed.inputSchema.properties;
-  // The turnover is the company's and the income test amounts the person's, so neither is described as the parcel's.
-  for (const { description } of [list.items.properties.startUp.properties.aggregatedTurnover, ...Object.values(test83A35.properties)]) {
-    assert.doesNotMatch(description, /parcel/);
-  }
     conditions: { ...shares.conditions, realRiskOfForfeiture: true }, deferral: { costBase: '0' } }] });
   assert.deepEqual([pending.interests[0].deferred_taxing_point, pending.interests[0].value_at_taxing_point, pending.amounts.assessable_discount],
     ['2038-08-31', null, '0.00']);
@@ -3045,7 +3071,7 @@ test('motor vehicle duty, insurance duty and Victorian property taxes tools retu
   assert.deepEqual([land.total, land.amounts.taxable_value_uplift], ['187500.00', '400000.00']);
   const next = await tools['vic-property-taxes'].execute({ tax: 'windfall_gains', taxYear: '2027', parcels: [{ civBefore: '1000000', civAfter: '1400000' }] });
   assert.deepEqual([next.taxYear, next.total], ['2027', '187500.00']);
-  await assert.rejects(tools['vic-property-taxes'].execute({ tax: 'windfall_gains', taxYear: '2026', entryDate: '2025-01-01' }), /entry_date is an input only/);
+  await assert.rejects(tools['vic-property-taxes'].execute({ tax: 'windfall_gains', taxYear: '2026', entryDate: '2025-01-01' }), /entryDate is an input only/);
 });
 
 test('casual and overtime pay tool returns the page example, Payday Super and quarterly rules, leave loading and refusals', async () => {
@@ -3232,9 +3258,9 @@ test('the non-resident withholding tool returns its page example and refuses wha
     ['750.00', '9250.00', '0.15', 'https://duguid.com.au/tools/business-calculators/non-resident-withholding/']);
   const interest = await nrw.execute({ incomeYear: '2026-27', paymentType: 'interest', payment: '1234.56' });
   assert.deepEqual([interest.paymentUsed, interest.withholding], ['1234.00', '123.00']);
-  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'royalty', payment: '100', treatyRate: '0.31' }), /treaty_rate must be null/);
+  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'royalty', payment: '100', treatyRate: '0.31' }), /treatyRate must be null/);
   await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '100', extra: 1 }), /extra is not an input of this tool/);
-  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '1000', frankedAmount: '500' }), /franked_amount is not an input for this payment_type/);
+  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '1000', frankedAmount: '500' }), /frankedAmount is not an input for this paymentType/);
 });
 
 test('defined benefit income cap tool works the cap, the excess and the reduced offset', async () => {
@@ -3323,7 +3349,7 @@ test('portable LSL levy tool returns the page example, the Queensland parts and 
   const tas = await tool.execute({ incomeYear: '2026-27', jurisdiction: 'tas', scheme: 'construction', ordinaryWages: '1000', paidOnTime: false });
   assert.equal(tas.levy, '25.00');
   await assert.rejects(tool.execute({ ...base, scheme: 'security', jurisdiction: 'nsw' }), /No portable long service leave scheme/);
-  await assert.rejects(tool.execute({ ...base, projectCost: '1' }), /project_cost does not apply/);
+  await assert.rejects(tool.execute({ ...base, projectCost: '1' }), /projectCost does not apply/);
   await assert.rejects(tool.execute({ ...base, extra: 1 }), /extra is not an input of this tool/);
 });
 
@@ -3332,8 +3358,7 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   const base = { incomeYear: '2025-26', residency: 'whole_year', dividendsAndFrankingCredits: '0', conditions: [] };
   // The conditions must be answered, and each is described in the page's words.
   await assert.rejects(tool.execute({ ...without(base, 'conditions'), taxableIncome: '15000' }), { message: 'conditions is required.' });
-  const withheld = await tool.execute({ ...base, taxableIncome: '15000', conditions: ['payg_withheld'] });
-  assert.deepEqual([withheld.lodgmentRequired, withheld.dueDate], [true, '2026-10-31']);
+  assert.equal((await tool.execute({ ...base, taxableIncome: '15000', conditions: ['payg_withheld'] })).lodgmentRequired, true);
   const labels = [...readInclude('lodgment-required').matchAll(/name="trigger-(\w+)"[^>]*> ([^<]+)</g)];
   assert.deepEqual(labels.map(([, code]) => code), STATED);
   for (const [, code, label] of labels) {
@@ -3462,10 +3487,10 @@ test('crypto CGT tool refuses malformed, missing, null, wrong-typed, negative an
     [withParcel({ parcel: '  ' }), /parcel must be a non-empty string/], [withParcel({ asset: 7 }), /asset does not match/],
     [withParcel({ acquisitionCost: '-5' }), /acquisitionCost does not match/], [withParcel({ acquisitionCost: null }), /acquisitionCost does not match/],
     [withParcel({ acquisitionCost: 15000 }), /acquisitionCost does not match/], [withParcel({ acquisitionCost: '0.001' }), /acquisitionCost does not match/],
-    [withParcel({ acquisitionCost: '9999999999999' }), /acquisition_cost must be a finite non-negative decimal string, at most 2dp and 1e12/],
-    [{ ...valid, parcels: [without(parcel, 'acquisitionCost')] }, /acquisition_cost is required/],
-    [withParcel({ how: 'income' }), /market_value is required/], [withParcel({ marketValue: '1' }), /market_value is not a fact/],
-    [withParcel({ how: 'chain_split' }), /acquisition_cost is not a fact/],
+    [withParcel({ acquisitionCost: '9999999999999' }), /acquisitionCost must be a finite non-negative decimal string, at most 2dp and 1e12/],
+    [{ ...valid, parcels: [without(parcel, 'acquisitionCost')] }, /acquisitionCost is required/],
+    [withParcel({ how: 'income' }), /marketValue is required/], [withParcel({ marketValue: '1' }), /marketValue is not a fact/],
+    [withParcel({ how: 'chain_split' }), /acquisitionCost is not a fact/],
     [withParcel({ personalUse: 'yes' }), /personalUse must be true or false/], [withParcel({ personalUse: null }), /personalUse must be true or false/],
     [{ ...valid, disposals: [without(sale, 'capitalProceeds')] }, /capitalProceeds is required/],
     [withSale({ capitalProceeds: '-1' }), /capitalProceeds does not match/],
@@ -3630,11 +3655,11 @@ test('the tourist refund tool refuses every malformed argument with a plain mess
     ...[null, 'food', ''].map((value) => [withItem({ ...general, goods: value }), /goods does not match/]),
     ...['taxableSupply', 'wineTaxBorne'].flatMap((key) => [null, 'yes', 1]
       .map((value) => [withItem({ ...wine, [key]: value }), new RegExp(`${key} must be true or false`)])),
-    [withItem(without(wine, 'wineTaxBorne')), /wine_tax_borne is required/],
-    [withItem({ ...general, wineTaxBorne: true }), /wine_tax_borne is taken only with goods wine/],
+    [withItem(without(wine, 'wineTaxBorne')), /wineTaxBorne is required/],
+    [withItem({ ...general, wineTaxBorne: true }), /wineTaxBorne is taken only with goods wine/],
     [withItem({ ...wine, wineTaxRefundedOrCredited: true }), /wine tax refunded or credited/],
     [withItem({ ...general, gst: '30.01' }), /more than one eleventh/], [withItem({ ...general, date: '2026-02-30' }), /date/],
-    [withItem({ ...general, date: '2026-03-21' }), /after departure_date/],
+    [withItem({ ...general, date: '2026-03-21' }), /after departureDate/],
     [{ ...trsCall, departureDate: '2025-10-31' }, /before 1 November 2025/], [{ ...trsCall, departureDate: '2026-07-01' }, /must fall in 2025-26/],
     [{ ...trsCall, items: [{ ...general, date: '2026-01-18' }] }, /not settled/], [{ ...trsCall, scopeConfirmed: false }, /scope/],
   ];
@@ -3714,15 +3739,15 @@ test('the deferred revenue and impairment test tools refuse what their schemas o
     ...[null, 12000, '-1', '1.001', '1e3'].map((value) => [tools['deferred-revenue'], { ...revenueCall, contractAmount: value }, /contractAmount does not match/]),
     [tools['deferred-revenue'], { ...revenueCall, pattern: 'weekly' }, /pattern does not match/],
     [tools['deferred-revenue'], { ...revenueCall, periodEnds: Array(121).fill('2025-09-30') }, /periodEnds must be a list of at most 120/],
-    [tools['deferred-revenue'], { ...revenueCall, periodEnds: [] }, /period_ends must be a list of 1 to 120 entries/],
+    [tools['deferred-revenue'], { ...revenueCall, periodEnds: [] }, /periodEnds must be a list of 1 to 120 entries/],
     [tools['deferred-revenue'], { ...revenueCall, billed: [{ date: '2025-07-01' }] }, /amount is required/],
     [tools['deferred-revenue'], { ...revenueCall, received: [{ date: '2025-07-01', amount: '12000.01' }] }, /refund liability/],
     [tools['deferred-revenue'], { ...revenueCall, start: '2025-02-30' }, /start/],
     [tools['impairment-test'], { ...impairmentCall, assets: [{ label: 'Goodwill', carryingAmount: '200', goodwill: true }] }, /para 81/],
-    [tools['impairment-test'], { ...impairmentCall, discountRate: '0' }, /discount_rate must be a decimal fraction above 0/],
+    [tools['impairment-test'], { ...impairmentCall, discountRate: '0' }, /discountRate must be a decimal fraction above 0/],
     [tools['impairment-test'], { ...impairmentCall, discountRate: '0.1234567' }, /at most 6 places/],
     ...['1.5', '10', '-0.1', 0.1].map((value) => [tools['impairment-test'], { ...impairmentCall, discountRate: value }, /discountRate does not match/]),
-    [tools['impairment-test'], { ...impairmentCall, cashFlows: [] }, /cash_flows must be a list of 1 to 50/],
+    [tools['impairment-test'], { ...impairmentCall, cashFlows: [] }, /cashFlows must be a list of 1 to 50/],
     [tools['impairment-test'], { ...impairmentCall, cashFlows: Array(51).fill('1') }, /cashFlows must be a list of at most 50/],
     [tools['impairment-test'], { ...impairmentCall, assets: [{ label: 'Plant', carryingAmount: '600' }] }, /goodwill is required/],
     [tools['impairment-test'], { ...impairmentCall, assets: [{ ...impairmentCall.assets[0], floor: '10' }, impairmentCall.assets[1]] }, /asset 1/],
@@ -3836,10 +3861,10 @@ test('the consolidation eliminations tool refuses every malformed argument with 
     ...Object.keys(s).map((key) => [{ ...consolArgs, subsidiaries: [without(s, key)] }, new RegExp(`${key} is required`)]),
     ...[null, 0.8, '-0.8', '1.5', '0.8.0', ''].map((value) => [consolSub({ ownership: value }), /ownership does not match/]),
     ...['0', '0.0', '0.8000001'].map((value) => [consolSub({ ownership: value }), /ownership must be a decimal fraction above 0 and at most 1, at most 6 places/]),
-    [consolSub({ ownership: '1' }), /nci_at_acquisition must be nil for a wholly owned subsidiary/],
+    [consolSub({ ownership: '1' }), /nciAtAcquisition must be nil for a wholly owned subsidiary/],
     ...['consideration', 'nciAtAcquisition'].flatMap((key) => [null, 1, '-1', '1.001', 'NaN']
       .map((value) => [consolSub({ [key]: value }), new RegExp(`${key} does not match`)])),
-    [consolSub({ equityAtAcquisition: [] }), /equity_at_acquisition must be a list of 1 to 500 entries/],
+    [consolSub({ equityAtAcquisition: [] }), /equityAtAcquisition must be a list of 1 to 500 entries/],
     [consolSub({ investmentAccount: 'Nope' }), /P Ltd has no asset line Nope/],
     [consolSub({ consideration: '59999.99' }), /bargain purchase/],
     [consolSub({ name: 'P Ltd' }), /P Ltd names 2 entities/],
@@ -3851,8 +3876,8 @@ test('the consolidation eliminations tool refuses every malformed argument with 
     [{ ...consolArgs, intraGroupBalances: [{ ...consolArgs.intraGroupBalances[0], receivable: null }] }, /receivable must be an object/],
     ...Object.keys(consolArgs.unrealisedProfits[0]).map((key) =>
       [{ ...consolArgs, unrealisedProfits: [without(consolArgs.unrealisedProfits[0], key)] }, new RegExp(`${key} is required`)]),
-    ...[null, 0.3, '1', '1.5', '-0.3', ''].map((value) => [{ ...consolArgs, taxRate: value }, /taxRate does not match|tax_rate must be a decimal fraction/]),
-    [{ ...consolArgs, taxRate: '0.3000001' }, /tax_rate must be a decimal fraction from 0 up to but not including 1, at most 6 places/],
+    ...[null, 0.3, '1', '1.5', '-0.3', ''].map((value) => [{ ...consolArgs, taxRate: value }, /taxRate does not match|taxRate must be a decimal fraction/]),
+    [{ ...consolArgs, taxRate: '0.3000001' }, /taxRate must be a decimal fraction from 0 up to but not including 1, at most 6 places/],
     ...['acquiredInPeriod', 'fairValueAdjustments', 'previouslyHeldInterest', 'ownershipChanged', 'intraGroupDividends', 'scopeConfirmed']
       .flatMap((key) => [null, 'false', 0, 1].map((value) => [{ ...consolArgs, [key]: value }, new RegExp(`${key} must be true or false`)])),
     [{ ...consolArgs, scopeConfirmed: false }, /scope/],
@@ -3954,17 +3979,17 @@ test('the thin capitalisation tool refuses every malformed or unused argument wi
     ...['associateInclusiveDebtDeductions', 'interestAndEquivalentIncome'].flatMap((key) => [null, 5, '-1.00', 'NaN', '1e3', '1.001', '99999999999999']
       .map((value) => [{ ...tcCall, [key]: value }, new RegExp(`${key} does not match`)])),
     ...[null, 0, 'NaN', '1.001', '--1'].map((value) => [{ ...tcCall, taxableIncome: value }, /taxableIncome does not match/]),
-    [{ ...tcCall, debtDeductions: [] }, /debt_deductions must be a list of 1 to 200/],
+    [{ ...tcCall, debtDeductions: [] }, /debtDeductions must be a list of 1 to 200/],
     [{ ...tcCall, debtDeductions: [{ amount: '1.00' }] }, /label is required/],
     [{ ...tcCall, debtDeductions: [{ label: ' ', amount: '1.00' }] }, /needs a label/],
-    [{ ...tcCall, debtDeductions: [{ label: 'Loan', amount: '1.00', thirdParty: true }] }, /third_party is not used here/],
-    [{ ...tcThird, debtDeductions: [{ label: 'Loan', amount: '4500000.00' }] }, /every debt deduction needs third_party/],
-    [{ ...tcThird, taxableIncome: '0.00' }, /taxable_income is not used here/],
-    [{ ...tcCall, grGroupNetProfit: '1.00' }, /gr_group_net_profit is not used here/],
-    [{ ...tcGroup, excessTaxEbitdaAmount: '1.00' }, /excess_tax_ebitda_amount is not used here/],
-    [{ ...tcCall, averageTotalAssets: '1.00' }, /average_australian_assets and average_total_assets is not used here/],
-    [{ ...tcCall, outwardInvestorOnly: true }, /average_australian_assets and average_total_assets are needed/],
-    [without(tcCall, 'interestAndEquivalentIncome'), /interest_and_equivalent_income is needed/],
+    [{ ...tcCall, debtDeductions: [{ label: 'Loan', amount: '1.00', thirdParty: true }] }, /thirdParty is not used here/],
+    [{ ...tcThird, debtDeductions: [{ label: 'Loan', amount: '4500000.00' }] }, /every debt deduction needs thirdParty/],
+    [{ ...tcThird, taxableIncome: '0.00' }, /taxableIncome is not used here/],
+    [{ ...tcCall, grGroupNetProfit: '1.00' }, /grGroupNetProfit is not used here/],
+    [{ ...tcGroup, excessTaxEbitdaAmount: '1.00' }, /excessTaxEbitdaAmount is not used here/],
+    [{ ...tcCall, averageTotalAssets: '1.00' }, /averageAustralianAssets and averageTotalAssets is not used here/],
+    [{ ...tcCall, outwardInvestorOnly: true }, /averageAustralianAssets and averageTotalAssets are needed/],
+    [without(tcCall, 'interestAndEquivalentIncome'), /interestAndEquivalentIncome is needed/],
     [{ ...tcGroup, grGroupNetProfit: '-30000000.00' }, /GR group EBITDA is nil or less/],
     [{ ...tcGroup, grGroupNetThirdPartyInterestExpense: '-1.00' }, /grGroupNetThirdPartyInterestExpense does not match its description/],
     [{ ...tcCall, frtDisallowedAmounts: [{ year: '2025-26', amount: '1.00', available: true }] }, /is not one of the 15 income years/],
@@ -4126,10 +4151,10 @@ test('the thin capitalisation financial and ADI tool refuses malformed, wrong-cl
     [{ ...tcAdiOut, test: 'third_party_debt' }, /An ADI is tested by its minimum capital amount/],
     [{ ...tcFinGlm, wholeYear: false }, /ss 820-120, 820-225, 820-330 or 820-420/],
     [{ ...tcFinGlm, scopeConfirmed: false }, /scope/],
-    [without(tcFinGlm, 'averageWorldwideDebt'), /average_worldwide_debt is needed/],
+    [without(tcFinGlm, 'averageWorldwideDebt'), /averageWorldwideDebt is needed/],
     [{ ...tcAdiOut, armLengthCapitalAmount: undefined }, /s 820-315/],
     [{ ...tcAdiIn, outwardInvestorOnly: true }, /cannot be true for an inward investing entity/],
-    [{ ...tcFinThird, averageAssets: '1.00' }, /average_assets is not used here/],
+    [{ ...tcFinThird, averageAssets: '1.00' }, /averageAssets is not used here/],
   ];
   for (const [input, message] of rows) {
     const error = await tool.execute(input).then(() => null, (e) => e);
@@ -4192,8 +4217,8 @@ test('the food retailer tool works the page example and reads every input it is 
     tradingStockPurchases: '100000.00', totalSales: '200000.00', gstFreeSales: '60000.00', eligibility: supermarketFacts };
   assert.deepEqual((await tool.execute(anita)).amounts, { gst_free_sales: '60000.00', other_sales: '140000.00', gst_free_purchases: '30000.00',
     other_purchases: '70000.00', trading_stock_input_tax_credits: '6363.64' });
-  for (const [name, key] of [['mainlySupermarketOrConvenienceRange', 'mainly_supermarket_or_convenience_range'],
-    ['convertedTaxableSalesUnder5Percent', 'converted_taxable_sales_under_5_percent'], ['mainlySellsFuel', 'mainly_sells_fuel'],
+  for (const [name, key] of [['mainlySupermarketOrConvenienceRange', 'mainlySupermarketOrConvenienceRange'],
+    ['convertedTaxableSalesUnder5Percent', 'convertedTaxableSalesUnder5Percent'], ['mainlySellsFuel', 'mainlySellsFuel'],
     ['section7_3GoodsLeftOut', 'section_7_3_goods_left_out']]) {
     const flipped = { ...anita, eligibility: { ...supermarketFacts, [name]: !supermarketFacts[name] } };
     await assert.rejects(tool.execute(flipped), new RegExp(`not met: ${key} `), name);
@@ -4229,13 +4254,13 @@ test('the food retailer tool refuses every malformed argument with a plain messa
     [{ ...samCall, eligibility: { ...samCall.eligibility, samTurnover: 'NaN' } }, /samTurnover does not match/],
     [{ ...samCall, eligibility: { ...samCall.eligibility, other: true } }, /other is not an input/],
     [{ ...samCall, eligibility: { ...samCall.eligibility, samePremisesTaxableAndGstFreeFood: 'yes' } }, /must be true or false/],
-    [{ ...samCall, eligibility: without(samCall.eligibility, 'samTurnover') }, /sam_turnover is required/],
-    [{ ...samCall, eligibility: { ...samCall.eligibility, samTurnover: '2000000.01' } }, /not met: sam_turnover/],
-    [{ ...samCall, eligibility: { ...samCall.eligibility, gstTurnover: '1.00' } }, /gst_turnover is not an input/],
-    [{ ...samCall, taxPeriodStart: '2025-02-30' }, /tax_period_start/], [{ ...samCall, taxPeriodEnd: '2026-07-01' }, /within 2025-26/],
-    [{ ...samCall, gstFreeSales: '1.00' }, /gst_free_sales is not an input of method business_norms/],
-    [{ ...samCall, purchasesSample: sample }, /purchases_sample is not an input of method business_norms/],
-    [{ ...samCall, productLines: [] }, /product_lines is not an input of method business_norms/],
+    [{ ...samCall, eligibility: without(samCall.eligibility, 'samTurnover') }, /samTurnover is required/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, samTurnover: '2000000.01' } }, /not met: samTurnover/],
+    [{ ...samCall, eligibility: { ...samCall.eligibility, gstTurnover: '1.00' } }, /gstTurnover is not an input/],
+    [{ ...samCall, taxPeriodStart: '2025-02-30' }, /taxPeriodStart/], [{ ...samCall, taxPeriodEnd: '2026-07-01' }, /within 2025-26/],
+    [{ ...samCall, gstFreeSales: '1.00' }, /gstFreeSales is not an input of method business_norms/],
+    [{ ...samCall, purchasesSample: sample }, /purchasesSample is not an input of method business_norms/],
+    [{ ...samCall, productLines: [] }, /productLines is not an input of method business_norms/],
     ...[null, [], 'sample'].map((value) => [{ ...samCall, purchasesSample: value }, /purchasesSample/]),
     [{ ...samCall, purchasesSample: {} }, /start is required/],
     [{ ...samCall, salesSample: without(sample, 'total') }, /total is required/],
@@ -4277,7 +4302,7 @@ test('the age pension tool works the rate from every argument it takes', async (
   assert.match(tool.description, /s 43\(5AA\), unless an election for a quarterly supplement is in force.*the minimum \$61\.60 and \$46\.40\./);
   await assert.rejects(tool.execute({ ...base, armedServicesPayment: true, rateBeforeNovember1986: true }), /s 1064\(5\)\(c\) limits the rate/);
   await assert.rejects(tool.execute({ ...base, remoteArea: true, remoteAreaChild: true }), /additional remote area allowance/);
-  await assert.rejects(tool.execute({ ...base, remoteAreaChild: false }), /remote_area_child is an input only where remote_area is true/);
+  await assert.rejects(tool.execute({ ...base, remoteAreaChild: false }), /remoteAreaChild is an input only where remoteArea is true/);
   await assert.rejects(tool.execute({ ...base, underageDeFacto: true }), /s 1064\(4\)/);
   await assert.rejects(tool.execute({ ...base, advanceDeduction: true }), /advance deductions/);
   await assert.rejects(tool.execute({ ...base, date: '2027-03-20' }), /from 20 September 2025 to 19 March 2027/);
@@ -4390,13 +4415,13 @@ test('the Help to Buy tool refuses every malformed argument with a plain message
       [null, 700000, '-1', '-', 'abc', [], {}, '1e3'].map((value) => [{ ...good, [key]: value }, new RegExp(`${key} does not match`)])),
     ...['citizen', 'soleOwners', 'participatingJurisdiction', 'scopeConfirmed'].flatMap((key) => [null, 'true', 1, 0]
       .map((value) => [{ ...good, [key]: value }, new RegExp(`${key} must be true or false`)])),
-    [{ ...good, applicationDate: '2026-02-30' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
-    [{ ...good, applicationDate: '2027-07-01' }, /application_date must be a YYYY-MM-DD date in 2026-27/],
-    [{ ...good, purchasePrice: '0' }, /purchase_price must be whole dollars from 1/],
-    [{ ...good, purchasePrice: '700000.50' }, /whole-dollar purchase_price/],
-    [{ ...good, agreedPercentage: '0' }, /agreed_percentage must be a percentage above 0/],
-    [{ ...good, agreedPercentage: '100.01' }, /agreed_percentage must be a percentage above 0/],
-    [{ ...good, deposit: '600000' }, /cannot be more than purchase_price/],
+    [{ ...good, applicationDate: '2026-02-30' }, /applicationDate must be a YYYY-MM-DD date in 2026-27/],
+    [{ ...good, applicationDate: '2027-07-01' }, /applicationDate must be a YYYY-MM-DD date in 2026-27/],
+    [{ ...good, purchasePrice: '0' }, /purchasePrice must be whole dollars from 1/],
+    [{ ...good, purchasePrice: '700000.50' }, /whole-dollar purchasePrice/],
+    [{ ...good, agreedPercentage: '0' }, /agreedPercentage must be a percentage above 0/],
+    [{ ...good, agreedPercentage: '100.01' }, /agreedPercentage must be a percentage above 0/],
+    [{ ...good, deposit: '600000' }, /cannot be more than purchasePrice/],
     [{ ...good, citizen: false }, /not stated: every applicant is an Australian citizen/],
     [{ ...good, scopeConfirmed: false }, /scope/],
   ];
@@ -4451,7 +4476,7 @@ test('the payroll tax grouping tool works the page example, and every argument i
   assert.equal(await codeOf({ jurisdiction: 'nt' }), 'payroll_tax_group.nt_annual_unallowed');
   // A member's interstate wages are required in every place, Victoria included.
   await assert.rejects(run({ jurisdiction: 'vic', persons: [ptgCall.persons[0], { id: 'B', taxableWages: '1000000' }] }),
-    { code: 'payroll_tax_group.fact_invalid', message: 'B\'s interstate_wages is not stated: Payroll Tax Act 2007 (Vic) Sch 1 cl 1 counts the group\'s actual interstate wages (GIW), so state "0.00" where a member paid none.' });
+    { code: 'payroll_tax_group.fact_invalid', message: 'B\'s interstateWages is not stated: Payroll Tax Act 2007 (Vic) Sch 1 cl 1 counts the group\'s actual interstate wages (GIW), so state "0.00" where a member paid none.' });
 });
 
 // An agent's arguments are arbitrary JSON: each malformed, missing, wrong-typed or unknown one is refused with a plain
@@ -4518,7 +4543,7 @@ test('the debt forgiveness tool states s 245-10(c), the choice of amounts and th
   assert.match(tool.description, /a forgoneByCreditor above nil without section24590Agreement or above the provisional net forgiven amount/);
   const forgo = (amount) => tool.execute({ ...dfCall, debts: [{ ...dfCall.debts[0], forgoneByCreditor: amount, section24590Agreement: true }] });
   assert.equal((await forgo('40.00')).amounts.total_net_forgiven_amount, '0.00');
-  await assert.rejects(forgo('40.01'), /forgone_by_creditor 40\.01 is more than the provisional net/);
+  await assert.rejects(forgo('40.01'), /forgoneByCreditor 40\.01 is more than the provisional net/);
 });
 
 // Every input the schema declares reaches the calculation: given on a call that does not have it, or changed, it changes
@@ -4557,7 +4582,7 @@ test('the debt forgiveness tool refuses every malformed argument with a plain me
     [debt({ value: '-1.00' }), /value does not match/], [debt({ value: 'NaN' }), /value does not match/], [debt({ value: 5 }), /value does not match/],
     [debt({ debtors: 0 }), /debtors must be a whole number from 1 to 100/], [debt({ debtors: 101 }), /debtors must be a whole number from 1 to 100/],
     [debt({ label: '' }), /label/], [debt({ commercialDebt: 'yes' }), /commercialDebt must be true or false/],
-    [debt({ forgoneByCreditor: '1.00' }), /section_245_90_agreement true/],
+    [debt({ forgoneByCreditor: '1.00' }), /section24590Agreement true/],
     [debt({ forgoneByCreditor: '41.00', section24590Agreement: true }), /provisional net forgiven amount 40\.00/],
     [{ ...dfCall, expenditures: [{ label: 'A', item: 9, amount: '1.00' }] }, /item must be a whole number from 1 to 8/],
     [{ ...dfCall, costBases: [{ label: 'A', amount: '1.00', associate: 'no' }] }, /associate must be true or false/],
@@ -4646,7 +4671,7 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
       .flatMap((key) => [null, 'true', 1, 0].map((value) => [{ ...tofaArgs, [key]: value }, new RegExp(`${key} must be true or false`)])),
     ...[null, 'x', {}, Array.from({ length: 362 }, () => tofaArgs.financialBenefits[0])].map((value) =>
       [{ ...tofaArgs, financialBenefits: value }, /financialBenefits must be a list of at most 361/]),
-    [{ ...tofaArgs, financialBenefits: [] }, /financial_benefits must be a list of 2 to 361 objects/],
+    [{ ...tofaArgs, financialBenefits: [] }, /financialBenefits must be a list of 2 to 361 objects/],
     ...[null, [], 'flow', 7].map((value) => [withFlow(value), /financialBenefits must be an object/]),
     [withFlow({ date: '2025-06-30', amount: '1.00', note: 'x' }), /note is not an input/],
     ...['date', 'amount'].map((key) => [withFlow(without(tofaArgs.financialBenefits[1], key)), new RegExp(`${key} is required`)]),
@@ -4661,7 +4686,7 @@ test('the TOFA accruals tool refuses every malformed argument with a plain messa
     [without(tofaArgs, 'assets'), /assets is required for an entity other than an individual/],
     [{ ...tofaArgs, start: '2021-06-30' }, /start must fall in 2021-22/], [{ ...tofaArgs, end: '2025-06-29' }, /start must fall in 2021-22/],
     [{ ...tofaArgs, start: '2021-02-30' }, /start must be a YYYY-MM-DD date/],
-    [{ ...tofaArgs, method: 'effective_interest' }, /s 230-140\(3\)/], [{ ...tofaArgs, method: 'straight_line' }, /approximation_confirmed/],
+    [{ ...tofaArgs, method: 'effective_interest' }, /s 230-140\(3\)/], [{ ...tofaArgs, method: 'straight_line' }, /approximationConfirmed/],
     [{ ...tofaArgs, accrualsChosen: false }, /only if chosen or if s 230-100\(4\) applies/],
     [withFlow({ date: '2025-06-30', amount: '10000.00' }), /net to nil/], [withFlow({ date: '2025-06-30', amount: '2560000.00' }), /-75% or less, or 300% or more/],
     [withFlow({ date: '2023-01-01', amount: '1.00' }), /falls inside an interval/], [{ ...tofaArgs, scopeConfirmed: false }, /scope/],
@@ -4865,7 +4890,7 @@ test('the CGT roll-overs tool refuses malformed inputs and out-of-scope roll-ove
     [{ ...cgtRolloverMarriageArgs, scopeConfirmed: false }, /scope/],
     [{ ...cgtRolloverMarriageArgs, facts: { ...cgtRolloverMarriageArgs.facts, transferorAcquired: '1985-09-19' } }, /20 September 1985/],
     [{ rollover: 'small_business', year: '2025-26',
-      facts: { basicConditionsMet: true, capitalGain: '100.00', disregarded: '100.01', lastCgtEvent: '2025-09-30' } }, /at most capital_gain/],
+      facts: { basicConditionsMet: true, capitalGain: '100.00', disregarded: '100.01', lastCgtEvent: '2025-09-30' } }, /at most capitalGain/],
     [{ rollover: 'wholly_owned_company', year: '2025-26',
       facts: { transferor: 'company', case: 'asset', conditionsMet: true, eventDate: '2026-02-01', shares: 1,
         assets: [{ label: 'A', acquired: '2020-01-01', assetClass: 'ordinary', costBase: '1', reducedCostBase: '1', marketValue: '1', precluded: false }] } },
@@ -5040,7 +5065,7 @@ test('the SMSF member allocation tool returns member rows, checks pensions and r
     [{ ...smsfAllocArgs, accounts: [] }, /1 to 30 member accounts/],
     [{ ...smsfAllocArgs, allocationMethod: 'pro_rata' }, /allocationMethod does not match/],
     [{ ...smsfAllocArgs, accounts: [{ label: 'TTR', kind: 'transition_to_retirement', openingBalance: '200000', age: 64 }] }, /reaches 65/],
-    [{ ...smsfAllocArgs, accounts: [{ label: 'Acc', kind: 'accumulation', openingBalance: '100000', age: 60 }] }, /neither age nor minimum_exception/],
+    [{ ...smsfAllocArgs, accounts: [{ label: 'Acc', kind: 'accumulation', openingBalance: '100000', age: 60 }] }, /neither age nor minimumException/],
     [{ ...smsfAllocArgs, netEarnings: 'NaN' }, /netEarnings does not match/],
     [{ ...smsfAllocArgs, scopeConfirmed: false }, /Establish all stated scope conditions/],
   ]) {
@@ -5070,8 +5095,8 @@ test('the Home Guarantee Scheme tool tests First Home and Family Home loans and 
   assert.deepEqual([famOut.stream, famOut.eligible, famOut.loan_to_value_ratio], ['family_home', true, '98.00']);
   const { noProperty10Years: _, ...withoutFact } = baseFirst;
   await assert.rejects(tool.execute(withoutFact), /not stated: no borrower has held a freehold interest/);
-  await assert.rejects(tool.execute({ ...baseFirst, singleWithDependant: true }), /single_with_dependant is not an input of facts/);
-  await assert.rejects(tool.execute({ ...baseFamily, noProperty10Years: true }), /no_property_10_years is not an input of facts/);
+  await assert.rejects(tool.execute({ ...baseFirst, singleWithDependant: true }), /singleWithDependant is not an input of facts/);
+  await assert.rejects(tool.execute({ ...baseFamily, noProperty10Years: true }), /noProperty10Years is not an input of facts/);
   await assert.rejects(tool.execute({ ...baseFirst, scopeConfirmed: false }), /scope/);
   for (const [bad, msg] of [
     [null, /input must be an object/],
@@ -5079,7 +5104,7 @@ test('the Home Guarantee Scheme tool tests First Home and Family Home loans and 
     [{ ...baseFirst, extra: 1 }, /extra is not an input/],
     [{ ...baseFirst, borrowers: 0 }, /borrowers must be a whole number/],
     [{ ...baseFirst, stream: 'new_home' }, /stream does not match/],
-    [{ ...baseFirst, issueDate: '2026-02-30' }, /issue_date must be a YYYY-MM-DD date/],
+    [{ ...baseFirst, issueDate: '2026-02-30' }, /issueDate must be a YYYY-MM-DD date/],
     [{ ...baseFirst, area: 'nt' }, /Northern Territory is one item/],
   ]) {
     await assert.rejects(tool.execute(bad), msg);
@@ -5152,14 +5177,14 @@ test('the annual payroll tax reconciliation tool refuses every malformed or out-
     [{ ...prArgs, year: '2025-26' }, /year does not match/],
     ...['groupMember', 'employedAllYear', 'scopeConfirmed', 'regionalEmployer'].flatMap((k) =>
       [null, 'yes', 1].map((v) => [{ ...prArgs, [k]: v }, new RegExp(`${k} must be true or false`)])),
-    [without(prArgs, 'regionalEmployer'), /regional_employer is required for Victoria/],
-    [{ ...prArgs, jurisdiction: 'nsw' }, /regional_employer is an input only for Victoria/],
+    [without(prArgs, 'regionalEmployer'), /regionalEmployer is required for Victoria/],
+    [{ ...prArgs, jurisdiction: 'nsw' }, /regionalEmployer is an input only for Victoria/],
     [{ jurisdiction: 'qld', taxableWages: '1500000', australianWages: '1500000', groupMember: false, employedAllYear: true,
-      periodicTax: '1000' }, /periodic_levy is required for Queensland/],
-    [{ ...prArgs, periodicLevy: '0' }, /periodic_levy is an input only for Queensland/],
+      periodicTax: '1000' }, /periodicLevy is required for Queensland/],
+    [{ ...prArgs, periodicLevy: '0' }, /periodicLevy is an input only for Queensland/],
     [{ jurisdiction: 'wa', taxableWages: '1500000', australianWages: '1500000', groupMember: false, employedAllYear: true,
-      periodicTax: '1000', otherRefunds: '0' }, /other_refunds is an input only/],
-    [{ ...prArgs, australianWages: '4199999.99' }, /cannot be less than taxable_wages/],
+      periodicTax: '1000', otherRefunds: '0' }, /otherRefunds is an input only/],
+    [{ ...prArgs, australianWages: '4199999.99' }, /cannot be less than taxableWages/],
     [{ ...prArgs, groupMember: true }, /member of a group is not worked/],
     [{ ...prArgs, employedAllYear: false }, /part of the year is not worked/],
     [{ ...prArgs, scopeConfirmed: false }, /scope/],
@@ -5247,7 +5272,7 @@ test('calculate_ftb_part_b computes 2025-26 and 2026-27 FTB Part B rates and ref
     [{ ...base, youngestChildAge: 19 }, /youngestChildAge/],
     [{ ...base, youngestChildAge: 4.5 }, /youngestChildAge/],
     [{ ...base, adjustedTaxableIncome: '-1' }, /adjustedTaxableIncome does not match/],
-    [{ ...base, partnerAdjustedTaxableIncome: '1.00' }, /partner_adjusted_taxable_income must be 0\.00/],
+    [{ ...base, partnerAdjustedTaxableIncome: '1.00' }, /partnerAdjustedTaxableIncome must be 0\.00/],
     [{ ...base, wholeYear: false }, /every day/],
     [{ ...base, noParentalLeavePay: false }, /clause 28C/],
     [{ ...base, generalMethod: false }, /clause 29A/],
