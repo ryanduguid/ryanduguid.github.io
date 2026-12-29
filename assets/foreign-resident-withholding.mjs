@@ -11,6 +11,7 @@
 
 import { add, cents, cmp, d, div, isFiniteDec, isPlainDecimal, isZero, mul, parse, quantize, str, sub } from './exact-decimal.mjs';
 import { formAmount } from './form-amount.mjs';
+import { requireFields } from './money.mjs';
 
 export const FRCGW_YEARS = ['2017-18', '2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 export const FRCGW_PAGE_VENDORS = 3;
@@ -275,10 +276,15 @@ export function frcgwFormInput(value) {
   for (let n = 1; n <= FRCGW_PAGE_VENDORS; n += 1) {
     const interest = value(`vendor-${n}-interest`).trim();
     if (interest === '') continue;
+    if (Number(interest) === 0) throw Object.assign(new Error(`Enter an interest above 0 for vendor ${n}.`), { field: `vendor-${n}-interest` });
     const document = value(`vendor-${n}-document`);
     /** @type {Record<string, string>} */
     const row = { interest, document };
-    if (document === 'variation') Object.assign(row, { rate: value(`vendor-${n}-rate`).trim(), maximum_price: value(`vendor-${n}-maximum`).trim() });
+    if (document === 'variation') {
+      requireFields(value, [[`vendor-${n}-rate`, `the varied rate for vendor ${n}, such as 0.05 for 5%`],
+        [`vendor-${n}-maximum`, `the notice’s maximum sale price for vendor ${n}`]]);
+      Object.assign(row, { rate: value(`vendor-${n}-rate`).trim(), maximum_price: value(`vendor-${n}-maximum`).trim() });
+    }
     vendors.push(row);
   }
   const exclusion = value('exclusion');

@@ -10,6 +10,7 @@
 // applies to income years starting on or after 1 July 2021 (Act No. 92 of 2020 Sch 3 item 40(8)).
 
 import { field, flag, itemMoney, money, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { requireFields } from './money.mjs';
 
 export const TRADING_STOCK_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const PARAMS = /** @type {const} */ ([['entity', 'raw'], ['opening_value', 'dec'], ['items', 'raw'], ['estimated_closing_value', 'dec'],
@@ -158,6 +159,12 @@ export function tradingStockFormInput(value) {
   for (let n = 1; n <= ITEMS_ON_PAGE; n += 1) {
     if (value(`cost-${n}`).trim() === '') continue;
     const method = value(`method-${n}`);
+    const all = method === 'lowest' || method === 'obsolescence';
+    const needs = (/** @type {string} */ name, /** @type {string} */ words) => requireFields(value,
+      [[`${name}-${n}`, `the ${words} of item ${n}: the value elected for it needs this`]]);
+    if (all || method === 'market_selling_value') needs('market', 'market selling value');
+    if (all || method === 'replacement_value') needs('replacement', 'replacement value');
+    if (method === 'obsolescence') needs('obsolete', 'obsolescence value');
     items.push({ cost: value(`cost-${n}`), market_selling_value: blank(`market-${n}`), replacement_value: blank(`replacement-${n}`), method,
       ...(method === 'obsolescence' ? { obsolescence_value: value(`obsolete-${n}`) } : {}) });
   }

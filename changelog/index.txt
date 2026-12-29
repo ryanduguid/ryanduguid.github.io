@@ -13,7 +13,8 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
-1 January 2027 | The payroll tax calculator now compares the same wages across all 8 states and territories, and its page shows the 2026-27 tax in each on 4 wage levels. No rate or formula changed.
+29 December 2026 | Every calculator reads a pasted amount in brackets, or with the minus sign this site prints, as a negative. It refuses a paste that is not a plain figure, and says which figure the field still holds. A figure typed as .5 is read as 0.5. Tables of inputs keep whole dates, amounts and choices in view. A blank or zero that a calculator cannot use is named by its field. A printed page leaves out its chart and prints the figures.
+29 December 2026 | Australian Accounting Skills v0.19.0 replaces v0.18.0 in the installation guide and the agent skills manifest. Its Claude Code plugin needs Aus Accounting MCP 1.0.1 installed first. The share parcels and FBT instalment forms gain Copy result and Print working. More calculator messages, such as those for leave provisions, now name the field to change in the page’s own words and mark it. The ASIC fees form’s special purpose company and business name choices now start with what sets them apart, and its page notes ASIC’s closure from 23 December 2026 to 4 January 2027 and what ASIC says about late fees.
 29 December 2026 | 4 calculators now follow recent law and standard changes in their notes: trust streaming does not work an income year that includes 1 July 2027 or a later one, leave provisions says when AASB 18 replaces AASB 101, sole trader notes the new definition of real property and income tests cites the current family assistance law. No result changes. Calculator pages also stay still on a small phone when the fonts load slowly.
 29 December 2026 | Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and llms.txt for the paired releases monthly-close-control-plane/v2.2.0 and review-ready-gate/v1.5.1. Both worked examples now run those releases, with the same findings as before. The month-end page lists the main changes since 1.9.0 that can alter a result, and its build command uses the signed release tag because crates.io does not have 2.2.0.
 29 December 2026 | Announced tax measures now shows that the 4 recipients named in the MYEFO 2025-26 philanthropy package are in the law, that the crypto reporting schedule cannot commence before 1 April 2027 and that a registered determination sets how to split capital gains across 1 July 2027. The portable LSL levy calculator names the industries the ACT services scheme adds on 1 January 2027. Related links now reach 13 calculators that only the index pages listed.
@@ -296,8 +297,8 @@ Date | Tool | Release
 29 December 2026 | Workpaper Review Gate | review-ready-gate/v1.5.1
 29 December 2026 | Monthly Close Controls | monthly-close-control-plane/v2.2.0
 29 December 2026 | Reformed Agent | v0.25.10
-28 December 2026 | Subcontractor ledger skills for construction and mining | v0.19.0
 28 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.5.0
+28 December 2026 | Subcontractor ledger skills for construction and mining | v0.19.0
 27 December 2026 | PaulGoodman | v0.18.0
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.3
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.2
@@ -355,9 +356,9 @@ Date | Tool | Release
 8 December 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.2
 8 December 2026 | Monthly Close Controls | monthly-close-control-plane/v1.3.0
 8 December 2026 | Workpaper Review Gate | review-ready-gate/v1.2.1
-3 December 2026 | Subcontract ledger skills | v0.9.0
 5 December 2026 | Ozzit | v3.11.0
 4 December 2026 | Ozzit | v3.10.0
+3 December 2026 | Subcontract ledger skills | v0.9.0
 1 December 2026 | Ozzit | v3.9.0
 30 November 2026 | Subcontract ledger skills | v0.8.2
 30 November 2026 | Australian Accounting & Tax MCP server | aus-accounting-mcp/v0.14.0
@@ -446,14 +447,19 @@ Date | Tool | Release
 
 Each release links its tagged source. The evaluations record which releases were tested against fictional inputs, and the evidence register records identity, source and release assurance.
 
-Published 30 August 2026. Last reviewed 28 December 2026.
+Published 30 August 2026. Last reviewed 29 December 2026.
 
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
-- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
-- trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
+- Australian Accounting Skills v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
+- installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
+- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
+- share parcels: https://duguid.com.au/tools/business-calculators/cgt/
+- FBT instalment: https://duguid.com.au/tools/business-calculators/fbt-return/
 - leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
+- ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
+- trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - sole trader: https://duguid.com.au/tools/individual-tax/sole-trader/
 - income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
@@ -513,14 +519,13 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
 - construction WIP: https://duguid.com.au/tools/wip-schedule/
 - Australian Accounting Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
-- installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
-- agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
 - Xero trial balance export: https://duguid.com.au/tools/xero-trial-balance/
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
+- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - reconciliation: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
@@ -537,7 +542,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - Accounting questions: https://duguid.com.au/tools/accounting-questions/company-compliance/#q101
 - Investments and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
 - rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
-- CGT calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - general interest charge rate: https://duguid.com.au/rates/general-interest-charge/
 - take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
@@ -590,7 +594,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - Family Tax Benefit Part B: https://duguid.com.au/tools/business-calculators/ftb-part-b/
 - crypto CGT: https://duguid.com.au/tools/business-calculators/crypto-cgt/
 - Help to Buy: https://duguid.com.au/tools/business-calculators/help-to-buy/
-- FBT return: https://duguid.com.au/tools/business-calculators/fbt-return/
 - foreign resident capital gains withholding: https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
 - partnership net income: https://duguid.com.au/tools/business-calculators/partnership-net-income/
 - trust loss tests: https://duguid.com.au/tools/business-calculators/trust-loss-tests/
@@ -623,11 +626,9 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - company and trust question 86: https://duguid.com.au/tools/accounting-questions/company-compliance/
 - ATO penalties and interest: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
 - work expenses: https://duguid.com.au/tools/individual-tax/work-expenses/
-- ASIC fees: https://duguid.com.au/tools/business-calculators/asic-fees/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
 - xero-trial-balance-export/v1.0.5: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.5
-- v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
 - aus-accounting-connector/v0.4.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.2
 - v0.25.7: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.7
 - v0.25.6: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.6
@@ -663,9 +664,9 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - aus-accounting-mcp/v0.14.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.2
 - monthly-close-control-plane/v1.3.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v1.3.0
 - review-ready-gate/v1.2.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.2.1
-- v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - v3.11.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.11.0
 - v3.10.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.10.0
+- v0.9.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.9.0
 - v3.9.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.9.0
 - v0.8.2: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.8.2
 - aus-accounting-mcp/v0.14.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.14.0

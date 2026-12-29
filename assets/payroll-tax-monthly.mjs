@@ -463,6 +463,13 @@ export function payrollMonthlyFormInput(value) {
   if (jurisdiction === 'vic' || jurisdiction === 'qld') call.regional_employer = value('regional') === 'yes';
   if (jurisdiction === 'qld' && localMonth) call.previous_interstate_wage_payer = value('previous-interstate') === 'yes';
   const stated = value('stated-deduction').trim();
+  if (stated === '' && (jurisdiction === 'nt' || (jurisdiction === 'wa' && waInterstate))) {
+    throw Object.assign(new Error('Enter the monthly deduction: it is required in the Northern Territory, and in Western Australia with interstate wages.'), { field: 'stated-deduction' });
+  }
+  const estimate = Number(value('estimated-taxable'));
+  if (estimate === 0 || (CENTS_CLAUSES.has(jurisdiction) && estimate < 1)) {
+    throw Object.assign(new Error('Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'), { field: 'estimated-taxable' });
+  }
   if (allowsDeduction && stated !== '') call.stated_deduction = stated;
   if (jurisdiction === 'qld') {
     const pt = value('primary-threshold').trim();

@@ -1970,7 +1970,7 @@ const STATED_COUNTS: [(&str, &str, bool); 13] = [
 ];
 
 /// A business calculator shows Last checked only on the date of its newest stated source
-/// read ('read <date>' in its one Sources applied list), shown as that date in its header
+/// read ('read <date>' in the one Sources applied list of each form), shown as that date in its header
 /// text and datetime, which is on or after its official comparison and on or before
 /// its dateModified; a page that states a read must show that date. A calculator citing
 /// no source shows Last reviewed. The hub lists every calculator page, shows the newest
@@ -1981,15 +1981,6 @@ const STATED_COUNTS: [(&str, &str, bool); 13] = [
 pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
     static LISTED: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(r#"href="/tools/business-calculators/([a-z0-9-]+)/""#).unwrap()
-    });
-    static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(
-            r#"href="/tools/business-calculators/"><strong>(\d+)</strong> <span>Business calculators<"#,
-        )
-        .unwrap()
-    });
-    static ONE_OF: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(r#"One of the <a href="[^"]*">(\d+) business calculators</a>"#).unwrap()
     });
     let mut failures = Vec::new();
     let hub_path = site_path(root, CALCULATOR_HUB_REL);
@@ -2006,35 +1997,7 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
         .collect();
     let pages = glob_children(root, "tools/business-calculators", "index.html");
     let count = pages.len().to_string();
-    let home = read_if_file(&site_path(root, "index.html"))?;
-    if HOME_COUNT
-        .captures(&home)
-        .is_none_or(|shown| shown[1] != count)
-    {
-        failures.push(format!(
-            "index.html: the business calculators link must count {count} pages"
-        ));
-    }
-    let total = regex::Regex::new(r"(\d+) free Australian tax and business calculators")
-        .unwrap()
-        .captures(HOMEPAGE_DESCRIPTION)
-        .map_or_else(String::new, |shown| shown[1].to_owned());
-    for (rel, pattern, is_total) in STATED_COUNTS {
-        let (want, of) = if is_total {
-            (&total, "the site's calculator total")
-        } else {
-            (&count, "the calculator pages")
-        };
-        let text = read_if_file(&site_path(root, rel))?;
-        for shown in regex::Regex::new(pattern).unwrap().captures_iter(&text) {
-            if shown[1] != *want {
-                failures.push(format!(
-                    "{rel}: states {} where {of} number {want}",
-                    &shown[1]
-                ));
-            }
-        }
-    }
+    check_stated_counts(root, &count, &mut failures)?;
     let mut newest: Option<Date> = None;
     for path in pages {
         let rel = core::rel(&path, root);
@@ -2047,14 +2010,7 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
             failures.push(format!("{rel}: not listed on {CALCULATOR_HUB_REL}"));
         }
         let html = crate::read(&path)?;
-        for shown in ONE_OF.captures_iter(&html) {
-            if shown[1] != count {
-                failures.push(format!(
-                    "{rel}: states {} where the calculator pages number {count}",
-                    &shown[1]
-                ));
-            }
-        }
+        check_page_count(&html, &rel, &count, &mut failures);
         let checked = check_calculator_page(&html, &rel, hub_modified, &mut failures);
         newest = newest.max(checked);
     }
@@ -2063,16 +2019,76 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
             "{CALCULATOR_HUB_REL}: lists /tools/business-calculators/{slug}/, which has no page"
         ));
     }
+    check_hub_checked(hub_checked, newest, &mut failures);
+    Ok(failures)
+}
+
+/// Checks that the hub shows the newest calculator check.
+fn check_hub_checked(shown: Option<Date>, newest: Option<Date>, failures: &mut Vec<String>) {
     match newest {
         None => failures.push(format!(
             "{CALCULATOR_HUB_REL}: no calculator shows a Last checked date"
         )),
-        Some(newest) if hub_checked != Some(newest) => failures.push(format!(
+        Some(newest) if shown != Some(newest) => failures.push(format!(
             "{CALCULATOR_HUB_REL}: Last checked is not the newest calculator check, {newest}"
         )),
         Some(_) => {}
     }
-    Ok(failures)
+}
+
+/// Checks the counts the homepage link and the `STATED_COUNTS` sentences give.
+fn check_stated_counts(root: &Path, count: &str, failures: &mut Vec<String>) -> Result<(), String> {
+    static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(
+            r#"href="/tools/business-calculators/"><strong>(\d+)</strong> <span>Business calculators<"#,
+        )
+        .unwrap()
+    });
+    let home = read_if_file(&site_path(root, "index.html"))?;
+    if HOME_COUNT
+        .captures(&home)
+        .is_none_or(|shown| &shown[1] != count)
+    {
+        failures.push(format!(
+            "index.html: the business calculators link must count {count} pages"
+        ));
+    }
+    let total = regex::Regex::new(r"(\d+) free Australian tax and business calculators")
+        .unwrap()
+        .captures(HOMEPAGE_DESCRIPTION)
+        .map_or_else(String::new, |shown| shown[1].to_owned());
+    for (rel, pattern, is_total) in STATED_COUNTS {
+        let (want, of) = if is_total {
+            (total.as_str(), "the site's calculator total")
+        } else {
+            (count, "the calculator pages")
+        };
+        let text = read_if_file(&site_path(root, rel))?;
+        for shown in regex::Regex::new(pattern).unwrap().captures_iter(&text) {
+            if &shown[1] != want {
+                failures.push(format!(
+                    "{rel}: states {} where {of} number {want}",
+                    &shown[1]
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Checks the calculator count one page's 'One of the …' sentence gives.
+fn check_page_count(html: &str, rel: &str, count: &str, failures: &mut Vec<String>) {
+    static ONE_OF: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r"One of the <a href=[^>]*>(\d+) business calculators</a>").unwrap()
+    });
+    for shown in ONE_OF.captures_iter(html) {
+        if &shown[1] != count {
+            failures.push(format!(
+                "{rel}: states {} where the calculator pages number {count}",
+                &shown[1]
+            ));
+        }
+    }
 }
 
 /// Checks one calculator page's dates and returns its Last checked date.
@@ -2124,7 +2140,7 @@ fn check_source_dates(
     });
     let tree = core::parse_structure(html);
     let text = tree.text(Tree::ROOT);
-    // A source read counts only in the Sources applied list, nested lists included;
+    // A source read counts only in a Sources applied list, nested lists included;
     // the official comparison sits in Boundary cases.
     let sources = sources_applied_text(&tree, rel, failures);
     let reads = DEPENDENCY
@@ -2158,20 +2174,50 @@ fn check_source_dates(
 }
 
 fn sources_applied_text(tree: &Tree, rel: &str, failures: &mut Vec<String>) -> String {
-    let lists: Vec<usize> = tree
-        .descendants(Tree::ROOT, Some("ul"), true)
+    let forms: Vec<Vec<usize>> = tree
+        .descendants(Tree::ROOT, Some("form"), true)
         .into_iter()
-        .filter(|&list| tree.has_class(list, "sources"))
+        .filter(|&form| tree.attr(form, "data-calculator").is_some())
+        .map(|form| {
+            let mut lists = tree.descendants(form, Some("ul"), true);
+            lists.retain(|&list| tree.has_class(list, "sources"));
+            lists
+        })
         .collect();
-    if lists.len() != 1 {
+    if forms.iter().any(|lists| lists.len() != 1) {
+        let found: Vec<String> = forms.iter().map(|lists| lists.len().to_string()).collect();
         failures.push(format!(
-            "{rel}: expected one Sources applied list, found {}",
-            lists.len()
+            "{rel}: expected one Sources applied list per form, found {} for {}",
+            found.join(" and "),
+            forms.len()
         ));
     }
-    lists
+    forms
         .iter()
+        .flatten()
         .map(|&list| tree.text(list))
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn each_form_needs_its_own_sources_list() {
+        let list = r#"<ul class="sources"><li>Read</li></ul>"#;
+        let failures = |first: &str, second: &str| {
+            let form = |lists: &str| format!(r#"<form data-calculator="a">{lists}</form>"#);
+            let mut failures = Vec::new();
+            let tree = core::parse_structure(&(form(first) + &form(second)));
+            sources_applied_text(&tree, "page", &mut failures);
+            failures
+        };
+        assert!(failures(list, list).is_empty());
+        assert_eq!(
+            failures(&list.repeat(2), ""),
+            ["page: expected one Sources applied list per form, found 2 and 0 for 2"]
+        );
+    }
 }

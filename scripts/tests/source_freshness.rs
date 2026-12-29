@@ -2272,7 +2272,7 @@ fn tool_pages_do_not_type_their_current_version() {
         ),
         (
             "tools/australian-tax-ai-agents/index.html",
-            "starts server 0.17.2 from its source commit",
+            "expects server 1.0.1 on your",
         ),
     ];
     const PAGES: [(&str, &str); 10] = [
