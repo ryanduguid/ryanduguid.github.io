@@ -436,8 +436,8 @@ test('the FBT car parking, property and expense payment tools refuse 0 in a figu
     [tools['fbt-expense-payment'], { method: 'in-house-public-price', expenditure: '500', paidOrReimbursed: '500', price: '500' }, 'price'],
   ]) {
     await assert.doesNotReject(tool.execute(input), name);
-    const nil = typeof input[name] === 'number' ? 0 : '0';
-    await assert.rejects(tool.execute({ ...input, [name]: nil }), new RegExp(`${name} must be above 0 when method is "${input.method}"`), name);
+    const nil = /^(?:employees|spaces|availability)/.test(name) ? 0 : '0';
+    await assert.rejects(tool.execute({ ...input, [name]: nil }), { message: `${name} must be above 0 when method is "${input.method}".` }, name);
   }
   // No benefit arises at or under the threshold, so nothing is refused.
   const under = await parking.execute({ method: 'average', firstBusinessDayFee: '11.48', benefits: 22, firstDayFee: '0', lastDayFee: '0' });
