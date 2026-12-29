@@ -216,6 +216,45 @@ pub(crate) fn copy_tree(
     destination: &Path,
     skip: &dyn Fn(&Path) -> bool,
 ) -> Result<(), String> {
+    copy_tree_with(source, destination, skip, &mut None)
+}
+
+type LinkFn<'link> = &'link dyn Fn(&Path, &Path) -> std::io::Result<()>;
+
+fn copy_exclusive(
+    source: &Path,
+    target: &Path,
+    os: &dyn Fn(std::io::Error, &Path) -> String,
+) -> Result<(), String> {
+    let mut src = std::fs::File::open(source).map_err(|e| os(e, source))?;
+    let meta = src.metadata().map_err(|e| os(e, source))?;
+    let mut opts = std::fs::OpenOptions::new();
+    opts.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+        opts.mode(meta.mode() & 0o777);
+    }
+    let mut dst = opts.open(target).map_err(|e| os(e, target))?;
+    let copied =
+        std::io::copy(&mut src, &mut dst).and_then(|_| dst.set_permissions(meta.permissions()));
+    if let Err(e) = copied {
+        drop(dst);
+        let _ = std::fs::remove_file(target);
+        return Err(os(e, target));
+    }
+    Ok(())
+}
+
+/// Shared tree copier; when `link` holds `Some`, files are hard-linked until the first
+/// non-fatal link failure, after which the rest of the tree is copied. Callers passing `Some`
+/// must treat `destination` as read-only (as `SITE_CHECKED` is).
+fn copy_tree_with(
+    source: &Path,
+    destination: &Path,
+    skip: &dyn Fn(&Path) -> bool,
+    link: &mut Option<LinkFn<'_>>,
+) -> Result<(), String> {
     let os = |e: std::io::Error, path: &Path| {
         crate::py::oserror_str(&e, &path.to_string_lossy(), crate::py::OsStyle::Native)
     };
@@ -229,11 +268,46 @@ pub(crate) fn copy_tree(
         }
         let target = destination.join(entry.file_name());
         if path.is_dir() {
-            copy_tree(&path, &target, skip)?;
+            copy_tree_with(&path, &target, skip, link)?;
+        } else if let Some(f) = *link {
+            match f(&path, &target) {
+                Ok(()) => {}
+                Err(e)
+                    if matches!(
+                        e.kind(),
+                        std::io::ErrorKind::AlreadyExists | std::io::ErrorKind::NotFound
+                    ) =>
+                {
+                    return Err(os(e, &target));
+                }
+                Err(_) => {
+                    *link = None;
+                    // A case collision can point at an earlier hard link. Keep the
+                    // create_new handle so fallback never truncates the original.
+                    copy_exclusive(&path, &target, &os)?;
+                }
+            }
         } else {
-            std::fs::copy(&path, &target).map_err(|e| os(e, &path))?;
+            copy_exclusive(&path, &target, &os)?;
         }
     }
+    Ok(())
+}
+
+// Break any hard link to the rendered file before writing the overlay.
+fn copy_overlay(source: &Path, target: &Path) -> Result<(), String> {
+    if let Err(error) = std::fs::remove_file(target)
+        && error.kind() != std::io::ErrorKind::NotFound
+    {
+        return Err(crate::py::oserror_str(
+            &error,
+            &target.to_string_lossy(),
+            crate::py::OsStyle::Errno,
+        ));
+    }
+    std::fs::copy(source, target).map_err(|error| {
+        crate::py::oserror_str(&error, &source.to_string_lossy(), crate::py::OsStyle::Errno)
+    })?;
     Ok(())
 }
 
@@ -262,7 +336,11 @@ impl Host for System<'_> {
         self.temporary = Some(temporary);
         // Add only the tooling and fixtures the checks need beside the built files.
         // Copying public source files here would hide omissions from Jekyll's output.
-        copy_tree(rendered, &checked, &|_| false)?;
+        // Hard-link the rendered output when the filesystem allows it; SITE_CHECKED is
+        // read-only, and any non-fatal link failure (other than AlreadyExists or NotFound) falls
+        // back to copying for the rest of the tree.
+        let mut link: Option<LinkFn<'_>> = Some(&|from, to| std::fs::hard_link(from, to));
+        copy_tree_with(rendered, &checked, &|_| false, &mut link)?;
         let crate_target = self.root.join("scripts").join("target");
         let skip = |path: &Path| {
             path.file_name().is_some_and(|n| n == "__pycache__") || path == crate_target
@@ -286,9 +364,7 @@ impl Host for System<'_> {
             if source.is_dir() {
                 copy_tree(&source, &target, &skip)?;
             } else {
-                std::fs::copy(&source, &target).map_err(|e| {
-                    crate::py::oserror_str(&e, &source.to_string_lossy(), crate::py::OsStyle::Errno)
-                })?;
+                copy_overlay(&source, &target)?;
             }
         }
         Ok(checked)
@@ -504,11 +580,275 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
 #[cfg(test)]
 mod tests {
     use super::selection::paragraph_spans;
+    use super::{Host, LinkFn, System, copy_exclusive, copy_tree, copy_tree_with};
+    use std::cell::Cell;
+    use std::path::Path;
 
     #[test]
     fn paragraph_masking_refuses_offsets_that_point_at_different_text() {
         let source: Vec<char> = "<p>cost</p>".chars().collect();
         assert_eq!(paragraph_spans(&source, "<p>cost</p>"), Some(vec![(3, 7)]));
         assert_eq!(paragraph_spans(&source, "<p>date</p>"), None);
+    }
+
+    #[test]
+    fn copy_tree_copies_independent_files_so_mutation_and_removal_preserve_source() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let src = dir.path().join("src");
+        let dst = dir.path().join("dst");
+        std::fs::create_dir_all(src.join("a")).expect("create src/a");
+        std::fs::create_dir_all(src.join("skip")).expect("create src/skip");
+        std::fs::write(src.join("a/one.txt"), "original").expect("write one.txt");
+        std::fs::write(src.join("skip/ignored.txt"), "ignored").expect("write ignored.txt");
+
+        copy_tree(&src, &dst, &|p| p.file_name().is_some_and(|n| n == "skip"))
+            .expect("copy_tree succeeds");
+
+        assert!(!dst.join("skip").exists(), "skip dir must not be copied");
+        assert_eq!(
+            std::fs::read_to_string(dst.join("a/one.txt")).expect("read copied file"),
+            "original"
+        );
+        std::fs::write(dst.join("a/one.txt"), "mutated").expect("mutate copy");
+        std::fs::remove_file(dst.join("a/one.txt")).expect("remove copy");
+        assert_eq!(
+            std::fs::read_to_string(src.join("a/one.txt")).expect("read source file"),
+            "original"
+        );
+    }
+
+    fn supports_links(root: &Path, destination: &Path) -> bool {
+        let probe = root.join(".link-probe");
+        let linked = destination.join(".linked-probe");
+        std::fs::write(&probe, []).expect("write link probe");
+        let ok = std::fs::hard_link(&probe, &linked).is_ok();
+        let _ = std::fs::remove_file(&linked);
+        let _ = std::fs::remove_file(&probe);
+        ok
+    }
+
+    #[test]
+    fn copy_tree_with_hard_links_and_removing_destination_preserves_source() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let src = dir.path().join("src");
+        let dst = dir.path().join("dst");
+        std::fs::create_dir_all(src.join("sub")).expect("create src/sub");
+        std::fs::write(src.join("index.html"), "home").expect("write index.html");
+        std::fs::write(src.join("sub/page.html"), "page").expect("write page.html");
+
+        let supported = supports_links(dir.path(), dir.path());
+        let calls = Cell::new(0usize);
+        let link_fn = |from: &Path, to: &Path| {
+            calls.set(calls.get() + 1);
+            std::fs::hard_link(from, to)
+        };
+        let mut link: Option<LinkFn<'_>> = Some(&link_fn);
+        copy_tree_with(&src, &dst, &|_| false, &mut link).expect("copy_tree_with succeeds");
+
+        assert_eq!(calls.get(), 1 + usize::from(supported));
+        assert_eq!(link.is_some(), supported);
+        assert_eq!(
+            std::fs::read_to_string(dst.join("index.html")).expect("read index"),
+            "home"
+        );
+        assert_eq!(
+            std::fs::read_to_string(dst.join("sub/page.html")).expect("read page"),
+            "page"
+        );
+        std::fs::remove_file(dst.join("index.html")).expect("remove index");
+        std::fs::remove_dir_all(&dst).expect("remove dst");
+        assert_eq!(
+            std::fs::read_to_string(src.join("index.html")).expect("read src index"),
+            "home"
+        );
+        assert_eq!(
+            std::fs::read_to_string(src.join("sub/page.html")).expect("read src page"),
+            "page"
+        );
+    }
+
+    #[test]
+    fn link_collision_and_not_found_propagate_without_falling_back() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let src = dir.path().join("src");
+        let dst = dir.path().join("dst");
+        std::fs::create_dir(&src).expect("create src");
+        std::fs::write(src.join("page.html"), "second").expect("write page.html");
+
+        let collide = |from: &Path, target: &Path| {
+            std::fs::write(target, "first").expect("write colliding target");
+            std::fs::hard_link(from, target)
+        };
+        let mut link: Option<LinkFn<'_>> = Some(&collide);
+        let error = copy_tree_with(&src, &dst, &|_| false, &mut link)
+            .expect_err("collision must return error");
+        assert!(error.contains("page.html"), "{error}");
+        assert!(link.is_some(), "AlreadyExists must not disable linking");
+        assert_eq!(
+            std::fs::read_to_string(dst.join("page.html")).expect("read first file"),
+            "first"
+        );
+
+        let dst2 = dir.path().join("dst2");
+        let missing_src = dir.path().join("absent");
+        let missing = |_: &Path, target: &Path| std::fs::hard_link(&missing_src, target);
+        let mut link2: Option<LinkFn<'_>> = Some(&missing);
+        let error2 = copy_tree_with(&src, &dst2, &|_| false, &mut link2)
+            .expect_err("NotFound must return error");
+        assert!(error2.contains("page.html"), "{error2}");
+        assert!(link2.is_some(), "NotFound must not disable linking");
+        assert!(!dst2.join("page.html").exists(), "no stray empty file");
+    }
+
+    #[test]
+    fn copy_tree_with_falls_back_mid_tree_after_cross_device_error() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let src = dir.path().join("src");
+        let dst = dir.path().join("dst");
+        std::fs::create_dir_all(src.join("a")).expect("create src/a");
+        std::fs::create_dir_all(src.join("b")).expect("create src/b");
+        std::fs::write(src.join("a/one.txt"), "one").expect("write one");
+        std::fs::write(src.join("b/two.txt"), "two").expect("write two");
+        std::fs::write(src.join("three.txt"), "three").expect("write three");
+
+        let calls = Cell::new(0usize);
+        let fail_second = |from: &Path, to: &Path| {
+            let n = calls.get() + 1;
+            calls.set(n);
+            if n == 1 {
+                std::fs::hard_link(from, to)
+            } else {
+                Err(std::io::Error::from(std::io::ErrorKind::CrossesDevices))
+            }
+        };
+        let mut link: Option<LinkFn<'_>> = Some(&fail_second);
+        copy_tree_with(&src, &dst, &|_| false, &mut link).expect("mid-tree fallback succeeds");
+
+        assert_eq!(calls.get(), 2, "must stop linking after first failure");
+        assert!(link.is_none(), "fallback must clear link");
+        for (rel, expected) in [
+            ("a/one.txt", "one"),
+            ("b/two.txt", "two"),
+            ("three.txt", "three"),
+        ] {
+            assert_eq!(
+                std::fs::read_to_string(dst.join(rel)).expect("read copied file"),
+                expected
+            );
+            std::fs::remove_file(dst.join(rel)).expect("remove copied file");
+            assert_eq!(
+                std::fs::read_to_string(src.join(rel)).expect("read source intact"),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn copy_exclusive_refuses_overwrite_and_leaves_no_stray_file_on_missing_source() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let existing = dir.path().join("existing.txt");
+        let missing = dir.path().join("missing.txt");
+        let target = dir.path().join("target.txt");
+        let os = |e: std::io::Error, path: &Path| {
+            crate::py::oserror_str(&e, &path.to_string_lossy(), crate::py::OsStyle::Native)
+        };
+        assert!(
+            copy_exclusive(&missing, &target, &os).is_err(),
+            "missing source must fail"
+        );
+        assert!(!target.exists(), "failed open must not create stray target");
+
+        std::fs::write(&existing, "keep").expect("write existing");
+        std::fs::write(&target, "original").expect("write target");
+        let err = copy_exclusive(&existing, &target, &os).expect_err("overwrite must fail");
+        assert!(err.contains("target.txt"), "{err}");
+        assert_eq!(
+            std::fs::read_to_string(&target).expect("read preserved target"),
+            "original"
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn copy_exclusive_removes_target_when_copy_fails() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let subdir = dir.path().join("subdir");
+        std::fs::create_dir(&subdir).expect("create subdir");
+        let target = dir.path().join("target.txt");
+        let os = |e: std::io::Error, path: &Path| {
+            crate::py::oserror_str(&e, &path.to_string_lossy(), crate::py::OsStyle::Native)
+        };
+        assert!(
+            copy_exclusive(&subdir, &target, &os).is_err(),
+            "copying a directory must fail"
+        );
+        assert!(!target.exists(), "failed copy must remove target");
+    }
+
+    fn write_overlay(root: &Path) {
+        for d in [
+            "scripts",
+            "_data",
+            "_includes",
+            "_layouts",
+            ".agents",
+            "docs",
+            "assets",
+        ] {
+            std::fs::create_dir_all(root.join(d)).expect("create overlay dir");
+        }
+        std::fs::write(root.join("README.md"), "readme").expect("write README.md");
+        std::fs::write(root.join("_config.yml"), "config").expect("write _config.yml");
+        std::fs::write(
+            root.join("assets/social-card-template.svg"),
+            "source-content",
+        )
+        .expect("write svg overlay");
+    }
+
+    #[test]
+    fn system_checked_overlay_unlinks_before_copy_so_rendered_file_is_preserved() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let rendered = dir.path().join("_site");
+        let rel = "assets/social-card-template.svg";
+        let read = |p: &Path| std::fs::read_to_string(p).expect("read file");
+        std::fs::create_dir_all(rendered.join("assets")).expect("create assets");
+        std::fs::write(rendered.join("index.html"), "<html></html>").expect("write index.html");
+        std::fs::write(rendered.join(rel), "rendered-content").expect("write rendered svg");
+        write_overlay(dir.path());
+
+        let mut sys = System::new(dir.path());
+        let checked = sys.checked(&rendered).expect("sys.checked succeeds");
+        assert_eq!(read(&checked.join(rel)), "source-content");
+        assert_eq!(read(&rendered.join(rel)), "rendered-content");
+        std::fs::write(checked.join(rel), "overwritten").expect("overwrite checked svg");
+        assert_eq!(read(&rendered.join(rel)), "rendered-content");
+        assert_eq!(read(&dir.path().join(rel)), "source-content");
+
+        let (original, page) = (rendered.join("index.html"), checked.join("index.html"));
+        let supported = supports_links(&rendered, &checked);
+        std::fs::write(&original, "updated").expect("update original");
+        assert_eq!(
+            read(&page),
+            ["<html></html>", "updated"][usize::from(supported)]
+        );
+        std::fs::remove_file(page).expect("remove checked page");
+        assert_eq!(read(&original), "updated");
+    }
+
+    #[test]
+    fn system_checked_propagates_non_not_found_unlink_error() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let rendered = dir.path().join("_site");
+        std::fs::create_dir_all(rendered.join("README.md")).expect("create README.md dir");
+        write_overlay(dir.path());
+
+        let mut sys = System::new(dir.path());
+        let err = sys.checked(&rendered).expect_err("dir unlink must fail");
+        assert!(err.contains("README.md"), "{err}");
+        assert!(
+            rendered.join("README.md").is_dir(),
+            "rendered dir must remain"
+        );
     }
 }
