@@ -8628,7 +8628,7 @@ test('ATO penalties and interest agree with the australian-accounting command on
 test('the ATO penalties form passes each question’s fields as the command takes them', () => {
   const call = (question, more = {}) => calculations.atoPenaltiesFormInput(atoFields({ question, ...more }));
   assert.deepEqual(call('sic'), { question: 'sic', year: '2025-26', amount: '10000', due_date: '2024-11-21', notice_date: '2025-09-01' });
-  assert.deepEqual(call('failure_to_lodge'), { question: 'failure_to_lodge', year: '2026-27', due_date: '2026-06-10', given_on: '2026-08-01', size: 'medium' });
+  assert.deepEqual(call('failure_to_lodge'), { question: 'failure_to_lodge', year: '2026-27', due_date: '2026-06-10', given_on: '2026-08-01', size: 'small' });
   assert.deepEqual(call('statement_penalty'), { question: 'statement_penalty', year: '2025-26', statement_date: '2026-03-15', significant_global_entity: false,
     parts: [{ shortfall_amount: '15000', behaviour: 'intentional_disregard' }, { shortfall_amount: '2000', behaviour: 'failure_to_take_reasonable_care' }] });
   assert.deepEqual(call('statement_penalty', { 'st-behaviour-2': '', 'st-shortfall-1': '', 'st-nra-1': 'yes', 'st-tax': '900', 'st-disclosure-1': 'before_examination',
@@ -8642,10 +8642,11 @@ test('the ATO penalties form passes each question’s fields as the command take
   assert.deepEqual(call('overpayment_interest').payments, [{ paid_on: '2024-12-01', amount: '3000' }, { paid_on: '2025-03-01', amount: '3000' }]);
   assert.deepEqual(call('gic', { 'gic-paid-on-2': '2026-01-05', 'gic-paid-2': '100', 'gic-assumed': '9' }),
     { question: 'gic', year: '2025-26', amount: '10000', due_date: '2025-11-21', to: '2026-06-30', payments: [{ date: '2026-01-05', amount: '100' }], assumed_annual_rate: '9' });
-  // Each question's opening fields give its spec vector.
-  const first = (question) => calculations.atoPenaltiesInterestResult(atoFields({ question }), atoAud).rows[0][1];
-  assert.deepEqual(['sic', 'failure_to_lodge', 'statement_penalty', 'early_payment_interest', 'overpayment_interest'].map(first),
-    ['$575.45', '$1,388.00', '$11,750.00', '$3.62', '$86.51']);
+  // Each question's opening fields give its spec vector, whose late lodger is a medium entity: the form opens on a small one.
+  const first = (question, more = {}) => calculations.atoPenaltiesInterestResult(atoFields({ question, ...more }), atoAud).rows[0][1];
+  assert.deepEqual(['sic', 'failure_to_lodge', 'statement_penalty', 'early_payment_interest', 'overpayment_interest'].map((question) => first(question)),
+    ['$575.45', '$694.00', '$11,750.00', '$3.62', '$86.51']);
+  assert.equal(first('failure_to_lodge', { 'ftl-size': 'medium' }), '$1,388.00');
   assert.throws(() => calculations.atoPenaltiesInterestResult(atoFields({ question: 'scheme_penalty' }), atoAud), { code: 'ato_interest_penalties.scheme_penalty' });
 });
 
