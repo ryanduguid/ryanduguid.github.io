@@ -5,6 +5,7 @@
 use super::figures::{date, diminishing_value, prime_cost, years};
 use super::group::{ending, opening, trail_to_group, trail_to_index};
 use super::head::{TITLE_MAX, cut, esc, fit, fit_end};
+use super::industry_meta::core_name;
 use super::load::{Entry, Group, Source, Table};
 use super::site::{RowRef, Site, group_name, key};
 use super::{Trail, notes, table};
@@ -128,7 +129,7 @@ fn table_a_labels(group: &Group, entry: &Entry, room: usize) -> Vec<String> {
     } else {
         format!("{}: {}", all.join(" / "), entry.text())
     };
-    let row = super::industry_meta::core_name(entry.text());
+    let row = core_name(entry.text());
     super::industry_meta::table_a_labels(&super::industry_meta::Context {
         group,
         all: &all,
@@ -139,6 +140,23 @@ fn table_a_labels(group: &Group, entry: &Entry, room: usize) -> Vec<String> {
         place: &place,
         room,
     })
+}
+
+/// The title of a row's page: what names the row, then its life.
+pub fn title(name: &str, life: &Life) -> String {
+    format!("{name}, depreciation: {}", years(life))
+}
+
+/// Whether a title shows only 1 word of its row's longer name, as 'Satellite
+/// (Telecommunications)' does for 'Satellite telemetry and control systems'.
+fn shows_one_word(title: &str, row: &str) -> bool {
+    let name = title.split(", depreciation: ").next().unwrap_or(title);
+    let name = name
+        .strip_suffix(')')
+        .and_then(|name| name.rsplit_once(" ("))
+        .map_or(name, |(name, _)| name);
+    let shown = name.rsplit(": ").next().unwrap_or(name);
+    !shown.contains(' ') && row.starts_with(shown) && !title.contains(row)
 }
 
 /// Keep the life and prefer the nearest heading, especially for rows such as 'Generally'.
@@ -245,6 +263,10 @@ pub fn title_candidates(group: &Group, entry: &Entry, life: &Life) -> Vec<String
     out.retain(|title| title.chars().count() <= ASSET_TITLE_MAX);
     let mut seen = std::collections::HashSet::new();
     out.retain(|title| seen.insert(title.clone()));
+    // Where the whole row name fits, 1 word of it is the last resort.
+    if row.contains(' ') && row.chars().count() <= room {
+        out.sort_by_key(|title| shows_one_word(title, row));
+    }
     out
 }
 
@@ -279,37 +301,56 @@ fn updated(entry: &Entry) -> String {
         .map_or_else(|| "not stated".to_owned(), date)
 }
 
-/// The settled title distinguishes rows whose names differ at either the start or the end.
-/// Its 'depreciation' becomes the determination's own term, 'effective life'.
-pub fn description_from_title(title: &str, entry: &Entry) -> Vec<String> {
+/// The settled title as a description, longest first: its 'depreciation' becomes the
+/// determination's own term, 'effective life', or 'life' alone.
+pub fn whole_title_descriptions(title: &str, entry: &Entry) -> [String; 3] {
+    let suffix = after_life(entry);
+    [", effective life: ", ": effective life ", ": life "]
+        .map(|words| format!("{}{suffix}", title.replace(", depreciation: ", words)))
+}
+
+/// What follows the life in a description from the title: both rates and the row's date.
+fn after_life(entry: &Entry) -> String {
     let life = entry.life.as_ref().expect("asset row with a life");
-    let title = title.replace(", depreciation: ", ", effective life: ");
-    let suffix = format!(
+    format!(
         ". Prime cost {}. Updated {}.",
         rate_pair(life),
         updated(entry)
-    );
-    let dated = format!("{title}{suffix}");
-    if dated.chars().count() <= DESCRIPTION_MAX {
-        vec![dated]
-    } else {
+    )
+}
+
+/// The settled title distinguishes rows whose names differ at either the start or the end.
+/// Each text that keeps the title or the row's name whole comes before any that cuts it.
+pub fn description_from_title(title: &str, entry: &Entry) -> Vec<String> {
+    let life = entry.life.as_ref().expect("asset row with a life");
+    let life_text = format!(", effective life: {}", years(life));
+    let suffix = format!("{life_text}{}", after_life(entry));
+    let row = core_name(entry.text());
+    let [full, spelled, short] = whole_title_descriptions(title, entry);
+    let whole = full.chars().count() <= DESCRIPTION_MAX;
+    let mut options = vec![
+        full,
+        format!("{}{suffix}", cut(&row, DESCRIPTION_MAX)),
+        spelled,
+        short,
+    ];
+    options.retain(|text| text.chars().count() <= DESCRIPTION_MAX);
+    if !whole {
         // Shorten only the label. Keep the life, both rates and the update date.
-        let life_text = format!(", effective life: {}", years(life));
-        let label = title.replace(&life_text, "");
-        let suffix = format!("{life_text}{suffix}");
+        let label = title
+            .replace(", depreciation: ", ", effective life: ")
+            .replace(&life_text, "");
         let room = DESCRIPTION_MAX.saturating_sub(suffix.chars().count());
-        let mut options = vec![
-            format!("{}{suffix}", cut(entry.text(), room)),
-            format!("{}{suffix}", cut(&label, room)),
-        ];
+        options.push(format!("{}{suffix}", cut(entry.text(), room)));
+        options.push(format!("{}{suffix}", cut(&label, room)));
         // Similar rows can differ just before a shared parenthetical list.
         let core = super::address::core(entry.text());
         if !core.trim().is_empty() {
             options.push(format!("{}{suffix}", fit_end(&core, room)));
         }
         options.push(format!("{}{suffix}", fit_end(&label, room)));
-        options
     }
+    options
 }
 
 /// Prefer a complete parent and row before any shortened wording.
@@ -330,27 +371,44 @@ pub fn description_candidates(
         ": effective life {years}, prime cost {rates}. Updated {updated} ({table}, {}).",
         source.year(),
     );
-    // The full term where the same label still fits, else 'life' rather than a shorter label.
     let compact = format!(": life {years}, prime cost {rates}. Updated {updated}.");
     let spelled = format!(": effective{}", &compact[1..]);
-    let labels = h1_candidates(group, entry);
-    let row_first = row_first(group, entry);
-    let preferred = table_a_labels(
-        group,
-        entry,
-        DESCRIPTION_MAX.saturating_sub(compact.chars().count()),
-    );
     // Keep both rates and the row date in every candidate. Prefer a whole label and
     // spend the remaining space on the industry or group before cutting a long label.
-    let mut out: Vec<String> = preferred
+    let labels = |ending: &str| {
+        let room = DESCRIPTION_MAX.saturating_sub(ending.chars().count());
+        let mut labels = table_a_labels(group, entry, room);
+        labels.extend(h1_candidates(group, entry));
+        labels.extend(row_first(group, entry));
+        labels
+    };
+    let fits = |text: &String| text.chars().count() <= DESCRIPTION_MAX;
+    let spelled_out: Vec<String> = labels(&spelled)
         .iter()
-        .chain(&labels)
-        .chain(&row_first)
-        .flat_map(|label| [&full, &spelled, &compact].map(|end| format!("{label}{end}")))
-        .filter(|text| text.chars().count() <= DESCRIPTION_MAX)
+        .flat_map(|label| [&full, &spelled].map(|end| format!("{label}{end}")))
+        .filter(fits)
         .collect();
-    out.dedup();
-    out
+    let shorter: Vec<String> = labels(&compact)
+        .iter()
+        .filter_map(|label| {
+            [&spelled, &compact]
+                .map(|end| format!("{label}{end}"))
+                .into_iter()
+                .find(fits)
+        })
+        .collect();
+    // 'life' alone comes first only where it makes the name of the row or its industry whole.
+    let names = [core_name(entry.text()), core_name(&place(group))];
+    let whole = |texts: &[String]| {
+        texts
+            .first()
+            .map(|text| names.iter().filter(|name| text.contains(*name)).count())
+    };
+    if whole(&shorter) > whole(&spelled_out) {
+        [shorter, spelled_out].concat()
+    } else {
+        [spelled_out, shorter].concat()
+    }
 }
 
 /// Compact quoted wording for `<p class="lead-note">` only, keeping leads within the

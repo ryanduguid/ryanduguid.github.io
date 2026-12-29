@@ -24,6 +24,7 @@ mod name;
 mod notes;
 mod site;
 mod table;
+mod title_names;
 mod unique;
 
 pub(crate) use command::INDEXNOW_KEY;
@@ -281,8 +282,9 @@ mod tests {
     use super::head::cut;
     use super::load::{Data, Entry, Group, Source, Table};
     use super::site::Site;
-    use super::{Kind, plan};
+    use super::{BASE_URL, Kind, plan, title_names};
     use crate::effective_life::Life;
+    use std::collections::HashSet;
 
     #[test]
     fn description_from_title_stays_within_limit_across_all_branches() {
@@ -296,7 +298,7 @@ mod tests {
             last_updated: Some("2025-07-01".to_owned()),
         };
         let short = description_from_title("Pumps, depreciation: 10 years", &entry);
-        assert_eq!(short.len(), 1);
+        assert!(short[3].starts_with("Pumps: life 10 years. Prime cost"));
         assert!(short[0].starts_with("Pumps, effective life: 10 years. Prime cost"));
         assert!(short[0].contains("Updated 1 July 2025."));
         assert!(short[0].chars().count() <= DESCRIPTION_MAX);
@@ -312,7 +314,7 @@ mod tests {
             "Very long statutory asset title".repeat(6)
         );
         let long = description_from_title(&long_title, &entry);
-        assert_eq!(long.len(), 4);
+        assert_eq!(long.len(), 5);
         assert!(long[0].starts_with("Pumps, effective life"));
         for description in &long {
             assert!(description.chars().count() <= DESCRIPTION_MAX);
@@ -322,7 +324,7 @@ mod tests {
             assert!(description.contains("diminishing value"));
             assert!(description.contains("Updated 1 July 2025."));
         }
-        assert!(long[3].contains("(manufacturing)"));
+        assert!(long[4].contains("(manufacturing)"));
         let mut pump = entry;
         pump.path = vec!["Single or multi product gasoline and diesoline pumps (incorporating meters and electronic circuitry)".to_owned()];
         let candidates = description_from_title(pump.text(), &pump);
@@ -332,7 +334,48 @@ mod tests {
                 .any(|text| text.contains("pumps, effective life"))
         );
         pump.path = vec!["(no label)".to_owned()];
-        assert_eq!(description_from_title(&long_title, &pump).len(), 3);
+        assert_eq!(description_from_title(&long_title, &pump).len(), 4);
+    }
+
+    #[test]
+    fn a_title_shows_one_word_of_a_longer_row_name_only_as_a_last_resort() {
+        let mut data = short_title_fixture();
+        let group = &mut data.groups[0];
+        group.table = Table::A;
+        group.heading = "Telecommunications services".to_owned();
+        group.entries[0].path = vec!["Air-conditioning units".to_owned()];
+        let entry = &group.entries[0];
+        assert_eq!(
+            super::asset::title_candidates(group, entry, entry.life.as_ref().unwrap()),
+            [
+                "Air-conditioning units, depreciation: 5 years",
+                "Air-conditioning (Telecommunications), depreciation: 5 years",
+                "Telecommunications: Air-conditioning, depreciation: 5 years",
+            ]
+        );
+    }
+
+    #[test]
+    fn every_title_name_is_for_a_row_with_a_page() {
+        let text = std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../tools/depreciation-rates/effective-life.json"
+        ))
+        .unwrap();
+        let plan = plan(&super::load::load(&text).unwrap()).unwrap();
+        let pages: HashSet<&str> = plan
+            .pages
+            .iter()
+            .filter(|page| matches!(page.kind, Kind::Asset(_)))
+            .map(|page| page.url.as_str())
+            .collect();
+        let mut named = HashSet::new();
+        for (row, name) in title_names::rows() {
+            let url = format!("{BASE_URL}{row}/");
+            assert!(pages.contains(url.as_str()), "no row has the address {url}");
+            assert!(named.insert(row), "{row} has 2 names");
+            assert_eq!(title_names::find(&url), Some(name));
+        }
     }
 
     #[test]

@@ -1,0 +1,187 @@
+asset/fire-control-and-alarm-assets/pressurisation-and-extraction-fans	Stair: Pressurisation, extraction fans
+asset/motor-vehicles-and-trailers/buses-having-a-gross-vehicle-mass-of-more-than-3-5-tonnes	Motor vehicles: Buses over 3.5 tonnes
+asset/motor-vehicles-and-trailers/trailers-having-a-gross-vehicle-mass-greater-than-4-5-tonnes	Trailers over 4.5 tonnes
+asset/motor-vehicles-and-trailers/trucks-having-a-gross-vehicle-mass-greater-than-3-5-tonnes	Trucks over 3.5 tonnes, not off highway
+asset/packaging-machines/multihead-and-singlehead-weighers	Multihead and singlehead weighers
+asset/power-supply-assets/service-cables-overhead	Service cables, overhead (Table B)
+asset/power-supply-assets/service-cables-underground	Service cables, underground (Table B)
+industry/accommodation/guestroom-assets-washing-machines	Guestroom laundry: Washing machines
+industry/accommodation/laundry-assets-used-by-hotel-washing-machines	Hotel/motel laundry: Washing machines
+industry/automotive-repair-and-maintenance/floor-jacks-used-for-car-and-light-truck-repairs	Car/light truck floor jacks (Automotive)
+industry/automotive-repair-and-maintenance/floor-jacks-used-for-heavy-vehicle-repairs	Heavy vehicle floor jacks (Automotive)
+industry/automotive-repair-and-maintenance/transmission-jacks-used-for-car-and-light-truck-repairs	Car/light truck transmission jacks
+industry/automotive-repair-and-maintenance/transmission-jacks-used-for-heavy-vehicle-repairs	Heavy vehicle transmission jacks
+industry/automotive-repair-and-maintenance/vehicle-hoists-used-for-car-and-light-truck-repairs	Car/light truck hoists (Automotive)
+industry/automotive-repair-and-maintenance/vehicle-hoists-used-for-heavy-vehicle-repairs	Heavy vehicle hoists (Automotive)
+industry/bakery-product-manufacturing-non-factory/ovens-convection	Retail bakery: Convection ovens
+industry/bakery-product-manufacturing-non-factory/ovens-multi-decked-rotating-rack-or-static-rack-rotating	Retail bakery: Deck or rack ovens
+industry/bakery-product-manufacturing/final-provers-mechanical-type	Bakery: Final provers (mechanical type)
+industry/bakery-product-manufacturing/final-provers-rack-type	Bakery: Final provers (rack type)
+industry/basic-inorganic-chemical-manufacturing/where-natural-sulphur-so-used	Sulphuric acid plant (brimstone)
+industry/basic-inorganic-chemical-manufacturing/where-pyrites-used-in-manufacture-of-the-acid	Sulphuric acid plant (pyrites)
+industry/beef-cattle-farming/cattle-crushes	Cattle crushes (Beef cattle farming)
+industry/beef-cattle-farming/nlis-and-other-readers	NLIS and other readers (Beef farming)
+industry/beef-cattle-feedlots/cattle-crushes	Cattle crushes (Beef cattle feedlots)
+industry/beef-cattle-feedlots/nlis-and-other-readers	NLIS and other readers (Beef feedlots)
+industry/concrete-product-manufacturing/concrete-block-brick-and-paver-bins	Batching and mixing: Bins, not concrete
+industry/concrete-product-manufacturing/concrete-block-brick-and-paver-conveyors	Concrete block/brick/paver: Conveyors
+industry/concrete-product-manufacturing/concrete-block-brick-and-paver-racks	Racks not fixed to drying chambers
+industry/concrete-product-manufacturing/concrete-roof-tile-manufacturing-bins	Concrete roof tile manufacturing: Bins
+industry/concrete-product-manufacturing/concrete-roof-tile-manufacturing-racks	Racks used in curing bays (Concrete)
+industry/concrete-product-manufacturing/fibre-cement-building-boards-conveyors	Fibre cement building boards: Conveyors
+industry/concrete-product-manufacturing/prefabricated-concrete-product-bins	Concrete products: Bins, not concrete
+industry/concrete-product-manufacturing/trolleys-used-inside-and-outside-autoclaves	Trolleys used in and out of autoclaves
+industry/electricity-supply/co-generation-generator-transformers-and-unit-transformers-in-tropical	Co-generation: Tropical transformers
+industry/electricity-supply/combination-of-above-ground-and-underground	Part-underground distribution lines
+industry/electricity-supply/combined-cycle-generator-transformers-and-unit-transformers-in-tropical	Combined cycle tropical transformers
+industry/electricity-supply/control-monitoring-communications-and-protection-systems-65b54d	Distribution control and monitoring
+industry/electricity-supply/control-monitoring-communications-and-protection-systems-cbf59e	Transmission control and monitoring
+industry/electricity-supply/customer-service-mains-or-cable-above-ground	Customer service mains, above ground
+industry/electricity-supply/customer-service-mains-or-cable-underground	Customer service mains, underground
+industry/electricity-supply/gas-turbine-generator-transformers-and-unit-transformers-in-sub-tropical	Gas turbine: Subtropical transformers
+industry/electricity-supply/gas-turbine-generator-transformers-and-unit-transformers-in-tropical	Gas turbine: Tropical transformers
+industry/electricity-supply/generator-transformers-and-unit-transformers-in-sub-tropical-33a261	Combined cycle subtropical transformers
+industry/electricity-supply/generator-transformers-and-unit-transformers-in-sub-tropical-389f71	Diesel or gas: Subtropical transformers
+industry/electricity-supply/generator-transformers-and-unit-transformers-in-sub-tropical-area-5c231e	Hydro: Subtropical transformers
+industry/electricity-supply/generator-transformers-and-unit-transformers-in-sub-tropical-bf182d	Co-generation: Subtropical transformers
+industry/electricity-supply/generator-transformers-and-unit-transformers-in-tropical-areas-b4bdf6	Diesel or gas: Tropical transformers
+industry/electricity-supply/hydro-electric-generator-transformers-and-unit-transformers-in-tropical	Hydro: Tropical transformers
+industry/electricity-supply/hydro-electric-on-site-switchyards-with-conventional-outdoor-switchgear	Hydro: Conventional outdoor switchyards
+industry/electricity-supply/hydro-electric-on-site-switchyards-with-gas-insulated-switchgear	Hydro: Gas insulated switchyards
+industry/electricity-supply/reciprocating-engines-diesel-fired	Co-generation: Diesel fired engines
+industry/electricity-supply/reciprocating-engines-gas-spark-ignition	Co-generation: Gas spark engines
+industry/electricity-supply/thermal-generator-transformers-and-unit-transformers-in-sub-tropical	Thermal: Subtropical transformers
+industry/electricity-supply/thermal-generator-transformers-and-unit-transformers-in-tropical	Thermal: Tropical transformers
+industry/electricity-supply/wind-generator-transformers-and-unit-transformers-in-sub-tropical	Wind: Subtropical transformers
+industry/electricity-supply/wind-generator-transformers-and-unit-transformers-in-tropical	Wind: Tropical transformers
+industry/electronic-information-storage-services/uninterruptible-power-supply-systems	UPS systems, not batteries (Electronic)
+industry/electronic-information-storage-services/uninterruptible-power-supply-systems-batteries	UPS system batteries (Electronic)
+industry/fruit-and-tree-nut-growing/coffee-olive-and-tree-nut-chainsaws	Coffee, olive and tree nut: Chainsaws
+industry/fruit-and-tree-nut-growing/coffee-olive-and-tree-nut-mulchers	Coffee, olive and tree nut: Mulchers
+industry/fruit-and-tree-nut-growing/coffee-olive-and-tree-nut-slashers	Coffee, olive and tree nut: Slashers
+industry/fruit-and-tree-nut-growing/fruit-growing-assets-chainsaws	Fruit growing: Chainsaws
+industry/fruit-and-tree-nut-growing/fruit-growing-assets-mulchers	Fruit growing: Mulchers
+industry/fruit-and-tree-nut-growing/fruit-growing-assets-slashers	Fruit growing: Slashers
+industry/fruit-and-vegetable-processing/dried-fruit-manufacturing-assets-cookers	Dried fruit, not sun-dried: Cookers
+industry/fruit-and-vegetable-processing/fruit-juice-and-fruit-juice-filling-machines	Fruit juice: Filling machines
+industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-cookers	Jam, pickles and sauces: Cookers
+industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-filling-machines	Jam, pickles, sauces: Filling machines
+industry/fruit-and-vegetable-processing/jam-pickles-and-sauces-pumps	Jam, pickles and sauces: Pumps
+industry/fruit-and-vegetable-processing/preserved-fruit-and-vegetable-filling-machines	Preserved fruit/veg: Filling machines
+industry/fruit-and-vegetable-processing/preserved-fruit-and-vegetable-pumps	Preserved fruit and vegetables: Pumps
+industry/fuel-retailing/single-or-multi-product-gasoline-and-diesoline-dispensers	Fuel: Gasoline and diesoline dispensers
+industry/fuel-retailing/single-or-multi-product-gasoline-and-diesoline-pumps	Fuel: Gasoline and diesoline pumps
+industry/grain-mill-product-manufacturing/flour-milling-assets-weighers	Flour milling: Weighers (Grain mill)
+industry/grain-mill-product-manufacturing/rice-milling-assets-weighers	Rice milling: Weighers (Grain mill)
+industry/iron-smelting-and-steel-manufacturing/basic-oxygen-steelmaking-and-pumps	Steelmaking: Water treatment pumps
+industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-scrubbers	Blast furnace: Scrubbers (Iron)
+industry/iron-smelting-and-steel-manufacturing/blast-furnace-assets-waste-gas-collector-mains-and-ducts	Blast furnace waste gas collector mains
+industry/iron-smelting-and-steel-manufacturing/coke-making-assets-dedusting-fans	Coke making: Dedusting fans (Iron)
+industry/iron-smelting-and-steel-manufacturing/coke-making-assets-waste-gas-collector-mains-and-ducts	Coke making waste gas collector mains
+industry/iron-smelting-and-steel-manufacturing/cut-to-length-machines	Rod/bar mill: Cut to length machines
+industry/iron-smelting-and-steel-manufacturing/cut-to-length-machines-and-torch-cutters	Cut to length machines, torch cutters
+industry/iron-smelting-and-steel-manufacturing/pellet-making-assets-scrubbers	Pellet making: Scrubbers (Iron)
+industry/iron-smelting-and-steel-manufacturing/primary-metal-product-casting-conveyor-systems	Primary metal casting: Conveyor systems
+industry/iron-smelting-and-steel-manufacturing/sinter-making-assets-conveyor-systems	Sinter making: Conveyor systems (Iron)
+industry/iron-smelting-and-steel-manufacturing/sinter-making-assets-dedusting-fans	Sinter making: Dedusting fans (Iron)
+industry/iron-smelting-and-steel-manufacturing/sludge-tanks-pre-heaters-distillation-columns-tanks	Sludge tanks, pre heaters (Iron)
+industry/iron-smelting-and-steel-manufacturing/steel-railway-track-product-pumps	Railway clips: Water treatment pumps
+industry/motion-picture-and-video-activities/audio-amplification-and-processing-equipment	Screening theatre: Audio amplification
+industry/motion-picture-and-video-activities/post-production-sound-assets-digital-audio-players-and-recorders	Post production: Digital audio players
+industry/motion-picture-and-video-activities/sound-recording-assets-digital-audio-players-and-recorders	Sound recording: Digital audio players
+industry/motion-picture-exhibition/audio-amplification-and-processing-equipment	Movie exhibition: Audio amplification
+industry/motor-vehicle-manufacturing/bus-and-truck-manufacturing-monorails-and-overhead-conveyors	Bus/truck: Monorails/overhead conveyors
+industry/motor-vehicle-manufacturing/motor-car-engine-assembly-and-monorails-and-overhead-conveyors	Engines: Monorails/overhead conveyors
+industry/motor-vehicle-tyre-or-tube-retailing/floor-jacks-used-for-car-and-light-truck-repairs	Car/light truck floor jacks (Tyres)
+industry/motor-vehicle-tyre-or-tube-retailing/floor-jacks-used-for-heavy-vehicle-repairs	Heavy vehicle floor jacks (Tyres)
+industry/motor-vehicle-tyre-or-tube-retailing/vehicle-hoists-used-for-car-and-light-truck-repairs	Car/light truck hoists (Tyres)
+industry/motor-vehicle-tyre-or-tube-retailing/vehicle-hoists-used-for-heavy-vehicle-repairs	Heavy vehicle hoists (Tyres)
+industry/motor-vehicle-tyre-or-tube-retailing/wheel-lifters-incorporating-tyre-spreaders	Wheel lifters with tyre spreaders
+industry/museum-operation/museum-displays-in-aircraft-war-museums	Aircraft and war museum displays
+industry/oil-and-gas-extraction/gas-production-assets-gas-compression-and-reinjection-generally	Gas production: Compression, generally
+industry/oil-and-gas-extraction/gas-production-assets-subsea-production-assets	Subsea gas production assets
+industry/oil-and-gas-extraction/gas-production-assets-wellheads-and-christmas-trees	Gas wellheads and christmas trees
+industry/oil-and-gas-extraction/gas-production-assets-wells-and-downhole-equipment	Gas wells and downhole equipment
+industry/oil-and-gas-extraction/oil-production-assets-gas-compression-and-reinjection-generally	Oil production: Compression, generally
+industry/oil-and-gas-extraction/oil-production-assets-subsea-production-assets	Subsea oil production assets
+industry/oil-and-gas-extraction/oil-production-assets-wellheads-and-christmas-trees	Oil wellheads and christmas trees
+industry/oil-and-gas-extraction/oil-production-assets-wells-and-downhole-equipment	Oil wells and downhole equipment
+industry/other-agriculture-and-fishing-support/air-compressors	Air compressors (Other agriculture)
+industry/other-food-product-manufacturing-n-e-c/air-compressors	Coffee: Air compressors (Other food)
+industry/other-food-product-manufacturing-n-e-c/coffee-processing-assets-form-fill-and-seal-packaging-machines	Coffee: Form fill and seal machines
+industry/other-food-product-manufacturing-n-e-c/tea-processing-assets-form-fill-and-seal-packaging-machines	Tea: Form fill and seal machines
+industry/petroleum-exploration-services/down-hole-geophysics-units-skid-mounted	Down hole geophysics, skid mounted
+industry/petroleum-exploration-services/down-hole-geophysics-units-truck-mounted	Down hole geophysics, truck mounted
+industry/petroleum-exploration-services/exploration-assets-used-offshore-drill-strings	Drill strings used offshore (Petroleum)
+industry/petroleum-exploration-services/exploration-assets-used-onshore-drill-strings	Drill strings used onshore (Petroleum)
+industry/petroleum-product-wholesaling/bulk-fuel-regional-depot-assets-pipes-and-fittings	Fuel tank truck: Pipes and fittings
+industry/petroleum-product-wholesaling/bulk-fuel-regional-depot-assets-pumping-systems-hoses	Fuel tank truck: Hoses (Petroleum)
+industry/petroleum-product-wholesaling/lpg-depot-and-terminal-assets-pipes-and-fittings	LPG tank truck: Pipes and fittings
+industry/petroleum-product-wholesaling/lpg-depot-and-terminal-assets-pumping-systems-hoses	LPG tank truck: Hoses (Petroleum)
+industry/petroleum-refining/assets-used-in-sulphur-recovery-generally	Sulphur recovery: Generally (Petroleum)
+industry/petroleum-refining/filters-coalescers-generally	Filters/coalescers: Generally
+industry/petroleum-refining/pumps-used-in-amine-treating-bitumen-blowing-catalytic-de-waxing	Pumps: Used in amine treating
+industry/petroleum-refining/used-in-amine-treating	Extraction columns for amine treating
+industry/petroleum-refining/used-in-amine-treating-bitumen-blowing-catalytic-de-waxing-39301c	Heat exchangers for amine treating
+industry/petroleum-refining/used-in-amine-treating-bitumen-blowing-potassium-carbonate	Drums: Used in amine treating
+industry/petroleum-refining/used-in-amine-treating-continuous-coking-delayed-coking	Filters/coalescers for amine treating
+industry/pig-farming/effluent-separators-effluent-fan-extractors	Effluent separators and fan extractors
+industry/poultry-processing/pluckers-drums-and-wax-peelers	Pluckers (drums and wax peelers)
+industry/poultry-processing/pluckers-waterfowl-necks-or-tails	Pluckers (waterfowl necks or tails)
+industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-elevators-and-distributors	Pet food: Elevators and distributors
+industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-palletisers-and-depalletisers	Pet food: Palletisers and depalletisers
+industry/prepared-animal-and-bird-feed/pet-food-manufacturing-assets-silos	Pet food: Silos (Prepared animal feed)
+industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-elevators-and-distributors	Animal feed: Elevators and distributors
+industry/prepared-animal-and-bird-feed/prepared-animal-and-bird-feed-palletisers-and-depalletisers	Feed: Palletisers and depalletisers
+industry/prepared-animal-and-bird-feed/raw-material-receiving-storage-silos	Animal feed: Raw material silos
+industry/rail-freight-and-passenger-transport/infrastructure-assets-power-transformers	Rail infrastructure: Power transformers
+industry/rail-freight-and-passenger-transport/monorail-operation-assets-power-transformers	Monorail: Power transformers (Rail)
+industry/ready-mixed-concrete-manufacturing/bins	Ready-mixed: Bins, not concrete bins
+industry/rental-and-hiring-services-except-real/vehicles-having-a-gross-vehicle-mass-greater-than-3-tonnes	Campervans over 3 tonnes or 4WD (Rental)
+industry/rental-and-hiring-services-except-real/vehicles-having-a-gross-vehicle-mass-of-3-tonnes-or-less	Campervans of 3 tonnes or less (Rental)
+industry/residential-property-operators/pressurisation-and-extraction-fans	Pressurisation and extraction fans
+industry/rigid-and-semi-rigid-polymer-product/expanded-polystyrene-and-expanded-polypropylene-moulding	Expanded polystyrene moulding machines
+industry/rigid-and-semi-rigid-polymer-product/expanded-polystyrene-and-expanded-polypropylene-moulds	Expanded polystyrene moulds (Rigid)
+industry/road-transport/buses-having-a-gross-vehicle-mass-of-more-than-3-5-tonnes	Buses over 3.5 tonnes (Road transport)
+industry/road-transport/minibuses-having-a-gross-vehicle-mass-of-3-5-tonnes-or-less	Minibuses of 3.5 tonnes or less (Road)
+industry/road-transport/trailers-having-a-gross-vehicle-mass-greater-than-4-5-tonnes	Trailers over 4.5 tonnes (Road)
+industry/road-transport/trucks-having-a-gross-vehicle-mass-greater-than-3-5-tonnes	Trucks over 3.5 tonnes (Road transport)
+industry/scientific-research-services/water-purification-systems	Water purification (Scientific research)
+industry/scientific-testing-and-analysis-services/coal-laboratory-assets-others	Coal laboratory: Other drying ovens
+industry/scientific-testing-and-analysis-services/coal-laboratory-assets-portable-refrigerators-freezers	Coal lab: Portable fridges/freezers
+industry/scientific-testing-and-analysis-services/coal-laboratory-assets-rotary-sample-dividers	Coal lab: Rotary sample dividers
+industry/scientific-testing-and-analysis-services/coal-laboratory-assets-sample-trays	Coal lab: Sample trays (Scientific)
+industry/scientific-testing-and-analysis-services/coal-laboratory-assets-sample-trolleys	Coal laboratory: Sample trolleys
+industry/scientific-testing-and-analysis-services/coal-laboratory-assets-sieves	Coal lab: Sieves (Scientific)
+industry/scientific-testing-and-analysis-services/coal-laboratory-assets-water-baths	Coal lab: Water baths (Scientific)
+industry/scientific-testing-and-analysis-services/coal-laboratory-assets-weighing-scales	Coal laboratory: Weighing scales
+industry/scientific-testing-and-analysis-services/mineral-processing-and-others	Mineral laboratory: Other drying ovens
+industry/scientific-testing-and-analysis-services/mineral-processing-and-portable-refrigerators-freezers	Mineral lab: Portable fridges/freezers
+industry/scientific-testing-and-analysis-services/mineral-processing-and-rotary-sample-dividers	Mineral lab: Rotary sample dividers
+industry/scientific-testing-and-analysis-services/mineral-processing-and-sample-trays	Mineral lab: Sample trays (Scientific)
+industry/scientific-testing-and-analysis-services/mineral-processing-and-sample-trolleys	Mineral laboratory: Sample trolleys
+industry/scientific-testing-and-analysis-services/mineral-processing-and-sieves	Mineral lab: Sieves (Scientific)
+industry/scientific-testing-and-analysis-services/mineral-processing-and-water-baths	Mineral lab: Water baths (Scientific)
+industry/scientific-testing-and-analysis-services/mineral-processing-and-weighing-scales	Mineral laboratory: Weighing scales
+industry/scientific-testing-and-analysis-services/water-purification-systems	Water purification (Scientific testing)
+industry/sheep-farming/instruments-for-measuring-backfat-or-eye-muscle-or-detecting	Sheep farming: Ultrasound instruments
+industry/sheep-farming/instruments-for-measuring-wool-fibre-fineness-laser-type	Sheep: Wool fibre fineness instruments
+industry/solid-waste-collection-services/industrial-mobile-rubbish-bins-metal	Industrial mobile rubbish bins (metal)
+industry/solid-waste-collection-services/industrial-mobile-rubbish-bins-plastic	Industrial mobile rubbish bins (plastic)
+industry/spirit-manufacturing/capacity-greater-than-150-litres	Wooden barrels or casks over 150 litres
+industry/spirit-manufacturing/capacity-of-150-litres-or-less	Wooden barrels/casks, 150 litres or less
+industry/telecommunications-services/communications-satellites	Communications satellites
+industry/telecommunications-services/high-power-amplifiers	High power amplifiers (Satellite)
+industry/telecommunications-services/international-telecommunications-submarine-cables	International submarine cables
+industry/telecommunications-services/non-tracking-antenna-systems	Non-tracking satellite antenna systems
+industry/telecommunications-services/satellite-earth-station-electronic-assets	Satellite earth station electronics
+industry/telecommunications-services/satellite-telemetry-and-control-systems	Satellite telemetry and control systems
+industry/telecommunications-services/tracking-antenna-systems	Tracking satellite antenna systems
+industry/waste-treatment-and-disposal-services/forklifts-not-used-in-waste-handling	Forklifts not used in waste handling
+industry/waste-treatment-and-disposal-services/forklifts-used-in-waste-handling	Forklifts used in waste handling
+industry/water-supply/assets-used-by-irrigation-water-pump-sets	Irrigation water providers: Pump sets
+industry/water-supply/assets-used-in-water-supply-pump-sets	Water supply: Pump sets
+industry/water-transport-and-support-services/fishing-vessels-longer-than-10-metres	Fishing vessels over 10 metres
+industry/water-transport-and-support-services/fishing-vessels-not-longer-than-10-metres	Fishing vessels: 10 metres or less
+industry/water-transport-and-support-services/passenger-vessels-longer-than-10-metres	Passenger vessels over 10 metres
+industry/water-transport-and-support-services/passenger-vessels-not-longer-than-10-metres	Passenger vessels: 10 metres or less
