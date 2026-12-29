@@ -69,10 +69,10 @@
       "d50c5d7a55c3c95ee87088a629698b8ace6a3aac70868a031da046895e3cacac"
     ],
     "rates/general-interest-charge/index.html": [
-      "cd92314d6546fdcb7e213611750f2ee68e33ba76e56923772a85b2cd1662e5af"
+      "b91a24438577b4f7e5ab92ffc28d611c08ee521ae7cf73eb0bb0624028268840"
     ],
     "rates/index.html": [
-      "7af830cc8bafa56123ec40bcd0011dc7d768376d6de0f028e9555a9c90bb327d"
+      "459613b64444f73470adb287e147f00da2f3fc1d8824ca8d6c727c90cd0c353a"
     ],
     "rates/individual-income-tax/index.html": [
       "0939fc1e2441004a6f83a4e3d509b31dcc51ec15cab9bde8b5f0e71e45e3d305"
@@ -315,7 +315,7 @@
       "a61fbefc37003adb97fe8d7d0854fb4e7926d932bc2d1af727401f5282b549b8"
     ],
     "tools/business-calculators/index.html": [
-      "5e4af3946271dde1a92ef5a7d5caeb0a260a0dfe6d10edc0f31405c2b22584d7"
+      "2fd2ec4ed428add36a121aa390f495a272f00ca729b4b45709125180cca9cdda"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "7760b956a7a04ae1a9b180d02d914aca9c5c49ce76af51da4601d629a46e5630"
@@ -408,7 +408,7 @@
       "04f1700525b054aca693b3427db36160dd5927591f176cb5aa59262787aa5e77"
     ],
     "tools/business-calculators/sgc-payday/index.html": [
-      "d5e44f76201f25f74e779ad0e66bfa117d28b566c93955a9096007728c24b76f"
+      "387b766182ea2a4c604891e1c3c35aea8129f0d88ab8b1bdd99181a04a613a4d"
     ],
     "tools/business-calculators/smsf-member-allocation/index.html": [
       "5298838488477f5a1d22a7af90c530f235b46f6d693e985ba55eba21204f43d6"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "56b0764ae43f4d4ec0d75ef358ca934ef9c56f3fa3dd790ad8bae9c2999bc5d9"
+    "sitemap.xml": "9dac032ec61f2550c556366c1a11f7c1f51dead1a9b8ba0a815dc25565a23722"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -699,7 +699,7 @@
   "protected_main_text": {
     "rates/cents-per-kilometre/index.html": "0a8dfaded00e6d71dc10c2c9f9146906938357957125bad2d8866634ea9ec30e",
     "rates/div7a-benchmark-rate/index.html": "bbb78173ff372361ac3b350bab95c3bd9f3f6e3e9260b89b1ff331168aa155de",
-    "rates/super-guarantee/index.html": "7f956e2e5fc37145115e5353ee0c175ca1952c54669a65ffc572c1f955317733"
+    "rates/super-guarantee/index.html": "f2141bf538a52b1866e4bb353b85560683ae9055ddd9308b7b9290367a8d3a22"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 8307,
