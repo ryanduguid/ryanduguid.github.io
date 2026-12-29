@@ -9,6 +9,8 @@ import { fbtInstalment } from './fbt-instalment.mjs';
 
 /** The benefit rows the form offers. */
 export const FBT_RETURN_ROWS = 6;
+/** The item 23 categories the return always excludes from reporting (FBTAA s 5E(3)(a) and (b)). */
+const ALWAYS_EXCLUDED = ['23N', '23P'];
 const KIND_TEXT = { taxable: 'a taxable employer', rebatable: 'a rebatable employer', public_benevolent_institution: 'a public benevolent institution',
   health_promotion_charity: 'a health promotion charity', public_hospital: 'a public hospital', not_for_profit_hospital: 'a not-for-profit hospital',
   public_ambulance_service: 'a public ambulance service' };
@@ -38,6 +40,9 @@ export function fbtFormInput(value) {
       // Benefit 1 is not optional: a blank employee there would drop its amounts from the return.
       if (n === 1) throw Object.assign(new Error('Enter the employee for benefit 1.'), { code: 'input.missing_field' });
       continue;
+    }
+    if (ALWAYS_EXCLUDED.includes(field('label')) && field('excluded') !== 'yes') {
+      throw Object.assign(new Error(`Set ‘Excluded from reporting’ to Yes for benefit ${n}: category ${field('label')} is always excluded.`), { field: `b${n}-excluded` });
     }
     /** @type {Record<string, unknown>} */
     const b = { employee: field('employee'), label: field('label'), gst_type: field('type'), excluded: field('excluded') === 'yes',

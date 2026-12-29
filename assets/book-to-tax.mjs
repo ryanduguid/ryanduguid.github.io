@@ -187,8 +187,15 @@ export function bookToTaxInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function bookToTaxResult(value, aud) {
   const input = bookToTaxFormInput(value);
-  const a = bookToTax(input).amounts;
   const formatted = audMoney(aud);
+  let a;
+  try {
+    a = bookToTax(input).amounts;
+  } catch (error) {
+    const most = error instanceof Error && 'code' in error && error.code === 'book_to_tax.losses_deducted_invalid' && /choose: ([\d.]+)/.exec(error.message);
+    if (!most) throw error;
+    throw Object.assign(new Error(`The company can choose at most ${formatted(most[1])}: the lesser of its income after deductions and the earlier losses left after net exempt income.`), { field: 'deducted' });
+  }
   return { inputs: bookToTaxInputsText(input, aud), principal: 0,
     rows: [['Taxable income', formatted(a.taxable_income)], ['Net income before tax losses', formatted(a.net_income_before_tax_losses)],
       ['Permanent differences added', formatted(a.permanent_additions)], ['Permanent differences subtracted', formatted(a.permanent_subtractions)],

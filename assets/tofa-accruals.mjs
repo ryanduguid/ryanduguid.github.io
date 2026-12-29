@@ -399,7 +399,13 @@ export function tofaAmounts(call) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function tofaResult(value, aud) {
   const input = tofaFormInput(value);
-  const r = tofaAccruals(input);
+  let r;
+  try {
+    r = tofaAccruals(input);
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'tofa_accruals.approximation_not_confirmed')) throw error;
+    throw Object.assign(new Error('A straight line is allowed only where its results approximate compounding accruals. Choose Yes once you have established that, or spread by compounding accruals.'), { field: 'approximation' });
+  }
   const inputs = tofaInputsText(input, aud);
   if (!r.division_230_applies) return { inputs, rows: [['Division 230', 'Does not apply (section 230-455(1))']], principal: 0, note: r.reason };
   // A negative nil ('-0.00') shows as nil.

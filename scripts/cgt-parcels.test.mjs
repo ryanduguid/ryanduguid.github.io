@@ -6,7 +6,7 @@
 // and the page's own lines.
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { code } from './form-fields.mjs';
@@ -15,7 +15,6 @@ import { cgtParcelsResult, inPageWords, parcelLines, saleLines } from '../assets
 
 const fixture = createRequire(import.meta.url)('./cgt-parcels-engine-differential.json');
 const page = readFileSync('_includes/cgt-parcels.html', 'utf8');
-const sources = readFileSync('_includes/calculators/cgt.html', 'utf8');
 const pick = (r) => ({ amounts: r.amounts, rates: r.rates, matches: r.matches, holdings: r.holdings });
 const base = { entity: 'individual', identification: 'first_in_first_out', other_discount_capital_gains: '0', other_capital_gains: '0',
   other_capital_losses: '0', prior_net_capital_losses: '0', year: '2025-26', scope_confirmed: true };
@@ -92,10 +91,10 @@ test('the page reads its lines and shows the result in its own words', () => {
   assert.equal(r.rows.at(-1)[0], 'Still held: parcel B, 500 ABC');
   fields.set('parcel-lines', 'A ABC 2020-08-03 1000 5200 1.999');
   assert.throws(() => cgtParcelsResult((name) => fields.get(name) ?? '', String), /the buying or selling costs must be/);
-  assert.ok(page.includes('data-calculator="cgt-parcels"') && sources.includes('TD33'));
+  assert.ok(page.includes('data-calculator="cgt-parcels"') && page.includes('TD33'));
   assert.match(page, /value="individual" checked \/> An Australian resident individual</);
   assert.ok(page.includes('It also leaves out sales by foreign residents and temporary residents'));
-  assert.ok(sources.includes('cgt-discount-for-foreign-residents'));
+  assert.ok(page.includes('cgt-discount-for-foreign-residents'));
   for (const name of ['other-discount-gains', 'other-gains', 'other-losses', 'prior-losses']) {
     const blank = new Map([...fields, [name, ' ']]);
     blank.set('parcel-lines', 'A ABC 2020-08-03 1000 5200 19.95');
@@ -202,4 +201,12 @@ test('the page shows losses, sales outside the year, the optional costs and what
 test('a fact refusal naming an input the form has no words for keeps its name', () => {
   assert.equal(inPageWords('disposal 1: parcels must be a non-empty list of objects, each with parcel and units.'),
     'Sale line 1: parcels must be a non-empty list of objects, each with parcel and units.');
+});
+
+test('every calculator form has the sources panel that holds Copy result and Print working', () => {
+  const includes = readdirSync('_includes/calculators').filter((name) => name.endsWith('.html')).map((name) => `calculators/${name}`);
+  const forms = [...includes, 'cgt-parcels.html'].flatMap((name) => readFileSync(`_includes/${name}`, 'utf8').split('data-calculator="').slice(1)
+    .map((form) => [form.slice(0, form.indexOf('"')), form.slice(0, form.indexOf('</form>'))]));
+  assert.ok(forms.length > 100);
+  assert.deepEqual(forms.filter(([, html]) => !html.includes('sources-applied')).map(([key]) => key), []);
 });

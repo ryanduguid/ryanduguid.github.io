@@ -7006,6 +7006,7 @@ const ftc = (year, lines, more = {}) => calculations.fuelTaxCredits({ year, line
 const ftcCode = (input) => code(() => calculations.fuelTaxCredits(input));
 
 test('the borrowing expenses page opens on the result its calculation gives, and dates its sources', () => {
+  assert.match(borrowHtml, /name="expenses-1"[^>]* required /, 'a blank loan 1 gets the shared message beside it');
   const example = borrowHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(borrowHtml);
   const result = calculations.borrowingResult((name) => fields[name] ?? '', borrowAud);
@@ -8485,6 +8486,7 @@ const atoFields = (more) => { const fields = { ...formDefaults(atoHtml), ...more
 
 test('the ATO penalties page opens on spec G9 and dates its sources', () => {
   const example = atoHtml.match(exampleTagMaybeNote);
+  assert.match(atoHtml, /name="gic-due"[^>]* required /, 'a blank due date gets the shared message beside it');
   const result = calculations.atoPenaltiesInterestResult(atoFields({}), atoAud);
   assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(result.tables.working, [['21 November 2025 to 31 December 2025', '41 days', '10.61% a year'],
@@ -9284,6 +9286,11 @@ test('FBT return page writes a rebatable employer\'s days, entertainment and exe
         taxable_value: '0', electric_car_exempt: true, reportable_taxable_value: '5000' }] });
   // Benefit 1 is not optional: a blank employee is refused rather than dropping its amounts.
   assert.throws(() => calculations.fbtFormInput((name) => (name === 'b1-employee' ? ' ' : value(name))), /Enter the employee for benefit 1\./);
+  for (const label of ['23N', '23P']) {
+    const row = { 'b2-label': label, 'b2-excluded': 'no', 'b2-extra': 'none' };
+    assert.throws(() => calculations.fbtReturnResult((name) => row[name] ?? value(name), shown),
+      { message: `Set ‘Excluded from reporting’ to Yes for benefit 2: category ${label} is always excluded.`, field: 'b2-excluded' });
+  }
   const result = calculations.fbtReturnResult(value, shown);
   const r = calculations.fbtReturn(input);
   assert.match(result.inputs, /rebatable on 200 of 365 days, instalments reported \$1000\.00; A 23E type 1 \$20000\.00 salary packaged entertainment; B 23E type 2 \$300\.00 excluded; C 23A type 1 \$0\.00 exempt electric car, \$5000\.00 reportable$/);
@@ -10176,6 +10183,8 @@ test('the leave and TOFA engines round an exact half cent up after a recurring r
 test('the leave provisions form drops blank lines and sends a short-term line without long-term fields', () => {
   const fields = formDefaults(provisionsHtml);
   const input = calculations.leaveFormInput((name) => ({ ...fields, 'line-3-label': ' ', 'line-3-hours': '' })[name] ?? '');
+  assert.throws(() => calculations.leaveProvisionsResult(() => '', provisionsAud),
+    { message: 'Enter the employee or group and the hours for at least 1 line.', field: 'line-1-label' });
   assert.equal(input.lines.length, 2);
   assert.deepEqual(Object.keys(input.lines[0]), ['label', 'leave', 'hours', 'hourly_rate', 'probability', 'settled_within_12_months']);
   assert.deepEqual([input.lines[1].probability, input.lines[1].salary_growth, input.lines[1].discount_rate, input.lines[1].years_to_settlement],
@@ -11172,6 +11181,7 @@ test('the tourist refund page leaves out an empty item row and shows each failin
     partly_consumed: false });
   assert.equal(calculations.touristRefundFormInput((name) => ({ ...form, minutes: '4.5' })[name] ?? '').minutes_before_departure, '4.5');
   assert.throws(() => result({ minutes: '' }), { code: 'tourist_refund.fact_invalid' });
+  assert.throws(() => result({ 'price-2': '' }), { message: 'Enter the price of item 2.', field: 'price-2' });
 });
 
 test('the tourist refund page shows nil wine tax for wine on which wine tax was not borne, as a stated difference', () => {
@@ -11467,7 +11477,7 @@ test('consolidation eliminations reads the page’s text areas and lists each jo
   const r = calculations.consolidationResult((name) => fields[name] ?? '', aud);
   assert.equal(r.rows[0][1], '$40,500.00');
   assert.deepEqual(r.tables.journals[0], ['S Ltd: investment and equity at acquisition', 'Share capital', '$60,000.00', '$0.00']);
-  assert.equal(r.tables.journals[1][0], '');
+  assert.equal(r.tables.journals[1][0], 'S Ltd: investment and equity at acquisition');
   assert.deepEqual(r.tables.lines[0], ['Cash', 'asset', '$79,000.00', '$0.00', '$79,000.00']);
   // A line with too few cells reaches the command, which refuses it by its place.
   assert.throws(() => calculations.consolidationResult((name) => (name === 'parent-lines' ? 'Cash | asset' : fields[name] ?? ''), aud),
@@ -12013,6 +12023,9 @@ test('the JobSeeker payment refuses each case the command refuses and builds eac
   }
   const form = formDefaults(jsHtml);
   const result = (more) => calculations.jobseekerResult((name) => ({ ...form, ...more })[name] ?? '', jsAud);
+  assert.throws(() => result({ situation: 'partnered' }), { message: 'Choose the partner’s payment: ‘None (single)’ is for a single person.', field: 'partner' });
+  assert.throws(() => result({ partner: 'pension' }), { message: 'Choose ‘None (single)’ for a single person.', field: 'partner' });
+  assert.throws(() => result({ 'partner-income': '5' }), { message: 'Enter 0 for a single person.', field: 'partner-income' });
   const pensioner = result({ situation: 'partnered', 'pharmaceutical-allowance': 'yes', partner: 'pension', 'ordinary-income': '300', 'partner-income': '500' });
   assert.equal(pensioner.inputs, 'Partnered, pharmaceutical allowance, 1 October 2026; own ordinary income $300.00 a fortnight, partner receiving a pension with income $500.00 a fortnight');
   assert.deepEqual(pensioner.rows.map(([label]) => label), ['JobSeeker payment a fortnight', 'Maximum rate a fortnight',
@@ -12804,6 +12817,7 @@ test('the TOFA accruals page shows the exclusion, both spreads and each interval
   assert.deepEqual([out.rows, out.principal, out.note], [[['Division 230', 'Does not apply (section 230-455(1))']], 0,
     calculations.tofaAccruals(tofaCall((v) => Object.assign(v, { aggregated_turnover: '1000000', assets: '2000000', financial_assets: '500000',
       qualifying_security: false }))).reason]);
+  assert.throws(() => page({ method: 'straight_line' }), { message: /^A straight line is allowed only where .* Choose Yes once you have established that/, field: 'approximation' });
   const line = page({ method: 'straight_line', approximation: 'yes' });
   assert.deepEqual(line.rows.slice(2).map((r) => r[1]), ['$2,682.16', '$2,682.17', '$2,689.51', '$2,682.16']);
   assert.deepEqual(line.tables.years[0], ['2021-22', '$2,000.00', '$2,682.16']);
@@ -13069,6 +13083,7 @@ test('the book-to-tax page sends each fact and line, and keeps BigInt AUD precis
     ['consolidated', 'tax_consolidated_group'], ['shipping', 'exempt_shipping_income']]) {
     assert.throws(() => b2tPage({ [name]: 'yes' }), { code: `book_to_tax.${code}` });
   }
+  assert.throws(() => b2tPage({ profit: '0' }), { message: /^The company can choose at most \$0\.00: /, field: 'deducted' });
   assert.throws(() => b2tPage({ adjustments: 'Fines | permanent | add | 1.00 | extra' }), { code: 'book_to_tax.adjustment_invalid' });
   const nil = b2tPage({ profit: '-0.00', adjustments: '\n\n', opening: '0.00', deducted: '0.00' });
   assert.equal(nil.inputs, '2025-26; accounting profit $0.00; net exempt income $0.00; earlier tax losses $0.00; tax losses chosen $0.00');
@@ -13239,6 +13254,9 @@ test('the monthly payroll tax form and result match the page example and cover a
   const fields = formDefaults(html);
   assert.deepEqual(FORM_CALLS.payrollMonthlyAmounts(fields)[0], shownCases['payroll-tax-monthly'].rows[0].call[0]);
   const form = (change) => calculations.payrollMonthlyFormInput((name) => ({ ...fields, ...change })[name] ?? '');
+  for (const blank of [{ jurisdiction: 'nt' }, { jurisdiction: 'wa', interstate: '10000' }]) {
+    assert.throws(() => form({ ...blank, 'stated-deduction': '' }), { message: /^Enter the monthly deduction: /, field: 'stated-deduction' });
+  }
   const qldInter = form({ jurisdiction: 'qld', interstate: '10000', 'estimated-interstate': '120000',
     'stated-deduction': '50000', 'primary-threshold': '500000', 'additional-threshold': '5000000', 'previous-interstate': 'yes' });
   assert.equal(Object.hasOwn(qldInter, 'previous_interstate_wage_payer'), false);

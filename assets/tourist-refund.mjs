@@ -247,6 +247,7 @@ export function touristRefundFormInput(value) {
   const minutes = value('minutes');
   const items = FORM_ITEMS.filter((n) => value(`goods-${n}`) !== '').map((n) => {
     const goods = value(`goods-${n}`);
+    if (value(`price-${n}`).trim() === '') throw Object.assign(new Error(`Enter the price of item ${n}.`), { field: `price-${n}` });
     return { date: value(`date-${n}`), price: value(`price-${n}`), gst: value(`gst-${n}`), goods, taxable_supply: yes(`taxable-${n}`),
       tax_invoice: yes(`invoice-${n}`), partly_consumed: yes(`consumed-${n}`),
       ...(goods === 'wine' ? { wine_tax_borne: yes(`borne-${n}`), wine_tax_refunded_or_credited: yes(`reduced-${n}`) } : {}) };

@@ -259,7 +259,15 @@ export function jobseekerInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function jobseekerResult(value, aud) {
   const input = jobseekerFormInput(value);
-  const r = jobseekerPayment(input);
+  let r;
+  try {
+    r = jobseekerPayment(input);
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'jobseeker_payment.partner_inconsistent')) throw error;
+    const [message, field] = input.situation === 'partnered' ? ['Choose the partner’s payment: ‘None (single)’ is for a single person.', 'partner']
+      : input.partner === 'none' ? ['Enter 0 for a single person.', 'partner-income'] : ['Choose ‘None (single)’ for a single person.', 'partner'];
+    throw Object.assign(new Error(message), { field });
+  }
   const fmt = (/** @type {string} */ text) => aud(Number(text));
   /** @type {[string, string][]} */
   const rows = [

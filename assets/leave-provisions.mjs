@@ -267,6 +267,7 @@ export function leaveInputsText(x, aud) {
  * @param {(value: number) => string} aud */
 export function leaveProvisionsResult(value, aud) {
   const input = leaveFormInput(value);
+  if (input.lines.length === 0) throw Object.assign(new Error('Enter the employee or group and the hours for at least 1 line.'), { field: 'line-1-label' });
   const r = leaveProvisions(input);
   const rows = [['Annual leave provision', aud(r.annual)], ['Long service leave provision', aud(r.longService)],
     ['Total leave provisions', aud(r.total)], ['Current (AASB 101 para 69)', aud(r.current)], ['Non-current', aud(r.nonCurrent)]];

@@ -1829,10 +1829,17 @@ test('FBT return page works its example, the rebate, refuses inconsistent amount
   await form.locator('[name="b1-contribution"]').fill('20000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(form.locator('output')).toContainText('exceed the gross taxable value');
+  await form.locator('[name="b1-label"]').selectOption('23N');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const excluded = form.locator('[name="b1-excluded"]');
+  await expect(excluded).toHaveAttribute('aria-invalid', 'true');
+  await expect(excluded).toBeFocused();
   const instalment = page.locator('#fbt-instalment form');
   await waitForCalculator(instalment);
   await instalment.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(instalment.locator('output .result-row--principal')).toHaveText('Label 6A, FBT instalment: $1,000.00.');
+  await expect(instalment.getByRole('button', { name: 'Copy result', exact: true })).toBeVisible();
+  await expect(instalment.getByRole('button', { name: 'Print working', exact: true })).toBeVisible();
 });
 
 // Veronica's fortnightly pension: $2 withheld with a tax file number and the threshold, $517 (47%) without one.

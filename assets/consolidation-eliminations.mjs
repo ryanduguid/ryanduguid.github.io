@@ -518,6 +518,6 @@ export function consolidationResult(value, aud) {
       ['Goodwill', money(a.goodwill)], ['Non-controlling interests', money(a.non_controlling_interests)],
       ['Equity attributable to owners of the parent', money(a.equity_attributable_to_owners)], ['Total assets', money(a.total_assets)],
       ['Total liabilities', money(a.total_liabilities)]],
-    tables: { journals: r.journals.flatMap((j) => j.lines.map((l, i) => [i ? '' : j.journal, l.account, money(l.debit), money(l.credit)])),
+    tables: { journals: r.journals.flatMap((j) => j.lines.map((l) => [j.journal, l.account, money(l.debit), money(l.credit)])),
       lines: r.lines.map((l) => [l.account, l.class, money(l.combined), money(l.eliminations), money(l.consolidated)]) } };
 }
