@@ -4,6 +4,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { projectKind } from './project-kind.mjs';
+import { waitForPendingFonts } from './visual.mjs';
 
 const PAGE = '/tools/depreciation-rates/';
 
@@ -232,10 +233,36 @@ test('industry, compare and row pages show both rates on a phone without scrolli
   }
 });
 
+for (const width of [390, 1280]) test(`the page does not move when its tables load at ${width} pixels`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await page.route('**/assets/depreciation-rates-page.mjs*', async (route) => {
+    await held;
+    await route.continue();
+  });
+  const tops = () => page.evaluate(() => [...document.querySelectorAll('main section, footer')]
+    .map((element) => element.getBoundingClientRect().top + window.scrollY));
+  let before;
+  try {
+    await page.goto(PAGE, { waitUntil: 'commit' });
+    await expect(page.locator('footer')).toBeAttached();
+    await waitForPendingFonts(page);
+    before = await tops();
+  } finally {
+    release();
+  }
+  await expect(page.locator('#finder-status')).toHaveText('7,430 effective lives to search.');
+  const after = await tops();
+  expect(after).toHaveLength(before.length);
+  after.forEach((top, index) => expect(Math.abs(top - before[index])).toBeLessThan(3)); // eslint-disable-line security/detect-object-injection -- both lists come from the page the site built
+});
+
 test('browsing opens an industry, then its rows in the determination order', async ({ page }) => {
   await page.goto(PAGE);
   const browse = page.locator('#browse-tables');
-  await expect(browse.locator(':scope > details')).toHaveCount(37);
+  await expect(browse.locator(':scope > details > details')).toHaveCount(37);
+  await browse.getByText('Table A: industry categories').click();
   await browse.getByText('Agriculture, forestry and fishing, ANZSIC 01110 to 05290').click();
   await browse.getByText('Agriculture, forestry and fishing: assets generally (92 rows)').click();
   const table = browse.getByRole('table', { name: 'Agriculture, forestry and fishing: assets generally' });
@@ -243,6 +270,7 @@ test('browsing opens an industry, then its rows in the determination order', asy
   await expect(table.locator('tbody th').first()).toHaveText('All terrain vehicles (ATVs) used in primary production activities');
   // A row under a heading is indented one step.
   await expect(table.locator('tbody th.depth-1').first()).toContainText('General (incorporating anchor assemblies');
+  await browse.getByText('Table B: asset categories').click();
   await browse.getByText('Assets beginning with V (2 rows)').click();
   await expect(browse.getByRole('table', { name: 'Assets beginning with V' }).locator('tbody tr')).toHaveCount(2);
 });

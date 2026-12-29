@@ -146,6 +146,9 @@ test('a pasted figure is read as written, and one a number field cannot hold is 
   assert.equal(paste('$85,000'), '85000');
   numeric = false;
   assert.equal(paste('$85,000'), 'browser');
+  // An amount field with its own pattern has no keypad to be known by.
+  control.matches = (selector) => selector.includes('input[data-decimal]');
+  assert.equal(paste('AUD 20,000'), '20000');
   delete globalThis.document;
 });
 
@@ -393,6 +396,85 @@ test('search lists 8 results, folds the rest, keeps only the latest query and re
     await search([]);
     assert.equal(status.textContent, '');
     assert.equal(directoryResults(null, status)(['lease']), undefined);
+  } finally {
+    globalThis.fetch = load;
+    delete globalThis.document;
+  }
+});
+
+test('search finds a page by an everyday, misspelt or longer phrase, and nothing for nonsense', async () => {
+  const { questions } = JSON.parse(readFileSync(new URL('../_data/accounting_questions.json', import.meta.url), 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed data file of this repository
+  const calculators = '/tools/business-calculators/';
+  const rows = [
+    [`${calculators}ato-penalties-interest/`, 'ATO penalties and interest calculator', 'Calculator', 'GIC, SIC, penalties and credit interest.'],
+    [`${calculators}break-even/`, 'Break-even sales calculator', 'Calculator', 'Whole units and sales required to cover fixed costs.'],
+    [`${calculators}debt-forgiveness/`, 'Commercial debt forgiveness calculator', 'Calculator', 'The net forgiven amount.'],
+    [`${calculators}div7a/`, 'Division 7A loan calculator', 'Calculator', 'The minimum yearly repayment on one amalgamated Div 7A loan.'],
+    [`${calculators}franking-account/`, 'Franking account calculator', 'Calculator', 'What a company tax return shows as franking deficit tax due at its closing date.'],
+    [`${calculators}fuel-tax-credits/`, 'Fuel tax credit calculator', 'Calculator', 'Fuel tax credits at the ATO’s rate for each day.'],
+    [`${calculators}gst/`, 'GST calculator', 'Calculator', 'GST at 10%'],
+    [`${calculators}luxury-car-tax/`, 'Luxury car tax calculator', 'Calculator', 'LCT for one car, as a BAS reports it'],
+    [`${calculators}payroll-tax/`, 'Payroll tax calculator', 'Calculator', 'One employer’s annual payroll tax for 2026-27.'],
+    [`${calculators}sgc-payday/`, 'SGC and Payday Super calculator', 'Calculator', 'Payday Super due dates in business days, and the super guarantee charge.'],
+    [`${calculators}termination-payment/`, 'ETP and redundancy tax calculator', 'Calculator', 'The tax-free part of a genuine redundancy payment.'],
+    ['/tools/individual-tax/income-tax/', 'Income tax calculator', 'Calculator', 'Income tax, Medicare levy and offsets.'],
+    ['/rates/individual-income-tax/', 'Individual income tax rates', 'Rate table', 'What is the tax-free threshold for 2026-27?'],
+    ['/rates/super-guarantee/', 'Super guarantee rate history', 'Rate table', 'What is the super guarantee rate for 2026-27? 12%'],
+    ['/tools/bas-due-dates/', 'BAS due dates', 'Calendar', 'business activity statement'],
+    ...questions.filter(({ id }) => id === 5 || id === 86)
+      .map(({ id, topic, question, keywords }) => [`/tools/accounting-questions/${topic}/#q${id}`, question, 'Question', keywords]),
+  ];
+  globalThis.document = new Document();
+  const [list, status] = [document.createElement('ul'), document.createElement('p')];
+  const load = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => ({ ok: true, json: async () => rows });
+    // A module of its own, because the page keeps the first index it loads.
+    const { directoryResults: fresh } = await import('../assets/directory-search.mjs?everyday');
+    const search = fresh(list, status);
+    const first = async (query) => { await search(words(query)); return list.children[0]?.children[0].href ?? status.textContent; };
+    const none = 'No matches. Try fewer words or browse a collection.';
+    const expected = {
+      // These found nothing before.
+      'December quarter BAS': '/tools/bas-due-dates/',
+      'March quarter BAS': '/tools/bas-due-dates/',
+      'quarterly BAS': '/tools/bas-due-dates/',
+      'FBT due date': '/tools/bas-due-dates/',
+      'tax return deadline': '/tools/bas-due-dates/',
+      'company tax return due date': '/tools/bas-due-dates/',
+      'smsf annual return due date': '/tools/bas-due-dates/',
+      'when is super due': `${calculators}sgc-payday/`,
+      'super 7 business days': `${calculators}sgc-payday/`,
+      'diesel rebate': `${calculators}fuel-tax-credits/`,
+      'trust resolution': '/tools/accounting-questions/company-compliance/#q86',
+      'late BAS penalty': `${calculators}ato-penalties-interest/`,
+      'payroll tax threshold': `${calculators}payroll-tax/`,
+      'luxury car tax threshold': `${calculators}luxury-car-tax/`,
+      'superanuation': '/rates/super-guarantee/',
+      'redundency': `${calculators}termination-payment/`,
+      'breakeven': `${calculators}break-even/`,
+      // These already worked.
+      'bas': '/tools/bas-due-dates/',
+      'gst 2026-27': `${calculators}gst/`,
+      'income tax': '/tools/individual-tax/income-tax/',
+      'div 7a': `${calculators}div7a/`,
+      'super guarantee': '/rates/super-guarantee/',
+      'payroll tax': `${calculators}payroll-tax/`,
+      // 1 shared word of several is not close, and nonsense matches nothing.
+      'bad debts': none,
+      'gst registration': none,
+      'qwerty zxcvb': none,
+      'the of what': none,
+    };
+    const got = [];
+    for (const query of Object.keys(expected)) got.push([query, await first(query)]);
+    assert.deepEqual(Object.fromEntries(got), expected);
+    await first('late BAS penalty');
+    assert.equal(status.textContent, 'No page has every word. Closest: 1 result.');
+    await first('div 7a');
+    assert.equal(status.textContent, '1 result.');
+    await search(words('penalties credit'), [], calculators);
+    assert.equal(status.textContent, '1 result.', 'a page left out of the first search can still have every word');
   } finally {
     globalThis.fetch = load;
     delete globalThis.document;

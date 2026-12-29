@@ -139,6 +139,18 @@ for (const calculator of PRIVACY_PAGES) {
   }
 }
 
+test('a calculator whose script cannot load says so, and Retry recovers it', async ({ page }) => {
+  const start = '**/assets/calculator-state.mjs*';
+  await page.route(start, (route) => route.abort());
+  await page.goto('/tools/business-calculators/gst/');
+  const calculate = page.getByRole('button', { name: 'Calculate', exact: true });
+  await expect(page.getByText('Calculators could not load.')).toBeVisible();
+  await expect(calculate).toBeDisabled();
+  await page.unroute(start);
+  await page.getByRole('button', { name: 'Retry loading calculators' }).click();
+  await expect(calculate).toBeEnabled();
+});
+
 test.describe('calculator privacy check', () => {
   test.use({ javaScriptEnabled: false });
   test('sees the figure leave when a form has no dialog method', async ({ page }) => {
@@ -998,9 +1010,9 @@ test('editing during the GST engine download keeps the new amount', async ({ pag
 });
 
 // Each page once moved for its own reason: its buttons, the list of inputs that a link omits, the
-// loading line, the first line of its result or the fields that its opening answers show. The fonts are
+// loading line, the first line of its result, its download button or the fields that its opening answers show. The fonts are
 // optional, so a slow first visit keeps the fallback font, whose narrower buttons can take fewer rows.
-for (const path of ['business-calculators/gst', 'business-calculators/div7a', 'business-calculators/abn-acn-check', 'business-calculators/cash', 'business-calculators/cgt',
+for (const path of ['business-calculators/gst', 'business-calculators/div7a', 'business-calculators/abn-acn-check', 'business-calculators/cash', 'business-calculators/cgt', 'business-calculators/loan',
   'individual-tax/division-293', 'individual-tax/income-tax', 'individual-tax/sole-trader', 'coal-lsl-levy',
 ]) for (const [width, font] of [[390, ''], [390, ' in the fallback font'], [1280, '']]) test(`the ${path} page does not move when its calculator loads at ${width} pixels${font}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
@@ -1013,7 +1025,7 @@ for (const path of ['business-calculators/gst', 'business-calculators/div7a', 'b
   });
   const levy = path === 'coal-lsl-levy';
   const loading = page.locator('main output [data-loading]');
-  const tops = () => page.evaluate(() => [...document.querySelectorAll('main [type="submit"], main output, main h2, footer')]
+  const tops = () => page.evaluate(() => [...document.querySelectorAll('main [type="submit"], main output, main [data-csv], main h2, footer')]
     .map(element => element.getBoundingClientRect().top + window.scrollY));
   let before;
   try {

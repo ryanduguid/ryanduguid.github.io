@@ -571,6 +571,11 @@
     inset-inline-start: 0;
   }
 
+  /* Below a download button, where the space is held. */
+  .site-header ~ .accounting-page form:has(> [data-csv]) > output > [data-loading] {
+    inset-block-start: calc(100% + 44px + 3 * var(--space-4));
+  }
+
   /* The cash forecast shows it in the space of its example buttons, above the result. */
   .site-header ~ .accounting-page form[data-calculator="cash"] > output > [data-loading] {
     inset-block: auto calc(100% + var(--space-5));

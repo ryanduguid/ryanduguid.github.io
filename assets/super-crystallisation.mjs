@@ -55,11 +55,11 @@ export function superCrystallisation(given) {
 export function crystallisationFormInput(value) {
   return {
     year: '2006-07', scope_confirmed: true, eligible_service_start: value('service-start'),
-    interest_value: formAmount(value('interest'), 'the value of the interest at 30 June 2007'),
-    concessional_component: formAmount(value('concessional'), 'the concessional component'),
-    post_june_1994_invalidity_component: formAmount(value('invalidity'), 'the post-June 1994 invalidity component'),
-    cgt_exempt_component: formAmount(value('cgt'), 'the CGT exempt component'),
-    undeducted_contributions: formAmount(value('undeducted'), 'the undeducted contributions'),
+    interest_value: formAmount(value('interest'), 'the value of the interest at 30 June 2007', 'interest'),
+    concessional_component: formAmount(value('concessional'), 'the concessional component', 'concessional'),
+    post_june_1994_invalidity_component: formAmount(value('invalidity'), 'the post-June 1994 invalidity component', 'invalidity'),
+    cgt_exempt_component: formAmount(value('cgt'), 'the CGT exempt component', 'cgt'),
+    undeducted_contributions: formAmount(value('undeducted'), 'the undeducted contributions', 'undeducted'),
     untaxed_source: value('untaxed') === 'yes', income_stream_before_july_2007: value('income-stream') === 'yes',
   };
 }

@@ -701,7 +701,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ### When is super guarantee due under Payday Super from 1 July 2026?
 
-From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1.
+From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1. The old quarterly due dates cover only pay up to 30 June 2026, so super for October to December 2026 is not due on 28 January 2027: each payday has its own due date.
 
 ### What does the Payday Super SGC calculator include when a payment is late?
 
@@ -712,6 +712,7 @@ The Payday Super SGC calculator finds the due date from the Payday Super busines
 - Super guarantee rate history
 - Payday Super business days
 - Maximum super contribution base
+- Payday Super cashflow calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -726,6 +727,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Maximum super contribution base: https://duguid.com.au/rates/maximum-contribution-base/
+- Payday Super cashflow calculator: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 
 ---
 

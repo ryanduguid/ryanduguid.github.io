@@ -8,6 +8,7 @@
 // 328-181 on the ATO's legal database, and Treasury Laws Amendment (Tax Reform No. 2) Act 2026 (No. 71 of 2026)
 // Sch 2 items 3 and 15. The rule texts below are the command's own.
 
+import { pageWords } from './money.mjs';
 import { parseDay, refuse } from './gst-adjustments.mjs';
 
 export const IAWO_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
@@ -211,5 +212,5 @@ export function instantAssetWriteOffResult(value, aud) {
   const rows = [['Taxable purpose proportion of the cost', aud(r.taxablePurposeCost)],
     [r.written ? 'Instant asset write-off deduction' : 'Instant asset write-off deduction: not written off', aud(r.deduction)],
     ['Cost limit', limit]];
-  return { inputs: iawoInputsText(input, aud), rows, principal: 1, note: [r.rule, ...r.warnings].join('. ').replace(/\.\./g, '.') };
+  return { inputs: iawoInputsText(input, aud), rows, principal: 1, note: pageWords([r.rule, ...r.warnings].join('. ').replace(/\.\./g, '.')) };
 }

@@ -85,9 +85,9 @@ export function dbIncomeCapFormInput(value) {
   const first = value('first-day').trim();
   return {
     year: value('year'), scope_confirmed: true,
-    tax_free_and_taxed: formAmount(value('tax-free-and-taxed'), 'the tax free and taxed amounts'),
-    untaxed: formAmount(value('untaxed'), 'the untaxed elements'),
-    other_defined_benefit_income: formAmount(value('other'), 'the other defined benefit income'),
+    tax_free_and_taxed: formAmount(value('tax-free-and-taxed'), 'the tax free and taxed amounts', 'tax-free-and-taxed'),
+    untaxed: formAmount(value('untaxed'), 'the untaxed elements', 'untaxed'),
+    other_defined_benefit_income: formAmount(value('other'), 'the other defined benefit income', 'other'),
     ...(first === '' ? {} : { first_day: first }),
   };
 }

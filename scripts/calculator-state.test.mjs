@@ -147,6 +147,48 @@ test('scenario state includes choices and structured lines and excludes personal
   assert.equal(readFormValues(form, schema).has('absent'), false);
 });
 
+test('a list of amounts, a life with a fraction and an amount with a comma share as they calculate', t => {
+  const { Input } = formControls(t);
+  const pageField = (page, name) => {
+    const tag = readFileSync(new URL(`../_includes/calculators/${page}.html`, import.meta.url), 'utf8').match(new RegExp(`<input[^>]*name="${name}"[^>]*>`))[0]; // eslint-disable-line security/detect-non-literal-fs-filename, security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- a page include and field named in this test
+    const read = attribute => tag.match(new RegExp(` ${attribute}="([^"]*)"`))?.[1]; // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- an attribute named in this test
+    return Object.assign(new Input(name, 'text', read('value'), / data-decimal /.test(tag) ? ['data-decimal'] : []),
+      { inputMode: read('inputmode') ?? '', pattern: read('pattern') ?? '', maxLength: Number(read('maxlength') ?? -1) });
+  };
+  const elements = [pageField('div7a-schedule', 'repayments'), pageField('lease', 'effective-life'), pageField('defined-benefit-income-cap', 'untaxed')];
+  elements.namedItem = name => elements.find(el => el.name === name);
+  const form = { dataset: { calculator: 'example' }, elements };
+  const schema = extractFormSchema(form);
+  // Each stays a number, which keeps its example value in the list of those left.
+  for (const { kind } of schema.fields.values()) assert.equal(kind, 'number');
+  const shared = (...entries) => {
+    elements.forEach((element, i) => { element.value = entries.at(i); });
+    const values = readFormValues(form, schema);
+    return [...parseShareFragment(schema, buildShareFragment(schema, values).fragment).values()];
+  };
+  assert.deepEqual(shared('20000;30000', '6 2/3', '$140,000'), ['20000;30000', '6 2/3', '140000']);
+  assert.deepEqual(shared('$20,000; 30,000.50', '6⅔', '0'), ['$20,000; 30,000.50', '6⅔', '0']);
+  assert.deepEqual(shared('', '.5', '(500)'), ['', '0.5', '-500']);
+  const years = Array(25).fill('1000000.00').join('; ');
+  assert.equal(shared(years, '8', '0')[0], years);
+  assert.throws(() => shared('a;b', '8', '0'), { field: 'repayments' });
+  assert.throws(() => shared('', '8 years', '0'), { field: 'effective-life' });
+  assert.throws(() => shared('', '8', '1,40'), { field: 'untaxed' });
+});
+
+test('the page script starts without the field error module, so Retry can load that again', () => {
+  const loaded = new Set();
+  const walk = (file) => {
+    if (loaded.has(file)) return;
+    loaded.add(file);
+    const source = readFileSync(new URL(`../assets/${file}`, import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- a module of this repository, listed by this test
+    for (const [, next] of source.matchAll(/^(?:import|export|\})[^;]*?from '\.\/([\w-]+\.mjs)';/gm)) walk(next);
+  };
+  walk('accounting-pages.mjs');
+  assert.ok(loaded.has('calculator-state-validate.mjs'));
+  assert.ok(!loaded.has('field-errors.mjs'));
+});
+
 test('a form marked data-share-shown keeps answers out of use from its links and files', t => {
   const { Input } = formControls(t);
   const elements = [new Input('kind', 'radio', 'other'), new Input('cost', 'number', '60000'), new Input('lct-value', 'number', '250000'),

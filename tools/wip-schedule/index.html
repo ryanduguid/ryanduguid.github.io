@@ -30,7 +30,7 @@ tool: wip-schedule
       work-in-progress schedule: earned revenue after AASB 15 para B19
       exclusions, constrained unapproved variations, and a contract asset or
       contract liability per job.</p>
-    {% include tool-meta.html published="25 August 2026" reviewed="23 December 2026" %}
+    {% include tool-meta.html published="25 August 2026" reviewed="29 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install the-wip-tally</a>
@@ -134,8 +134,8 @@ wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31</code></pre>
     <section id="common-questions" class="faq-section">
     <h2>Common questions</h2>
     <div class="faq">
-      <h3>What is a contract asset versus a contract liability?</h3>
-      <p>Revenue to date less certified billings, per contract. A positive amount is a contract asset and a negative amount a contract liability. The engine never offsets one job against another.</p>
+      <h3>How do I calculate over-billings and under-billings (contract liabilities and contract assets)?</h3>
+      <p>Divide costs to date by total estimated costs, leaving waste and uninstalled materials out of both, to get progress. Multiply the transaction price less the cost of uninstalled materials by progress, then add that cost back to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another.</p>
       <h3>Does wasted cost accelerate percentage complete?</h3>
       <p>No. Para B19(a) amounts are stripped from the progress measure and kept in estimated cost at completion, so they hit margin instead of pulling revenue forward.</p>
       <h3>Are unapproved variations booked in full?</h3>
@@ -171,7 +171,7 @@ wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31</code></pre>
       "description": "AASB 15 construction WIP from a contract CSV: cost-to-cost progress, per-contract assets and liabilities, and profit fade. Review aid, not a determination.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-29",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -263,10 +263,10 @@ wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31</code></pre>
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is a contract asset versus a contract liability?",
+          "name": "How do I calculate over-billings and under-billings (contract liabilities and contract assets)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Revenue to date less certified billings, per contract. A positive amount is a contract asset and a negative amount a contract liability. The engine never offsets one job against another."
+            "text": "Divide costs to date by total estimated costs, leaving waste and uninstalled materials out of both, to get progress. Multiply the transaction price less the cost of uninstalled materials by progress, then add that cost back to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another."
           }
         },
         {

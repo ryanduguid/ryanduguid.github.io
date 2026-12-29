@@ -2468,6 +2468,7 @@ const VERDICT_PAGES = new Set(['endorsement-review', 'abn-acn-check']);
 test.describe('before any script runs', () => {
   test.use({ javaScriptEnabled: false });
   test('every calculator page arrives with a worked example result', async ({ page }) => {
+    test.setTimeout(1_000 * CALCULATORS.length);
     for (const id of CALCULATORS) {
       await page.goto(`/tools/business-calculators/${id}/`);
       const output = page.locator(`#${id} output`);

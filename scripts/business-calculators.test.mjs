@@ -8,6 +8,7 @@ import { allocationYears, aud, code } from './form-fields.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import * as aaCommand from '../assets/aa-command.mjs';
 import * as calculations from '../assets/business-calculators.mjs';
+import { AGE_PENSION_LAST } from '../assets/age-pension.mjs';
 import { useFraction, usePercent } from '../assets/instant-asset-write-off.mjs';
 import * as aa from '../assets/aa-port.mjs';
 import { DIVISION_296_LIABILITY } from '../assets/division-296.mjs';
@@ -4141,6 +4142,40 @@ test('land tax radios carry a scale for each of the 7 jurisdictions that levy la
   }
 });
 
+// The rates table is plain HTML, so each row is rebuilt here from the radios' data-scale: a band whose
+// `from` equals its `over` includes that value, and one that starts $1 above it does not.
+test('the land tax rates table shows every band of each general scale', () => {
+  const dollars = (value) => `$${Number(value).toLocaleString('en-AU', { minimumFractionDigits: value.includes('.') ? 2 : 0 })}`;
+  const expected = landTaxRadios.flatMap(({ data }) => data.scale.split(';').map((band) => band.split(',')).map(([from, base, rate, over, rule], index, bands) => {
+    const next = bands[index + 1];
+    const under = next && next[0] === next[3];
+    let value = next ? `${under ? 'Under' : 'Up to'} ${dollars(next[3])}` : '';
+    if (index) {
+      const end = next ? ` to ${under ? 'under ' : ''}${dollars(next[3])}` : '';
+      value = from === over ? `${dollars(over)}${end || ' or more'}` : `Over ${dollars(over)}${end}`;
+    }
+    const above = Number(over) ? ` over ${dollars(over)}` : '';
+    const charge = rule === 'excess' ? `${rate}% of the value${above}` : `$${Number(rate).toFixed(2)} for every $100, or part of $100,${above}`;
+    const parts = [data.fixed && `${dollars(data.fixed)} fixed charge`, Number(base) && dollars(base), Number(rate) && charge];
+    return [data.name, value, parts.filter(Boolean).join(' plus ') || 'Nil'];
+  }));
+  const table = landTaxHtml.match(/<caption>General land tax rates for a full year \(AUD\)<\/caption>[\s\S]*?<\/table>/)[0];
+  const shown = [...table.matchAll(/<tr><th scope="row">(.*?)<\/th><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map((row) => row.slice(1));
+  assert.deepEqual(shown, expected);
+  const [, , rate, over] = landTaxPlaces['AU-WA'].data.mrit.split(';')[1].split(',');
+  assert.ok(landTaxHtml.includes(`charges metropolitan region improvement tax of ${rate}% of the value over ${dollars(over)} on land`));
+  for (const [, amount] of landTaxHtml.matchAll(/(\$[\d,]+) fixed charge/g)) assert.equal(amount, dollars(landTaxPlaces['AU-ACT'].data.fixed));
+});
+
+// The page script puts the share buttons after a download button, so a table between that button
+// and the result would push them to the foot of a long schedule.
+test('a download button sits directly under the example result, above the tables', () => {
+  for (const name of ['loan', 'lease', 'hire-purchase', 'tax-invoice']) {
+    const html = readFileSync(new URL(`../_includes/calculators/${name}.html`, import.meta.url), 'utf8');
+    assert.match(html, /\{% include calculator-example\.html [^\n]*%\}\r?\n<button type="button" data-csv=/, name);
+  }
+});
+
 // Worked by hand from the rates read on 16 November 2026: each surcharge and MRIT starts at its
 // first value, and a refused choice is named rather than taxed at another scale.
 test('land tax applies trust rates, surcharges and MRIT from their first value and refuses what it cannot compute', () => {
@@ -7222,6 +7257,24 @@ test('each fuel tax credit period takes the ATOâ€™s rate from its first day to i
   // 192 rates in all: 6 rows in 2 uses for each of the 16 periods, each from an ATO page.
   assert.equal(calculations.FTC_PERIODS.flatMap((p) => [...p.heavy, ...p.other]).length, 192);
   assert.ok(calculations.FTC_PERIODS.every((p) => /^QC\d+$/.test(p.page) && /^Table \d$/.test(p.table)));
+});
+
+// The table is a second copy of the last period's rates, so an indexation that misses it fails here.
+test('the fuel tax credit rates table shows every rate of the last period', () => {
+  const last = calculations.FTC_PERIODS.at(-1);
+  const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const section = ftcHtml.match(/<h2>Fuel tax credit rates from [\s\S]*?<\/table>/)[0];
+  const starts = section.match(/(?:rates|acquired) from \d+ \w+ \d{4}/g);
+  const next = new Date(`${last.to}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  assert.deepEqual(starts, ['rates', 'acquired', 'acquired', 'rates', 'rates'].map((word, i) => `${word} from ${day(i === 2 ? next.toISOString().slice(0, 10) : last.from)}`));
+  // Diesel and petrol are the first row of the ATO's table and the blends the second; the page shows them as one.
+  assert.deepEqual([last.heavy[0], last.other[0]], [last.heavy[1], last.other[1]]);
+  const shown = [...section.matchAll(/<tr><th scope="row">(.*?)<\/th><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map((row) => row.slice(1));
+  assert.deepEqual(shown, ['Diesel, petrol, B5, B20 and E10', 'E85', 'LPG', 'LNG or CNG', 'B100']
+    .map((name, i) => [name, last.heavy[i + 1], last.other[i + 1]]));
+  assert.ok(section.includes(`diesel and petrol earn ${last.other[0]} cents a litre for most business uses and ${last.heavy[0]} cents a litre in a heavy vehicle on a public road`));
+  assert.equal(ftc('2026-27', [ftcLine('diesel', 'light_vehicle_public_road', last.from, '100')]).total, 0);
 });
 
 test('gaseous fuels, blends and B100 take their own rows, LNG and CNG by the kilogram', () => {
@@ -10512,6 +10565,8 @@ test('the S5 and leave engines refuse and show edges as their commands do', () =
   const page = calculations.instantAssetWriteOffResult(value({ entity: 'small_business_simplified', acquired: '2025-11-18', used: '2025-11-18',
     cost: '25000', use: '100', year: '2025-26' }), s5Aud);
   assert.deepEqual(page.rows[1], ['Instant asset write-off deduction: not written off', '$0.00']);
+  assert.match(calculations.instantAssetWriteOffResult(value({ entity: 'small_business_simplified', acquired: '2021-07-01', used: '2021-07-01',
+    cost: '25000', use: '100', year: '2021-22' }), s5Aud).note, /for other entities this calculator refuses those assets\.$/);
   assert.deepEqual(['0.8', '0.125', '0.1250', '1', 5, 'part'].map((text) => usePercent(text)), ['80%', '12.5%', '12.5%', '100%', '5', 'part']);
   assert.deepEqual(['', 'part', '.5', '80'].map((text) => useFraction(text)), ['', 'part', '0.005', '0.80']);
   assert.equal(calculations.iawoInputsText({ year: '2025-26', entity: 'trust', acquired: 'soon', first_used: '2025-11-18', cost: '1', taxable_use: '1' },
@@ -11586,6 +11641,25 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-purpose': '0' }, 'bd-purpose', 'Enter an extent of creditable purpose above 0%, or leave it blank if it is 100%.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-extent': '0' }, 'bd-extent', 'Enter an extent of consideration above 0%, or leave it blank if it is 100%.'],
     ['gst-food-retailer', 'gstFoodResult', { year: '2026-27' }, 'start', 'Enter a tax period within 2026-27 (2026-07-01 to 2027-06-30).'],
+    ['gst-corrections', 'gstCorrectionsResult', { year: '2026-27' }, 'ec-lodged', 'Enter a day in 2026-27 for the later return, or choose the financial year it is lodged in.'],
+    ['gst-corrections', 'gstCorrectionsResult', { 'ec-due': '2025-12-29' }, 'ec-due', 'Enter 3 days in order: the first day of the tax period with the error, the due date of that periodâ€™s return and the day the later return is lodged.'],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', year: '2026-27' }, 'ctl-given', 'Enter a day in 2026-27 for the return claiming the credit, or choose the financial year it is given in.'],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-assessed': '2025-07-01' }, 'ctl-assessed', 'Enter an assessment day on or after the day the return claiming the credit is given.'],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-special': 'yes' }, 'ctl-special', /^A Commissioner's determination under s 29-25, .*, which this calculator does not apply\.$/],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-exception': 'yes' }, 'ctl-exception', /^An exception under GST Act s 93-10\(4\) .*, which this calculator does not apply\.$/],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-review-ended': 'yes', 'ctl-supplier-gst': 'partial' }, 'ctl-supplier-gst', /^Where the supplier's period of review ended .* are not worked by this calculator\.$/],
+    ['deferred-revenue', 'deferredRevenueResult', { year: '2026-27' }, 'start', 'Enter a first day of performance in 2026-27, or choose the financial year the performance starts in.'],
+    ['deferred-revenue', 'deferredRevenueResult', { end: '2045-06-30' }, 'end', 'Enter a last day of performance on or after the first day, for a performance of at most 120 months.'],
+    ['deferred-revenue', 'deferredRevenueResult', { pattern: 'monthly', start: '2025-07-02' }, 'start', 'Enter a first day of performance that is the first day of a month, or measure progress by day.'],
+    ['deferred-revenue', 'deferredRevenueResult', { pattern: 'monthly', end: '2026-06-29' }, 'end', 'Enter a last day of performance that is the last day of a month, or measure progress by day.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'period-end-2': '', 'period-end-3': '2025-09-30' }, 'period-end-3', 'Enter the period ends in date order: period end 3 must be after the one before it.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'period-end-1': '', 'period-end-2': '', 'period-end-3': '' }, 'period-end-1', 'Enter the first period end.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'billed-date-2': '2025-08-01', 'billed-amount-2': '0.01' }, 'billed-amount-2', 'Enter invoices that add up to no more than the contract price: more than that needs a refund liability (AASB 15 paragraph 55), which this calculator does not measure.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'received-amount-1': '12000.01' }, 'received-amount-1', 'Enter payments that add up to no more than the contract price: more than that needs a refund liability (AASB 15 paragraph 55), which this calculator does not measure.'],
+    ['foreign-resident-withholding', 'frcgwResult', { 'vendor-1-document': 'variation', 'vendor-1-rate': '5%' }, 'vendor-1-rate', 'Enter the varied rate for vendor 1 from 0 to 1, such as 0.05 for 5%.'],
+    // Vendor 2 is left out, so the command calls the third row vendor 2.
+    ['foreign-resident-withholding', 'frcgwResult', { 'vendor-2-interest': '', 'vendor-3-interest': '50', 'vendor-3-document': 'variation', 'vendor-3-rate': '5', 'vendor-3-maximum': '1' }, 'vendor-3-rate', 'Enter the varied rate for vendor 3 from 0 to 1, such as 0.05 for 5%.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-attributed': '2021-03-15' }, 'cp-attributed', 'Enter the last day of the tax period, which must be the last day of a month.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-ended': '2022-05-01', 'cp-disposal': 'no' }, 'cp-ended', /^The day the application ended falls in a tax period that itself ends on 30 June; /],
     ['payroll-tax-group', 'payrollGroupResult', { 'link-2': 'related', 'from-2': 'B', 'to-2': 'B' }, 'to-2', 'Link 2 joins person B to person B: choose 2 different persons.'],
     ['gst-food-retailer', 'gstFoodResult', { end: '2026-07-31' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
@@ -11618,11 +11692,12 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'amount-1': '200' }, 'accounting.costs_exceed_amount'],
     ['cgt-rollover', 'cgtRolloverResult', { 'mb-acquired': '2030-01-01' }, 'cgt_parcels.fact_conflict'],
     ['consolidation-eliminations', 'consolidationResult', { investment: '0' }, 'consolidation_eliminations.account_invalid'],
-    ['deferred-revenue', 'deferredRevenueResult', { amount: '5' }, 'deferred_revenue.consideration_invalid'],
+    ['deferred-revenue', 'deferredRevenueResult', { variable: 'yes' }, 'deferred_revenue.variable_consideration'],
     ['esic', 'esicResult', { grant: '200', income: '0' }, 'esic.amount_above_income'],
     ['fbt-return', 'fbtReturnResult', { instalments: '-1' }, 'input.amount_invalid'],
     ['fbt-return', 'fbtReturnResult', { 'b1-contribution': '-1' }, 'input.amount_invalid'],
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-value': '-1' }, 'input.amount_invalid'],
+    ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', 'ctl-supply': '-1' }, 'input.amount_invalid'],
     ['gst-food-retailer', 'gstFoodResult', { purchases: '-1' }, 'input.amount_invalid'],
     ['impairment-test', 'impairmentTestResult', { rate: '0' }, 'impairment_test.rate_invalid'],
     ['insurance-duty', 'insuranceDutyResult', { effected: '2025-07-01' }, 'insurance_duty.date_outside_year'],
@@ -11638,6 +11713,10 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     const result = /** @type {(value: (name: string) => string, aud: (value: number) => string) => unknown} */ (calculations[name]);
     assert.throws(() => result((key) => fields[key] ?? '', String), (error) => error.code === code && error.field === undefined, `${page} ${code}`);
   }
+  // No one field settles this refusal, so it keeps its code and marks none.
+  const late = { ...formDefaults(calculatorInclude('tourist-refund')), 'date-1': '2026-01-01' };
+  assert.throws(() => calculations.touristRefundResult((name) => late[name] ?? '', String),
+    { code: 'tourist_refund.threshold_unsettled', message: /, so this calculator does not decide it\.$/ });
   // A refusal already in plain words passes through.
   const shown = (/** @type {string} */ page, /** @type {Record<string, string>} */ change) => (/** @type {string} */ key) => ({ ...formDefaults(calculatorInclude(page)), ...change })[key] ?? '';
   assert.throws(() => calculations.asicFeesResult(shown('asic-fees', { fee: 'late-review-payment', due: '2027-01-29', received: '2027-03-01' }), String), /^Error: The first month after the due date ends on a Saturday or Sunday/);
@@ -12002,6 +12081,40 @@ test('the age pension raises a rate above nil to the minimum daily rate of its p
   assert.deepEqual(shown.tables.working[3], ['Minimum pension supplement a year', 'Social Security (Administration) Act 1999 s 43(5AB)', '$1,235.00']);
   for (const stated of ['C2004A00580/2026-09-19/text', 'section 43(5AA) and (5AB)', 'read 22 December 2026', '$61.60 a fortnight single and $46.40 for each member',
     '$60.70 and $45.70 from 20 March 2026', '$59.70 and $45.00 from 20 September 2025', 'counts towards that minimum']) assert.ok(apHtml.includes(stated), stated);
+});
+
+// The table is a second copy of the limits, so each cell is held to the module: the full pension limits to its yearly
+// amounts, and both columns to the rate either side of them on the first and last day the heading gives.
+test('the age pension limits table shows where the pension starts to fall and where it stops', () => {
+  const [from] = calculations.AGE_PENSION_RATES.at(-1);
+  const [year, freeAreas, limits] = calculations.AGE_PENSION_YEARLY.at(-1);
+  const last = AGE_PENSION_LAST;
+  const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const section = apHtml.match(/<h2>Age pension limits to [\s\S]*?<\/table>/)[0];
+  assert.ok(section.startsWith(`<h2>Age pension limits to ${day(last)}</h2>`));
+  assert.ok(section.includes(`from ${day(from)} to ${day(last)}`));
+  assert.ok(section.includes(`aria-label="Age pension limits to ${day(last)}"`));
+  const shown = [...section.matchAll(/<tr><th scope="row">(.*?)<\/th><td>\$(.*?)<\/td><td>\$(.*?)<\/td><\/tr>/g)].map(([, name, ...cells]) => [name, ...cells.map((cell) => cell.replaceAll(',', ''))]);
+  const rows = [
+    ['Assets, single homeowner', { homeowner: true }, 'assets', limits[0][0], 250],
+    ['Assets, single non-homeowner', { homeowner: false }, 'assets', limits[1][0], 250],
+    ['Assets, couple homeowners', { relationship: 'couple', homeowner: true }, 'assets', limits[0][1], 500],
+    ['Assets, couple non-homeowners', { relationship: 'couple', homeowner: false }, 'assets', limits[1][1], 500],
+    ['Income a fortnight, single', {}, 'ordinary_income', String(freeAreas[0] / 26), 0.1],
+    ['Income a fortnight, couple', { relationship: 'couple' }, 'ordinary_income', String(freeAreas[1] / 26), 0.1],
+  ];
+  assert.deepEqual(shown.map(([name, full]) => [name, full]), rows.map(([name, , , full]) => [name, full]));
+  for (const date of [from, last]) {
+    for (const [i, [name, more, field, , step]] of rows.entries()) {
+      const [, full, stops] = shown[i]; // eslint-disable-line security/detect-object-injection -- the index is this table's own row
+      const at = (amount) => calculations.agePension(apNil({ date, year, ...more, [field]: amount }));
+      const [atFull, over, under, atStop] = [full, (Number(full) + step).toFixed(2), (Number(stops) - 0.1).toFixed(2), stops].map(at);
+      assert.equal(atFull.rate, atFull.max_rate, `${name}: full at ${full} on ${date}`);
+      assert.ok(Number(over.rate) < Number(over.max_rate), `${name}: reduced over ${full} on ${date}`);
+      assert.ok(Number(under.rate) > 0, `${name}: still paid under ${stops} on ${date}`);
+      assert.equal(atStop.rate, '0.00', `${name}: nil at ${stops} on ${date}`);
+    }
+  }
 });
 
 test('the age pension refuses each case the command refuses, with its code', () => {

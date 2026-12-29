@@ -67,10 +67,10 @@ export function parcelsInput(value) {
   const selected = value('identification') === 'selected';
   return { entity: value('entity'), identification: value('identification'), parcels: parcelLines(value('parcel-lines')),
     disposals: saleLines(value('sale-lines'), selected),
-    other_discount_capital_gains: formAmount(value('other-discount-gains'), 'the other discount capital gains this year'),
-    other_capital_gains: formAmount(value('other-gains'), 'the other capital gains this year'),
-    other_capital_losses: formAmount(value('other-losses'), 'the other capital losses this year'),
-    prior_net_capital_losses: formAmount(value('prior-losses'), 'the net capital losses from earlier years'), year: value('year'), scope_confirmed: true };
+    other_discount_capital_gains: formAmount(value('other-discount-gains'), 'the other discount capital gains this year', 'other-discount-gains'),
+    other_capital_gains: formAmount(value('other-gains'), 'the other capital gains this year', 'other-gains'),
+    other_capital_losses: formAmount(value('other-losses'), 'the other capital losses this year', 'other-losses'),
+    prior_net_capital_losses: formAmount(value('prior-losses'), 'the net capital losses from earlier years', 'prior-losses'), year: value('year'), scope_confirmed: true };
 }
 
 /** @param {string} text */
