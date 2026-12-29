@@ -998,9 +998,9 @@ test('editing during the GST engine download keeps the new amount', async ({ pag
 });
 
 // Each page has its own part that arrives with the script: its buttons, the list of inputs a link omits,
-// the loading line or the fields that its opening answers show. The fonts are optional, so a slow first
+// the loading line, the first line of its result or the fields that its opening answers show. The fonts are optional, so a slow first
 // visit keeps the fallback font, whose narrower buttons can take fewer rows.
-for (const path of ['business-calculators/gst', 'business-calculators/div7a', 'business-calculators/abn-acn-check', 'business-calculators/cash',
+for (const path of ['business-calculators/gst', 'business-calculators/div7a', 'business-calculators/abn-acn-check', 'business-calculators/cash', 'business-calculators/cgt',
   'individual-tax/division-293', 'individual-tax/income-tax', 'individual-tax/sole-trader', 'coal-lsl-levy',
 ]) for (const [width, font] of [[390, ''], [390, ' in the fallback font'], [1280, '']]) test(`the ${path} page does not move when its calculator loads at ${width} pixels${font}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
