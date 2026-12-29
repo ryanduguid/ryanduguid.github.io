@@ -1418,6 +1418,8 @@ const CUSTOM_HANDLERS = new Map([
       ['Code R taxable component', aud(r.excluded)], ['Withhold from the code R part', aud(r.excludedWithholding)],
       ['Whole-of-income cap left', aud(r.wholeOfIncomeCap)], ['Cap for the code O part', aud(r.cap)],
       ['Withhold from the code O part', aud(r.nonExcludedWithholding)], ['Total to withhold', aud(r.withholding)]],
+    callout: r.turns67 && `Tax-free only if the employee is dismissed, or retires under the scheme, before ${longDate(r.turns67)}, the day they turn 67. `
+      + 'Otherwise enter a redundancy payment as other code R, or an early retirement scheme payment as code O',
     note: `${r.reached ? 'Preservation age or older' : 'Under preservation age'} on 30 June 2027: ${r.rate}% within each cap and ${year.rateAbove}% above it` } };
   }],
   ['division-296', ({ form, calculate, value }) => {

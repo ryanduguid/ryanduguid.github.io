@@ -248,8 +248,14 @@ const run = {
   base: ({ inputs }) => levy(baseRateWages(inputs)),
   salary: ({ inputs }) => levy(annualSalaryWages(inputs)),
   casual: ({ inputs }) => levy(casualWages(inputs)),
-  etp: ({ payment, year }) => Object.fromEntries(Object.entries(terminationPayment(payment, year))
-    .map(([key, value]) => [key, typeof value === 'number' ? money(value) : value])),
+  etp: ({ payment, year }) => {
+    try {
+      return Object.fromEntries(Object.entries(terminationPayment(payment, year))
+        .map(([key, value]) => [key, typeof value === 'number' ? money(value) : value]));
+    } catch (error) {
+      return { refused: error.message };
+    }
+  },
   duty: ({ value, place }) => ({ duty: money(transferDuty(value, scales[place]).duty) }),
   firstHome: ({ value, place, home }) => {
     const result = firstHomeDuty(value, scales[place], place, home);
@@ -2580,6 +2586,10 @@ const UNDER_RATE: u64 = 32;
 const REACHED_RATE: u64 = 17;
 const ABOVE_RATE: u64 = 47;
 const ETP_CASES: usize = 60;
+/// The page's refusal of a redundancy payment to someone already 67 by 30 June 2025.
+const PAST_PENSION_AGE: &str = "Someone with this date of birth was already age pension age if they left in the 12 months \
+    before the payment, so none of it is tax-free. Enter a redundancy payment as other code R, or an early \
+    retirement scheme payment as code O.";
 
 /// Schedule 11's preservation age table, by date of birth: each row's first birthday and age.
 const PRESERVATION_AGES: [((u64, u64, u64), u64); 6] = [
@@ -2676,6 +2686,8 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
             any[3],
         ]),
         born: rng.pick(&[
+            (1958, 6, 30),
+            (1958, 7, 1),
             (1960, 6, 30),
             (1960, 7, 1),
             (1964, 6, 30),
@@ -2706,6 +2718,21 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
     expected.insert("reached".to_owned(), reached.into());
     expected.insert("rate".to_owned(), rate.to_string().into());
     let (year, month, day) = etp.born;
+    // A redundancy payment has a tax-free part only for an employee who leaves before pension age
+    // (ITAA 1997 ss 83-175(2)(a) and 83-180(2)(a)), 67 for the birth dates that can still decide it.
+    let turns_67 = (year + 67, month, day);
+    let expected = if etp.redundancy > 0 && turns_67 <= (2025, 6, 30) {
+        json!({ "refused": PAST_PENSION_AGE })
+    } else {
+        let decides = etp.redundancy > 0 && turns_67 <= (2027, 6, 30);
+        expected.insert(
+            "turns67".to_owned(),
+            decides
+                .then(|| format!("{}-{month:02}-{day:02}", year + 67))
+                .into(),
+        );
+        Value::Object(expected)
+    };
     (
         json!({
             "kind": "etp",
@@ -2728,7 +2755,7 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
                 "rateAbove": "47",
             },
         }),
-        Value::Object(expected),
+        expected,
     )
 }
 
@@ -2798,6 +2825,9 @@ fn the_etp_engine_agrees_with_the_oracle_on_every_seeded_case() {
     let mut rng = Seeded(0x2026_1115_0E7B_0011);
     let (cases, expected): (Vec<Value>, Vec<Value>) =
         (0..ETP_CASES).map(|_| etp_case(&mut rng)).unzip();
+    for key in ["refused", "turns67"] {
+        assert!(expected.iter().any(|want| !want[key].is_null()), "{key}");
+    }
     let actual = engines(&cases);
     assert_eq!(actual.len(), cases.len());
     for ((case, want), got) in cases.iter().zip(&expected).zip(&actual) {
