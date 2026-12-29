@@ -57,6 +57,8 @@ const SCHEDULE_FLAGS = ['tfn_quoted', 'foreign_resident', 'tax_free_threshold_cl
   'agreement_in_force', 'abn_quoted', 'agreement_applies_instalment_rate', 'employer_registered', 'extra_pay_withholding', 'study_loan'];
 const SCHEDULE_AMOUNTS = ['earnings', 'payment', 'gst_included', 'supply_total_excluding_gst', 'additional_amount', 'deductible_amount',
   'payments_before', 'tax_offsets'];
+/** The commands to which Schedule 8's study loan component is added: Schedules 9 and 14. */
+const LOAN_SCHEDULES = ['seniors-pensioners-withholding', 'upward-variation-withholding'];
 /** The take-home pay tool's otherSchedule: an australian-accounting withholding command and its inputs. @param {string[]} commands */
 const otherScheduleSchema = (commands) => record({
   command: choice(commands, 'The australian-accounting command for the schedule.'),
@@ -232,6 +234,8 @@ export function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, comm
         throw new Error('payslipWithheld applies only to a weekly, fortnightly or monthly salary for a resident or foreign resident.');
       }
       const { command, ...scheduleInput } = otherSchedule ?? {};
+      // A study loan stated for the person counts under a schedule that takes one, unless the call says otherwise.
+      if (studyLoan && LOAN_SCHEDULES.includes(command)) scheduleInput.study_loan ??= true;
       const other = otherSchedule ? withholdingSchedule(command, { ...scheduleInput, year: incomeYear, scope_confirmed: true }) : null;
       const r = takeHomePay({ year: incomeYear, residency, salary, period: payPeriod, includesSuper,
         sacrifice: salarySacrifice, studyLoan, hospitalCover: privateHospitalCover, datedPay, payslipWithheld });

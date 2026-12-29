@@ -3886,6 +3886,13 @@ test('FBT car parking results name the contribution and spaces conditions they d
   assert.deepEqual([result().rows.at(-2)[1], result().note], ['5', total]);
   fields.fee = '11.48';
   assert.equal(result().note, 'No car parking benefit arises: the first business day fee is not more than the $11.48 threshold');
+  // With no benefit there is no first day with one, so the other fees and days are not asked for.
+  Object.assign(fields, { 'first-fee': '0', 'last-fee': '0' });
+  for (const method of ['average', 'register', 'spaces']) {
+    fields.method = method;
+    assert.deepEqual(result().rows, [['Taxable value', '0']], method);
+  }
+  fields.method = 'station';
   Object.assign(fields, { fee: '12', each: '10', contribution: '0' });
   assert.equal(result().note, undefined);
   Object.assign(fields, { method: 'spaces', rate: '10', 'space-days': '182', spaces: '4', 'employees-start': '3',
@@ -13560,6 +13567,14 @@ function assertFiveCentsDown(got, want, source) {
     [got.amounts.total, want.amounts.deduction, want.amounts.taxable_amount, want.rates], source);
 }
 
+/** What is payable or refundable moves with that tax: the command's net adjustment, less the same few cents. */
+function assertAdjustment(got, want, source) {
+  const cents = (text) => Math.round(Number(text ?? 0) * 100);
+  const net = ({ amounts }) => cents(amounts.adjustment_payable) - cents(amounts.adjustment_refund);
+  assert.equal(got.amounts.periodic_tax, want.amounts.periodic_tax, source);
+  assert.equal(net(want) - net(got), 'periodic_tax' in want.amounts ? cents(want.amounts.total) - cents(got.amounts.total) : 0, source);
+}
+
 test('the monthly payroll tax engine agrees with australian-accounting on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-monthly-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /^australian-tax-calculators 2\.3\.5 /);
@@ -13891,6 +13906,7 @@ test('the annual payroll tax reconciliation engine agrees with australian-accoun
     if (territoryRow(call, got, want)) {
       territory += 1;
       assertFiveCentsDown(got, want, source);
+      assertAdjustment(got, want, source);
       continue;
     }
     assert.deepEqual(got, want, source);

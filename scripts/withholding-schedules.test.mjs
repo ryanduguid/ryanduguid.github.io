@@ -175,6 +175,11 @@ test('the take-home pay WebMCP tool works another schedule beside the year', asy
   assert.deepEqual(r.otherSchedule, { command: 'working-holiday-maker-withholding', amounts: { payment_used: '1299.00', withholding: '390.00' },
     rates: { rate: '0.30' }, withholding_basis: 'registered employer, TFN quoted: column 3, rate 0.30 on the payment with cents ignored' });
   assert.equal((await tool.execute(input)).otherSchedule, undefined);
+  // The person's study loan counts under Schedule 14, as on the page, unless the schedule's own inputs say otherwise.
+  const extra = { command: 'upward-variation-withholding', earnings: '2000', pay_period: 'weekly', scale: 2, additional_amount: '50' };
+  const withheld = async (/** @type {object} */ more, /** @type {boolean} */ studyLoan) => (await tool.execute({ incomeYear: '2026-27', residency: 'resident',
+    salary: '2000', payPeriod: 'week', studyLoan, otherSchedule: { ...extra, ...more } })).otherSchedule.amounts.withholding;
+  assert.deepEqual([await withheld({}, true), await withheld({ study_loan: false }, true), await withheld({}, false)], ['609.00', '509.00', '509.00']);
   await assert.rejects(tool.execute({ ...input, otherSchedule: { command: 'no-abn-withholding', abn: true } }), /abn is not an input of this tool/);
   await assert.rejects(tool.execute({ ...input, otherSchedule: { command: 'no-abn-withholding', payment: '100' } }), /gst_included is required/);
 });

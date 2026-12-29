@@ -18,7 +18,9 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentAnsw
       + 'under that year\'s lodgment instrument made under ITAA 1936 s 161 (the Notices to 2022-23, the Taxation Laws instruments from '
       + '2023-24): the conditions of ss 6(2), 6(3) and 6(10) (the $18,200 threshold, $13,464 plus $395 a month part-year, $416 under 18, '
       + '$18,200 of dividends, the study loan income), then the working holiday maker, listed payment and seniors and pensioners '
-      + 'exceptions of s 7, which lift only the conditions they name, as the ATO says to lodge if any of its reasons applies, and the due '
+      + 'exceptions of s 7, which lift only the conditions they name, as the ATO says to lodge if any of its reasons applies (they also lift tax '
+      + 'withheld or instalments for a non-resident, and the under 18 condition after a listed payment, which are not ATO '
+      + 'reasons; atoLodgeAbove is the taxable income above which the ATO asks for a return the instrument does not), and the due '
       + 'date for a self-lodger, 31 October or the next business day after a weekend. Amounts are AUD decimal strings. Residency and the conditions needing a judgement are stated answers. Excludes '
       + 'trustees, partners, agents, companies and other full self-assessment taxpayers, substituted accounting periods, 2026-27 '
       + '(no instrument made) and the separate instrument for parents liable for or entitled to child support.',
@@ -66,7 +68,7 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentAnsw
       });
       return {
         incomeYear: r.year, lodgmentRequired: r.answer, requiredBy: r.unnamed, exceptionsApplied: r.exceptions_applied,
-        dueDate: r.due, instrument: r.instrument, steps: r.steps, currency: 'AUD', source: `${INDIVIDUAL}lodgment-required/`,
+        dueDate: r.due, atoLodgeAbove: r.atoLimit === null ? null : `${r.atoLimit}.00`, instrument: r.instrument, steps: r.steps, currency: 'AUD', source: `${INDIVIDUAL}lodgment-required/`,
       };
     },
   });

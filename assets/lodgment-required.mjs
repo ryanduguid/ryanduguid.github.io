@@ -380,15 +380,21 @@ function daysAfterWeekend(year) {
 /** The site's answer, for the page and its agent tool. The command takes an exception that applies to leave no requirement at
  * all. The ATO's instructions ('Do you need to lodge a tax return? 2026', read 29 December 2026) say to lodge if any of its
  * reasons applies, such as tax withheld, so the site lifts only the conditions the exception names. The command's refusal
- * for a child support parent stands only where no condition is left.
- * @param {Record<string, unknown>} input @returns {LodgmentWorked & {answer: boolean, due: string | null}} */
+ * for a child support parent stands only where no condition is left. s 7(2) excuses a person whose only assessable income was
+ * a listed payment, whatever the amount. The ATO's Reason 3 (2021 to 2026) is taxable income over the year's limit for a person
+ * not eligible for the seniors and pensioners offset: `atoLimit` is that limit where the two differ.
+ * @param {Record<string, unknown>} input @returns {LodgmentWorked & {answer: boolean, due: string | null, atoLimit: number | null}} */
 export function lodgmentAnswer(input) {
   let r = lodgmentRequired({ ...input, child_support_parent: false });
   if (r.unnamed.length === 0) r = lodgmentRequired(input);
   const year = Number(r.year.slice(0, 4)) + 1;
   const late = daysAfterWeekend(year);
   const answer = r.unnamed.length > 0;
-  return { ...r, answer, due: answer ? `${year}-${late ? `11-0${late}` : '10-31'}` : null };
+  const [, , limit] = /** @type {[string, number, number]} */ (INSTRUMENTS.get(r.year));
+  // The ATO's 'more than $21,884' is the instrument's 'less than $21,885' the other way round.
+  const ato = limit === 21885 ? 21884 : limit;
+  const differs = !answer && r.applied.includes('listed_payment') && !input.sapto && Math.floor(Number(input.taxable_income)) > ato;
+  return { ...r, answer, atoLimit: differs ? ato : null, due: answer ? `${year}-${late ? `11-0${late}` : '10-31'}` : null };
 }
 
 /** The command's input from the page's fields. @param {(name: string) => string} value
@@ -426,6 +432,10 @@ function dueText(due) {
   return `by Monday ${longDay(due)} if you lodge yourself, as 31 October is a ${due.endsWith('2') ? 'Saturday' : 'Sunday'}`;
 }
 
+/** Where the ATO asks for a return the instrument does not. @param {number | null} limit */
+const atoNote = (limit) => (limit === null ? '' : '. But the ATO’s instructions say to lodge if you received a listed payment and '
+  + `your taxable income was more than ${grouped(`$${limit}`)}, so lodge or check with the ATO`);
+
 /** The result's note. @param {ReturnType<typeof lodgmentAnswer>} r */
 function lodgmentNote(r) {
   const { title } = r.instrument;
@@ -434,7 +444,7 @@ function lodgmentNote(r) {
     const kept = exceptions ? `. The ${r.exceptions_applied.length === 1 ? 'exception' : 'exceptions'} in ${exceptions} ${r.exceptions_applied.length === 1 ? 'does' : 'do'} not name ${r.unnamed.length === 1 ? 'it' : 'them'}, and the ATO says to lodge if any of its reasons applies` : '';
     return `You must lodge for ${r.year} under ${r.unnamed.join(', ')} of the ${title}, ${dueText(r.due)}${kept}`;
   }
-  if (exceptions) return `No return is required under the ${title}: the exception in ${exceptions} applies`;
+  if (exceptions) return `No return is required under the ${title}: the exception in ${exceptions} applies${atoNote(r.atoLimit)}`;
   return `No condition in the ${title} requires a return; you may still lodge, for example to get a refund of tax withheld`;
 }
 

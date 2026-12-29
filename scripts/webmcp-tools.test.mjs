@@ -2778,6 +2778,7 @@ test('pension minimum tool covers full years, pro-rating, 1 June nil and leap ye
   // Reaching 65 ends the 10% maximum (SISR reg 6.01(2) and Schedule 1 item 106).
   const maximumAt = async (age) => (await tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age, transitionToRetirement: true })).maximumPayment;
   assert.deepEqual([await maximumAt(64), await maximumAt(65), await maximumAt(66)], ['60000.00', null, null]);
+  assert.equal((await tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 60 })).maximumPayment, null);
   assert.match(confirmed.description, /maximumPayment is null at 65 or over/);
   assert.doesNotThrow(() => JSON.stringify(full));
   const thavi = await tool.execute({ incomeYear: '2024-25', accountBalance: '250000', age: 66, startDate: '2025-01-01' });
@@ -3265,7 +3266,10 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   assert.doesNotThrow(() => JSON.stringify(over));
   // 2021-22 Notice: a listed payment with taxable income under $21,885 relieves Table B.
   const listed = await tool.execute({ ...base, incomeYear: '2021-22', taxableIncome: '21884.99', listedPaymentOtherAssessableIncome: true });
-  assert.deepEqual([listed.lodgmentRequired, listed.exceptionsApplied], [false, ['Table K item (1)']]);
+  assert.deepEqual([listed.lodgmentRequired, listed.exceptionsApplied, listed.atoLodgeAbove], [false, ['Table K item (1)'], null]);
+  // The ATO's Reason 3 asks for a return above the limit, though the instrument excuses a person with no other assessable income.
+  const only = await tool.execute({ ...base, taxableIncome: '30000', listedPaymentOtherAssessableIncome: false });
+  assert.deepEqual([only.lodgmentRequired, only.dueDate, only.atoLodgeAbove], [false, null, '22575.00']);
   // The tool answers as the page does: tax withheld is not a condition that Table K names, and 31 October 2021 was a Sunday.
   const withheld = await tool.execute({ ...base, incomeYear: '2020-21', taxableIncome: '20000', listedPaymentOtherAssessableIncome: true, conditions: ['payg_withheld'] });
   assert.deepEqual([withheld.lodgmentRequired, withheld.requiredBy, withheld.dueDate], [true, ['Table A item (1)'], '2021-11-01']);

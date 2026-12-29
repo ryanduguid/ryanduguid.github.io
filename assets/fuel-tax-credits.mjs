@@ -392,7 +392,7 @@ export function fuelFormInput(value) {
     const [quantity, cost, price] = [`quantity-${i}`, `cost-${i}`, `price-${i}`].map(value);
     if (fuel === '') {
       // Line 2 opens filled, so 'No line' is how to leave it out; lines 3 and 4 open blank.
-      if (i > 2 && ![quantity, cost, price].every(blank)) throw fieldError(`Line ${i}: choose the fuel, or clear its amounts.`, `fuel-${i}`);
+      if (i > 2 && [quantity, cost, price].some((text) => Number(text) !== 0)) throw fieldError(`Line ${i}: choose the fuel, or clear its amounts.`, `fuel-${i}`);
       continue;
     }
     const line = { fuel, use: value(`use-${i}`), acquired: value(`acquired-${i}`) };

@@ -62,13 +62,13 @@ function parking(form, calculate, { aud, value, money }) {
   const year = { threshold: form.dataset.threshold, days: form.dataset.yearDays, ended: form.dataset.yearEnded };
   const p = parkingInputs(value);
   const r = calculate.fbtCarParking(p, year);
-  const nil = PARKING_NEEDS.get(p.method)?.find(([name]) => Number(value(name)) === 0);
-  if (nil) throw fieldError(`Enter ${nil[1]}.`, nil[0]);
   const result = { inputs: parkingSummary(p, money) };
   if (!r.benefit) {
     return { ...result, rows: [['Taxable value', aud(0)]], principal: 0,
       note: `No car parking benefit arises: the first business day fee is not more than the $${year.threshold} threshold` };
   }
+  const nil = PARKING_NEEDS.get(p.method)?.find(([name]) => Number(value(name)) === 0);
+  if (nil) throw fieldError(`Enter ${nil[1]}.`, nil[0]);
   const rows = parkingRows(r, aud);
   return { ...result, rows, principal: rows.length - 1, note: parkingNote(p, r, Number(year.ended) - 1) };
 }

@@ -15,6 +15,7 @@ const LISTED = '2026-12-24'; // The day the list was made; a file without a limi
 const NOT_LIMITS = new Map([
   ['business-core.mjs 2099-12-31', 'the last date a date field accepts'],
   ['finance-schedule.mjs 2099-12-31', 'the last date a date field accepts'],
+  ['franking-account.mjs 2027-07-31', 'a due date that falls on a Saturday'],
   ['lease.mjs 2099-12-31', 'the last date a date field accepts'],
   ['long-service-leave.mjs 2099-12-31', 'the last date a date field accepts'],
   ['payday-cashflow.mjs 2027-07-28', 'the day the last quarter falls due'],
