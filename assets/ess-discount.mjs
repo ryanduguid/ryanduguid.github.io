@@ -15,6 +15,7 @@ import { add, cmp, dateText, incomeYear, int, lit, mul, refuse, shown, sub } fro
 import { amountOf, interests as readInterests } from './ess-input.mjs';
 import { deferred } from './ess-deferral.mjs';
 import { formAmount } from './form-amount.mjs';
+import { fieldError } from './money.mjs';
 
 /** @typedef {import('./ess-core.mjs').Dec} Dec */
 /** @typedef {import('./ess-input.mjs').Interest} Interest */
@@ -329,6 +330,38 @@ export function essDiscountFormInput(value) {
 const TREATMENTS = new Map([['no_discount', 'No discount (s 83A-20)'], ['start_up', 'Start-up concession: nil included (s 83A-33)'],
   ['upfront_eligible', 'Taxed upfront, eligible for the reduction (s 83A-25)'], ['upfront', 'Taxed upfront (s 83A-25)']]);
 
+/** Refusals that name the command's inputs: how each starts after the interest's number, the page's words and the field to mark. */
+const ESS_REFUSALS = [
+  ['date must be', 'Enter the date of the deferred taxing point.', 'tp-date'],
+  ['last_exercise_day must be', 'Enter the last exercise day.', 'last-exercise-day'],
+  ['last_exercise_day is before', 'The last exercise day is before the day acquired.', 'last-exercise-day'],
+  ['every date must be', 'Each day entered for the deferred taxing point must be on or after the day acquired. For rights, the day the resulting shares’ restrictions ended needs a day exercised on or before it, and the rights are exercised by the last exercise day and before any disposal.'],
+  ['a right without a real risk', 'Choose No for ‘Acquired by salary sacrifice’: a right without a real risk of forfeiture cannot meet section 83A-105(4)(b)(ii).', 'salary-sacrifice'],
+  ['income_test is required', 'Enter your taxable income: an upfront discount eligible for the reduction needs the income test (section 83A-35(2)(b)).', 'taxable-income'],
+];
+
+/** A refusal in the page's words, with the field to mark. @param {Error} error @param {(name: string) => string} value */
+function essRefusal(error, value) {
+  // The form gives 1 interest, so its number says nothing.
+  const message = error.message.replace(/^interest 1(?: \w+)?: /, '');
+  if (message === 'restrictions_lifted is required') {
+    return fieldError('The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.', 'restrictions-lifted');
+  }
+  const [, point] = /^the deferred taxing point is (\S+) in this year; give taxing_point_value/.exec(message) ?? [];
+  if (point) return fieldError(`The deferred taxing point is ${longDay(point)}, in this income year. Enter that date and the market value then (section 83A-110(1)).`, 'tp-value');
+  const [, stated, due] = /^the value is stated on (\S+), but the deferred taxing point is (\S+)\.$/.exec(message) ?? [];
+  if (due) return fieldError(`The deferred taxing point is ${longDay(due)}, not ${longDay(stated)}: enter that date and the market value then.`, 'tp-date');
+  const [, base, rule] = /^disposed is before the taxing point (\S+) \((.+)\);/.exec(message) ?? [];
+  if (base) return fieldError(`The day disposed of is before the deferred taxing point, ${longDay(base)} (${rule}), and this calculator does not take a disposal before it.`, 'disposed');
+  if (message.includes('is not an input of an interest whose treatment is')) {
+    return Object.assign(new Error('Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.'),
+      { field: FORM_DEFERRAL.find((name) => value(name).trim() !== '') });
+  }
+  if (message.startsWith('The 2021 regulations')) return fieldError(message.replace(/\d{4}-\d{2}-\d{2}/g, (iso) => longDay(iso)), 'valuation');
+  const [, words, field] = ESS_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
+  return words ? Object.assign(new Error(words), field ? { field } : {}) : error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(n: number) => string} aud */
 export function essDiscountResult(value, aud) {
   const input = essDiscountFormInput(value);
@@ -336,16 +369,7 @@ export function essDiscountResult(value, aud) {
   try {
     r = essDiscount(input);
   } catch (error) {
-    if (error instanceof Error && error.message.endsWith(': restrictions_lifted is required')) {
-      throw Object.assign(new Error('The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.'), { field: 'restrictions-lifted' });
-    }
-    const [, point] = /: the deferred taxing point is (\S+) in this year; give taxing_point_value/.exec(/** @type {Error} */ (error).message) ?? [];
-    if (point) {
-      throw Object.assign(new Error(`The deferred taxing point is ${longDay(point)}, in this income year. Enter that date and the market value then (section 83A-110(1)).`), { field: 'tp-value' });
-    }
-    if (!(error instanceof Error && error.message.includes('is not an input of an interest whose treatment is'))) throw error;
-    throw Object.assign(new Error('Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.'),
-      { field: FORM_DEFERRAL.find((name) => value(name).trim() !== '') });
+    throw essRefusal(/** @type {Error} */ (error), value);
   }
   const row = /** @type {Record<string, any>} */ (r.interests[0]);
   const money = (/** @type {string} */ key) => aud(Number(new Map(Object.entries(r.amounts)).get(key)));

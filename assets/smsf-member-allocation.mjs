@@ -6,7 +6,7 @@
 // s 307-80(3) retirement-phase ECPI status: the `smsf-member-allocation` command of ryanduguid/australian-accounting
 // (main at fb4f1cf) ported line for line, with its inputs, 40-digit arithmetic, rounding and refusal codes.
 
-import { field, formatDay, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { field, formatDay, longDay, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { fieldError } from './money.mjs';
 import { add, cents, cmp, dec, div, down, halfUp, int, mul, pyDecimal, sub } from './withholding-decimal.mjs';
 
@@ -432,9 +432,13 @@ export function smsfMemberAllocationInputsText(x, aud) {
 }
 
 /** A refusal in the page's words, with the field to mark. @param {Error & { code?: string }} error
- * @param {ReturnType<typeof smsfMemberAllocationFormInput>} input */
-function pageRefusal(error, input) {
+ * @param {ReturnType<typeof smsfMemberAllocationFormInput>} input @param {(v: number) => string} aud */
+function pageRefusal(error, input, aud) {
   const { code, message } = error;
+  if (code === 'smsf_member_allocation.balance_negative') {
+    return Object.assign(error, { message: message.replace(/\((-\d+\.\d{2})\)\.$/, (_, closing) => `(${aud(Number(closing))}).`)
+      .replace(/ on (\d{4}-\d{2}-\d{2});/, (_, iso) => ` on ${longDay(iso)};`) });
+  }
   if (/^transaction \d+: needs/.test(message)) {
     const first = Number(input.year.slice(0, 4));
     return fieldError(`Write each transaction as account label | date | type | amount, with a date in the ${input.year} income year (${first}-07-01 to ${first + 1}-06-30), a type this page lists and an amount above 0, to the cent.`, 'transactions');
@@ -455,7 +459,7 @@ export function smsfMemberAllocationResult(value, aud) {
   try {
     r = smsfMemberAllocation(input);
   } catch (error) {
-    throw pageRefusal(/** @type {Error} */ (error), input);
+    throw pageRefusal(/** @type {Error} */ (error), input, aud);
   }
   const money = (/** @type {string} */ text) => aud(Number(text) || 0);
   /** @type {[string, string][]} */

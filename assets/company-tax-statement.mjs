@@ -14,6 +14,7 @@
 // command's 28-digit context never rounds an amount it accepts, and an amount of more than 28 digits is refused.
 
 import { stripSpace } from './gst-adjustments.mjs';
+import { fieldError } from './money.mjs';
 
 /** @param {string} reason @param {string} provision */
 const refuse = (reason, provision) => new Error(`refused: ${reason} (${provision})`);
@@ -449,15 +450,74 @@ export function statementRows(r, aud) {
   return rows;
 }
 
+const NOT_BACK = 'choose No for ‘Carry this year’s tax loss back’';
+/** Refusals that name the command's inputs: what each says, and the page's words and field from what it matched, the
+ * form's `statement-` fields and the return's income year. Any other is a case the statement does not cover.
+ * @typedef {(name: string) => string} Field
+ * @type {[RegExp, (found: string[], field: Field, fy: number, aud: (value: number) => string) => [string, string?]][]} */
+const STATEMENT_REFUSALS = [
+  [/^loss year (\d+) is not an earlier income year/, ([, year], field, fy) => {
+    const n = [1, 2].find((row) => field(`loss-${row}-year`) === year);
+    return [`Prior-year tax loss ${n}: choose a year before ${yearText(fy)}, the income year of the return (s 36-17(1) ITAA 1997).`, `statement-loss-${n}-year`];
+  }],
+  [/^the similar business test does not apply to the loss year ending in (\d+)/, ([, year], field) => {
+    const n = [1, 2].find((row) => field(`loss-${row}-year`) === year && field(`loss-${row}-test`) === 'similar_business');
+    return [`Prior-year tax loss ${n}: the similar business test does not apply to a loss of ${yearText(Number(year))}, a year that started before 1 July 2015 (s 165-211(1)(a) ITAA 1997).`, `statement-loss-${n}-test`];
+  }],
+  [/^prior_year_losses lists the loss year ending in (\d+) twice/, ([, year]) => [`Prior-year tax losses 1 and 2 are both of ${yearText(Number(year))}: enter each year’s loss once.`, 'statement-loss-2-year']],
+  [/^no choice of loss deduction exists/, () => ['Leave the loss deduction you choose blank: there is no choice when deductions are not less than assessable income (s 36-17(4) ITAA 1997).', 'statement-chosen']],
+  [/^loss_deduction_chosen (\S+) exceeds the (\S+) /, ([, chosen, most], _field, _fy, aud) => [`The loss deduction you choose, ${aud(Number(chosen))}, is more than the ${aud(Number(most))} the deductible losses allow.`, 'statement-chosen']],
+  [/^franking_tax_offsets is part of/, () => ['The franking tax offsets are part of the non-refundable non-carry forward tax offsets (C) and cannot be more than them.', 'statement-franking']],
+  [/^there is no loss carry back tax offset/, (_found, _field, fy) => [`There is no loss carry back tax offset for ${yearText(fy)}: ${NOT_BACK}.`, 'statement-carry-back']],
+  [/^loss carry back condition \w+ is not stated as true/, () => [`The loss carry back tax offset needs every Division 160 condition for the year met. Choose Yes once you have established them all, or ${NOT_BACK}.`, 'statement-conditions']],
+  [/^the claim year is not a loss year/, (_found, _field, fy) => [`There is no tax loss for ${yearText(fy)} to carry back: ${NOT_BACK} (s 160-5(1)(c) ITAA 1997).`, 'statement-carry-back']],
+  [/^(\S+) carried back from the year ending in \d+ exceeds its tax loss of (\S+)/, ([, carried, lost], field, fy, aud) => {
+    const rows = [1, 2].filter((n) => Number(field(`back-${n}-amount`)) > 0);
+    return [`The tax loss carried back, ${aud(Number(carried))}, is more than the tax loss of ${aud(Number(lost))} for ${yearText(fy)} (s 160-10(2) ITAA 1997).`,
+      rows.length === 1 ? `statement-back-${rows[0]}-amount` : undefined];
+  }],
+  [/^aggregated turnover for the loss year/, (_found, _field, fy) => [`Aggregated turnover for ${yearText(fy)} is not under $5 billion, so there is no loss carry back tax offset: ${NOT_BACK} (s 160-20 ITAA 1997 as in force to 30 June 2026).`, 'statement-carry-back']],
+  [/^earlier_years\.liability_previously_used exceeds/, (_found, field) => {
+    const n = [1, 2].find((row) => Number(field(`back-${row}-amount`)) > 0 && Number(field(`back-${row}-used`)) > Number(field(`back-${row}-liability`)));
+    return [`${n === 1 ? '2 years before' : 'The year before'}: the liability used by earlier carry backs is more than the income tax liability.`, `statement-back-${n}-used`];
+  }],
+  [/^the year ending in (\d+) has no income tax liability/, ([, year], _field, fy) => [`There is no income tax liability for ${yearText(Number(year))}, so no tax loss can be carried back to it (s 160-5(2)(b) ITAA 1997).`,
+    `statement-back-${Number(year) - fy + 3}-liability`]],
+  [/^FY\d+: base rate entity status is not determinable/, () => ['Enter an assessable income for the year above $0: without it, the statement cannot apply the base rate entity passive income test (s 23AB Income Tax Rates Act 1986).', 'assessable']],
+];
+
+/** A refusal of the statement in the page's words, with the field to mark. @param {Error} error
+ * @param {(name: string) => string} value @param {(value: number) => string} aud */
+function statementRefusal(error, value, aud) {
+  const field = (/** @type {string} */ name) => value(`statement-${name}`);
+  const message = error.message.replace(/^refused: /, '');
+  for (const [pattern, say] of STATEMENT_REFUSALS) {
+    const found = pattern.exec(message);
+    if (!found) continue;
+    const [words, name] = say(found, field, Number(field('year')), aud);
+    return name ? fieldError(words, name) : new Error(words);
+  }
+  return new Error(`The statement does not cover this case: ${message}.`);
+}
+
+/** The statement for the page's form. @param {(name: string) => string} value @param {(value: number) => string} aud */
+function pageStatement(value, aud) {
+  try {
+    return companyTaxStatement(statementFormInput(value));
+  } catch (error) {
+    throw statementRefusal(/** @type {Error} */ (error), value, aud);
+  }
+}
+
 /** The company tax page's result, with the statement option's rows when it is chosen.
  * @param {import('./company-tax.mjs').CompanyTaxInput} input @param {(name: string) => string} value @param {(value: number) => string} aud
  * @param {(input: import('./company-tax.mjs').CompanyTaxInput, aud: (value: number) => string) => {inputs: string, rows: [string, string][], principal: number, note: string}} base */
 export function companyTaxPageResult(input, value, aud, base) {
   const result = base(input, aud);
   if (value('statement') !== 'yes') return result;
-  const r = companyTaxStatement(statementFormInput(value));
+  const r = pageStatement(value, aud);
   if (Number(r.calculation_statement.A) !== Number(input.taxable)) {
-    throw new Error(`The statement gives taxable income of ${aud(Number(r.calculation_statement.A))} (label A): enter that as taxable income for the year.`);
+    throw fieldError(`The statement gives taxable income of ${aud(Number(r.calculation_statement.A))} (label A): enter that as taxable income for the year.`, 'taxable');
   }
   return { ...result, inputs: `${result.inputs}; calculation statement for ${yearText(r.financial_year)}`, rows: [...result.rows, ...statementRows(r, aud)] };
 }

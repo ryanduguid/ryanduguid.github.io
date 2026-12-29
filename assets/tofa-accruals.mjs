@@ -425,7 +425,7 @@ export function tofaResult(value, aud) {
     throw Object.assign(new Error('A straight line is allowed only where its results approximate compounding accruals. Choose Yes once you have established that, or spread by compounding accruals.'), { field: 'approximation' });
   }
   const inputs = tofaInputsText(input, aud);
-  if (!r.division_230_applies) return { inputs, rows: [['Division 230', 'Does not apply (section 230-455(1))']], principal: 0, note: r.reason };
+  if (!r.division_230_applies) return { inputs, rows: [['Division 230', 'Does not apply (section 230-455(1))']], principal: 0, note: r.reason, tables: {} };
   // A negative nil ('-0.00') shows as nil.
   const money = (/** @type {string} */ text) => aud(Number(text) || 0);
   const years = /** @type {NonNullable<TofaResult['income_years']>} */ (r.income_years);

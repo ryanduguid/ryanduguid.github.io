@@ -77,6 +77,8 @@ export function gstFoodInputsText(x, aud) {
   return `${parts.join('; ')}; eligibility: ${facts.join(', ')}`;
 }
 
+const inWords = (/** @type {string} */ text) => text.replace(/\d{4}-\d{2}-\d{2}/g, (iso) => longDay(iso));
+
 /** A refusal in the page's words where the command names its own input. @param {unknown} error @param {(name: string) => string} value */
 function foodRefusal(error, value) {
   const { code, message } = /** @type {Error & { code?: string }} */ (error);
@@ -97,8 +99,14 @@ function foodRefusal(error, value) {
   }
   const [, first, last] = /^tax_period_start to tax_period_end must be a period within \S{7} \((\S{10}) to (\S{10})\)/.exec(message) ?? [];
   if (first) {
-    return say(message.replace('tax_period_start to tax_period_end must be a period', 'Enter a tax period'),
+    return say(inWords(message.replace('tax_period_start to tax_period_end must be a period', 'Enter a tax period')),
       value('start') < first || value('start') > last ? 'start' : 'end');
+  }
+  const [, sampled, low, high] = /^(\w+)_sample: the sample must fall within (\S{10}) to (\S{10})\.$/.exec(message) ?? [];
+  if (low) {
+    const prefix = sampled === 'sales' ? 'ss' : 'ps';
+    const start = value(`${prefix}-start`);
+    return say(inWords(message.replace(`${sampled}_sample`, `${prefix === 'ss' ? 'Sales' : 'Purchases'} sample`)), `${prefix}-${start < low || start > high ? 'start' : 'end'}`);
   }
   if (message.startsWith('stock_role must')) return say('Choose ‘Reseller’: the stock purchases methods are for resellers only (F2017L01274 s 6(1) and s 8).', 'stock-role');
   const [, unmet] = /^The method is not available: not met: (.*)$/.exec(message) ?? [];

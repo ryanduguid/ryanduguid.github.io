@@ -134,6 +134,8 @@ const signed = (value) => (value < 0 ? `-${whole(-value)}` : whole(value));
 // How each row's call reads on the page and how its result reads, so neither can drift from the engine.
 const CONNECTION = { maintains_or_improves_skills: 'skills for current work', increases_income: 'likely to increase income',
   general_only: 'general only', new_employment: 'new employment' };
+// The label on the page's form for each trigger a row states.
+const TRIGGERS = { payg_withheld: 'tax withheld from a payment, other than an excluded one' };
 const HOME_INPUT = { energy: 'energy', phone: 'phone', internet: 'internet', stationery: 'stationery', cleaning: 'cleaning',
   furniture_decline: 'furniture decline', asset_decline: 'other assets’ decline', repairs: 'repairs' };
 const HOME_OUTPUT = { fixed_rate: 'fixed rate', shortcut: 'shortcut', actual_cost: 'actual cost' };
@@ -150,21 +152,21 @@ const INPUTS = {
       + `${f.prescribed_course === undefined ? '' : f.prescribed_course ? `, prescribed course, E ${dollars(f.category_e)}` : ', not a prescribed course'}`,
   })[f.method](),
   transferBalanceCases: (command, f) => (command === 'transfer-balance'
-    ? `${f.events.map((e) => `${e.date} ${e.kind.replaceAll('_', ' ')} ${dollars(e.amount)}`).join(', ')}; to ${f.to}${f.previously_liable ? ', previously liable' : ''}`
-    : f.question === 'concessional_charge' ? `${f.year} charge on ${dollars(f.additional_tax)}, tax due ${f.tax_due_date}`
-      : `${f.year} release of ${dollars(f.excess)}, determination ${f.determination_date}`),
+    ? `${f.events.map((e) => `${longDay(e.date)} ${e.kind.replaceAll('_', ' ')} ${dollars(e.amount)}`).join(', ')}; to ${longDay(f.to)}${f.previously_liable ? ', previously liable' : ''}`
+    : f.question === 'concessional_charge' ? `${f.year} charge on ${dollars(f.additional_tax)}, tax due ${longDay(f.tax_due_date)}`
+      : `${f.year} release of ${dollars(f.excess)}, determination ${longDay(f.determination_date)}`),
   essDiscountAmounts: (f) => `${f.year}, ${f.interests.map((i) => `${i.kind} acquired ${longDay(i.acquired)} worth `
     + `${dollars(i.market_value ?? i.share_market_value)}`).join(', ')}`,
   pensionMinimumAmounts: (f) => `${f.year}, balance ${dollars(f.account_balance)}, age ${f.age}, ${f.days} days`,
   helpIndexationAmounts: (f) => `${f.year}, debt ${dollars(f.previous_accumulated_debt)}`
-    + `${(f.earlier_debts ?? []).map((d) => `, earlier debt ${dollars(d.amount)} on ${d.incurred}`).join('')}`
-    + `${(f.current_debts ?? []).map((d) => `, current debt ${dollars(d.amount)} on ${d.incurred}`).join('')}`
-    + `${(f.voluntary_repayments ?? []).map((d) => `, repaid ${dollars(d.amount)} on ${d.date}`).join('')}`
+    + `${(f.earlier_debts ?? []).map((d) => `, earlier debt ${dollars(d.amount)} on ${longDay(d.incurred)}`).join('')}`
+    + `${(f.current_debts ?? []).map((d) => `, current debt ${dollars(d.amount)} on ${longDay(d.incurred)}`).join('')}`
+    + `${(f.voluntary_repayments ?? []).map((d) => `, repaid ${dollars(d.amount)} on ${longDay(d.date)}`).join('')}`
     + `${f.proposed_repayment ? `, proposed ${dollars(f.proposed_repayment)}` : ''}`,
-  residencyDaysCases: (year, presence, outside, intends) => `${year}, ${presence.map((p) => `${p.from} to ${p.to}`).join(', ')}`
+  residencyDaysCases: (year, presence, outside, intends) => `${year}, ${presence.map((p) => `${longDay(p.from)} to ${longDay(p.to)}`).join(', ')}`
     + `${outside ? ', usual abode outside Australia' : ''}${intends ? ', intends to take up residence' : ''}`,
   lodgmentRequiredCases: (f) => `${f.year}, ${f.residency.status === 'part_year' ? `resident ${f.residency.months} months` : f.residency.status === 'none' ? 'not resident' : 'resident all year'}, `
-    + `taxable income ${dollars(f.taxable_income)}${f.triggers.length ? `, ${f.triggers.join(', ')}` : ''}`
+    + `taxable income ${dollars(f.taxable_income)}${f.triggers.length ? `, ${f.triggers.map((key) => TRIGGERS[key]).join(', ')}` : ''}`
     + `${f.under_18 ? `, under 18 with ${dollars(f.under_18.income_excluding_work)} not from work` : ''}`
     + `${f.listed_payment ? `, listed payment${f.listed_payment.other_assessable_income ? ' and other income' : ''}` : ''}`
     + `${f.sapto ? `, SAPTO ${f.sapto.category} rebate income ${dollars(f.sapto.rebate_income)}` : ''}`,
@@ -196,13 +198,13 @@ const INPUTS = {
   salaryPackaging: (p) => `${p.year}, ${p.employer}, ${p.residency}, salary ${whole(p.salary)}, Type 2 ${dollars(p.typeTwo)}`
     + `${p.typeOne === '0' ? '' : `, Type 1 ${dollars(p.typeOne)}`}`
     + `${p.meals === '0' ? '' : `, meal entertainment ${dollars(p.meals)} (Type ${p.mealsTypeOne ? 1 : 2})`}${flags(p)}`,
-  novatedLease: (n) => `${n.year}, ${n.kind}, first held and used on ${n.firstUsed}`
+  novatedLease: (n) => `${n.year}, ${n.kind}, first held and used on ${longDay(n.firstUsed)}`
     + `${n.commitment ? ', earlier commitment' : ''}, sold ${n.saleYear} at ${dollars(n.price)}${n.otherSupply ? ', luxury car tax at another supply' : ''}`
     + `${n.reduced ? ', held over 4 years' : ''}, `
     + `${n.days} days, costs ${dollars(n.gstCosts)} with GST and ${dollars(n.otherCosts)} without, salary ${whole(n.salary)}${flags(n)}`,
   bonusWithholding: (b) => `${PAY_NAME[b.period]}, scale ${b.residency === 'resident' ? 2 : 3}${b.studyLoan ? ', study loan' : ''}, `
     + `${dollars(b.earnings)} this pay; ` + (b.method === 'A' ? `Method A: ${dollars(b.additional)} over ${b.spread} pays`
-    : [b.backPays !== '0' ? `B(i): ${dollars(b.backEach)} for each of ${b.backPays} pays of ${dollars(b.backEarnings)} that had `
+    : [b.backPays !== '0' ? `B(i): ${dollars(b.backEach)} for ${b.backPays === '1' ? '1 pay' : `each of ${b.backPays} pays`} of ${dollars(b.backEarnings)} that had `
       + `${dollars(b.backWithheld)} withheld` : '', b.additional !== '0' ? `B(ii): ${dollars(b.additional)}, ${dollars(b.yearToDate)} `
       + `over ${b.paysToDate} pays to date${b.earlierAdditional === '0' ? '' : `, earlier ${dollars(b.earlierAdditional)} with `
       + `${dollars(b.earlierWithheld)} withheld`}` : ''].filter(Boolean).join('; ')),
@@ -252,7 +254,7 @@ const OUTPUTS = {
     + `${r.proposed_repayment ? `; paid before 1 June ${dollars(r.accumulated_debt_if_paid_before_1_june)}, `
       + `after ${dollars(r.accumulated_debt_if_paid_on_or_after_1_june)}` : ''}`,
   residencyDaysCases: (r) => `${r.days_in_australia} days, ${r.days_needed} needed${r.exception_applies ? ', exception applies' : ''}: ${r.days_183 ? 'met' : 'not met'}`,
-  lodgmentRequiredCases: (r) => (r.lodgment_required ? `Required by ${r.required_by.join(', ')}, due ${r.due_date}`
+  lodgmentRequiredCases: (r) => (r.lodgment_required ? `Required by ${r.required_by.join(', ')}, due ${longDay(r.due_date)}`
     : `Not required${r.exceptions_applied.length ? `: ${r.exceptions_applied.join(', ')} applies` : ''}`),
   governmentSuperAmounts: (r) => `Co-contribution ${dollars(r.amounts.co_contribution_paid)}, LISTO ${dollars(r.amounts.listo_paid)}`
     + (r.amounts.spouse_contribution_offset === undefined ? '' : `, spouse offset ${dollars(r.amounts.spouse_contribution_offset)}`),

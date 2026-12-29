@@ -10,7 +10,7 @@
 // read the compilations and the ATO and Treasury pages its source names on 24 November 2026.
 
 import { longDay } from './aa-command.mjs';
-import { count, requireFields } from './money.mjs';
+import { count, fieldError, requireFields } from './money.mjs';
 import { addMonths, cmp, decText, flag, formatDay, int, money, monthsEnd, mul, parseDay, parseDec, quantize, readCall, refuse,
   rendered, scopeYear, yearFirst } from './aa-port.mjs';
 
@@ -349,6 +349,13 @@ export function rvfResult(value, aud) {
     // The engine does not say which amount it could not read.
     if (code === 'input.decimal_unreadable') {
       requireFields(value, ['application_fee_payable' in input ? ['fee', 'an application fee above $0'] : ['consideration', 'a consideration for the dwelling above $0']]);
+    }
+    const [, fee, cap] = /^The uncapped vacancy fee \(\$(\S+)\) exceeds .* \(\$(\d+)\)\./.exec(message) ?? [];
+    if (cap) {
+      throw fieldError(`The vacancy fee before any cap, ${aud(Number(fee))}, is more than ${aud(Number(cap))}, the least the cap can be at the end of the vacancy year (Fees Imposition Act 2015 s 6(3)). The cap can rise with a later 1 July indexation before the notice of liability or the due date (s 7 and Fees Regulations s 61A), and this calculator takes no notice date, so it does not work out a fee above that amount.`, 'fee');
+    }
+    if (message.startsWith('The 30-day return window')) {
+      throw new Error(message.replace(/\d{4}-\d{2}-\d{2}/g, (iso) => longDay(iso)).replace(/\$(\d+)/g, (_, dollars) => aud(Number(dollars))));
     }
     const [, words = PAGE_REFUSALS.get(String(code)), field] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
     if (!words) throw error;

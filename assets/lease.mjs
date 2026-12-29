@@ -527,6 +527,16 @@ const COMPARISON_REFUSALS = [['Enter a start date on or after', 'start'], ['Ente
   ['Enter an amount between 0.01 and 1000000000.', 'price', 'Enter a price to buy of no more than $1,000,000,000 with GST added.'],
   ['The balloon cannot be more', 'residual', 'The residual value guarantee or purchase option cannot be more than the price financed by hire purchase.']];
 
+/** The lease; where a day in its schedule is after 2099, the page asks for an earlier start. @type {typeof lease} */
+function pageLease(terms) {
+  try {
+    return lease(terms);
+  } catch (error) {
+    const late = /** @type {{ field?: string }} */ (error).field === 'start' && terms.start >= '1900-01-01' && terms.start <= '2099-12-31';
+    throw late ? fieldError('Enter an earlier start date: the last payment or the residual falls after 31 December 2099.', 'start') : error;
+  }
+}
+
 /** The comparison, its refusals marking the form's fields. @type {typeof leaseComparison} */
 function pageComparison(terms, purchase, remeasurement) {
   try {
@@ -546,7 +556,7 @@ export function leaseResult(value, aud) {
     timing: /** @type {'arrears' | 'advance'} */ (value('timing')), rate: value('rate'), start: value('start'), residual: value('residual'),
     prepaid: value('prepaid'), incentives: value('incentives'), direct: value('direct'), restoration: value('restoration'),
     ownership: /** @type {'yes' | 'no'} */ (value('ownership')), life: value('life') };
-  const r = lease(terms);
+  const r = pageLease(terms);
   const { noun } = FREQUENCIES[terms.frequency];
   const extras = EXTRAS.filter(([field]) => cents(terms[field]) !== 0)
     .map(([field, words]) => (field === 'prepaid' ? `${aud(Number(terms[field]))} ${words}` : `${words} ${aud(Number(terms[field]))}`));

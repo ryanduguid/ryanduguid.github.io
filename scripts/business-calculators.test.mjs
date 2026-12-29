@@ -1205,9 +1205,9 @@ for (const [page, { function: name, peer, rows }] of Object.entries(shownCases))
         // So does a month.
         const named = /^(June|July) is /.test(row.refused)
           || [...JSON.stringify(row.call).matchAll(/"name":"([^"]+)"/g)].some(([, n]) => row.refused.startsWith(n));
-        // The page writes a refusal's dates and input names in words.
+        // The page writes a refusal's dates and input names in words, and groups its thousands.
         const refused = row.refused.replace(/\d{4}-\d{2}-\d{2}/g, plainDay).replace(/(?<=[a-z])_(?=[a-z])/g, ' ')
-          .replace('sam turnover', 'SAM turnover');
+          .replace('sam turnover', 'SAM turnover').replace(/(?<![\w,.$#])\d{5,}(?=\.\d\d\b|\b)/g, (whole) => Number(whole).toLocaleString('en-AU'));
         assert.equal(row.output, `Refused: ${named ? refused[0] : refused[0].toLowerCase()}${refused.slice(1, -1)}`);
         return;
       }
@@ -6234,7 +6234,7 @@ const FRANKING_ENTITY = { public: 'not a private company', private: 'private com
 Object.assign(INPUTS, {
   frankingAccount: (x) => [`${x.year}, ${FRANKING_ENTITY[x.entity]}, ${x.rate}%, opening ${dollars(Number(x.opening))}`,
     ...(Number(x.rdForward) ? [`R&D deferral ${dollars(Number(x.rdForward))}`] : []),
-    ...(x.lastBenchmark ? [`last benchmark ${x.lastBenchmark}% ${x.periodsSince} periods before`] : []),
+    ...(x.lastBenchmark ? [`last benchmark ${x.lastBenchmark}% ${x.periodsSince} ${x.periodsSince === 1 || x.periodsSince === '1' ? 'period' : 'periods'} before`] : []),
     ...(x.determination ? ['Commissioner’s determination'] : []),
     ...(x.taxBefore || x.offsetForward ? [`income tax ${dollars(Number(x.taxBefore))}, offset brought forward ${dollars(Number(x.offsetForward))}`
       + `${x.earlierLiability ? `, ${x.earlierLiability === 'yes' ? 'an' : 'no'} earlier liability` : ''}`] : []),
@@ -9219,8 +9219,8 @@ test('the company tax page’s statement option adds the return’s labels and c
   const r = page(back, '0');
   assert.deepEqual(r.rows.slice(-5), [['Amount refundable (S)', '$223,750.00'], ['Tax loss for the year (s 36-10)', '$900,000.00'],
     ['Carried back (Division 160)', '$900,000.00'], ['Loss carry back tax offset, in label E', '$223,750.00'], ['Carried forward', '$0.00']]);
-  assert.throws(() => page({ ...back, 'statement-year': '2025' }, '0'), /no loss carry back tax offset for the claim year ending in 2025/);
-  assert.throws(() => page({ ...back, 'statement-conditions': 'no' }, '0'), /condition corporate_tax_entity_throughout is not stated as true/);
+  assert.throws(() => page({ ...back, 'statement-year': '2025' }, '0'), /^Error: There is no loss carry back tax offset for 2024-25: choose No/);
+  assert.throws(() => page({ ...back, 'statement-conditions': 'no' }, '0'), /needs every Division 160 condition for the year met/);
 });
 
 test('the company tax page sends a chosen loss deduction and shows the losses net exempt income absorbs', () => {
@@ -11647,7 +11647,7 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-proportion': '0' }, 'bd-proportion', 'Enter a taxable proportion above 0%, or leave it blank if it is 100%.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-purpose': '0' }, 'bd-purpose', 'Enter an extent of creditable purpose above 0%, or leave it blank if it is 100%.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-extent': '0' }, 'bd-extent', 'Enter an extent of consideration above 0%, or leave it blank if it is 100%.'],
-    ['gst-food-retailer', 'gstFoodResult', { year: '2026-27' }, 'start', 'Enter a tax period within 2026-27 (2026-07-01 to 2027-06-30).'],
+    ['gst-food-retailer', 'gstFoodResult', { year: '2026-27' }, 'start', 'Enter a tax period within 2026-27 (1 July 2026 to 30 June 2027).'],
     ['gst-corrections', 'gstCorrectionsResult', { year: '2026-27' }, 'ec-lodged', 'Enter a day in 2026-27 for the later return, or choose the financial year it is lodged in.'],
     ['gst-corrections', 'gstCorrectionsResult', { 'ec-due': '2025-12-29' }, 'ec-due', 'Enter 3 days in order: the first day of the tax period with the error, the due date of that period’s return and the day the later return is lodged.'],
     ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', year: '2026-27' }, 'ctl-given', 'Enter a day in 2026-27 for the return claiming the credit, or choose the financial year it is given in.'],
@@ -11669,8 +11669,8 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-attributed': '2021-03-15' }, 'cp-attributed', 'Enter the last day of the tax period, which must be the last day of a month.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-ended': '2022-05-01', 'cp-disposal': 'no' }, 'cp-ended', /^The day the application ended falls in a tax period that itself ends on 30 June; /],
     ['payroll-tax-group', 'payrollGroupResult', { 'link-2': 'related', 'from-2': 'B', 'to-2': 'B' }, 'to-2', 'Link 2 joins person B to person B: choose 2 different persons.'],
-    ['gst-food-retailer', 'gstFoodResult', { end: '2026-07-31' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
-    ['gst-food-retailer', 'gstFoodResult', { end: '2025-06-30' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
+    ['gst-food-retailer', 'gstFoodResult', { end: '2026-07-31' }, 'end', 'Enter a tax period within 2025-26 (1 July 2025 to 30 June 2026).'],
+    ['gst-food-retailer', 'gstFoodResult', { end: '2025-06-30' }, 'end', 'Enter a tax period within 2025-26 (1 July 2025 to 30 June 2026).'],
     ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28' }, 'ps-free', 'Enter the GST-free trading stock purchases in the purchases sample.'],
     ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28', 'ps-free': '1' }, 'ps-total', 'Enter all trading stock purchases in the purchases sample.'],
     ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28', 'ps-free': '2', 'ps-total': '1' }, 'ps-total', 'Enter all trading stock purchases in the purchases sample, above $0 and at least the GST-free amount.'],
@@ -11925,7 +11925,7 @@ test('the food retailer page says which sample case, purchases, turnover and sha
   const anil = { method: 'restaurant_purchases_snapshot', year: '2026-27', start: '2026-10-01', end: '2026-12-31', purchases: '65000.00',
     'gst-turnover': '900000.00', 'ps-start': '2026-07-03', 'ps-end': '2026-07-30', 'ps-free': '10500.00', 'ps-total': '15000.00' };
   assert.deepEqual(page(anil).rows.at(-1), ['Trading stock input tax credits', '$1,772.73']);
-  assert.throws(() => page({ ...anil, 'method-started': '2026-10-01' }), { message: /must fall within 2026-10-01 to 2026-12-31/ });
+  assert.throws(() => page({ ...anil, 'method-started': '2026-10-01' }), { message: /must fall within 1 October 2026 to 31 December 2026/ });
   const newBusiness = html.slice(html.indexOf('<legend>A business new in the year'), html.indexOf('<legend>F2026L01275 s 7(d) only'));
   assert.ok(newBusiness.includes('trading-started') && !newBusiness.includes('method-started'));
   assert.match(html, /Day you started using the method, only if you cannot use a June to July or December to January sample/);
@@ -13124,6 +13124,8 @@ test('the TOFA accruals page shows the exclusion, both spreads and each interval
   assert.deepEqual([out.rows, out.principal, out.note], [[['Division 230', 'Does not apply (section 230-455(1))']], 0,
     calculations.tofaAccruals(tofaCall((v) => Object.assign(v, { aggregated_turnover: '1000000', assets: '2000000', financial_assets: '500000',
       qualifying_security: false }))).reason]);
+  // The page fills each table from `tables` by its name, so a result without one still gives it an object.
+  assert.deepEqual([out.tables, page({ entity: 'individual', qualifying: 'no' }).tables], [{}, {}]);
   assert.throws(() => page({ method: 'straight_line' }), { message: /^A straight line is allowed only where .* Choose Yes once you have established that/, field: 'approximation' });
   const line = page({ method: 'straight_line', approximation: 'yes' });
   assert.deepEqual(line.rows.slice(2).map((r) => r[1]), ['$2,682.16', '$2,682.17', '$2,689.51', '$2,682.16']);

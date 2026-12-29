@@ -14,6 +14,7 @@ import { fhssResult } from '../assets/fhss-result.mjs';
 import { fieldErrorMessage, pastedNumber, showKeypads } from '../assets/field-errors.mjs';
 import { foreignPensionFormInput, foreignPensionResult } from '../assets/foreign-pension-upp.mjs';
 import { frcgwFormInput } from '../assets/foreign-resident-withholding.mjs';
+import { governmentSuperResult } from '../assets/government-super-result.mjs';
 import { helpIndexationResult } from '../assets/help-indexation.mjs';
 import { individualResult } from '../assets/individual-tax-results.mjs';
 import { lodgmentRequiredResult } from '../assets/lodgment-required.mjs';
@@ -248,6 +249,7 @@ const OWN_CALLS = new Map(Object.entries({
   'trust-loss-tests': ({ v }) => c.trustLossResult(v),
   'salary-dividend': ({ v, yes }) => c.salaryDividendResult({ year: v('year'), profit: v('profit'), baseRate: yes('base-rate'),
     salary: v('salary'), other: v('other') }, aud),
+  'government-super': ({ v }) => governmentSuperResult(v, aud),
   'help-indexation': ({ v }) => helpIndexationResult(v, aud),
   'break-even': ({ v }) => c.breakEven(v('fixed'), v('price'), v('variable')),
   'cgt-rollover': ({ v }) => c.cgtRolloverResult(v, aud),

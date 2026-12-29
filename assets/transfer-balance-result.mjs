@@ -53,7 +53,8 @@ function workedAccount(value, input) {
   try {
     return transferBalance(input);
   } catch (error) {
-    const { message } = /** @type {Error} */ (error);
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    if (code === 'transfer_balance.rate_unpublished') throw fieldError(message.replace(/\d{4}-\d{2}-\d{2}/g, (iso) => day(iso)), 'to');
     const [, at, problem] = /^event (\d)(: an income stream held just before| is after the last day)/.exec(message) ?? [];
     if (!at) throw error;
     // The command counts only the events filled in.
