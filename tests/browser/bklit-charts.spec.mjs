@@ -368,7 +368,7 @@ test('resilience: reduced motion, forced colors and 320px width keep the chart o
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(overflow).toBe(false);
   await page.emulateMedia({ media: 'print' });
-  await expect(rateFig).toBeHidden();
+  await expect(rateFig.locator('..')).toBeHidden();
   await expect(page.locator('main table').first()).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
   await context.close();

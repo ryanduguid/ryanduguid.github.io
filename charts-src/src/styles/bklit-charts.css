@@ -424,6 +424,7 @@
    page's own table or chart values print the figures. */
 @media print {
   .bklit-chart-root,
+  .site-shell:has(> .rate-chart),
   h2:has(+ .calculator-chart) {
     display: none;
   }

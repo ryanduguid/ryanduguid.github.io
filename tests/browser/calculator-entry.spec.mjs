@@ -124,6 +124,14 @@ test('fields in a table keep a whole date, amount or choice in view without over
         checked += boxes.length;
         boxes.forEach(([name, box], index) => {
           if (box.width < 150) found.push(`${name} is ${Math.round(box.width)}px wide`);
+          const control = element.elements.namedItem(name);
+          if (control instanceof HTMLSelectElement) {
+            const whole = control.cloneNode(true);
+            whole.style.cssText = 'position: absolute; width: max-content';
+            control.after(whole);
+            if (whole.getBoundingClientRect().width > box.width + 1) found.push(`${name} cuts off a choice`);
+            whole.remove();
+          }
           if (boxes[index + 1]?.[1].left < box.right) found.push(`${name} overlaps ${boxes[index + 1][0]}`);
         });
       }
