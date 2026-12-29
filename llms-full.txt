@@ -2797,7 +2797,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Not yet legislated in the ATO summary
 
-An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Fifteen rows show TBD, 5 name a bill and one shows no status. The MYEFO 2025-26 philanthropy package shows Various and needs component-level checking.
+An announcement does not amend the law. Do not automatically apply a proposal in a current-law calculation. Clearly labelled planning scenarios may model proposed changes. The ATO’s guidance on announced measures explains options and consequences for taxpayers who follow existing law or anticipate a change. The Treasury consultation index (archived 6 October 2026) is a historical reference. Check the measure’s current consultation material, parliamentary record and Federal Register entry before assigning a legal status; the archived index does not establish current law. Fifteen rows show TBD, 5 name a bill and one shows no status. The MYEFO 2025-26 philanthropy package shows Various: its 4 named recipients are in the law, and a February 2026 declaration names 34 more community charities.
 
 Measures with TBD, Various or a bill in the ATO summary
 
@@ -2823,9 +2823,11 @@ Treatment of short-term forex gains and losses | MYEFO 2026-27 | TBA | TBD | No 
 Tax reform: various legislation and implementation changes | MYEFO 2026-27 | Various | TBD | Spread across 3 Acts and the Tax Reform No. 4 Bill
 OECD Crypto Asset Reporting Framework and domestic reporting | MYEFO 2025-26 | 1 January 2027 | TBD | Second reading moved in the House of Representatives 26 November 2026
 Tax treaties with Ukraine and Croatia | MYEFO 2025-26 | To be determined | TBD | No bill identified in the material checked
-Supporting philanthropy | MYEFO 2025-26 | Various | Various | Components not identified; legislative stage not established
+Supporting philanthropy | MYEFO 2025-26 | Various | Various | Act No. 86 of 2026, Royal Assent 15 September 2026; covers the 4 named recipients; F2026L00160, registered 25 February 2026; names 34 more community charities
 
-The stage column was read on 23 December 2026 from each bill’s page on the Parliament website, the Federal Register and Treasury’s consultation pages; the CSV’s stage_source_url column links each source. ‘No bill identified in the material checked’ means none was found in the titles on the House of Representatives Daily Bills List of 4 December 2026 or the titles of 2026 Acts on the Federal Register; it does not establish that no bill exists. A bill can still change or lapse; check its page before relying on a stage.
+The stage column was read on 23 December 2026 from each bill’s page on the Parliament website, the Federal Register and Treasury’s consultation pages; the CSV’s stage_source_url column links each source. ‘No bill identified in the material checked’ means none was found in the titles on the House of Representatives Daily Bills List of 4 December 2026 or the titles of 2026 Acts on the Federal Register; it does not establish that no bill exists. A bill can still change or lapse; check its page before relying on a stage. The rows for the MYEFO 2025-26 philanthropy package and the crypto framework were read again on 29 December 2026.
+
+The crypto row shows the ATO’s start date of 1 January 2027, but its bill had not passed on 29 December 2026. Its Schedule 4 commences on the first 1 January, 1 April, 1 July or 1 October after Royal Assent, and Parliament next sits on 2 February 2027, so the schedule cannot commence before 1 April 2027.
 
 ### Pending rows that are already law in part
 
@@ -2834,7 +2836,8 @@ The ATO summary can trail the law, so a row marked TBD may be enacted in full or
 - Foreign resident CGT, transitional arrangements: the ATO measure page, updated 9 October 2026, says the Treasury Laws Amendment (Strengthening Accountability for Tax Adviser Misconduct and Other Measures) Act 2026 is law and the changes commenced on 1 October 2026. The Federal Register gives assent on 15 September 2026.
 - Foreign resident CGT, further amendments: the same Act limits amended assessments and applies the renewable energy discount before 1 July 2040. Treasury consulted on draft instruments for a safe harbour for the principal asset test and a notification exemption from 30 November to 15 December 2026.
 - Pillar Two: rules registered on 9 December 2026 add the side-by-side safe harbour. The ATO says further amendments are planned.
-- Tax reform, various changes: Schedule 5 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 limits new super fund borrowing for real property to business real property from 10 August 2026. Other changes are in the Tax Reform No. 2 and No. 3 Acts and the Tax Reform No. 4 Bill. Treasury is consulting until 8 January 2027 on further draft changes to the trust, negative gearing and CGT rules and the Innovative Business CGT Concession; those drafts are not law.
+- Tax reform, various changes: Schedule 5 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 limits new super fund borrowing for real property to business real property from 10 August 2026. Other changes are in the Tax Reform No. 2 and No. 3 Acts and the Tax Reform No. 4 Bill. A Treasury consultation from 30 November 2026 to 8 January 2027 covers further draft changes to the trust, negative gearing and CGT rules and the Innovative Business CGT Concession; those drafts are not law.
+- Supporting philanthropy, MYEFO 2025-26: Schedule 6 of Act No. 86 of 2026, which commenced on 1 October 2026, renews the listing of Australian Academy of Law, which had ended on 30 June 2025, extends that of Cambridge Australia Scholarships Limited and adds Ross House Trust and Tanarra Social Purpose Ltd, for gifts made after 30 June 2026 and before 1 July 2031. A declaration registered on 25 February 2026 names 34 more community charities, which can then seek ATO endorsement.
 
 ### MYEFO 2026-27: start dates and items left out
 
@@ -2842,16 +2845,18 @@ MYEFO 2026-27 gives 1 January 2026 as the start of the T20 World Cup income tax 
 
 The ATO list does not show the Greater Sunrise fiscal arrangements, for which MYEFO says the Government will amend Australia’s tax laws. It also omits MYEFO’s changes to agricultural levies, 2 customs tariff concessions and indirect tax refunds for the diplomatic missions of the Federated States of Micronesia.
 
+Announced on 16 December 2026 and not in the ATO list: the Government’s response to the Red Tape Reduction Review says it will consult on expanding the Taxable Payments Reporting System from 1 July 2028 and on a per-employee annual threshold for the FBT minor benefits exemption. Treasury also released draft legislation on protecting super death benefits from perpetrators, for consultation from 16 December 2026 to 29 January 2027. None of these is law.
+
 Left out on purpose: the Budget and MYEFO rows that fund administration rather than change tax or super law (child support systems, the foreign investment framework, the Consumer Data Right, ABN authentication and lookup services, Digital ID, the counter-fraud and NDIS taskforces, the health system business case, the GST compliance program, small business support, director identification number linking and the wind-down of cheques).
 
 ## Legislated: later application
 
-The ATO summary names Acts for these 5 measures with application dates from 1 April 2027 onwards. The stage column in this table and the next was checked on 23 December 2026 against the Federal Register of Legislation; the CSV’s stage_source_url column links the first Act or instrument named, and the stage cites each by its Act number or Register ID. Commencement, income year application and transaction cut-offs are different. Earlier acquisitions can affect later treatment, as the reform provisions below show.
+The ATO summary names Acts for these 5 measures with application dates from 1 April 2027 onwards. The stage column in this table and the next was checked on 23 December 2026 against the Federal Register of Legislation, and F2026L01736 was read on 29 December 2026; the CSV’s stage_source_url column links the first Act or instrument named, and the stage cites each by its Act number or Register ID. Commencement, income year application and transaction cut-offs are different. Earlier acquisitions can affect later treatment, as the reform provisions below show.
 
 ATO-reported legislation with later application
 
 Measure | Announced in | ATO start date | Legislation and assent or registration | Stage
-Negative gearing and CGT discount reform | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Income Tax Rates Amendment (Tax Reform No. 1) Act 2026, Treasury Laws Amendment (Tax Reform No. 3) Act 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026; Royal Assent 26 June 2026 (Tax Reform No. 1) and 2 December 2026 (Tax Reform No. 3) | Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026; Act No. 112 of 2026 and Act No. 113 of 2026, Royal Assent 2 December 2026
+Negative gearing and CGT discount reform | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 1) Act 2026, Income Tax Rates Amendment (Tax Reform No. 1) Act 2026, Treasury Laws Amendment (Tax Reform No. 3) Act 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026; Royal Assent 26 June 2026 (Tax Reform No. 1) and 2 December 2026 (Tax Reform No. 3) | Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026; Act No. 112 of 2026 and Act No. 113 of 2026, Royal Assent 2 December 2026; F2026L01736, registered 14 December 2026
 Minimum tax on discretionary trusts | Budget 2026-27 | Various (minimum tax 1 July 2028; restructure roll-over 1 July 2027) | Treasury Laws Amendment (Tax Reform No. 3) Act 2026 and Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026, Royal Assent 2 December 2026 | Act No. 112 of 2026 and Act No. 113 of 2026, Royal Assent 2 December 2026
 Modernising private health | Budget 2026-27 | 1 April 2027 | Private Health Insurance Amendment (Modernising the Private Health Insurance Rebate) Act 2026, Royal Assent 2 December 2026 | Act No. 116 of 2026, Royal Assent 2 December 2026
 Working Australians Tax Offset | Budget 2026-27 | 1 July 2027 | Treasury Laws Amendment (Tax Reform No. 1) Act 2026 and Income Tax Rates Amendment (Tax Reform No. 1) Act 2026, Royal Assent 26 June 2026 | Act No. 49 of 2026 and Act No. 50 of 2026, Royal Assent 26 June 2026
@@ -2866,6 +2871,8 @@ Other exceptions include new residential dwellings, retirement villages, residen
 ### CGT: separate application rules
 
 The negative gearing acquisition cut-off is not a general CGT grandfathering rule. Schedule 1 of the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 has separate rules: items 82 to 84 address income year and CGT-event application, and item 60 inserts transitional section 119-1 for the minimum tax on gains from CGT events on or after 1 July 2027. Check the asset, event and applicable transition provisions separately before calculating a gain.
+
+For an asset that an Australian resident individual or a trust holds across 1 July 2027, and generally a pre-CGT asset of any owner, the gain or loss is split at that date using market value, unless the owner chooses a method in a determination registered on 14 December 2026: the market price at the end of 30 June 2027 for an exchange-traded asset, or a daily growth rate for real property and other covered assets. Some trusts and assets cannot use these methods.
 
 ### December 2026 enactments: Tax Reform No. 3 and private health
 
@@ -2946,13 +2953,17 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Federal Register: https://www.legislation.gov.au/C2026A00086/latest/text
 - consulted on draft instruments: https://consult.treasury.gov.au/c2026-825256
 - rules registered on 9 December 2026: https://www.legislation.gov.au/F2026L01703/latest/text
-- consulting until 8 January 2027: https://consult.treasury.gov.au/c2026-822536
+- Treasury consultation: https://consult.treasury.gov.au/c2026-822536
+- declaration registered on 25 February 2026: https://www.legislation.gov.au/F2026L00160/asmade/text
 - News Media Bargaining (Administration) Act 2026: https://www.legislation.gov.au/C2026A00077/latest/text
 - News Media Bargaining Charge Act 2026: https://www.legislation.gov.au/C2026A00078/latest/text
+- response to the Red Tape Reduction Review: https://treasury.gov.au/publication/p2026-829356
+- draft legislation on protecting super death benefits from perpetrators: https://consult.treasury.gov.au/c2026-829958
 - Negative gearing and CGT discount reform: https://www.ato.gov.au/about-ato/new-legislation/in-detail/individuals/tax-reform-boosting-home-ownership-reforming-negative-gearing-and-capital-gains-tax
 - Minimum tax on discretionary trusts: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-introducing-a-minimum-tax-on-discretionary-trusts
 - Treasury Laws Amendment (Tax Reform No. 1) Act 2026: https://www.legislation.gov.au/C2026A00049/latest/text
 - Treasury Laws Amendment (Tax Reform No. 3) Act 2026: https://www.legislation.gov.au/C2026A00112/latest/text
+- determination registered on 14 December 2026: https://www.legislation.gov.au/F2026L01736/latest/text
 - Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Act 2026: https://www.legislation.gov.au/C2026A00113/latest/text
 - Private Health Insurance Amendment (Modernising the Private Health Insurance Rebate) Act 2026: https://www.legislation.gov.au/C2026A00116/latest/text
 - Tax loss carry-back: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-tax-loss-carry-back
@@ -3165,7 +3176,7 @@ These figures are derived from the Reserve Bank series the Act names, on the dat
 - Cents per kilometre rate for car expenses
 - Super guarantee rate history
 - Section 100A and Division 6 trust distributions
-- Australian tax tools for AI agents
+- Division 7A loan schedule
 - About Ryan Duguid
 
 ## Links
@@ -3180,7 +3191,7 @@ These figures are derived from the Reserve Bank series the Act names, on the dat
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
 - Section 100A and Division 6 trust distributions: https://duguid.com.au/tools/trust-distributions/
-- Australian tax tools for AI agents: https://duguid.com.au/tools/australian-tax-ai-agents/
+- Division 7A loan schedule: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 - About Ryan Duguid: https://duguid.com.au/about/
 
 ---
@@ -3477,7 +3488,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Rates changelog: how the car limit and other rates changed
 - Business use share calculator
 - Deduction questions
-- Division 7A benchmark interest rate
+- Luxury car tax calculator
 - About Ryan Duguid
 
 ## Links
@@ -3496,7 +3507,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Rates changelog: how the car limit and other rates changed: https://duguid.com.au/rates/changelog/
 - Business use share calculator: https://duguid.com.au/tools/business-calculators/business-use/
 - Deduction questions: https://duguid.com.au/tools/accounting-questions/deductions/
-- Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
+- Luxury car tax calculator: https://duguid.com.au/tools/business-calculators/luxury-car-tax/
 - About Ryan Duguid: https://duguid.com.au/about/
 
 ---
@@ -3577,7 +3588,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Cents per kilometre rate for car expenses
 - Car limit for depreciation
-- Company tax and franking checks
+- FBT car calculator
+- FBT living-away-from-home allowance calculator
 - Payroll and super questions
 - About Ryan Duguid
 
@@ -3593,7 +3605,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Source and contact: https://github.com/ryanduguid
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
-- Company tax and franking checks: https://duguid.com.au/tools/company-tax-franking/
+- FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- FBT living-away-from-home allowance calculator: https://duguid.com.au/tools/business-calculators/fbt-lafha/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
 - About Ryan Duguid: https://duguid.com.au/about/
 
@@ -3731,6 +3744,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Study and training loan repayment thresholds
 - PAYG withholding: Schedule 1 coefficients
 - Tax returns questions
+- Lump sum in arrears tax offset calculator
 - About Ryan Duguid
 
 ## Links
@@ -3747,6 +3761,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Study and training loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - PAYG withholding: Schedule 1 coefficients: https://duguid.com.au/rates/payg-withholding/
 - Tax returns questions: https://duguid.com.au/tools/accounting-questions/general-tax/
+- Lump sum in arrears tax offset calculator: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
 - About Ryan Duguid: https://duguid.com.au/about/
 
 ---
@@ -3853,6 +3868,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Individual income tax rates for residents
 - PAYG withholding: Schedule 1 coefficients
+- HELP indexation calculator
 - About Ryan Duguid
 
 ## Links
@@ -3865,6 +3881,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Source and contact: https://github.com/ryanduguid
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - PAYG withholding: Schedule 1 coefficients: https://duguid.com.au/rates/payg-withholding/
+- HELP indexation calculator: https://duguid.com.au/tools/individual-tax/help-indexation/
 - About Ryan Duguid: https://duguid.com.au/about/
 
 ---
@@ -7175,6 +7192,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 
 Date | Change
 29 December 2026 | Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and llms.txt for the paired releases monthly-close-control-plane/v2.2.0 and review-ready-gate/v1.5.1. Both worked examples now run those releases, with the same findings as before. The month-end page lists the main changes since 1.9.0 that can alter a result, and its build command uses the signed release tag because crates.io does not have 2.2.0.
+29 December 2026 | Announced tax measures now shows that the 4 recipients named in the MYEFO 2025-26 philanthropy package are in the law, that the crypto reporting schedule cannot commence before 1 April 2027 and that a registered determination sets how to split capital gains across 1 July 2027. The portable LSL levy calculator names the industries the ACT services scheme adds on 1 January 2027. Related links now reach 13 calculators that only the index pages listed.
 29 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which asks before it runs a skill’s setup commands, copies databases safely in backups and shows Telegram formatting.
 28 December 2026 | The live hosted connector is now aus-accounting-connector/v0.5.0, with 14 tools. The 6 new tools look up lodgment dates, reviewed rates and ATO benchmarks, and check the digits of an ABN or ACN. The GST, depreciation, capital gains and Medicare levy (single person) worksheets now cover 2026-27, and the FBT worksheet covers the year ended 31 March 2027. The connector now counts tool calls, as Privacy describes. Updated Works with Claude, llms.txt and the server card. Works with Claude, Works with and Aus Accounting MCP now link to when you may use client figures, and Privacy cites paragraphs 20 to 24 of TPB(GS) 55/2026 for the client’s permission.
 28 December 2026 | The accounting review pipeline is now MonthEndgame. Every link, clone command and worked example here uses the new repository name, and links to the old one redirect. Its components, commands and versions keep their names.
@@ -7615,6 +7633,8 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - llms.txt: https://duguid.com.au/llms.txt
 - monthly-close-control-plane/v2.2.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.2.0
 - review-ready-gate/v1.5.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.1
+- Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
+- portable LSL levy calculator: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - Reformed Agent page: https://duguid.com.au/reformed-agent/
 - v0.25.10: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.10
 - aus-accounting-connector/v0.5.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.5.0
@@ -7706,7 +7726,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
-- Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - Lump sum in arrears: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
 - Payday Super charge: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - tax invoice: https://duguid.com.au/tools/business-calculators/tax-invoice/
@@ -7755,7 +7774,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
 - residential vacancy fee: https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/
 - ESIC tax offset: https://duguid.com.au/tools/business-calculators/esic/
-- portable LSL levy: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
@@ -8467,7 +8485,7 @@ GST & BAS Pricing & loans FBT Div 7A & GIC Company tax Accounts & structures Tru
 
 Checks and publication dates
 
-Published 11 September 2026. Last checked 28 December 2026, the newest of the calculators’ source checks.
+Published 11 September 2026. Last checked 29 December 2026, the newest of the calculators’ source checks.
 
 ## GST and BAS
 
@@ -13883,6 +13901,7 @@ Yes. Alongside the tax deduction for up to 3 loans (including refinancing chains
 - Rental property calculator
 - Loan repayment schedule calculator
 - Deductions questions
+- Blackhole expenditure calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -13897,6 +13916,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Deductions questions: https://duguid.com.au/tools/accounting-questions/deductions/
+- Blackhole expenditure calculator: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 
 ---
 
@@ -16594,6 +16614,7 @@ No. The staff cost calculator sums the figures you enter only and applies no sta
 - Super guarantee rate history
 - Payroll tax calculator
 - Workers compensation premium calculator
+- Casual and overtime pay calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -16607,6 +16628,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Workers compensation premium calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/
+- Casual and overtime pay calculator: https://duguid.com.au/tools/business-calculators/casual-overtime/
 
 ---
 
@@ -17141,6 +17163,7 @@ No. The check is arithmetic only and calls no external register; unissued number
 
 - ASIC fees calculator
 - Tax invoice generator
+- DGR and charity endorsement review
 
 Check digit test only. Confirm registration separately.
 
@@ -17153,6 +17176,7 @@ Check digit test only. Confirm registration separately.
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - ASIC fees calculator: https://duguid.com.au/tools/business-calculators/asic-fees/
 - Tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/
+- DGR and charity endorsement review: https://duguid.com.au/tools/business-calculators/endorsement-review/
 
 ---
 
@@ -18654,7 +18678,7 @@ Source: https://duguid.com.au/tools/business-calculators/home-guarantee/
 
 Test a loan against the price cap, loan-to-value ratio and borrower rules for a First Home Guarantee or Family Home Guarantee.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -19729,6 +19753,7 @@ Under sections 328-355 to 328-375 of the ITAA 1997, a sole trader with aggregate
 - Income tax calculator
 - PAYG instalments calculator
 - GST calculator
+- Partnership net income calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -19743,6 +19768,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
 - GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- Partnership net income calculator: https://duguid.com.au/tools/business-calculators/partnership-net-income/
 
 ---
 
@@ -20631,6 +20657,7 @@ No. Even with 183 or more days in Australia, the 183-day test is not met where t
 - Do I need to lodge a tax return?
 - Income tax calculator
 - Foreign pension calculator for the part of an overseas pension excluded each year
+- Non-resident withholding calculator
 
 Planning estimate. Confirm residency and the dates you count separately.
 
@@ -20644,6 +20671,7 @@ Planning estimate. Confirm residency and the dates you count separately.
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Foreign pension calculator for the part of an overseas pension excluded each year: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
+- Non-resident withholding calculator: https://duguid.com.au/tools/business-calculators/non-resident-withholding/
 
 ---
 
@@ -23367,7 +23395,7 @@ Source: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 
 The levy an employer or project owner pays to a state or territory portable long service leave scheme.
 
-Published 27 November 2026. Last checked 24 November 2026.
+Published 27 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -23397,7 +23425,7 @@ Each state and territory runs portable long service leave schemes for some indus
 
 ## What the portable LSL levy calculator does not cover
 
-The calculator does not decide which workers or work a scheme covers, what counts as ordinary pay or as the cost of work, or apprentice and trainee exemptions: you state the figures. It refuses partial or special project exemptions, NT projects over $5 billion and the years a scheme’s rate was not read for. It leaves out the ACT services discounts for food and beverage businesses from 1 January 2027, late payment interest, penalties, instalments, refunds and lodgment. Coal LSL has its own Coal LSL levy calculator. Check the levy against the board’s return portal before paying.
+The calculator does not decide which workers or work a scheme covers, what counts as ordinary pay or as the cost of work, or apprentice and trainee exemptions: you state the figures. It refuses partial or special project exemptions, NT projects over $5 billion and the years a scheme’s rate was not read for. It leaves out late payment interest, penalties, instalments, refunds and lodgment. From 1 January 2027 the ACT services scheme also covers hairdressing, beauty, short-term accommodation, food and beverage and hospitality employers at the same 1.07%, so those without a discount can choose Contract cleaning for wages from that date. Food and beverage businesses pay a quarter of that levy in 2027, and the calculator does not work out that discount. Coal LSL has its own Coal LSL levy calculator. Check the levy against the board’s return portal before paying.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -23834,6 +23862,7 @@ Yes. Section 995-1 of the ITAA 1997 determines the corporate tax rate for imputa
 - Division 7A loan calculator
 - Commercial debt forgiveness calculator for the losses and cost bases it reduces
 - Thin capitalisation calculator for debt deductions the rules disallow
+- R&D tax offset calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; franking credits round down to the cent, so a credit never exceeds the maximum.
 
@@ -23849,6 +23878,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Commercial debt forgiveness calculator for the losses and cost bases it reduces: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 - Thin capitalisation calculator for debt deductions the rules disallow: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
+- R&D tax offset calculator: https://duguid.com.au/tools/business-calculators/rd-tax-offset/
 
 ---
 
@@ -26836,6 +26866,7 @@ On residential land, New South Wales charges 5%, Tasmania 2% and the ACT 0.75%. 
 - Transfer duty calculator
 - Land tax calculator
 - Transfer duty rates by state
+- Residential vacancy fee calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -26849,6 +26880,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- Residential vacancy fee calculator: https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/
 
 ---
 
@@ -27784,6 +27816,7 @@ Rent assistance equals 75 cents for each dollar of fortnightly rent above the th
 
 - Age pension calculator
 - JobSeeker payment calculator
+- Family Tax Benefit Part B calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -27795,6 +27828,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
+- Family Tax Benefit Part B calculator: https://duguid.com.au/tools/business-calculators/ftb-part-b/
 
 ---
 
@@ -28448,11 +28482,14 @@ Yes. It applies the 50% discount for eligible assets held more than 12 months, i
 - Small business CGT concessions checker
 - Rental property calculator
 - Investments, property and NSW questions
+- ESIC tax offset calculator
+- Employee share scheme discount calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
+- December 2026 determination: https://www.legislation.gov.au/F2026L01736/latest/text
 - ATO’s page on the reform: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/cgt/
@@ -28463,6 +28500,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Investments, property and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- ESIC tax offset calculator: https://duguid.com.au/tools/business-calculators/esic/
+- Employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 
 ---
 
