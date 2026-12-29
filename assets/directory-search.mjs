@@ -5,7 +5,8 @@
 const aliases = new Map(Object.entries({
   'abn-acn-check': ['ABN check', 'ACN check'],
   'age-pension': ['pension', 'Centrelink'],
-  'bas-due-dates': ['BAS', 'when is my BAS due'],
+  'bas-due-dates': ['BAS', 'when is my BAS due', 'March June September December quarter BAS', 'quarterly BAS', 'lodgment dates', 'lodgement dates', 'tax return deadline', 'FBT due date'],
+  'break-even': ['breakeven'],
   'concessional-catch-up': ['carry forward super', 'carried forward super'],
   'crypto-cgt': ['bitcoin'],
   'car-limit': ['car cost limit'],
@@ -13,14 +14,15 @@ const aliases = new Map(Object.entries({
   'cents-per-kilometre': ['cents per km', 'km rate', 'car expenses', 'mileage'],
   'cgt': ['capital gains tax', 'capital gain', 'sell investment property', 'sell shares'],
   'company-tax': ['company tax rate', 'franking credits'],
-  'contractor-employee': ['employee or contractor', 'contractor'],
-  'depreciation-rates': ['depreciation', 'effective life', 'laptop', 'ute', 'tools and equipment'],
-  'div7a': ['Div 7A', 'Division 7A'],
+  'contractor-employee': ['employee or contractor', 'employee vs contractor', 'contractor'],
+  'depreciation-rates': ['depreciation', 'effective life', 'laptop', 'computer', 'ute', 'solar panels', 'furniture', 'tools and equipment'],
+  'div7a': ['Div 7A', 'Division 7A', 'shareholder loan'],
   'div7a-benchmark-rate': ['Div 7A interest rate'],
   'ess-discount': ['employee shares', 'ESS', 'share options'],
   'fbt-car': ['FBT', 'fringe benefits tax', 'company car'],
   'first-home-owner-grant': ['first home buyer', 'FHOG'],
   'ftb-part-b': ['FTB', 'family tax benefit', 'Centrelink'],
+  'fuel-tax-credits': ['diesel rebate', 'fuel rebate'],
   'general-interest-charge': ['GIC', 'ATO interest'],
   'gic-payment-plan': ['ATO payment plan'],
   'gst': ['GST rate'],
@@ -29,7 +31,7 @@ const aliases = new Map(Object.entries({
   'hourly': ['hourly rate'],
   'income-tax': ['tax', 'tax calculator', 'tax return', 'tax refund', 'Medicare levy', 'how much tax will I pay'],
   'individual-income-tax': ['tax brackets', 'tax rates', 'marginal tax rate', 'tax free threshold'],
-  'instant-asset-write-off': ['20000 write off', '20,000 write off'],
+  'instant-asset-write-off': ['20000 write off', '20,000 write off', '20k write off', 'instant asset writeoff'],
   'help-to-buy': ['first home buyer scheme'],
   'home-guarantee': ['first home buyer guarantee'],
   'jobseeker-payment': ['dole', 'Centrelink'],
@@ -43,18 +45,20 @@ const aliases = new Map(Object.entries({
   'casual-overtime': ['overtime', 'penalty rates'],
   'motor-vehicle-duty': ['car stamp duty', 'car rego duty'],
   'payroll-tax': ['payroll tax NSW VIC QLD SA WA TAS ACT NT'],
+  'rd-tax-offset': ['research and development'],
   'rent-assistance': ['Centrelink'],
   'payg-withholding': ['PAYG', 'tax tables'],
   'rental-property': ['investment property', 'negative gearing'],
   'salary-packaging': ['salary sacrifice'],
-  'sgc-payday': ['SGC', 'late super'],
+  'sgc-payday': ['SGC', 'late super', 'when is super due', 'super due in 7 business days'],
   'smsf-tax': ['SMSF'],
+  'sole-trader-company': ['company vs sole trader', 'sole trader vs company'],
   'staff': ['wages', 'staff cost'],
   'study-loan': ['HECS', 'HELP debt', 'student loan'],
   'study-loan-repayment': ['HECS HELP debt'],
-  'super-guarantee': ['super', 'superannuation', 'super rate'],
+  'super-guarantee': ['super', 'superannuation', 'superanuation', 'super rate'],
   'take-home-pay': ['net pay', 'pay calculator', 'salary after tax'],
-  'termination-payment': ['redundancy', 'ETP'],
+  'termination-payment': ['redundancy', 'redundency', 'ETP'],
   'transfer-duty': ['stamp duty', 'NSW', 'VIC', 'QLD', 'SA', 'WA', 'TAS', 'ACT', 'NT'],
   'trust-distributions': ['trust distribution'],
   'unused-leave': ['annual leave payout'],
@@ -85,15 +89,26 @@ export const matches = (terms, query) => topic(query).every(word =>
 const LATER = new Map([['Directory', 1], ['Question', 2], ['Excel workbook', 3]]);
 
 /** Best matches first: a page's own or everyday name, then every word in one of those, then its description. */
-export function ranked(rows, query) {
-  const wanted = topic(query).join(' ');
-  const score = ({ names, type }) => {
-    const found = names.filter(name => matches(name, query));
+export function ranked(rows, query, asked = () => query) {
+  const score = row => {
+    const wanted = asked(row);
+    const found = row.names.filter(name => matches(name, wanted));
     // On a tie the shorter name is the closer one.
-    return [found.some(name => name.join(' ') === wanted) ? 0 : found.length ? 1 : 2, LATER.get(type) ?? 0, Math.min(...found.map(name => name.length), 99)];
+    return [found.some(name => name.join(' ') === topic(wanted).join(' ')) ? 0 : found.length ? 1 : 2, LATER.get(row.type) ?? 0, Math.min(...found.map(name => name.length), 99)];
   };
-  return rows.filter(row => matches(row.terms, query)).map(row => [score(row), row])
+  return rows.filter(row => matches(row.terms, asked(row))).map(row => [score(row), row])
     .sort(([a], [b]) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(([, row]) => row);
+}
+
+const SMALL = new Set('a an and are be can do does for from how i in is it my of on or the to vs what when with'.split(' '));
+
+/** When no page has every word, the pages with the most of them, and at least 2 of several. */
+function closest(rows, query) {
+  const asked = topic(query.filter(word => !SMALL.has(word)));
+  const has = new Map(rows.map(row => [row, asked.filter(word => matches(row.terms, [word]))]));
+  const most = Math.max(0, ...[...has.values()].map(found => found.length));
+  if (!most || (most < 2 && asked.length > 1)) return [];
+  return ranked(rows.filter(row => has.get(row).length === most), query, row => has.get(row));
 }
 
 let catalogue;
@@ -132,10 +147,12 @@ export function directoryResults(list, status) {
       catalogue ??= loadDirectory();
       const rows = await catalogue;
       if (current !== revision) return;
-      const results = ranked(rows.filter(item => (!exclude || !item.href.startsWith(exclude))
-        && (!types.length || types.includes(item.type))), query);
+      const allowed = rows.filter(item => !types.length || types.includes(item.type));
+      const exact = ranked(allowed.filter(item => !exclude || !item.href.startsWith(exclude)), query);
+      // The closest pages can include the excluded ones, because the list on this page now shows none of them.
+      const results = exact.length || query.length < 2 ? exact : closest(allowed, query);
       status.textContent = results.length
-        ? `${results.length} ${results.length === 1 ? 'result' : 'results'}.`
+        ? `${results.every(item => matches(item.terms, query)) ? '' : 'No page has every word. Closest: '}${results.length} ${results.length === 1 ? 'result' : 'results'}.`
         : 'No matches. Try fewer words or browse a collection.';
       let target = list;
       for (const [index, item] of results.entries()) {

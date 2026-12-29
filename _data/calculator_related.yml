@@ -104,6 +104,8 @@ depreciation-pools:
     url: /rates/car-limit/
   - label: Rental property calculator
     url: /tools/business-calculators/rental-property/
+  - label: Instant asset write-off calculator
+    url: /tools/business-calculators/instant-asset-write-off/
 rental-property:
   - label: Depreciation pools and capital works calculator
     url: /tools/business-calculators/depreciation-pools/
@@ -342,6 +344,8 @@ cash:
     url: /tools/accounting-questions/cash-flow/
   - label: 2026-27 BAS due dates
     url: /tools/bas-due-dates/
+  - label: Payday Super cashflow calculator
+    url: /tools/business-calculators/payday-cashflow/
 sgc-payday:
   - label: Super guarantee rate history
     url: /rates/super-guarantee/
@@ -349,6 +353,8 @@ sgc-payday:
     url: /tools/payday-super/business-days/
   - label: Maximum super contribution base
     url: /rates/maximum-contribution-base/
+  - label: Payday Super cashflow calculator
+    url: /tools/business-calculators/payday-cashflow/
 long-service-leave:
   - label: Coal LSL levy calculator
     url: /tools/coal-lsl-levy/

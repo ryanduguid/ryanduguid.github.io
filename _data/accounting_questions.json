@@ -1150,6 +1150,7 @@
       "boundary": "An agent’s program or a particular account can have different dates from a general calendar.",
       "source": "returns",
       "tool": "",
+      "keywords": "tax return deadline due date",
       "fact": "The income year runs from 1 July to 30 June. An individual, partnership or trust return you lodge yourself is due by 31 October, quarterly BAS is due on 28 October, 28 February, 28 April and 28 July, and STP finalisation is due by 14 July.",
       "fact_checked": "2026-12-29",
       "fact_sources": [
@@ -2723,6 +2724,7 @@
       "boundary": "The tool cannot validate a deed or cure a late or ineffective trustee decision.",
       "source": "trust-source",
       "tool": "trust",
+      "keywords": "trust resolution trustee resolutions",
       "fact": "A resolution making beneficiaries presently entitled to trust income is only effective for tax if it is made by 30 June, or earlier if the deed requires. If it isn’t effective, the trustee or other beneficiaries may be assessed instead, and a trustee may be taxed at the top rate.",
       "fact_sources": [
         "trust-resolutions",
