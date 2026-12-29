@@ -237,10 +237,10 @@ const SURCHARGE_TRUST_FACTS = new Map([['AU-NSW', ['capitalPercent', 'amendable'
   ['AU-ACT', ['named', 'capitalPercent']]]);
 
 /** The facts an individual's tests turn on. New South Wales decides a permanent visa holder or New Zealand citizen by
- * days in Australia. A true answer that settles a test ends it.
+ * days in Australia, and its 2 surcharges cover the same property. A true answer that settles a test ends it.
  * @param {Record<string, any>} input @param {boolean} duty @param {boolean} land */
 function individualFacts({ place, status, resides, absent, home }, duty, land) {
-  if (place === 'AU-NSW') return ['permanent', 'nz'].includes(status) ? [...(duty ? ['daysBefore'] : []), ...(land ? ['daysToDecember'] : [])] : [];
+  if (place === 'AU-NSW') return ['permanent', 'nz'].includes(status) ? ['daysBefore', ...(land ? ['daysToDecember'] : [])] : [];
   if (place === 'AU-ACT') return land && status === 'other' && !resides && !home ? ['resides', 'home'] : [];
   const absentee = land && ['AU-VIC', 'AU-QLD'].includes(place) && ['nz', 'other'].includes(status) && !resides && absent !== false;
   return [...(duty && place === 'AU-VIC' && status === 'nz' ? ['nzResident'] : []), ...(absentee ? ['resides', 'absent'] : [])];

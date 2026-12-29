@@ -474,6 +474,7 @@ test('foreign surcharge tool asks for each fact the answer turns on', async () =
     [{ place: 'AU-NSW', overseas: true }, 'largestForeignPercent and foreignPercent'], [{ place: 'AU-WA', foreignPercent: '0' }, 'overseas'],
     [{ buyer: 'trust' }, 'foreignPercent and absenteePercent'], [{ buyer: 'smsf' }, 'foreignPercent'],
     [{ buyer: 'discretionary' }, 'capitalPercent and named'], [{ buyer: 'discretionary', place: 'AU-NSW' }, 'capitalPercent and amendable'],
+    [{ buyer: 'discretionary', landValue: 0 }, 'capitalPercent'], [{ buyer: 'discretionary', use: 'other' }, 'named'],
     [{ buyer: 'discretionary', place: 'AU-QLD' }, 'defaultsPercent'], [{ buyer: 'discretionary', place: 'AU-WA' }, 'control and defaultsPercent'],
     [{ buyer: 'discretionary', place: 'AU-SA' }, 'control and named and defaultsPercent'],
     [{ buyer: 'discretionary', place: 'AU-TAS', use: 'primary' }, 'capitalPercent'], [{ buyer: 'discretionary', place: 'AU-ACT' }, 'named and capitalPercent'],

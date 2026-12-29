@@ -103,7 +103,7 @@ const LEVY_COUNTS = new Map([['s 3B(1)', 'baseRate'], ['s 3B(2)', 'annualSalary'
  * pay is given as nil and a salary sacrifice or bonus makes the wages. The baseRate and annual branches need their own pay stated.
  * @param {Record<string, any>} fields @param {{branch: string, eligibleWagesCents: number, ignored?: string[]}} result */
 function uncountedPay(fields, { branch, eligibleWagesCents, ignored = [] }) {
-  const read = LEVY_PAY.get(fields.branch) ?? [];
+  const read = /** @type {string[]} */ (LEVY_PAY.get(fields.branch));
   const left = ignored.map((name) => CASUAL_PAY.get(name) ?? name);
   const supplied = new Map(Object.entries(fields));
   const entered = [...LEVY_PAY.values()].flat().filter((name) => Number(supplied.get(name) ?? '0') > 0);
