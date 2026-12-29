@@ -151,11 +151,11 @@ brew install local/reformed/reformed-agent</code></pre>
           <section id="footprint">
             <h2>Measured footprint and start-up benchmarks</h2>
             <p>Reformed Agent led mercury-hermes-rust-rewrite v0.5.0 on all 26 scored size, library, start-up, memory and idle CPU rows on Linux x86-64 on 29 December 2026. Its download was 6.5 times smaller, and its gateway was ready 4.4 times sooner from a warm start.</p>
-            <p>The build measured was the v0.25.3-main.8071 prerelease. It also led the other project’s v0.5.0-main.2811 prerelease on all 26 rows. Each chart below compares measurements that share one date, machine, scope and unit. The <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md">installed footprint benchmark</a> has every row, the hashes, the raw timings and the earlier runs.</p>
+            <p>The build measured was the v0.25.3-main.8071 prerelease. It also led the other project’s v0.5.0-main.2811 prerelease on all 26 rows. Each chart below compares measurements that share one date, machine, scope and unit. The <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md">installed footprint benchmark</a> has every row, the method, the hashes and the raw timings. It also keeps the earlier runs, including the <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md#all-4-installations">4-tool comparison</a> last checked on 4 December.</p>
 
             <figure class="ra-chart-card">
               <p class="ra-chart-card__title">Release archive download and warm gateway ready time (29 December 2026)</p>
-              <p class="ra-chart-card__meta">4-core, 16 GiB Ubuntu 24.04.5 cloud machine (AMD EPYC 7763). Warm medians of 10 runs after 1 warm-up.</p>
+              <p class="ra-chart-card__meta">4-core, 16 GiB Ubuntu 24.04.5 cloud machine (AMD EPYC 7763). Warm medians of 10 runs after 1 warm-up, with no AI provider set up.</p>
               <div class="ra-chart-scroll" tabindex="0" role="group" aria-labelledby="ra-gw-title">
               <svg class="ra-bar-svg" viewBox="0 0 640 218" width="640" height="218" role="img" aria-labelledby="ra-gw-title ra-gw-desc">
                 <title id="ra-gw-title">Download size and warm gateway start-up comparison</title>
@@ -238,21 +238,21 @@ brew install local/reformed/reformed-agent</code></pre>
                     <td>6.7x</td>
                   </tr>
                   <tr>
-                    <th scope="row">Gateway cold health median</th>
-                    <td>0.1717 s</td>
-                    <td>0.5452 s</td>
+                    <th scope="row">Gateway cold start median (range)</th>
+                    <td>171.7 ms (163.6 to 900.0)</td>
+                    <td>545.2 ms (513.9 to 1,464.8)</td>
                     <td>3.2x</td>
                   </tr>
                   <tr>
-                    <th scope="row">Gateway warm health median</th>
-                    <td>0.0213 s</td>
-                    <td>0.0944 s</td>
+                    <th scope="row">Gateway warm start median (range)</th>
+                    <td>21.3 ms (21.0 to 22.6)</td>
+                    <td>94.4 ms (90.7 to 100.6)</td>
                     <td>4.4x</td>
                   </tr>
                   <tr>
-                    <th scope="row">Gateway RSS (15 s after ready)</th>
-                    <td>25,332 KiB</td>
-                    <td>49,680 KiB</td>
+                    <th scope="row">Gateway memory 15 s after ready, median (range)</th>
+                    <td>25,332 KiB (25,072 to 25,500)</td>
+                    <td>49,680 KiB (49,520 to 49,712)</td>
                     <td>2.0x</td>
                   </tr>
                   <tr>
