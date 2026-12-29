@@ -419,6 +419,7 @@ test('the FBT car tool works the Type 2 gross-up, the operating cost method and 
   assert.equal(within.evExemption.fuelEfficientThreshold, '91387.00');
   // 1 March to 31 March 2027 is 31 days.
   await assert.rejects(tool.execute({ ...last, daysAvailable: 32, electricCar: facts }), /cannot exceed 31 between first use and 31 March 2027/);
+  await assert.rejects(tool.execute({ ...last, daysAvailable: 5, electricCar: { ...facts, firstHeldAndUsed: '2027-06-01' } }), /first held and used after 31 March 2027, so it gave no car benefit/);
 });
 
 test('the FBT car parking, property and expense payment tools refuse 0 in a figure the method needs', async () => {

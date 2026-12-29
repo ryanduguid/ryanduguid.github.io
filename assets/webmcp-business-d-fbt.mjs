@@ -173,7 +173,6 @@ export function fbtCarTool(kit, calculate) {
       requireWhen(operating, businessUsePercent, 'businessUsePercent', 'when method is "operating"');
       const isEv = vehicleKind !== 'other';
       requireWhen(isEv, electricCar, 'electricCar', 'when vehicleKind is an electric or plug-in hybrid car');
-      if (isEv) checkDaysFromFirstUse(daysAvailable, electricCar.firstHeldAndUsed, Number(FBT_CAR_YEAR.ended));
       const grossUp = gstCreditEntitled ? FBT_CAR_YEAR.type1GrossUp : FBT_CAR_YEAR.type2GrossUp;
       const r = calculate.fbtCar(
         {
@@ -184,6 +183,7 @@ export function fbtCarTool(kit, calculate) {
         { days: FBT_CAR_YEAR.days, type: gstCreditEntitled ? '1' : '2', fbtRate: FBT_CAR_YEAR.fbtRate },
       );
       const ev = isEv ? calculate.fbtEvExemption(buildEvFacts(vehicleKind, electricCar), { ended: FBT_CAR_YEAR.ended }) : null;
+      if (isEv) checkDaysFromFirstUse(daysAvailable, electricCar.firstHeldAndUsed, Number(FBT_CAR_YEAR.ended));
       return formatCarResult(r, ev, { method, operating, gstCreditEntitled, grossUp }, dollars, `${CALCULATORS}fbt-car/`);
     },
   });
