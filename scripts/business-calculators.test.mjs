@@ -11619,6 +11619,7 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     ['cgt-rollover', 'cgtRolloverResult', { 'mb-acquired': '2030-01-01' }, 'cgt_parcels.fact_conflict'],
     ['consolidation-eliminations', 'consolidationResult', { investment: '0' }, 'consolidation_eliminations.account_invalid'],
     ['deferred-revenue', 'deferredRevenueResult', { amount: '5' }, 'deferred_revenue.consideration_invalid'],
+    ['esic', 'esicResult', { grant: '200', income: '0' }, 'esic.amount_above_income'],
     ['fbt-return', 'fbtReturnResult', { instalments: '-1' }, 'input.amount_invalid'],
     ['fbt-return', 'fbtReturnResult', { 'b1-contribution': '-1' }, 'input.amount_invalid'],
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-value': '-1' }, 'input.amount_invalid'],
@@ -11641,6 +11642,7 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
   const shown = (/** @type {string} */ page, /** @type {Record<string, string>} */ change) => (/** @type {string} */ key) => ({ ...formDefaults(calculatorInclude(page)), ...change })[key] ?? '';
   assert.throws(() => calculations.asicFeesResult(shown('asic-fees', { fee: 'late-review-payment', due: '2027-01-29', received: '2027-03-01' }), String), /^Error: The first month after the due date ends on a Saturday or Sunday/);
   assert.throws(() => calculations.fuelTaxCreditsResult(shown('fuel-tax-credits', { year: '2025-26' }), String), /^Error: Line 1 was acquired outside the income year 2025-26/);
+  assert.throws(() => calculations.esicResult(shown('esic', { items: '0' }), String), { message: 'Enter the innovation test items as distinct numbers from 1 to 8, separated by commas.' });
 });
 
 test('consolidation eliminations reads the pageâ€™s text areas and lists each journal line', () => {

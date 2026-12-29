@@ -18,9 +18,6 @@ const ITEM_TEXT = [['14A', 'Item 14A, type 1 aggregate grossed up, to the dollar
   ['17', 'Item 17, aggregate non-rebatable amount'], ['18', 'Item 18, rebate'], ['19', 'Item 19, amount of tax payable'], ['20', 'Item 20, instalments reported'],
   ['21', 'Item 21, payment due'], ['22', 'Item 22, credit due to you']];
 
-/** A whole number of days from the form, or undefined when blank so the engine refuses it. @param {string} text */
-const days = (text) => (text.trim() === '' ? undefined : Number(text));
-
 /** @param {(name: string) => string} value */
 export function fbtFormInput(value) {
   /** @type {Record<string, unknown>} */
@@ -29,8 +26,8 @@ export function fbtFormInput(value) {
   if (kind !== 'taxable') input.employer_kind = kind;
   if (kind === 'rebatable') {
     requireFields(value, [['rebatable-days', 'the rebatable days in the year'], ['employer-days', 'the employer days in the year']]);
-    input.rebatable_days = days(value('rebatable-days'));
-    input.employer_days = days(value('employer-days'));
+    input.rebatable_days = Number(value('rebatable-days'));
+    input.employer_days = Number(value('employer-days'));
   }
   if (value('instalments').trim()) input.instalments_reported = value('instalments').trim();
   const benefits = [];
