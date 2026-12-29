@@ -4918,7 +4918,15 @@ test('business days refuse an unusable table, an impossible date and a count the
   assert.equal(flagged({ mode: 'subtract', start: '2026-11-04' }), '3 November 2026 (Melbourne Cup Day, VIC)');
   assert.equal(flagged({ mode: 'subtract', start: '2026-11-03' }), undefined);
   assert.equal(flagged({ place: 'VIC' }), undefined);
-  assert.equal(flagged({ start: '2027-09-24', end: '2027-11-03' }), undefined);
+  // The same 2 holidays in 2027, after the ATO's tables stop on 14 June 2027.
+  assert.equal(flagged({ start: '2027-09-24', end: '2027-11-03' }), '27 September 2027 (King’s Birthday, WA), 2 November 2027 (Melbourne Cup Day, VIC)');
+  assert.equal(flagged({ mode: 'add', start: '2027-09-24', count: '1' }), '27 September 2027 (King’s Birthday, WA)');
+  assert.equal(flagged({ start: '2027-12-23', end: '2027-12-31' }),
+    '24 December 2027 (Christmas Eve evening, NT, QLD, SA), 31 December 2027 (New Year’s Eve evening, NT, SA)');
+  assert.equal(flagged({ start: '2027-11-02', end: '2027-11-03' }), undefined);
+  assert.equal(flagged({ place: 'WA', start: '2027-09-24', end: '2027-11-03' }), undefined);
+  assert.match(calculations.businessDaysResult({ mode: 'count', place: 'any', start: '2027-09-26', end: '2027-09-27', count: '1' }, businessDayHolidays).note,
+    /also treats the same 4 holidays in 2027 as business days: 27 September and 2 November.*the ATO’s tables stop before all 4 dates$/);
   // The last covered day counts, and a count back stops at the first covered day.
   assert.equal(days({ start: '2027-12-30', end: '2027-12-31' }).days, 1);
   assert.equal(days({ mode: 'subtract', start: '2026-01-05', count: '1' }).date, '2026-01-02');
@@ -5458,6 +5466,20 @@ test('the SGC page refuses malformed, nil and out-of-range money instead of read
   }
   assert.throws(() => calculations.quarterlySgCharge({ ...quarter, year: '2021-22' }), { message: 'Choose the income year of the quarter.' });
   assert.throws(() => calculations.quarterlySgCharge({ ...quarter, quarter: '5' }), { message: 'Choose the quarter.' });
+});
+
+// ATO instructions for the quarterly charge statement (QC 17278, read 30 December 2026): each part of the period is divided
+// by the days in its own calendar year, '366' in a leap year. By hand on $20,000 with no contributions: $2,200 x 10% x
+// 149/366 = $89.56; x 148/366 = $88.96; x (92/365 + 58/366) = $90.32; $2,300 x 10% x 150/366 = $94.26; x (92/366 + 58/365)
+// = $94.36; and $2,200 x 10% x (366/366 + 40/365) = $244.11 for a statement on 10 February 2025.
+test('the quarterly charge divides each day of nominal interest by the days in its own calendar year', () => {
+  for (const [year, quarter, lodged, days, interest, charge] of [['2023-24', '4', '2024-08-28', 149, 89.56, 2309.56],
+    ['2023-24', '3', '2024-05-28', 148, 88.96, 2308.96], ['2023-24', '2', '2024-02-28', 150, 90.32, 2310.32],
+    ['2024-25', '1', '2024-11-28', 150, 94.26, 2414.26], ['2024-25', '2', '2025-02-28', 150, 94.36, 2414.36],
+    ['2023-24', '3', '2025-02-10', 406, 244.11, 2464.11]]) {
+    const r = calculations.quarterlySgCharge({ year, quarter, wages: '20000', ote: '20000', contributions: '0', lodged });
+    assert.deepEqual([r.days, r.interest, r.charge], [days, interest, charge], `quarter ${quarter} of ${year}`);
+  }
 });
 
 test('the SGC page opens on the result its calculation gives for the form’s inputs, and cites each source with its date', () => {
@@ -9627,6 +9649,11 @@ test('the motor vehicle duty page charges each band edge and the conditional inp
     [{ vehicle_class: 'motorcycle' }, 'motor_vehicle_duty.vehicle_class_unsupported']]) {
     assert.equal(s9Code(() => calculations.motorVehicleDuty({ ...base, ...more })), code, code);
   }
+  // Stamp Duty Act 1978 (NT) s 92A(5): charged from an external source of electricity, with or without an engine, and no fuel cell.
+  const html = calculatorInclude('motor-vehicle-duty');
+  assert.match(html, />Northern Territory only: a battery electric vehicle or a plug-in hybrid</);
+  assert.match(html, /id="motor-vehicle-duty-electric" aria-describedby="motor-vehicle-duty-electric-note"/);
+  assert.match(html, /id="motor-vehicle-duty-electric-note">[^<]*hydrogen fuel cell[^<]*cannot be charged from an external source/);
 });
 
 test('the insurance duty page keeps the exact duty and refuses what the Acts leave open', () => {
@@ -11664,6 +11691,28 @@ test('consolidation eliminations: goodwill and the non-controlling interest foll
   assert.equal(consolRefusal(consolCall((v) => { v.tax_rate = '-0'; })), null);
 });
 
+// AASB 10 para B86(c) eliminates the profit in full and AASB 112 para 58 takes its deferred tax to profit or loss, neither
+// capped at the seller's own tax. The opening case with S Ltd's tax at $1,000: 16,000 + 39,000 - 3,500 = $51,500 of profit.
+test('consolidation eliminations: the deferred tax on unrealised profit can exceed the seller’s tax expense', () => {
+  const seller = (cash, tax, cls = 'expense') => consolCall((v) => {
+    const { lines } = v.subsidiaries[0];
+    const account = cls === 'income' ? 'Income tax benefit' : 'Income tax expense';
+    lines.find((l) => l.account === 'Cash').amount = cash;
+    Object.assign(lines.find((l) => l.account === 'Income tax expense'), { account, class: cls, amount: tax });
+    v.unrealised_profits[0].income_tax_account = account;
+  });
+  const of = (call) => calculations.consolidationEliminations(call).amounts;
+  assert.deepEqual(of(seller('44000.00', '1000.00')), { consolidated_profit: '51500.00', profit_attributable_to_owners: '44400.00',
+    profit_attributable_to_non_controlling_interests: '7100.00', goodwill: '20000.00', non_controlling_interests: '29100.00',
+    equity_attributable_to_owners: '202400.00', total_assets: '231500.00', total_liabilities: '0.00' });
+  // Nil tax expense and tax income of $3,000, as a negative expense or on an income line of its own.
+  assert.equal(of(seller('45000.00', '0.00')).consolidated_profit, '52500.00');
+  assert.equal(of(seller('48000.00', '-3000.00')).consolidated_profit, '55500.00');
+  assert.deepEqual(of(seller('48000.00', '3000.00', 'income')), of(seller('48000.00', '-3000.00')));
+  assert.throws(() => of(consolCall((v) => { v.unrealised_profits[0].income_tax_account = 'Tax'; })), { code: 'consolidation_eliminations.account_invalid',
+    message: 'S Ltd has no expense or income line Tax. If S Ltd recorded no tax, add that line at 0.00.' });
+});
+
 test('consolidation eliminations sums 2 and 3 subsidiaries as the command does', () => {
   const { cases } = JSON.parse(readFileSync(new URL('./consolidation-eliminations-engine-differential.json', import.meta.url), 'utf8'));
   const groups = cases.filter((c) => c.call.subsidiaries?.length > 1);
@@ -12648,7 +12697,14 @@ test('the Help to Buy property interest answer follows s 17(e) and s 18', () => 
   const form = { ...formDefaults(html), ...htbConfirmed };
   const result = (more) => calculations.helpToBuyResult((name) => ({ ...form, ...more })[name] ?? '', aud);
   // A co-owner who is not a single parent, buying out the other owner, holds an interest in this home: No, and is refused.
-  assert.throws(() => result({ 'fact-no-property-interest': 'no' }), /not stated: no applicant holds a disqualifying property interest, or s 18 applies/);
+  assert.throws(() => result({ 'fact-no-property-interest': 'no' }), { field: 'fact-no-property-interest', message: 'Not computed: the arrangement needs every condition met. '
+    + 'Not met on the answers given: no applicant holds a disqualifying property interest, or s 18 applies (s 17(e)).' });
+  // Financial capacity turns on Housing Australia's belief (s 20), so No leaves it not established; the first No is marked.
+  assert.throws(() => result({ 'fact-financial-capacity': 'no' }), { field: 'fact-financial-capacity', message: 'Not computed: the arrangement needs '
+    + 'every condition met. Not established on the answers given: Housing Australia believes the applicants could not likely buy the property without the arrangement (s 20).' });
+  assert.throws(() => result({ 'fact-citizen': 'no', 'fact-financial-capacity': 'no', 'fact-sole-owners': 'no' }), { field: 'fact-citizen',
+    message: /Not met on the answers given: every applicant [^;]*\(s 17\(a\)\); the applicants will be the only registered owners[^;]*\. Not established on the answers given: Housing Australia believes/ });
+  assert.throws(() => result({ 'fact-citizen': '' }), { code: 'help_to_buy.facts_not_stated', message: /not stated: every applicant is an Australian citizen/ });
   // A single parent selling a home within 4 weeks of settling this one (s 18(2)): Yes, and eligible on the joint threshold.
   const parent = result({ applicants: 'single_parent', income: '165000' });
   assert.deepEqual(parent.rows[1], ['Eligible on these figures', 'Yes']);
@@ -12676,7 +12732,7 @@ test('the Help to Buy page shows the share at settlement and the unmet condition
   assert.deepEqual(failing.rows.at(-1), ['Conditions not met', 'price within cap']);
   assert.match(failing.inputs, /^2026-27 joint applicants; existing home in Victoria: other,/);
   assert.equal(failing.rows.length, 7);
-  assert.throws(() => result({ 'fact-citizen': 'no' }), { code: 'help_to_buy.facts_not_stated' });
+  assert.throws(() => result({ 'fact-citizen': 'no' }), { field: 'fact-citizen', message: /Not met on the answers given: every applicant/ });
   assert.equal(calculations.helpToBuyInputsText({ ...htbBase(), area: 'mars', applicants: 'trio' }, aud).slice(0, 30), '2026-27 trio; existing home in');
 });
 
@@ -13255,6 +13311,10 @@ test('the worked Home Guarantee Scheme example is separate from the unanswered f
   for (const name of Object.keys(hgConfirmed)) assert.equal(fields[name], '', name);
   assert.throws(() => calculations.homeGuaranteeResult((name) => fields[name] ?? '', aud), { code: 'home_guarantee.facts_not_stated' });
   const answered = { ...fields, ...hgConfirmed };
+  const declined = new Map(Object.entries({ ...answered, 'fact-owner-occupied': 'no', 'fact-term-30-years': 'no' }));
+  assert.throws(() => calculations.homeGuaranteeResult((name) => declined.get(name) ?? '', aud),
+    { field: 'fact-owner-occupied', message: 'Not computed: a guarantee needs every condition met. Not met on the answers given: the property is to be '
+      + 'owner-occupied (s 29C(2)(h)); the loan term is no more than 30 years after any construction (s 29C(2)(k), (3)(b)).' });
   const result = calculations.homeGuaranteeResult((name) => answered[name] ?? '', aud);
   assert.deepEqual(exampleFields(result), example.slice(1));
   const familyOut = calculations.homeGuaranteeResult((name) => ({ ...fields, ...hgFamilyConfirmed, stream: 'family_home',

@@ -2216,6 +2216,9 @@ test('business days tool returns the page worked example, matches holiday JSON a
   assert.match(anyCount.note, /^A public holiday throughout any one state or territory is skipped.*ATO’s lodgment and payment tables/);
   const anyDec = await tool.execute({ mode: 'count', place: 'any', startDate: '2026-12-23', endDate: '2026-12-31' });
   assert.equal(anyDec.unresolvedStatusHolidays, '24 December 2026 (Christmas Eve evening, NT, QLD, SA), 31 December 2026 (New Year’s Eve evening, NT, SA)');
+  const anyLate2027 = await tool.execute({ mode: 'count', place: 'any', startDate: '2027-09-26', endDate: '2027-11-02' });
+  assert.equal(anyLate2027.unresolvedStatusHolidays, '27 September 2027 (King’s Birthday, WA), 2 November 2027 (Melbourne Cup Day, VIC)');
+  assert.match(tool.description, /counted in 2027 \(27 September, 2 November, and the evenings of 24 and 31 December\)/);
   const anyClean2027 = await tool.execute({ mode: 'count', place: 'any', startDate: '2027-02-01', endDate: '2027-02-05' });
   assert.equal(anyClean2027.unresolvedStatusHolidays, null);
   assert.match(anyClean2027.note, /ATO’s lodgment and payment tables/);
@@ -2985,6 +2988,8 @@ test('a refusal says what to send and names the tool’s own inputs', async () =
 
 test('employee share scheme tool returns the page example, a deferred right and a forfeiture, and refuses what the command refuses', async () => {
   const confirmed = individual['ess-discount'];
+  assert.match(confirmed.inputSchema.properties.incomeTest.properties.taxableIncome.description,
+    /whole discount included before the \$1,000 reduction and without any assessable first home super saver released amount/);
   const { interests: list, incomeTest: test83A35 } = confirmed.inputSchema.properties;
   // The turnover is the company's and the income test amounts the person's, so neither is described as the parcel's.
   for (const { description } of [list.items.properties.startUp.properties.aggregatedTurnover, ...Object.values(test83A35.properties)]) {
@@ -3146,6 +3151,7 @@ test('motor vehicle duty, insurance duty and Victorian property taxes tools retu
   const car = await tools['motor-vehicle-duty'].execute({ jurisdiction: 'nsw', dutiableValue: '50000', dutyDate: '2026-09-01' });
   assert.deepEqual([car.duty, car.rates.base, car.source], ['1600.00', '1350', 'https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/']);
   await assert.rejects(tools['motor-vehicle-duty'].execute({ jurisdiction: 'qld', dutiableValue: '50000', dutyDate: '2026-09-01' }), /engine is required/);
+  assert.match(tools['motor-vehicle-duty'].inputSchema.properties.electric.description, /battery electric vehicle or a plug-in hybrid.*hydrogen fuel cell.*cannot be charged/);
   const cover = await tools['insurance-duty'].execute({ jurisdiction: 'vic', class: 'general', premium: '1000', effectedDate: '2026-09-01' });
   assert.deepEqual([cover.duty, cover.rates.exact_duty], ['100.00', '100']);
   await assert.rejects(tools['insurance-duty'].execute({ jurisdiction: 'vic', class: 'ctp', premium: '1000', effectedDate: '2026-09-01' }), /class in vic/);

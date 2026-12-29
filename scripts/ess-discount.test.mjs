@@ -181,6 +181,11 @@ test('the form refuses a blank amount it would need rather than reading it as 0'
   }
 });
 
+test('the income test says which taxable income s 83A-35(2)(b)(i) takes', () => {
+  assert.match(page, /<input id="ess-discount-taxable-income"[^>]* aria-describedby="ess-discount-income-note" \/>/);
+  assert.match(page, /id="ess-discount-income-note">Enter taxable income with the whole discount included, before the \$1,000 reduction, and without any assessable first home super saver released amount/);
+});
+
 test('the result shows each label, the taxing point when deferred and where another year takes the amount', () => {
   const plain = essDiscountResult(ask({ 'market-value': '2500', 'taxable-income': '90000' }), aud);
   assert.deepEqual(plain.rows[plain.principal], ['Assessable discount for 2025-26 (label B)', '$1,500.00']);

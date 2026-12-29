@@ -13,7 +13,8 @@ import { number } from './money.mjs';
 // For 'any', the 2026 dates of those 2 holidays and the 2026 Christmas Eve and New Year's Eve part-day
 // holidays count as business days and the result flags them: the Payday Super table leaves all 4
 // unresolved, whilst the ATO's lodgment and payment tables (3 August 2026 to 14 June 2027, read
-// 6 December 2026) list all 4 as holidays that move tax due dates.
+// 6 December 2026) list all 4 as holidays that move tax due dates. The same 4 holidays in 2027 count and are
+// flagged the same way, but those tables stop before all 4.
 
 /** @typedef {{date: string, name: string, jurisdictions: string[]}} Holiday
  * @typedef {'count' | 'add' | 'subtract'} BusinessDaysMode
@@ -37,6 +38,13 @@ export const UNRESOLVED_ATO_2026_HOLIDAYS = [
   STATE_ONLY_HOLIDAYS[1],
   { date: '2026-12-24', name: 'Christmas Eve evening', jurisdictions: ['NT', 'QLD', 'SA'] },
   { date: '2026-12-31', name: 'New Year’s Eve evening', jurisdictions: ['NT', 'SA'] },
+];
+/** The same 4 holidays in 2027, all on weekdays. @type {Holiday[]} */
+const FLAGGED_2027_HOLIDAYS = [
+  STATE_ONLY_HOLIDAYS[2],
+  STATE_ONLY_HOLIDAYS[3],
+  { ...UNRESOLVED_ATO_2026_HOLIDAYS[2], date: '2027-12-24' },
+  { ...UNRESOLVED_ATO_2026_HOLIDAYS[3], date: '2027-12-31' },
 ];
 
 /** The holidays as the form carries them: the table's rows as JSON, of which the provisional ones,
@@ -135,11 +143,11 @@ export function businessDaysResult(question, holidays) {
     ? [['Business days after the start, to and including the end', String(r.days)]]
     : [[`${plural(r.days)} ${question.mode === 'add' ? 'after' : 'before'} the start`, longDate(/** @type {string} */ (r.date))]];
   rows.push(['Weekday public holidays skipped', skippedText]);
-  // The Payday Super table marks the 4 2026 dates unresolved; 'any' counts them and warns on the ATO due-date tables.
+  // 'any' counts the 4 2026 dates the Payday Super table leaves unresolved, and the same holidays in 2027.
   const counted = (/** @type {string} */ date) => (question.mode === 'subtract' ? /** @type {string} */ (r.date) <= date && date < question.start
     : question.start < date && date <= (r.date ?? question.end));
   const unresolved = question.place === 'any'
-    ? UNRESOLVED_ATO_2026_HOLIDAYS.filter(({ date }) => counted(date)) : [];
+    ? [...UNRESOLVED_ATO_2026_HOLIDAYS, ...FLAGGED_2027_HOLIDAYS].filter(({ date }) => counted(date)) : [];
   if (unresolved.length) {
     rows.push(['Counted as business days, status unresolved', unresolved.map(({ date, name, jurisdictions }) =>
       `${longDate(date)} (${name}, ${jurisdictions.join(', ')})`).join(', ')]);
@@ -148,7 +156,8 @@ export function businessDaysResult(question, holidays) {
     : `${plural(Number(question.count))} ${question.mode === 'add' ? 'on' : 'back'}`}`, rows, principal: 0,
   note: question.place === 'any' ? 'A public holiday throughout any one state or territory is skipped, matching the confirmed Payday Super list. '
     + 'That table leaves 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 (Christmas Eve) and 31 December 2026 (New Year’s Eve) unresolved; '
-    + 'this count treats all 4 as business days, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027) list them as holidays that move tax due dates (the ATO’s 25 September 2026 entry is internally inconsistent: it lists 28 September as the next business day, whilst the next row lists 28 September as WA King’s Birthday and gives 29 September as the next business day)'
+    + 'this count treats all 4 as business days, whereas the ATO’s lodgment and payment tables (3 August 2026 to 14 June 2027) list them as holidays that move tax due dates (the ATO’s 25 September 2026 entry is internally inconsistent: it lists 28 September as the next business day, whilst the next row lists 28 September as WA King’s Birthday and gives 29 September as the next business day). '
+    + 'The count also treats the same 4 holidays in 2027 as business days: 27 September and 2 November, because a local day can replace each in part of its state, and 24 and 31 December, because each starts in the evening; the ATO’s tables stop before all 4 dates'
     : 'Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped. '
       + 'For ATO tax lodgment and payment due dates, check the ATO’s national list on the BAS due dates page, which counts whole-of-state holidays across Australia plus the 4 ATO-listed 2026 dates' };
 }

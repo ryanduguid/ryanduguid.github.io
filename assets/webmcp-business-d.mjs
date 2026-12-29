@@ -101,7 +101,8 @@ export function businessDaysTool(kit, businessDays, businessDaysResult) {
       + 'Day for Victoria and WA King\'s Birthday for WA) or "any" state or territory (skipping confirmed full-day '
       + 'holidays across Australia and flagging 28 September 2026, 3 November 2026, 24 December 2026 and 31 December 2026 '
       + 'when counted because Payday Super leaves them unresolved whilst the ATO\'s lodgment and payment tables (3 August 2026 '
-      + 'to 14 June 2027) list all 4 as holidays). Refuses dates outside 2026-01-01 to 2027-12-31, invalid calendar '
+      + 'to 14 June 2027) list all 4 as holidays, and flagging the same 4 holidays when counted in 2027 (27 September, '
+      + '2 November, and the evenings of 24 and 31 December). Refuses dates outside 2026-01-01 to 2027-12-31, invalid calendar '
       + 'dates and mismatched mode fields. Part-day and regional holidays count as business days.',
     inputSchema: record({
       mode: choice(['count', 'add', 'subtract'], '"count" (business days between 2 dates), "add" (date N business days after startDate) or "subtract" (date N business days before startDate).'),

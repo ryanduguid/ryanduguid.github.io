@@ -10,6 +10,7 @@
 // 2026), so the page takes any day from 1 October 2025 to 30 June 2027 within the financial year.
 
 import { field, longDay as day, money, parseDate, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const HOME_GUARANTEE_YEARS = ['2025-26', '2026-27'];
 export const HOME_GUARANTEE_STREAMS = /** @type {const} */ (['first_home', 'family_home']);
@@ -193,10 +194,17 @@ const STREAMS = { first_home: 'First Home Guarantee', family_home: 'Family Home 
 export function homeGuaranteeFormInput(value) {
   const stream = value('stream');
   const needed = neededFacts(stream === 'family_home');
+  // The command takes a No and a blank alike as not stated, which suits only the blank; a No is refused here, marking the first.
+  const factField = (/** @type {string} */ key) => `fact-${key.replaceAll('_', '-')}`;
+  const no = needed.filter(([key]) => value(factField(key)) === 'no');
+  if (no.length) {
+    throw fieldError(`Not computed: a guarantee needs every condition met. Not met on the answers given: ${no.map(([, words]) => words).join('; ')}.`,
+      factField(no[0][0]));
+  }
   return {
     stream, area: value('area'), issue_date: value('date'), property_value: value('value'), loan_amount: value('loan'),
     borrowers: Number(value('borrowers')),
-    facts: Object.fromEntries(needed.map(([key]) => [key, value(`fact-${key.replaceAll('_', '-')}`) === 'yes'])),
+    facts: Object.fromEntries(needed.map(([key]) => [key, value(factField(key)) === 'yes'])),
     year: value('year'), scope_confirmed: true,
   };
 }

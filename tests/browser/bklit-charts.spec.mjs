@@ -339,7 +339,8 @@ test('under forced colors each legend swatch is a line in the text colour, solid
   await context.close();
 });
 
-test('under a light contrast theme the dark site’s chart lines and labels take the theme’s text colour', async ({ browser }) => {
+test('under a light contrast theme the dark site’s chart lines and labels take the theme’s text colour', async ({ browser, browserName }) => {
+  test.skip(browserName === 'webkit', 'Safari has no contrast themes, so WebKit does not force the text colour');
   const context = await browser.newContext({ forcedColors: 'active', colorScheme: 'light' });
   const page = await context.newPage();
   await page.goto('/examples/profit-vs-cash-flow/');

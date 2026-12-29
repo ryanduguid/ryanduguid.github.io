@@ -337,7 +337,11 @@ function unrealised(g, given, rate) {
     const tax = cents(mul(profit, rate));
     if (tax.c !== 0n) {
       const expense = label(o.income_tax_account, item);
-      postings.push(g.take(seller, expense, 'expense', tax), { account: deferred, cls: 'asset', change: tax });
+      // A new entry in profit or loss (AASB 112 para 58), so the seller's own tax does not cap it, though the command caps it there.
+      const { name, lines: own } = /** @type {Entity} */ (g.entities[seller]); // eslint-disable-line security/detect-object-injection -- the index entity() found
+      const line = own.find((l) => l.account === expense && (l.cls === 'expense' || l.cls === 'income'));
+      if (!line) bad('account_invalid', `${name} has no expense or income line ${expense}. If ${name} recorded no tax, add that line at 0.00.`);
+      postings.push({ account: expense, cls: line.cls, change: line.cls === 'income' ? tax : neg(tax) }, { account: deferred, cls: 'asset', change: tax });
     }
     g.journals.push({ id: item, authority: 'AASB 10 para B86(c); AASB 112', postings });
     afterTax[seller] = add(/** @type {D} */ (afterTax[seller]), sub(profit, tax));

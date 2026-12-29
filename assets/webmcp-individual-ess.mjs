@@ -31,7 +31,8 @@ const DATES = [['restrictionsLifted', 'restrictions_lifted', 'Day the restrictio
   ['exercised', 'exercised', 'Rights only: day exercised'],
   ['shareRestrictionsLifted', 'share_restrictions_lifted', 'Rights only: day the resulting shares\' restrictions ended'],
   ['employmentEnded', 'employment_ended', 'Acquired before 1 July 2022 only: day employment ended'], ['disposed', 'disposed', 'Day disposed of']];
-const INCOME = [['taxableIncome', 'taxable_income', 'taxable income'],
+const INCOME = [['taxableIncome', 'taxable_income',
+  'taxable income, with the whole discount included before the $1,000 reduction and without any assessable first home super saver released amount,'],
   ['reportableFringeBenefitsTotal', 'reportable_fringe_benefits_total', 'reportable fringe benefits'],
   ['reportableSuperContributions', 'reportable_super_contributions', 'reportable super contributions'],
   ['totalNetInvestmentLoss', 'total_net_investment_loss', 'total net investment loss']];

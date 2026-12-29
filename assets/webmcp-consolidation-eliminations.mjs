@@ -37,7 +37,7 @@ function inputSchema(kit, years) {
     unrealisedProfits: { type: 'array', maxItems: 500, description: 'Unrealised profit in a buyer\'s closing inventory; [] when none.',
       items: record({ seller: name('Selling entity.'), buyer: name('Buying entity.'), inventoryAccount: name('Buyer\'s inventory line.'),
         costOfSalesAccount: name('Seller\'s cost of sales line.'), profit: text('trillionCost', 'Unrealised profit in AUD above nil.'),
-        incomeTaxAccount: name('Seller\'s income tax expense line.'), deferredTaxAccount: name('Deferred tax asset line to post.') },
+        incomeTaxAccount: name('Seller\'s tax expense or tax income line; give the line at 0.00 where the seller recorded no tax.'), deferredTaxAccount: name('Deferred tax asset line to post.') },
       ['seller', 'buyer', 'inventoryAccount', 'costOfSalesAccount', 'profit', 'incomeTaxAccount', 'deferredTaxAccount']) },
     taxRate: text('share', 'Tax rate on eliminated unrealised profit, a fraction from 0 up to but not including 1: '
       + 'the buyer\'s expected rate (AASB 112 para 47); 0 within a tax consolidated group (para 11).'),

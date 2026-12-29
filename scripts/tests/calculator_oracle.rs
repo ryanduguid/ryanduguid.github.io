@@ -6461,9 +6461,6 @@ fn sgc_quarter_oracle(
         28,
     );
     let payable = lodgment.max(lodged);
-    if (start..payable).any(|day| civil(day).1 == 2 && civil(day).2 == 29) {
-        return json!({"refused": "The nominal interest period includes 29 February, and the ATO does not say whether that year has 365 or 366 days."});
-    }
     let (wages, ote) = (u128::from(wages.min(cap)), u128::from(ote.min(cap)));
     let contributions = u128::from(contributions);
     // The percentage less contributions as a share of OTE, over 1,000 x OTE (s 19 and s 23).
@@ -6477,7 +6474,15 @@ fn sgc_quarter_oracle(
     };
     let shortfall = exact_half_up(wages * top, bottom);
     let days = u128::try_from(payable - start).unwrap();
-    let interest = exact_half_up(shortfall * days, 3650);
+    // 10% of the shortfall, each day over the days in its calendar year (ATO QC 17278 steps 2 and 3).
+    let leap = (start..payable)
+        .filter(|day| civil(*day).0 % 4 == 0)
+        .count();
+    let leap = u128::try_from(leap).unwrap();
+    let interest = exact_half_up(
+        shortfall * ((days - leap) * 366 + leap * 365),
+        10 * 365 * 366,
+    );
     let administration = if shortfall > 0 { 2000 } else { 0 };
     let cents = |value: u128| shown(u64::try_from(value).unwrap());
     json!({
@@ -6557,6 +6562,19 @@ fn the_sgc_oracle_works_the_ato_examples_by_hand() {
         ),
         json!({"payable": "2025-11-28", "chargePercent": "12", "shortfall": "1440", "days": "150",
             "interest": "59.18", "administration": "20", "charge": "1519.18"})
+    );
+    // ATO QC 17278 step 3: 92 days over 365 and 58 over 366 on $2,200 for quarter 2 of 2023-24.
+    assert_eq!(
+        sgc_quarter_oracle(
+            "2023-24",
+            2,
+            2_000_000,
+            2_000_000,
+            0,
+            day_number(2024, 2, 28)
+        ),
+        json!({"payable": "2024-02-28", "chargePercent": "11", "shortfall": "2200", "days": "150",
+            "interest": "90.32", "administration": "20", "charge": "2310.32"})
     );
     // The page's opening case: $120 due 11 August, received 25 August, assessed 1 December.
     let opening = Payday {

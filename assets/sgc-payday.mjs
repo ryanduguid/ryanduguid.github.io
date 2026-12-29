@@ -47,7 +47,7 @@ const longDay = (day) => new Date(day * DAY).toLocaleDateString('en-AU',
 /** @param {number} day @returns {string} '11 August 2026' */
 const plainDay = (day) => new Date(day * DAY).toLocaleDateString('en-AU',
   { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {number} year from 2026 to 2031, where every fourth year is a leap year */
+/** @param {number} year from 2022 to 2031, where every fourth year is a leap year */
 const yearDays = (year) => (year % 4 === 0 ? 366 : 365);
 
 /** A real date as a day number, or NaN. @param {unknown} value */
@@ -319,8 +319,8 @@ const QUARTER_YEARS = { '2022-23': [1050, 6022000], '2023-24': [1100, 6227000], 
  * the individual shortfall (old s 19, with the charge percentage reduced by contributions under
  * old s 23), nominal interest at 10% a year from the quarter's first day to the day the charge is
  * payable (old s 31, reg 13, old s 46) and the $20 administration component (old s 32). The ATO
- * divides by the days in the year; for a period with a 29 February it does not say which year,
- * so the engine refuses one. The late payment offset (old s 23A) is not applied.
+ * divides each part of the period by the days in its own calendar year, 366 in a leap year (instructions for
+ * the quarterly statement, QC 17278, archived in 2020, read 30 December 2026). The late payment offset (old s 23A) is not applied.
  * @param {QuarterCharge} inputs @returns {QuarterResult} */
 export function quarterlySgCharge(inputs) {
   const year = QUARTER_YEARS[inputs.year];
@@ -336,11 +336,6 @@ export function quarterlySgCharge(inputs) {
   const lodgmentDay = Date.UTC(first, month + 4, 28) / DAY;
   const lodged = dateField(inputs.lodged, 'the day the statement was or will be lodged', isoOf(contributionsDue + 1), LATEST);
   const payable = Math.max(lodgmentDay, lodged);
-  for (let day = start; day < payable; day += 1) {
-    if (isoOf(day).endsWith('-02-29')) {
-      throw new Error('The nominal interest period includes 29 February, and the ATO does not say whether that year has 365 or 366 days.');
-    }
-  }
   const wages = Math.min(cents(inputs.wages), maximum);
   const ote = Math.min(cents(inputs.ote), maximum);
   const contributions = cents(inputs.contributions);
@@ -352,7 +347,10 @@ export function quarterlySgCharge(inputs) {
     : [BigInt(Math.max(0, percent * ote - 10000 * contributions)), 10000n * BigInt(ote)];
   const shortfall = Number(ratioCents(BigInt(wages) * top, bottom));
   const days = payable - start;
-  const interest = Number(ratioCents(BigInt(shortfall) * BigInt(days) * 10n, 36500n));
+  // Each day is 1/365 or 1/366 of its year, summed exactly over 365 x 366 and rounded once.
+  let share = 0n;
+  for (let day = start; day < payable; day += 1) share += yearDays(new Date(day * DAY).getUTCFullYear()) === 366 ? 365n : 366n;
+  const interest = Number(ratioCents(BigInt(shortfall) * share, 10n * 365n * 366n));
   const administration = shortfall > 0 ? 2000 : 0;
   return { start: isoOf(start), contributionsDue: isoOf(contributionsDue), lodgmentDay: isoOf(lodgmentDay),
     payable: isoOf(payable), chargePercent: Number((top * 10000n * 2n + bottom) / (2n * bottom)) / 100,
