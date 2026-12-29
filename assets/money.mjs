@@ -32,6 +32,12 @@ export function requireFields(value, fields) {
   if (blank) throw Object.assign(new Error(`Enter ${blank[1]}.`), { field: blank[0] });
 }
 
+/** A field's text, asked for by its words when blank. @param {(name: string) => string} value @param {string} name @param {string} words */
+export function need(value, name, words) {
+  requireFields(value, [[name, words]]);
+  return value(name);
+}
+
 /** Digits with an optional minus sign and decimal part, such as '-12.30', split into those parts;
  * null for anything else, '1.' and '.5' included.
  * @param {string} text */

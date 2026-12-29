@@ -352,11 +352,11 @@ export function plslFigures(input) {
 
 const ROUNDING = 'Wage-based levies round half up to the cent; NSW construction rounds down to the whole dollar, and Queensland and NT construction round to the nearest dollar with 50 cents rounded down';
 
-const PAGE_REFUSALS = {
-  'input.amount_invalid': 'Enter the amount from $0 to $1,000,000,000,000, to the cent.',
-  'input.decimal_unreadable': 'Enter the amount as a number, such as 1250.50.',
-  'portable_lsl_levy.scheme_unavailable': 'There is no portable long service leave scheme for that industry in that state or territory here: choose another industry.',
-};
+const PAGE_REFUSALS = new Map([
+  ['input.amount_invalid', 'Enter the amount from $0 to $1,000,000,000,000, to the cent.'],
+  ['input.decimal_unreadable', 'Enter the amount as a number, such as 1250.50.'],
+  ['portable_lsl_levy.scheme_unavailable', 'There is no portable long service leave scheme for that industry in that state or territory here: choose another industry.'],
+]);
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function plslResult(value, aud) {
@@ -368,7 +368,7 @@ export function plslResult(value, aud) {
     const { code, message } = /** @type {Error & { code?: string }} */ (error);
     const [, years] = /levy rates are verified for (.*), not /.exec(message) ?? [];
     if (years) throw Object.assign(new Error(`Choose another financial year: this calculator holds this scheme’s levy rates for ${years.replace(/, (?=[^,]*$)/, ' and ')} only.`), { code, field: 'year' });
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)];
+    const words = PAGE_REFUSALS.get(String(code));
     throw words ? Object.assign(new Error(words), code === 'portable_lsl_levy.scheme_unavailable' ? { field: 'scheme' } : {}) : error;
   }
   const percent = (/** @type {string} */ rate) => `${String(Number((Number(rate) * 100).toFixed(4)))}%`;

@@ -563,9 +563,12 @@ export function thinCapitalisationInputsText(x, aud) {
   return parts.join('; ');
 }
 
-/** The associates' debt deductions refused in the page's words; any other refusal as it stands. @param {unknown} error @returns {never} */
+/** The associates' debt deductions and a worldwide average refused in the page's words; any other refusal as it stands. @param {unknown} error @returns {never} */
 export function associatesRefusal(error) {
-  if (!(error instanceof Error && error.message.startsWith('associate_inclusive_debt_deductions includes'))) throw error;
+  if (!(error instanceof Error)) throw error;
+  const [, part] = /^average_worldwide_(debt|equity) is needed/.exec(error.message) ?? [];
+  if (part) throw Object.assign(new Error(`Enter the average worldwide ${part}: the worldwide gearing debt amount uses both the debt and the equity.`), { field: `ww-${part}` });
+  if (!error.message.startsWith('associate_inclusive_debt_deductions includes')) throw error;
   throw Object.assign(new Error('The debt deductions of the entity and its associate entities include the entity’s own, so they cannot be less than the total of its debt deductions.'), { field: 'associates' });
 }
 

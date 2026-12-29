@@ -577,13 +577,7 @@ export function thinCapitalisationFinancialAdiInputsText(x, aud) {
 export function thinCapitalisationFinancialAdiResult(value, aud) {
   const input = thinCapitalisationFinancialAdiFormInput(value);
   let r;
-  try {
-    r = thinCapitalisationFinancialAdi(input);
-  } catch (error) {
-    const [, part] = /^average_worldwide_(debt|equity) is needed/.exec(error instanceof Error ? error.message : '') ?? [];
-    if (!part) return associatesRefusal(error);
-    throw Object.assign(new Error(`Enter the average worldwide ${part}: the worldwide gearing debt amount uses both the debt and the equity.`), { field: `ww-${part}` });
-  }
+  try { r = thinCapitalisationFinancialAdi(input); } catch (error) { return associatesRefusal(error); }
   const money = (/** @type {string} */ text) => aud(Number(text));
   const a = new Map(Object.entries(r.amounts));
   /** @type {Array<[string, string]>} */

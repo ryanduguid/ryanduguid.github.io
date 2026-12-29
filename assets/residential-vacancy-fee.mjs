@@ -315,13 +315,13 @@ export function rvfFigures(input) {
   return { applicationFeeBase: Number(r.amounts.application_fee_base), vacancyFee: Number(r.amounts.vacancy_fee_payable) };
 }
 
-const PAGE_REFUSALS = {
-  'input.amount_invalid': 'Enter each amount from $0 to $1,000,000,000,000, to the cent.',
-  'input.decimal_unreadable': 'Enter each amount as a number, such as 1250.50.',
-  'input.date_invalid': 'Enter each date as a day from 1900 to 2100.',
-  'residential_vacancy_fee.days_invalid': 'Enter the days occupied as a whole number no more than the days in the vacancy year.',
-  'residential_vacancy_fee.date_outside_year': 'Choose the financial year the vacancy year starts in.',
-};
+const PAGE_REFUSALS = new Map([
+  ['input.amount_invalid', 'Enter each amount from $0 to $1,000,000,000,000, to the cent.'],
+  ['input.decimal_unreadable', 'Enter each amount as a number, such as 1250.50.'],
+  ['input.date_invalid', 'Enter each date as a day from 1900 to 2100.'],
+  ['residential_vacancy_fee.days_invalid', 'Enter the days occupied as a whole number no more than the days in the vacancy year.'],
+  ['residential_vacancy_fee.date_outside_year', 'Choose the financial year the vacancy year starts in.'],
+]);
 /** How a refusal that a field or choice answers starts, the page's words for it and the field to mark. */
 const FIELD_REFUSALS = [
   ['Supply application_fee_payable for other_exemption_certificate', 'Choose ‘The fee paid, entered below’: under another exemption certificate, the application fee is the Division 7 fee payable for that certificate (Fees Regulations s 45(a)).', 'from'],
@@ -347,7 +347,7 @@ export function rvfResult(value, aud) {
     if (code === 'input.decimal_unreadable') {
       requireFields(value, ['application_fee_payable' in input ? ['fee', 'an application fee above $0'] : ['consideration', 'a consideration for the dwelling above $0']]);
     }
-    const [, words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)], field] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
+    const [, words = PAGE_REFUSALS.get(String(code)), field] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
     if (!words) throw error;
     throw Object.assign(new Error(words), field ? { field } : {});
   }

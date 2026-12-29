@@ -3,7 +3,7 @@
 
 // business-core.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
 import { GIC_QUARTERS } from './business-core.mjs';
-import { requireFields } from './money.mjs';
+import { need, requireFields } from './money.mjs';
 
 // ATO interest and penalties, each before any remission: the `ato-interest-penalties` command of
 // ryanduguid/australian-accounting ported line for line (its inputs, exact arithmetic, rounding and
@@ -498,10 +498,9 @@ const blank = (/** @type {string} */ text) => text.trim() === '';
 function formPayments(value, prefix, key) {
   const out = [];
   for (let i = 1; i <= ATO_FORM_PAYMENTS; i += 1) {
-    const [on, paid] = [value(`${prefix}-paid-on-${i}`), value(`${prefix}-paid-${i}`)];
-    if (blank(on) && blank(paid)) continue;
-    requireFields(value, [[`${prefix}-paid-on-${i}`, `the date of payment ${i}`], [`${prefix}-paid-${i}`, `the amount of payment ${i}`]]);
-    out.push({ [key]: on, amount: paid });
+    const [on, paid] = [`${prefix}-paid-on-${i}`, `${prefix}-paid-${i}`];
+    if (blank(value(on)) && blank(value(paid))) continue;
+    out.push({ [key]: need(value, on, `the date of payment ${i}`), amount: need(value, paid, `the amount of payment ${i}`) });
   }
   return out;
 }
@@ -530,14 +529,9 @@ function formStatement(value) {
   /** @type {Record<string, unknown>} */
   const facts = { statement_date: value('st-date'), significant_global_entity: value('st-sge') === 'yes', parts };
   if (value('st-trust') === 'yes') facts.trust_or_partnership = true;
-  if (parts.some((p) => p.not_reasonably_arguable)) {
-    requireFields(value, [['st-tax', 'the income tax payable on the return']]);
-    facts.income_tax_payable = value('st-tax');
-  }
-  if (parts.some((p) => p.disclosure === 'before_examination' && p.shortfall_amount !== null)) {
-    requireFields(value, [['st-other', 'the other shortfall amounts disclosed before an examination, or 0']]);
-    facts.other_disclosed_before_examination = value('st-other');
-  }
+  if (parts.some((p) => p.not_reasonably_arguable)) facts.income_tax_payable = need(value, 'st-tax', 'the income tax payable on the return');
+  const disclosed = parts.some((p) => p.disclosure === 'before_examination' && p.shortfall_amount !== null);
+  if (disclosed) facts.other_disclosed_before_examination = need(value, 'st-other', 'the other shortfall amounts disclosed before an examination, or 0');
   return facts;
 }
 
@@ -549,28 +543,20 @@ const FORM_FACTS = {
     return { amount: value('gic-amount'), due_date: value('gic-due'), to: value('gic-to'), ...(payments.length ? { payments } : {}),
       ...(blank(value('gic-assumed')) ? {} : { assumed_annual_rate: value('gic-assumed') }) };
   },
-  sic: (value) => {
-    requireFields(value, [['sic-amount', 'the additional income tax on the amended assessment'], ['sic-due', 'the day the first assessment’s tax was due']]);
-    return { amount: value('sic-amount'), due_date: value('sic-due'), notice_date: value('sic-notice') };
-  },
-  failure_to_lodge: (value) => {
-    requireFields(value, [['ftl-due', 'the day the document was due']]);
-    return { due_date: value('ftl-due'), given_on: value('ftl-given'), size: value('ftl-size') };
-  },
+  sic: (value) => ({ amount: need(value, 'sic-amount', 'the additional income tax on the amended assessment'),
+    due_date: need(value, 'sic-due', 'the day the first assessment’s tax was due'), notice_date: value('sic-notice') }),
+  failure_to_lodge: (value) => ({ due_date: need(value, 'ftl-due', 'the day the document was due'), given_on: value('ftl-given'), size: value('ftl-size') }),
   statement_penalty: formStatement,
   early_payment_interest: (value) => {
     const fsa = value('ep-fsa') === 'yes';
-    requireFields(value, [['ep-amount', 'the amount paid early'], ['ep-paid', 'the day the amount was paid'],
-      ...(fsa ? [] : /** @type {[string, string][]} */ ([['ep-notice', 'the day the notice of assessment issued']]))]);
-    return { amount: value('ep-amount'), liability: value('ep-liability'), paid_on: value('ep-paid'), due_date: value('ep-due'),
-      full_self_assessment: fsa, ...(fsa ? {} : { notice_issued: value('ep-notice') }) };
+    return { amount: need(value, 'ep-amount', 'the amount paid early'), liability: value('ep-liability'),
+      paid_on: need(value, 'ep-paid', 'the day the amount was paid'), due_date: value('ep-due'), full_self_assessment: fsa,
+      ...(fsa ? {} : { notice_issued: need(value, 'ep-notice', 'the day the notice of assessment issued') }) };
   },
-  overpayment_interest: (value) => {
-    requireFields(value, [['op-refunded', 'the amount refunded or applied'],
-      ['op-notice', 'the day the notice of the assessment or decision under review issued']]);
-    return { payments: formPayments(value, 'op', 'paid_on'), refunded: value('op-refunded'), refunded_on: value('op-refunded-on'),
-      notice_issued: value('op-notice'), relevant_tax: value('op-relevant') === 'yes', decision_to_which_act_applies: value('op-decision') === 'yes' };
-  },
+  overpayment_interest: (value) => ({ refunded: need(value, 'op-refunded', 'the amount refunded or applied'),
+    notice_issued: need(value, 'op-notice', 'the day the notice of the assessment or decision under review issued'),
+    payments: formPayments(value, 'op', 'paid_on'), refunded_on: value('op-refunded-on'), relevant_tax: value('op-relevant') === 'yes',
+    decision_to_which_act_applies: value('op-decision') === 'yes' }),
 };
 const FORM_FACTS_OF = new Map(Object.entries(FORM_FACTS));
 
@@ -662,9 +648,7 @@ const RESULT_OF = new Map(Object.entries(RESULT));
 export function atoPenaltiesInterestResult(value, aud) {
   const input = atoPenaltiesFormInput(value);
   let r;
-  try {
-    r = atoPenaltiesInterest(input);
-  } catch (error) {
+  try { r = atoPenaltiesInterest(input); } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'period.unsupported') Object.assign(error, { field: LAST_DATE[/** @type {keyof typeof LAST_DATE} */ (input.question)] });
     throw error;
   }

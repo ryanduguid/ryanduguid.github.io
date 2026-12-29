@@ -1982,15 +1982,6 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
     static LISTED: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(r#"href="/tools/business-calculators/([a-z0-9-]+)/""#).unwrap()
     });
-    static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(
-            r#"href="/tools/business-calculators/"><strong>(\d+)</strong> <span>Business calculators<"#,
-        )
-        .unwrap()
-    });
-    static ONE_OF: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(r#"One of the <a href="[^"]*">(\d+) business calculators</a>"#).unwrap()
-    });
     let mut failures = Vec::new();
     let hub_path = site_path(root, CALCULATOR_HUB_REL);
     if !hub_path.is_file() {
@@ -2006,35 +1997,7 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
         .collect();
     let pages = glob_children(root, "tools/business-calculators", "index.html");
     let count = pages.len().to_string();
-    let home = read_if_file(&site_path(root, "index.html"))?;
-    if HOME_COUNT
-        .captures(&home)
-        .is_none_or(|shown| shown[1] != count)
-    {
-        failures.push(format!(
-            "index.html: the business calculators link must count {count} pages"
-        ));
-    }
-    let total = regex::Regex::new(r"(\d+) free Australian tax and business calculators")
-        .unwrap()
-        .captures(HOMEPAGE_DESCRIPTION)
-        .map_or_else(String::new, |shown| shown[1].to_owned());
-    for (rel, pattern, is_total) in STATED_COUNTS {
-        let (want, of) = if is_total {
-            (&total, "the site's calculator total")
-        } else {
-            (&count, "the calculator pages")
-        };
-        let text = read_if_file(&site_path(root, rel))?;
-        for shown in regex::Regex::new(pattern).unwrap().captures_iter(&text) {
-            if shown[1] != *want {
-                failures.push(format!(
-                    "{rel}: states {} where {of} number {want}",
-                    &shown[1]
-                ));
-            }
-        }
-    }
+    check_stated_counts(root, &count, &mut failures)?;
     let mut newest: Option<Date> = None;
     for path in pages {
         let rel = core::rel(&path, root);
@@ -2047,14 +2010,7 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
             failures.push(format!("{rel}: not listed on {CALCULATOR_HUB_REL}"));
         }
         let html = crate::read(&path)?;
-        for shown in ONE_OF.captures_iter(&html) {
-            if shown[1] != count {
-                failures.push(format!(
-                    "{rel}: states {} where the calculator pages number {count}",
-                    &shown[1]
-                ));
-            }
-        }
+        check_page_count(&html, &rel, &count, &mut failures);
         let checked = check_calculator_page(&html, &rel, hub_modified, &mut failures);
         newest = newest.max(checked);
     }
@@ -2063,16 +2019,80 @@ pub fn check_calculator_dates(root: &Path) -> Result<Vec<String>, String> {
             "{CALCULATOR_HUB_REL}: lists /tools/business-calculators/{slug}/, which has no page"
         ));
     }
+    check_hub_checked(hub_checked, newest, &mut failures);
+    Ok(failures)
+}
+
+/// Checks that the hub shows the newest calculator check.
+fn check_hub_checked(shown: Option<Date>, newest: Option<Date>, failures: &mut Vec<String>) {
     match newest {
         None => failures.push(format!(
             "{CALCULATOR_HUB_REL}: no calculator shows a Last checked date"
         )),
-        Some(newest) if hub_checked != Some(newest) => failures.push(format!(
+        Some(newest) if shown != Some(newest) => failures.push(format!(
             "{CALCULATOR_HUB_REL}: Last checked is not the newest calculator check, {newest}"
         )),
         Some(_) => {}
     }
-    Ok(failures)
+}
+
+/// Checks the counts the homepage link and the `STATED_COUNTS` sentences give.
+fn check_stated_counts(
+    root: &Path,
+    count: &str,
+    failures: &mut Vec<String>,
+) -> Result<(), String> {
+    static HOME_COUNT: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(
+            r#"href="/tools/business-calculators/"><strong>(\d+)</strong> <span>Business calculators<"#,
+        )
+        .unwrap()
+    });
+    let home = read_if_file(&site_path(root, "index.html"))?;
+    if HOME_COUNT
+        .captures(&home)
+        .is_none_or(|shown| &shown[1] != count)
+    {
+        failures.push(format!(
+            "index.html: the business calculators link must count {count} pages"
+        ));
+    }
+    let total = regex::Regex::new(r"(\d+) free Australian tax and business calculators")
+        .unwrap()
+        .captures(HOMEPAGE_DESCRIPTION)
+        .map_or_else(String::new, |shown| shown[1].to_owned());
+    for (rel, pattern, is_total) in STATED_COUNTS {
+        let (want, of) = if is_total {
+            (total.as_str(), "the site's calculator total")
+        } else {
+            (count, "the calculator pages")
+        };
+        let text = read_if_file(&site_path(root, rel))?;
+        for shown in regex::Regex::new(pattern).unwrap().captures_iter(&text) {
+            if &shown[1] != want {
+                failures.push(format!(
+                    "{rel}: states {} where {of} number {want}",
+                    &shown[1]
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Checks the calculator count one page's 'One of the …' sentence gives.
+fn check_page_count(html: &str, rel: &str, count: &str, failures: &mut Vec<String>) {
+    static ONE_OF: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r"One of the <a href=[^>]*>(\d+) business calculators</a>").unwrap()
+    });
+    for shown in ONE_OF.captures_iter(html) {
+        if &shown[1] != count {
+            failures.push(format!(
+                "{rel}: states {} where the calculator pages number {count}",
+                &shown[1]
+            ));
+        }
+    }
 }
 
 /// Checks one calculator page's dates and returns its Last checked date.

@@ -205,8 +205,8 @@ test('a fact refusal naming an input the form has no words for keeps its name', 
 
 test('every calculator form has the sources panel that holds Copy result and Print working', () => {
   const includes = readdirSync('_includes/calculators').filter((name) => name.endsWith('.html')).map((name) => `calculators/${name}`);
-  const forms = [...includes, 'cgt-parcels.html'].flatMap((name) => readFileSync(`_includes/${name}`, 'utf8').split('data-calculator="').slice(1)
-    .map((form) => [form.slice(0, form.indexOf('"')), form.slice(0, form.indexOf('</form>'))]));
+  const forms = [...includes, 'cgt-parcels.html'].flatMap((name) => readFileSync(`_includes/${name}`, 'utf8') // eslint-disable-line security/detect-non-literal-fs-filename -- the calculator includes this folder lists
+    .split('data-calculator="').slice(1).map((form) => [form.slice(0, form.indexOf('"')), form.split(/<\/form>/)[0]]));
   assert.ok(forms.length > 100);
   assert.deepEqual(forms.filter(([, html]) => !html.includes('sources-applied')).map(([key]) => key), []);
 });
