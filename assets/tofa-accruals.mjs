@@ -447,8 +447,9 @@ export function tofaResult(value, aud) {
   const rows = [['Overall gain or loss', money(/** @type {string} */ (r.amounts.overall_gain_or_loss))],
     ['Rate of return per interval', `${(Number(r.rates.rate_of_return_per_interval) * 100).toFixed(10).replace(/\.?0+$/, '')}%`],
     ...years.map((y) => /** @type {[string, string]} */ ([`Gain or loss for ${y.income_year}`, money(/** @type {string} */ (y[key]))]))];
+  // The page's chart reads each interval's first day from its cell, so those dates stay as YYYY-MM-DD.
   return { inputs, rows, principal: 2,
-    tables: { intervals: /** @type {NonNullable<TofaResult['intervals']>} */ (r.intervals).map((i) => [String(i.interval), `${longDay(i.start)} to ${longDay(i.end)}`, money(i.opening_balance), money(i.accrual),
+    tables: { intervals: /** @type {NonNullable<TofaResult['intervals']>} */ (r.intervals).map((i) => [String(i.interval), `${i.start} to ${i.end}`, money(i.opening_balance), money(i.accrual),
       money(i.financial_benefits), money(i.closing_balance)]),
     years: years.map((y) => [y.income_year, money(y.compounding), y.straight_line === undefined ? '' : money(y.straight_line)]) } };
 }
