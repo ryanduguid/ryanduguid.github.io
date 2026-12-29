@@ -18,6 +18,21 @@ function leaseRefusal(error, value) {
   return refused;
 }
 
+/** What the visitor should know or check. @param {ReturnType<typeof novatedLease>} r @param {(name: string) => string} value
+ * @param {(amount: number) => string} aud @param {string} firstUsed */
+function leaseNote(r, value, aud, firstUsed) {
+  const starts = Number(value('year').slice(0, 4));
+  const notes = r.exemptCase?.reportable
+    ? [`The exempt car’s ${aud(r.exemptCase.reportable)} reportable amount is not taxed, but it counts for the Medicare levy `
+      + 'surcharge, study loan repayments and other income tests']
+    : [];
+  // s 9(2)(a) counts from the day the employer first held the car, which can come before the day it was first used.
+  if (value('reduced') === 'yes' && value('first-used') >= `${starts - 4}-04-01`) {
+    notes.push(`Your employer can have held a car first used on ${firstUsed} for more than 4 years before 1 April ${starts} only if it held the car unused first, so check that answer`);
+  }
+  return notes.join('. ') || undefined;
+}
+
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const flag = (/** @type {string} */ name) => value(name) === 'yes';
@@ -53,23 +68,14 @@ export function result(value, aud) {
     if (!r.exempt) principal = rows.length - 1;
   }
   const firstUsed = new Date(value('first-used')).toLocaleDateString('en-AU', { dateStyle: 'long', timeZone: 'UTC' });
-  const starts = Number(value('year').slice(0, 4));
-  const notes = r.exemptCase?.reportable
-    ? [`The exempt car’s ${aud(r.exemptCase.reportable)} reportable amount is not taxed, but it counts for the Medicare levy `
-      + 'surcharge, study loan repayments and other income tests']
-    : [];
-  // s 9(2)(a) counts from the day the employer first held the car, which can come before the day it was first used.
-  if (flag('reduced') && value('first-used') >= `${starts - 4}-04-01`) {
-    notes.push(`Your employer can have held a car first used on ${firstUsed} for more than 4 years before 1 April ${starts} only if it held the car unused first, so check that answer`);
-  }
-  const note = notes.join('. ') || undefined;
   return { inputs: `${r.year}, ${value('residency') === 'resident' ? 'Australian resident' : 'foreign resident'}, salary `
     + `${aud(Number(value('salary')))}, ${CAR[value('kind')]} first held and used on ${firstUsed}`
     + `${value('kind') === 'phev' ? `, ${flag('commitment') ? 'with' : 'without'} a commitment from before 1 April 2025` : ''}, `
     + `first sold in ${value('sale-year')} for ${aud(Number(value('price')))}, `
     + `${flag('other-supply') ? 'luxury car tax payable at another supply or importation, ' : ''}${flag('reduced') ? 'held over 4 years, ' : ''}`
     + `available ${days}, costs with GST ${aud(Number(value('gst-costs')))} and without ${aud(Number(value('other-costs')))}, `
-    + `${flag('study-loan') ? 'with' : 'no'} study loan, ${flag('cover') ? 'with' : 'without'} private hospital cover`, rows, principal, note };
+    + `${flag('study-loan') ? 'with' : 'no'} study loan, ${flag('cover') ? 'with' : 'without'} private hospital cover`, rows, principal,
+    note: leaseNote(r, value, aud, firstUsed) };
 }
 
 export const engines = { novatedLease, novatedYears: NOVATED_YEARS };
