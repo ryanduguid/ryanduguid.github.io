@@ -401,13 +401,14 @@ export function tofaAmounts(call) {
 function benefitsRefusal(error) {
   const { code, message } = error;
   const [, n] = /^financial benefit (\d+):/.exec(message) ?? [];
-  if (code === 'tofa_accruals.benefits_invalid' && n) {
-    return fieldError(`Write financial benefit ${n} as date | amount, with a date such as 2025-06-30 and an amount other than 0, to the cent and no more than $1,000,000,000,000: above 0 if you receive it and below 0 if you provide it.`, 'benefits');
+  if (code === 'tofa_accruals.benefits_invalid') {
+    return fieldError(n ? `Write financial benefit ${n} as date | amount, with a date such as 2025-06-30 and an amount other than 0, to the cent and no more than $1,000,000,000,000: above 0 if you receive it and below 0 if you provide it.`
+      : `Enter 2 to ${MOST_BENEFITS} financial benefits, each on its own line.`, 'benefits');
   }
   if (code === 'tofa_accruals.benefit_within_interval') {
     return fieldError(`Date financial benefit ${n} on the day you start to have the arrangement or the last day of an interval: this calculator does not work one that falls inside an interval (section 230-135(6)).`, 'benefits');
   }
-  return code === 'tofa_accruals.rate_not_unique' ? fieldError(message, 'benefits') : error;
+  return /_(?:not_unique|out_of_range|gain_or_loss)$/.test(code ?? '') ? fieldError(message, 'benefits') : error;
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */

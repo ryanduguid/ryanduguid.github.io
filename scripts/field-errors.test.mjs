@@ -310,16 +310,20 @@ test('answers write a count of 1 and a stated fact in words', () => {
   const run = (result, name, changes) => result(formReader(readCalculatorInclude(name, read), changes), aud);
   assert.match(run(leaseResult, 'lease', { ownership: 'yes', life: '1' }).inputs, /, useful life 1 month$/);
   assert.match(run(leaseResult, 'lease', { ownership: 'yes', life: '120' }).inputs, /, useful life 120 months$/);
+  assert.match(run(leaseResult, 'lease', { ownership: 'yes', life: ' 012 ' }).inputs, /, useful life 12 months$/);
   assert.match(run(touristRefundResult, 'tourist-refund', { minutes: '1' }).inputs, /, at the TRS facility 1 minute before departure; /);
   const oneDay = run(rentalPropertyResult, 'rental-property', { acquired: '2026-06-30', days: '1', 'asset-decline-1': '', 'asset-decline-2': '' });
   assert.match(oneDay.tables.deductions.find(([label]) => label.startsWith('Capital works 1'))[0], / 2\.5% for 1 day, /);
   const victoria = (changes) => run(workersCompensationResult, 'workers-compensation', { jurisdiction: 'AU-VIC', apprentice: '0', actual: '', ...changes }).inputs;
   assert.match(victoria({ 'vic-employer': 'new', days: '1', buyout: 'yes' }), /, a new employer registered 1 day, excess bought out$/);
   assert.match(victoria({ 'vic-employer': 'small', days: '365', buyout: 'no' }), /, a small employer registered 365 days$/);
-  const noAbn = (changes) => run((value, money) => individualResult('take-home-pay', value, money), 'take-home-pay',
-    { 'withholding-schedule': 'noabn', 'ws-payment': '100', 'ws-gst': '0', 'ws-supply': '100', ...changes }).note;
+  const scheduleNote = (key, changes) => run((value, money) => individualResult('take-home-pay', value, money), 'take-home-pay',
+    { 'withholding-schedule': key, 'ws-payment': '100', ...changes }).note;
+  const noAbn = (changes) => scheduleNote('noabn', { 'ws-gst': '0', 'ws-supply': '100', ...changes });
   assert.match(noAbn({ 'ws-supply': '50' }), /No ABN quoted is not worked: The total of all payments for the supply is less than this payment without its GST$/);
   assert.match(noAbn({ 'ws-gst': '200' }), /No ABN quoted is not worked: The GST included in the payment is more than the payment$/);
+  assert.match(scheduleNote('sch3', { 'ws-week': '3', 'ws-day': '13' }), /Schedule 3 is not worked: enter performances on the day from 1 to 3, the performances in the week$/);
+  assert.match(scheduleNote('sch10', { 'ws-cir': '101' }), /Schedule 10 is not worked: enter a Commissioner’s instalment rate from 0 to 100$/);
 });
 
 test('each refusal in refusal-fields.json marks its field', () => {

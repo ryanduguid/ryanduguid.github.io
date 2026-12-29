@@ -565,7 +565,7 @@ export function leaseResult(value, aud) {
     .map(([field, words]) => (field === 'prepaid' ? `${aud(Number(terms[field]))} ${words}` : `${words} ${aud(Number(terms[field]))}`));
   const inputs = [`${r.payments} ${noun} payment${r.payments === 1 ? '' : 's'} of ${aud(r.payment)} in ${terms.timing}`,
     `${r.rate}% a year discount rate`, ...extras, `commencing ${longDate(terms.start)}`,
-    terms.ownership === 'yes' ? `ownership transfers, useful life ${count(terms.life.trim(), 'month')}` : ''].filter(Boolean).join(', ');
+    terms.ownership === 'yes' ? `ownership transfers, useful life ${count(Number(terms.life), 'month')}` : ''].filter(Boolean).join(', ');
   const rm = value('remeasure') === 'yes'
     ? leaseRemeasurement(terms, {
       fromPeriod: value('review-period'),
