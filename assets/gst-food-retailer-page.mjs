@@ -6,6 +6,7 @@
 
 import { longDay } from './aa-command.mjs';
 import { gstFoodConditions, gstFoodRetailer } from './gst-food-retailer.mjs';
+import { requireFields } from './money.mjs';
 
 const METHOD_WORDS = { business_norms: 'business norms', stock_purchases_every_period: 'stock purchases, every tax period',
   stock_purchases_two_samples: 'stock purchases, 2 samples a year', stock_purchases_five_percent: 'stock purchases, 5% GST-free',
@@ -76,10 +77,48 @@ export function gstFoodInputsText(x, aud) {
   return `${parts.join('; ')}; eligibility: ${facts.join(', ')}`;
 }
 
+/** A refusal in the page's words where the command names its own input. @param {unknown} error @param {(name: string) => string} value */
+function foodRefusal(error, value) {
+  const { code, message } = /** @type {Error & { code?: string }} */ (error);
+  const say = (/** @type {string} */ words, /** @type {string} */ field) => Object.assign(new Error(words), { code, field });
+  const [, part, item] = /^(\w+)_sample(?:\.|: )(start|end|gst_free|total) must be /.exec(message) ?? [];
+  if (part) {
+    const [of, prefix, goods] = part === 'sales' ? ['sales', 'ss', 'trading sales'] : ['purchases', 'ps', 'trading stock purchases'];
+    requireFields(value, [[`${prefix}-start`, `the first day of the ${of} sample`], [`${prefix}-end`, `the last day of the ${of} sample`],
+      [`${prefix}-free`, `the GST-free ${goods} in the ${of} sample`], [`${prefix}-total`, `all ${goods} in the ${of} sample`]]);
+    if (item === 'total') return say(`Enter all ${goods} in the ${of} sample, above $0 and at least the GST-free amount.`, `${prefix}-total`);
+  }
+  if (message.startsWith('Enter gst free purchases')) requireFields(value, [['free-purchases', 'the GST-free trading stock purchases in the tax period']]);
+  if (message.startsWith('product_lines must')) requireFields(value, [['line-1-cost', 'the GST-free purchases of at least 1 product line']]);
+  const [, nth] = /^product line (\d): markup_percent must/.exec(message) ?? [];
+  if (nth) {
+    const n = [1, 2].filter((line) => value(`line-${line}-cost`) !== '')[Number(nth) - 1];
+    return say(`Enter the mark-up of line ${n} as a number, with at most 2 decimal places.`, `line-${n}-markup`);
+  }
+  const [, first, last] = /^tax_period_start to tax_period_end must be a period within \S{7} \((\S{10}) to (\S{10})\)/.exec(message) ?? [];
+  if (first) {
+    return say(message.replace('tax_period_start to tax_period_end must be a period', 'Enter a tax period'),
+      value('start') < first || value('start') > last ? 'start' : 'end');
+  }
+  if (message.startsWith('stock_role must')) return say('Choose ‘Reseller’: the stock purchases methods are for resellers only (F2017L01274 s 6(1) and s 8).', 'stock-role');
+  const [, unmet] = /^The method is not available: not met: (.*)$/.exec(message) ?? [];
+  if (unmet) {
+    const needs = unmet.slice(0, -1).split(/; (?=\w+ \(F)/).map((need) => need.slice(need.indexOf('(') + 1, -1)).join('; ');
+    return say(`The method is not available, as it needs each of these: ${needs.replace('its retailer_type', 'its kind of retailer')}.`,
+      unmet.split(' ')[0].replaceAll('_', '-'));
+  }
+  return /[a-z]_[a-z]/.test(message) ? Object.assign(new Error(words(message).replace(/^./, (c) => c.toUpperCase())), { code }) : error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function gstFoodResult(value, aud) {
   const input = gstFoodFormInput(value);
-  const r = gstFoodRetailer(input);
+  let r;
+  try {
+    r = gstFoodRetailer(input);
+  } catch (error) {
+    throw foodRefusal(error, value);
+  }
   const label = (/** @type {string} */ id) => STEP_WORDS[/** @type {keyof typeof STEP_WORDS} */ (id)];
   return { inputs: gstFoodInputsText(input, aud), principal: 0,
     note: 'Each figure is rounded to the cent; a method applies from the start of the tax period specified in the notice choosing it, made in the approved form (GST Act s 123-10)',

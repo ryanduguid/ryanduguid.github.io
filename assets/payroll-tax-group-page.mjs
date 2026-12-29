@@ -72,7 +72,36 @@ const ROWS = new Map([['taxable_wages', 'Group taxable wages in the jurisdiction
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function payrollGroupResult(value, aud) {
   const input = payrollGroupFormInput(value);
-  const r = payrollTaxGroup(input);
+  let r;
+  try {
+    r = payrollTaxGroup(input);
+  } catch (error) {
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    if (code === 'payroll_tax_group.excess_order_invalid') {
+      throw Object.assign(new Error('Queensland’s excess deduction needs a designated group employer, and can go only to another member of its group that has Queensland taxable wages (Payroll Tax Act 1971 (Qld) s 46).'), { field: 'order' });
+    }
+    if (code === 'payroll_tax_group.excess_unnominated') {
+      throw Object.assign(new Error('The group deduction is more than the designated group employer’s wages, and no one is nominated for the excess deduction: that employer nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).'), { field: 'order' });
+    }
+    if (code === 'payroll_tax_group.percent_invalid') {
+      const n = [1, 2, 3, 4].find((link) => (value(`link-${link}`) === 'voting' || (value(`link-${link}`) === 'control' && !FACT_TESTS.includes(value(`test-${link}`))))
+        && Number(value(`percent-${link}`)) === 0);
+      if (n) throw Object.assign(new Error(`Enter the percent for link ${n}, above 0 and at most 100.`), { field: `percent-${n}` });
+    }
+    const [, alone] = /^([A-D]) holds a controlling interest alone/.exec(message) ?? [];
+    if (alone) {
+      throw Object.assign(new Error(`Choose Yes or No for whether person ${alone} carries on a business: it holds a controlling interest alone, so that decides the group.`), { field: `business-${alone.toLowerCase()}` });
+    }
+    const [, list, person] = /^(related_bodies_corporate|common_employees) names "([A-D])" twice/.exec(message) ?? [];
+    if (list) {
+      const kind = list === 'common_employees' ? 'employees' : 'related';
+      const n = [1, 2, 3, 4].find((link) => value(`link-${link}`) === kind && value(`from-${link}`) === value(`to-${link}`));
+      throw Object.assign(new Error(`Link ${n} joins person ${person} to person ${person}: choose 2 different persons.`), { field: `to-${n}` });
+    }
+    const unstated = /^([A-D])'s interstate_wages is not stated/.exec(message);
+    if (!unstated) throw error;
+    throw Object.assign(new Error(`Enter person ${unstated[1]}’s taxable wages in other states and territories, or 0.`), { field: `interstate-${unstated[1].toLowerCase()}` });
+  }
   /** @type {[string, string][]} */
   const rows = Object.entries(r.amounts).map(([id, amount]) => [`${ROWS.get(id)}${id.startsWith('whole_')
     ? ` (${CENTS_CLAUSES.get(/** @type {string} */ (input.jurisdiction))})` : ''}`, aud(Number(amount))]);

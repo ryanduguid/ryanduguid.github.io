@@ -745,7 +745,7 @@ fn public_contracts_install_and_adoption_routes() {
     replace_file(
         site.path(),
         contracts::MCP_REL,
-        "checkout --detach v0.18.0",
+        "checkout --detach v0.19.0",
         "checkout v0.2.1",
     );
     expect_failure(
@@ -2788,7 +2788,7 @@ fn calculator_dates_are_not_older_than_what_they_depend_on() {
             gst,
             r#"<ul class="sources">"#.into(),
             r#"<ul class="source-list">"#.into(),
-            format!("{gst}: expected one Sources applied list, found 0"),
+            format!("{gst}: expected one Sources applied list per form, found 0 for 1"),
         ),
         (
             "a hub modified before a calculator with no check",
@@ -2894,7 +2894,7 @@ fn calculator_dates_are_not_older_than_what_they_depend_on() {
         expect_failure(
             "a second Sources applied list",
             &contracts::check_calculator_dates(site.path()).unwrap(),
-            &format!("{gst}: expected one Sources applied list, found 2"),
+            &format!("{gst}: expected one Sources applied list per form, found 2 for 1"),
         );
     }
 }

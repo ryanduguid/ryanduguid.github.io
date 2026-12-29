@@ -3,6 +3,7 @@
 
 import { ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, excessContributions } from './excess-contributions.mjs';
 import { GIC_TABLE_END, TBA_KINDS, TBA_YEARS, dayOf, label, transferBalance, yearOf } from './transfer-balance.mjs';
+import { requireFields } from './money.mjs';
 
 export { ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf };
 
@@ -22,7 +23,9 @@ export function tbaFormInput(value) {
   const events = [];
   for (let i = 1; i <= TBA_EVENT_ROWS; i += 1) {
     const [date, amount] = [value(`event-${i}-date`).trim(), value(`event-${i}-amount`).trim()];
-    if (date !== '' || amount !== '') events.push({ date, kind: value(`event-${i}-kind`), amount });
+    if (date === '' && amount === '') continue;
+    requireFields(value, [[`event-${i}-date`, `the date of event ${i}`], [`event-${i}-amount`, `the amount of event ${i}`]]);
+    events.push({ date, kind: value(`event-${i}-kind`), amount });
   }
   const to = value('to').trim();
   const last = dayOf(to);
