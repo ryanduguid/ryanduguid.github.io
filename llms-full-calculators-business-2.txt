@@ -496,6 +496,7 @@ Yes. For 2020-21 to 2026-27 it calculates Division 43 capital works at 2.5% or 4
 - Depreciation rates and effective lives
 - Car limit for depreciation
 - Rental property calculator
+- Instant asset write-off calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -508,6 +509,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
+- Instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 
 ---
 

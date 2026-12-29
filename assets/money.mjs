@@ -24,12 +24,36 @@ export function number(value, { min = 0, max = 1e9, places = 2, integer = false,
   return result === 0 ? 0 : result;
 }
 
+/** A refusal that names the form field to mark. @param {string} message @param {string} field */
+export const fieldError = (message, field) => Object.assign(new Error(message), { field });
+
+/** A command's text for a page, which is a calculator to its reader. @param {string} text */
+export const pageWords = (text) => text.replace(/\bth(?:is|e) command\b/g, 'this calculator');
+
+/** A command run for a page, so that a refusal reads as the page's own.
+ * @template T @param {() => T} run @returns {T} */
+export function pageRun(run) {
+  try {
+    return run();
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    refused.message = pageWords(refused.message);
+    throw refused;
+  }
+}
+
+/** Reads one field, so that its refusal marks it.
+ * @template T @param {string} field @param {() => T} fn @returns {T} */
+export function parseField(field, fn) {
+  try { return fn(); } catch (err) { throw fieldError(/** @type {Error} */ (err).message, field); }
+}
+
 /** Refuses the first blank field of a form in the page's words; the page then marks it.
  * @param {(name: string) => string} value
  * @param {[string, string][]} fields each field a calculation needs and what it holds, as in 'Enter …' */
 export function requireFields(value, fields) {
   const blank = fields.find(([name]) => value(name).trim() === '');
-  if (blank) throw Object.assign(new Error(`Enter ${blank[1]}.`), { field: blank[0] });
+  if (blank) throw fieldError(`Enter ${blank[1]}.`, blank[0]);
 }
 
 /** A field's text, asked for by its words when blank. @param {(name: string) => string} value @param {string} name @param {string} words */

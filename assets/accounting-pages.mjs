@@ -227,6 +227,7 @@ function initialiseCalculators({
       }
     });
     fieldErrors.watchPastedNumbers(form);
+    fieldErrors.showKeypads(form);
     const output = form.querySelector('output');
     // Announce a new result as a whole, in the order the sentence reads.
     output.setAttribute('aria-atomic', 'true');
@@ -771,7 +772,8 @@ function initialiseCalculators({
 
       if (actionsRow.childElementCount > 0) {
         utilityBar.append(actionsRow, statusEl);
-        output.after(utilityBar);
+        // The style sheet holds the bar's space at the foot of the form, below a download button.
+        (csvDownload ?? output).after(utilityBar);
       }
 
       // Deterministic initialisation precedence:

@@ -452,6 +452,7 @@ A receipt delayed past week 13 is reported separately and excluded from weekly c
 - Profit vs cash flow worked example
 - Cash flow questions
 - 2026-27 BAS due dates
+- Payday Super cashflow calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -465,6 +466,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Cash flow questions: https://duguid.com.au/tools/accounting-questions/cash-flow/
 - 2026-27 BAS due dates: https://duguid.com.au/tools/bas-due-dates/
+- Payday Super cashflow calculator: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 
 ---
 
@@ -534,9 +536,9 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ## Common questions
 
-### What objection periods apply under section 14ZW of the Taxation Administration Act 1953?
+### How long do I have to object to a tax assessment or an amended assessment?
 
-Income tax assessments allow 2 years under ITAA 1936 subsection 170(1) items 1, 2, 3 or 3A and 4 years otherwise; FBT assessments allow 4 years; other decisions allow 60 days. Amended assessments allow the later of 60 days after the amendment notice and the original period (from the first assessment for 4-year periods, or the assessment amended for 2-year periods).
+Under section 14ZW of the Taxation Administration Act 1953, income tax assessments allow 2 years under ITAA 1936 subsection 170(1) items 1, 2, 3 or 3A and 4 years otherwise. FBT and GST assessments allow 4 years. Decisions for which the section sets no other period allow 60 days. Amended assessments allow the later of 60 days after the amendment notice and the original period (from the first assessment for 4-year periods, or the assessment amended for 2-year periods).
 
 ### What happens if an objection deadline lands on a weekend or public holiday?
 

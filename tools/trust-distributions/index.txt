@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/trust-distributions/
 
 The software compares supplied flags with its implemented PCG 2022/2 zone criteria and calculates conditional Division 6 and section 99B amounts.
 
-Current release solomons-sword v1.1.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release solomons-sword v1.1.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 29 December 2026.
 
 Delivery
 
@@ -41,6 +41,8 @@ Section 100A can treat a trust distribution as a reimbursement agreement and tax
 The white zone, for income years ending before 1 July 2014, is out of scope because the section 100A check does not take an income year. Division 6 shares follow the High Court’s decision in Bamford.
 
 Where the tool does not implement a rule, such as trust capital gains and franked dividends, streamed or not, under the Division 6E carve-out, it refuses the input rather than returning a number it cannot stand behind.
+
+For a discretionary trust’s capital gains and franked distributions, streamed or not, use the trust streaming calculator.
 
 ## What this tool does
 
@@ -133,6 +135,7 @@ Anything it does not implement, including trust capital gains and franked divide
 - Install solomons-sword: https://duguid.com.au/tools/trust-distributions/#get-it
 - Read the worked example: https://duguid.com.au/tools/trust-distributions/#worked-example
 - guideline PCG 2022/2: https://www.ato.gov.au/law/view/view.htm?docid=COG%2FPCG20222%2FNAT%2FATO%2F00001
+- trust streaming calculator: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Published package: https://crates.io/crates/solomons-sword/1.1.2
 - release instructions: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/README.md
 - uv installed: https://docs.astral.sh/uv/

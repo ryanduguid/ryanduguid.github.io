@@ -82,6 +82,10 @@ test('calculator controls expose entry instructions and allow the characters the
     for (const [tag] of html.matchAll(/<input\b[^>]*>/g)) {
       if (/\bmin="-\d|pattern="[^"]*\}-/.test(tag)) assert.doesNotMatch(tag, /inputmode="(?:decimal|numeric)"/, file);
     }
+    // A number pad has no semicolon, slash or space.
+    for (const [, label, tag] of html.matchAll(/<label\b[^>]*>([^<]*)(<input\b[^>]*>)/g)) {
+      if (/semicolon|\d\/\d/.test(label)) assert.doesNotMatch(tag, /inputmode=/, `${file}: ${label}`);
+    }
     for (const [note] of html.matchAll(/<[^>]+class="field-note"[^>]*>/g)) {
       const id = note.match(/\bid="([^"]+)"/)?.[1];
       assert.ok(id && references.has(id), file + ' has unlinked instructions ' + note);
