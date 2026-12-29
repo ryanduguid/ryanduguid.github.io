@@ -11667,6 +11667,10 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     ['payroll-tax-group', 'payrollGroupResult', { 'business-a': 'yes', 'link-2': 'control', 'test-2': 'sole_owner', 'link-3': 'voting', 'percent-3': '0' }, 'percent-3', 'Enter the percent for link 3, above 0 and at most 100.'],
     ['payroll-tax-group', 'payrollGroupResult', { 'link-1': 'control', 'test-1': 'board_composition' }, 'business-a', 'Choose Yes or No for whether person A carries on a business: it holds a controlling interest alone, so that decides the group.'],
     ['payroll-tax-group', 'payrollGroupResult', { jurisdiction: 'qld', 'taxable-a': '1' }, 'order', 'The group deduction is more than the designated group employerâ€™s wages, and no one is nominated for the excess deduction: that employer nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).'],
+    ...['nsw', 'qld'].map((jurisdiction) => ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction, month: '2027-06' }, 'month',
+      'Choose a month from July to May: New South Wales and Queensland work out June in the annual return. Use the annual payroll tax reconciliation calculator.']),
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'sa', 'stated-deduction': '60000' }, 'stated-deduction', 'The monthly deduction cannot be more than the prescribed amount, $50,000 (Payroll Tax Act 2009 (SA) Sch 2 cll 2, 6(4) and 6(5)).'],
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'wa', interstate: '10000', 'stated-deduction': '200000' }, 'stated-deduction', /^The monthly deduction is more than the month's WA taxable wages, /],
     ['payroll-tax-monthly', 'payrollMonthlyResult', { 'estimated-taxable': '0' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
     ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'vic', 'estimated-taxable': '0.99' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
     ['payroll-tax-reconcile', 'payrollTaxReconcileResult', { 'australian-wages': '0' }, 'australian-wages', 'Australian wages are the taxable and interstate wages together, so they cannot be less than the taxable wages in the jurisdiction.'],
@@ -13705,7 +13709,7 @@ test('the monthly payroll tax form and result match the page example and cover a
   assert.deepEqual(options('month'), calculations.PAYROLL_MONTHLY_MONTHS);
   for (const words of ['thresholds and rates', 'Revenue NSW', 'Payroll Tax Act 2007', 'Payroll Tax Act 1971', 'Pay-roll Tax Assessment Act 2002',
     'Payroll Tax Act 2009', 'Payroll Tax Act 2008', 'Payroll Tax Act 2011', 'DI2026-151', 'Cloudflare',
-    '/tools/business-calculators/payroll-tax/', '/tools/business-calculators/payroll-tax-group/']) {
+    '/tools/business-calculators/payroll-tax-reconcile/', '/tools/business-calculators/payroll-tax-group/']) {
     assert.ok(html.includes(words), words);
   }
 });
