@@ -9,7 +9,7 @@
 // australian-accounting command foreign-income-conversion, with its refusal codes. Sources read 22
 // November 2026.
 import { addMonths, formatDay as iso } from './aa-command.mjs';
-import { decimalParts, ratioCents } from './money.mjs';
+import { decimalParts, fieldError, ratioCents } from './money.mjs';
 import { parseDate } from './foreign-income-tax-offset.mjs';
 import { refuse, supportedYear } from './private-health-rebate.mjs';
 
@@ -147,9 +147,30 @@ export function foreignIncomeConversion(input) {
 const FORM_DATES = new Map(Object.entries({ ordinary_income: ['fx-derived', 'fx-received'],
   statutory_income: ['fx-included', 'fx-included-received'], deduction: ['fx-deductible', 'fx-paid'],
   depreciating_asset_cost: ['fx-held', 'fx-satisfied'], cgt_event: ['fx-event'], foreign_tax_paid: ['fx-tax-paid'] }));
+// The field a refusal of the rate's dates marks.
+const RATE_FIELDS = new Map([['foreign_income_conversion.average_period', 'fx-to'], ['foreign_income_conversion.rate_date', 'fx-rate-date']]);
 const KIND_NAMES = new Map(Object.entries({ ordinary_income: 'ordinary income', statutory_income: 'statutory income',
   deduction: 'a deduction', depreciating_asset_cost: 'a depreciating asset’s cost', cgt_event: 'a CGT amount',
   foreign_tax_paid: 'foreign income tax paid' }));
+
+/** The page's 1 amount converted, with the averaging period or the rate's day refused in the page's words.
+ * @param {string} year @param {Record<string, string>} item */
+function converted(year, item) {
+  try {
+    return foreignIncomeConversion({ year, items: [item] });
+  } catch (error) {
+    const { code, message } = /** @type {Error & { code: string }} */ (error);
+    const field = RATE_FIELDS.get(code);
+    if (!field) throw error;
+    // The amount is translated on the earlier of its kind's 2 days, so a period that starts after either starts too late.
+    const { time, earlier } = /** @type {{ time: string, earlier: string | null }} */ (KIND_RULES.get(item.kind));
+    const days = [item[time], item[String(earlier)]]; // eslint-disable-line security/detect-object-injection -- both names come from KIND_RULES
+    const late = message.includes('does not contain') && days.some((day) => day && item.average_from > day);
+    throw fieldError(message.replace('average_to is before average_from', 'the last day of the averaging period is before its first day')
+      .replace(`the ${item.kind} rule`, `the rule for ${KIND_NAMES.get(item.kind)}`)
+      .replace(/^item 1: t/, 'T'), late ? 'fx-from' : field);
+  }
+}
 
 /** The result for the page's foreign income conversion form.
  * @param {(name: string) => string} value a field's value @param {(amount: number) => string} aud */
@@ -165,7 +186,7 @@ export function foreignIncomeConversionResult(value, aud) {
   }
   if (item.basis === 'average') Object.assign(item, { average_from: value('fx-from'), average_to: value('fx-to') });
   else item.rate_date = value('fx-rate-date');
-  const r = foreignIncomeConversion({ year: value('fx-year'), items: [item] });
+  const r = converted(value('fx-year'), item);
   const [i] = r.items;
   const notes = [`Section 960-50(6) ${i.item}: translated at the rate for ${i.translatedOn}`];
   if (i.basis === 'average') notes.push(`An average rate for ${i.from} to ${i.to}, which item 12 allows only where it reasonably approximates that day’s rate`);

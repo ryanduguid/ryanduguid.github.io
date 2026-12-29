@@ -156,9 +156,11 @@ Source: https://duguid.com.au/tools/bas-due-dates/
 
 The ATO’s lodgment and payment due dates for monthly and quarterly BAS covering 2026-27, with the dates for lodging online yourself and through a registered BAS agent. Each BAS date was checked at its ATO page on 15 November 2026.
 
+The quarterly BAS for October to December 2026 is due on 28 February 2027, whether you lodge it yourself or through a registered agent. That is a Sunday and Monday 1 March is a public holiday throughout Western Australia, so by this page’s reading of the ATO rule you have until Tuesday 2 March 2027.
+
 The dates for tax returns through a tax agent follow.
 
-Published 15 November 2026. Last reviewed 24 December 2026. BAS sources checked 6 December 2026; tax return sources checked 24 December 2026.
+Published 15 November 2026. Last reviewed 29 December 2026. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
 
 ## Monthly BAS due dates for 2026-27
 
@@ -266,6 +268,10 @@ For an individual or trust whose return is not due on 15 May, a notice of assess
 
 The table leaves out companies and super funds the ATO requires to lodge early, companies that are not full self-assessment taxpayers, members leaving a consolidated group and clients with a substituted accounting period. Someone who lodges their own return does not get these dates.
 
+### Returns you lodge yourself
+
+For 2025-26, an SMSF that lodges its own annual return must lodge by 28 February 2027, unless the ATO set another date. A small company that lodges its own return generally must lodge and pay by the same day. That day is a Sunday, so by this page’s reading of the ATO rule both have until Tuesday 2 March 2027. The return of a new SMSF, or of a fund or company with an earlier return outstanding, was due by 31 October 2026.
+
 ## What the BAS tables cover
 
 The BAS tables cover the BAS periods from 1 July 2026 to 30 June 2027 for businesses that report GST monthly or quarterly. The ATO shows the due date for lodging and paying on each activity statement, so check it there before relying on a date here.
@@ -275,6 +281,7 @@ They do not cover:
 - annual GST reporting, due on 31 October, or 28 February when no tax return is required
 - quarter 4 of 2025-26, due on 28 July 2026, or 25 August 2026 through an agent
 - a deferral the ATO grants, including extra time after a natural disaster
+- super guarantee, which since 1 July 2026 has a due date for each payday, not a quarterly one such as 28 January
 
 ## Sources
 
@@ -305,8 +312,16 @@ Each ATO page below was read on 24 December 2026.
 - ATO, Ensure clients are covered by your lodgment program, last updated 1 July 2026: the last days for an agent to add a client for income tax and FBT, and electronic lodgment.
 - ATO, Taxpayers with overdue tax returns, last updated 1 July 2026: the 31 October 2026 date and when the normal program dates apply instead.
 
+### Sources for returns you lodge yourself
+
+Each ATO page below was read on 29 December 2026.
+
+- ATO, Your SMSF annual return is due on 28 February 2027, last updated 24 November 2026: the 28 February and 31 October dates for a fund that prepares its own return.
+- ATO, Income tax return, last updated 27 May 2026: the lodgment and payment date for small companies.
+
 ## Links
 
+- Tuesday 2 March 2027: https://duguid.com.au/tools/bas-due-dates/#weekends
 - tax returns through a tax agent: https://duguid.com.au/tools/bas-due-dates/#tax-agent-returns
 - Download both tables as CSV: https://duguid.com.au/tools/bas-due-dates/bas-due-dates-2026-27.csv
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
@@ -316,6 +331,9 @@ Each ATO page below was read on 24 December 2026.
 - Individuals and trusts: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-for-tax-returns-by-client-type/individuals-and-trusts
 - Companies and super funds: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-for-tax-returns-by-client-type/companies-and-super-funds
 - FBT return: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-by-obligation-type/fbt-return
+- lodge by 28 February 2027: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/smsf-newsroom/your-smsf-annual-return-is-due-on-28-february-2027
+- generally must lodge and pay by the same day: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return
+- a due date for each payday: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/due-dates-for-lodging-and-paying/due-dates-by-topic/activity-statements
 - Two week lodgment concession: terms and conditions: https://www.ato.gov.au/online-services/businesses-and-organisations-online-services/lodgments-in-online-services-for-business/two-week-lodgment-concession-terms-and-conditions
@@ -495,7 +513,7 @@ Source: https://duguid.com.au/tools/trust-distributions/
 
 The software compares supplied flags with its implemented PCG 2022/2 zone criteria and calculates conditional Division 6 and section 99B amounts.
 
-Current release solomons-sword v1.1.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 23 December 2026.
+Current release solomons-sword v1.1.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 29 December 2026.
 
 Delivery
 
@@ -528,6 +546,8 @@ Section 100A can treat a trust distribution as a reimbursement agreement and tax
 The white zone, for income years ending before 1 July 2014, is out of scope because the section 100A check does not take an income year. Division 6 shares follow the High Court’s decision in Bamford.
 
 Where the tool does not implement a rule, such as trust capital gains and franked dividends, streamed or not, under the Division 6E carve-out, it refuses the input rather than returning a number it cannot stand behind.
+
+For a discretionary trust’s capital gains and franked distributions, streamed or not, use the trust streaming calculator.
 
 ## What this tool does
 
@@ -620,6 +640,7 @@ Anything it does not implement, including trust capital gains and franked divide
 - Install solomons-sword: https://duguid.com.au/tools/trust-distributions/#get-it
 - Read the worked example: https://duguid.com.au/tools/trust-distributions/#worked-example
 - guideline PCG 2022/2: https://www.ato.gov.au/law/view/view.htm?docid=COG%2FPCG20222%2FNAT%2FATO%2F00001
+- trust streaming calculator: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Published package: https://crates.io/crates/solomons-sword/1.1.2
 - release instructions: https://github.com/ryanduguid/australian-accounting/blob/solomons-sword/v1.1.2/packages/solomons-sword/README.md
 - uv installed: https://docs.astral.sh/uv/
@@ -906,7 +927,7 @@ Source: https://duguid.com.au/tools/wip-schedule/
 
 TheWIPTally reads one row per unit of account and produces a cost-to-cost work-in-progress schedule: earned revenue after AASB 15 para B19 exclusions, constrained unapproved variations, and a contract asset or contract liability per job.
 
-Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 23 December 2026.
+Current release the-wip-tally v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 29 December 2026.
 
 Delivery
 
@@ -1003,9 +1024,9 @@ Software issue using fictional data? Open an issue or email with the tool named 
 
 ## Common questions
 
-### What is a contract asset versus a contract liability?
+### How do I calculate over-billings and under-billings (contract liabilities and contract assets)?
 
-Revenue to date less certified billings, per contract. A positive amount is a contract asset and a negative amount a contract liability. The engine never offsets one job against another.
+Divide costs to date by total estimated costs, leaving waste and uninstalled materials out of both, to get progress. Multiply the transaction price less the cost of uninstalled materials by progress, then add that cost back to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another.
 
 ### Does wasted cost accelerate percentage complete?
 

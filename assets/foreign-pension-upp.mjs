@@ -100,17 +100,17 @@ export function foreignPensionUpp(given) {
 /** The command's input from the page's form. @param {(name: string) => string} value */
 export function foreignPensionFormInput(value) {
   const method = value('method');
-  const base = { method, year: value('year'), scope_confirmed: true, annuity_derived: formAmount(value('annuity'), 'the pension or annuity you received in the year') };
+  const base = { method, year: value('year'), scope_confirmed: true, annuity_derived: formAmount(value('annuity'), 'the pension or annuity you received in the year', 'annuity') };
   if (method === 'uk_state_pension') return { ...base, uk_category: value('uk-category') };
   if (method !== 'formula') return base;
   const total = value('total').trim();
   return {
     ...base,
-    undeducted_purchase_price: formAmount(value('price'), 'the undeducted purchase price'),
-    residual_capital_value: formAmount(value('residual'), 'the residual capital value'),
+    undeducted_purchase_price: formAmount(value('price'), 'the undeducted purchase price', 'price'),
+    residual_capital_value: formAmount(value('residual'), 'the residual capital value', 'residual'),
     relevant_number: { basis: value('basis'), years: value('years').trim() },
     commuted: value('commuted') === 'yes', whole_year: value('whole-year') === 'yes',
-    ...(total === '' ? {} : { total_annuity_derived: formAmount(total, 'the whole annuity shared') }),
+    ...(total === '' ? {} : { total_annuity_derived: formAmount(total, 'the whole annuity shared', 'total') }),
   };
 }
 
