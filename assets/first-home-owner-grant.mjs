@@ -214,7 +214,7 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
     }
     return { ...out, grant: 0, cap, reason: place === 'AU-QLD' ? 'the value is $750,000 or more' : `the value is over the ${scheme.name} cap` };
   }
-  if (unstated.length) throw new Error(`Not computed: the ${scheme.name} grant for this home needs another fact stated: ${unstated.map((f) => FACT_NAMES[f]).join('; ')}.`);
+  if (unstated.length) throw new Error(`Not computed: the ${scheme.name} grant for this home needs another fact stated: ${unstated.map((f) => FACT_NAMES[f]).join('; ')}.`); // eslint-disable-line security/detect-object-injection -- unstated holds only the keys of FACT_NAMES
   // The consideration: a home built's contract price, which without it is known only to be at least the amount.
   const consideration = price ?? dollars;
   if (consideration < amount) {

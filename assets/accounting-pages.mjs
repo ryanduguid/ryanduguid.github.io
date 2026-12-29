@@ -101,7 +101,7 @@ function answersGiven(form) {
   const setName = set => set.getAttribute('aria-label') ?? text(set.querySelector('legend'));
   const isChoice = control => /^(?:radio|checkbox)$/.test(control.type);
   // A figure marked data-default counts for nothing whilst the field the marker names is blank or 0.
-  const blank = control => /^0*(?:\.0*)?$/.test(control.value.trim())
+  const blank = control => /^0*(?:\.0*)?$/.test(control.value.trim()) // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
     || Boolean(control.dataset.default && !Number(form.elements.namedItem(control.dataset.default).value));
   const untouched = control => {
     if (isChoice(control)) return control.checked === control.defaultChecked;

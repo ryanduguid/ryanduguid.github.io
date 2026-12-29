@@ -112,7 +112,7 @@ function inToolNames(error, schema, names) {
   if (error instanceof Error) {
     const words = new Set(schemaWords(schema));
     error.message = names.reduce((message, [pattern, name]) => message.replace(pattern, name), error.message)
-      .replace(/\w+_\w+/g, (word) => (!words.has(word) && words.has(camel(word)) ? camel(word) : word));
+      .replace(/\w+/g, (word) => (!words.has(word) && words.has(camel(word)) ? camel(word) : word));
   }
   return error;
 }

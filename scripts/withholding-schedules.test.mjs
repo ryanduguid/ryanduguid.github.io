@@ -150,7 +150,7 @@ test('the take-home pay WebMCP tool names the schedules that take each amount an
     if (name === 'command' || (type !== 'boolean' && !(pattern && /, in AUD with/.test(description)))) continue;
     // The engine refuses an input of another schedule with this code before it reads any other.
     const taken = [...names].filter(([command]) => refusal(command, { [name]: true }) !== 'input.field_unknown').map(([, label]) => label);
-    const stated = [...description.matchAll(/Schedules? (\d+(?:(?:, | and )\d+)*)/g)].flatMap(([, list]) => list.split(/, | and /));
+    const stated = [...description.matchAll(/Schedules? (\d+(?:(?:, | and )\d+)*)/g)].flatMap(([, list]) => list.split(/, | and /)); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
     assert.deepEqual([...stated, ...['daily or casual pay', 'no ABN quoted'].filter((label) => description.includes(label))].sort(), taken.sort(), name);
   }
 });

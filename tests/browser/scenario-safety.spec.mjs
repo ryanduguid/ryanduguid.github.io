@@ -131,7 +131,7 @@ test('the address of a shared scenario follows a new result, and an address with
     await amount.fill('333333');
     await calculate();
     await expect(output).toContainText('amount financed $333,333.00');
-    expect(page.url()).toMatch(new RegExp(`/loan/\\?from=test${hash}$`));
+    expect(page.url()).toMatch(new RegExp(`/loan/\\?from=test${hash}$`)); // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- a fixed fragment from this test
   }
 });
 

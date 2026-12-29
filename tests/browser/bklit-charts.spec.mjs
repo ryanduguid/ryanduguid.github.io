@@ -344,7 +344,7 @@ test('under a light contrast theme the dark site’s chart lines and labels take
   const page = await context.newPage();
   await page.goto('/examples/profit-vs-cash-flow/');
   const theme = await page.locator('body').evaluate((body) => [getComputedStyle(body).color, getComputedStyle(body).backgroundColor]);
-  const paint = (locator, property) => locator.evaluateAll((els, name) => [...new Set(els.map((el) => getComputedStyle(el)[name]))], property);
+  const paint = (locator, property) => locator.evaluateAll((els, name) => [...new Set(els.map((el) => getComputedStyle(el)[name]))], property); // eslint-disable-line security/detect-object-injection -- a CSS property this file names
   const cash = page.locator('.cash-chart').first();
   expect(await paint(cash.locator('.cash-chart__line'), 'stroke')).toEqual([theme[0]]);
   for (const label of ['axis', 'label', 'label--strong', 'label--low']) {
