@@ -347,9 +347,11 @@ test('a Payday Super disclosure counts only from the day after the due date', ()
   assert.throws(() => result({ assessment: '2026-08-13', disclosed: '2026-08-13' }), { message: /was lodged as 12 August 2026\. One lodged/ });
   assert.match(result({ received: '', assessment: '2026-08-11' }).note, /enter an assessment date from 13 August 2026/);
   assert.match(result({ received: '', assessment: '2026-08-11', disclosure: 'none' }).note, /enter an assessment date from 12 August 2026/);
-  // The payday of 22 December 2026 has 3 possible due dates, 5 to 7 January 2027, and a statement lodged between them counts for only some.
-  const between = result({ payday: '2026-12-22', received: '', assessment: '2027-02-01', disclosed: '2027-01-06' });
-  assert.match(between.note, /The charge is not worked out, because it is not the same on every possible due date/);
+  // The payday of 22 December 2026 has 3 possible due dates, 5 to 7 January 2027. On $1 of earnings no interest is due by
+  // 9 January, so only a statement lodged between those dates, which counts for some of them, makes the charge differ.
+  const small = (disclosed) => result({ payday: '2026-12-22', earnings: '1', received: '', assessment: '2027-01-09', disclosed });
+  assert.equal(uplift(small('2027-01-08')), 'Administrative uplift, 0%');
+  assert.match(small('2027-01-06').note, /The charge is not worked out, because it is not the same on every possible due date/);
 });
 
 // ATO, Fringe benefits tax: a guide for employers, chapters 8 and 13: loans, debt waivers and board are always grossed up at the type 2 rate.
