@@ -80,7 +80,7 @@ One parcel a line: a name, the code, the purchase contract date, the units, the 
 
 Parcels boughtA ABC 2020-08-03 1000 5200 19.95 B ABC 2025-09-15 1000 8000 19.95 SalesABC 2026-02-02 1500 13500 29.95 Other discount capital gains this year (AUD) Other capital gains this year, not discount gains (AUD) Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
 
-Calculate
+Calculate Enter the inputs and calculate.
 
 ## What the share parcels form does not cover
 

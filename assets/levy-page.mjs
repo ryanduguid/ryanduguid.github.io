@@ -144,14 +144,20 @@ calcForm.addEventListener('input', (event) => {
 });
 calcForm.addEventListener('change', markResultStale);
 
+// The page holds the base rate fields, so that it does not move when this script loads. The
+// copy starts blank, as a visitor can type before then.
+const baseRateFields = branchFields.cloneNode(true);
+for (const input of baseRateFields.querySelectorAll('input')) input.value = '';
+
 function showBranch(branch) {
-  branchFields.replaceChildren();
-  branchFields.append(document.getElementById(`fields-${branch}`).content.cloneNode(true));
+  const fields = branch === 'baseRate' ? baseRateFields : document.getElementById(`fields-${branch}`).content;
+  branchFields.replaceChildren(...fields.cloneNode(true).childNodes);
 }
 calcForm.querySelectorAll('input[name="branch"]').forEach((r) =>
   r.addEventListener('change', (e) => showBranch(e.target.value))
 );
-showBranch(calcForm.elements.branch.value);
+// A visitor can choose another branch before this script loads.
+if (calcForm.elements.branch.value !== 'baseRate') showBranch(calcForm.elements.branch.value);
 
 // Fills the form with the fictional figures and September 2026 reporting month of
 // the published Coal LSL proof (scripts/coal-lsl-proof-fixture.mjs), so a visitor

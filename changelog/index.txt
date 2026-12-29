@@ -13,6 +13,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+29 December 2026 | 4 calculators now follow recent law and standard changes in their notes: trust streaming does not work an income year that includes 1 July 2027 or a later one, leave provisions says when AASB 18 replaces AASB 101, sole trader notes the new definition of real property and income tests cites the current family assistance law. No result changes. Calculator pages also stay still on a small phone when the fonts load slowly.
 29 December 2026 | Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and llms.txt for the paired releases monthly-close-control-plane/v2.2.0 and review-ready-gate/v1.5.1. Both worked examples now run those releases, with the same findings as before. The month-end page lists the main changes since 1.9.0 that can alter a result, and its build command uses the signed release tag because crates.io does not have 2.2.0.
 29 December 2026 | Announced tax measures now shows that the 4 recipients named in the MYEFO 2025-26 philanthropy package are in the law, that the crypto reporting schedule cannot commence before 1 April 2027 and that a registered determination sets how to split capital gains across 1 July 2027. The portable LSL levy calculator names the industries the ACT services scheme adds on 1 January 2027. Related links now reach 13 calculators that only the index pages listed.
 29 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which asks before it runs a skill’s setup commands, copies databases safely in backups and shows Telegram formatting.
@@ -449,6 +450,10 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
+- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
+- sole trader: https://duguid.com.au/tools/individual-tax/sole-trader/
+- income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Evaluations: https://duguid.com.au/evaluate/
@@ -512,7 +517,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
-- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
@@ -544,7 +548,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - foreign purchaser surcharges: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - unused leave: https://duguid.com.au/tools/business-calculators/unused-leave/
 - company tax: https://duguid.com.au/tools/business-calculators/company-tax/
-- income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
@@ -603,7 +606,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - casual and overtime pay: https://duguid.com.au/tools/business-calculators/casual-overtime/
-- trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/

@@ -5214,6 +5214,18 @@ Required for every branch: the levy rate and the casual method both depend on it
 
 Leave a monetary amount blank to treat it as $0.00.
 
+Base rate of pay
+
+Enter the base rate pay for this reporting month.
+
+Overtime and penalty rates
+
+Enter overtime and penalty rates paid this reporting month.
+
+Allowances, excluding expense reimbursements
+
+Expense reimbursements are excluded under section 3B(1)(b)(iii). Including them here is a common error.
+
 Salary sacrificed amount
 
 Applies to base rate of pay, ordinary rate of pay and annual salary. It does not apply to casual loading, bonuses, overtime or allowances.
@@ -7191,6 +7203,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 ## Site
 
 Date | Change
+29 December 2026 | 4 calculators now follow recent law and standard changes in their notes: trust streaming does not work an income year that includes 1 July 2027 or a later one, leave provisions says when AASB 18 replaces AASB 101, sole trader notes the new definition of real property and income tests cites the current family assistance law. No result changes. Calculator pages also stay still on a small phone when the fonts load slowly.
 29 December 2026 | Updated Monthly Close Controls, Workpaper Review Gate, Evaluations and llms.txt for the paired releases monthly-close-control-plane/v2.2.0 and review-ready-gate/v1.5.1. Both worked examples now run those releases, with the same findings as before. The month-end page lists the main changes since 1.9.0 that can alter a result, and its build command uses the signed release tag because crates.io does not have 2.2.0.
 29 December 2026 | Announced tax measures now shows that the 4 recipients named in the MYEFO 2025-26 philanthropy package are in the law, that the crypto reporting schedule cannot commence before 1 April 2027 and that a registered determination sets how to split capital gains across 1 July 2027. The portable LSL levy calculator names the industries the ACT services scheme adds on 1 January 2027. Related links now reach 13 calculators that only the index pages listed.
 29 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which asks before it runs a skill’s setup commands, copies databases safely in backups and shows Telegram formatting.
@@ -7627,6 +7640,10 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
+- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
+- sole trader: https://duguid.com.au/tools/individual-tax/sole-trader/
+- income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
 - Evaluations: https://duguid.com.au/evaluate/
@@ -7690,7 +7707,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - subcontract ledger guide: https://duguid.com.au/tools/subcontractor-ledgers/
 - AI governance guide: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
-- leave provisions: https://duguid.com.au/tools/business-calculators/leave-provisions/
 - TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
@@ -7722,7 +7738,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - foreign purchaser surcharges: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - unused leave: https://duguid.com.au/tools/business-calculators/unused-leave/
 - company tax: https://duguid.com.au/tools/business-calculators/company-tax/
-- income tests: https://duguid.com.au/tools/individual-tax/income-tests/
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
@@ -7781,7 +7796,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - sole trader against company: https://duguid.com.au/tools/business-calculators/sole-trader-company/
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
 - casual and overtime pay: https://duguid.com.au/tools/business-calculators/casual-overtime/
-- trust streaming: https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
 - aus-accounting-mcp v0.13.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.13.0
 - contractor against employee: https://duguid.com.au/tools/business-calculators/contractor-employee/
@@ -22763,7 +22777,7 @@ Source: https://duguid.com.au/tools/business-calculators/leave-provisions/
 
 Annual and long service leave provisions under AASB 119, 2020-21 to 2026-27.
 
-Published 26 November 2026. Last checked 26 November 2026.
+Published 26 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -22871,7 +22885,7 @@ For 2020-21 to 2026-27, short-term leave lines multiply hours, hourly rate and p
 
 ### How does AASB 101 split leave provisions between current and non-current?
 
-Under AASB 101 paragraph 69, any leave liability where the entity lacks the right at reporting date to defer settlement for at least 12 months is current, and all other lines are non-current. Before 1 January 2024 that right had to be unconditional unless amended early; state statutory entitlements are calculated separately.
+Under AASB 101 paragraph 69, any leave liability where the entity lacks the right at reporting date to defer settlement for at least 12 months is current, and all other lines are non-current. Before 1 January 2024 that right had to be unconditional unless amended early. AASB 18 paragraphs 101 and 102 carry the same test for annual periods beginning on or after 1 January 2027, or 1 January 2028 for not-for-profit entities and superannuation entities applying AASB 1056; state statutory entitlements are calculated separately.
 
 ## Related
 
@@ -24957,7 +24971,7 @@ Source: https://duguid.com.au/tools/business-calculators/trust-streaming/
 
 Shares of a discretionary trust’s net income.
 
-Published 26 November 2026. Last checked 26 November 2026.
+Published 26 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -25021,7 +25035,7 @@ The calculator shares a resident discretionary trust’s net income for one inco
 
 ## What the trust streaming calculator does not cover
 
-The calculator does not decide whether a beneficiary is presently or specifically entitled, whether the deed allows streaming, or whether a resolution was made in time: you enter the entitlements as established. It takes one capital gain and treats the franked distributions as one class (section 207-59); a trust with several gains needs each worked separately. It assumes every beneficiary is a resident not under a legal disability and assessed under section 97, so it leaves out section 98 assessments for minors, beneficiaries under a legal disability and non-residents, Division 6AA, and the trustee’s choice to be assessed on a capital gain (section 115-230). It does not apply section 99 to deceased estates or other section 99A(2) trusts, and does not cover non-resident trusts, managed investment trusts, AMITs, public trading trusts or trust losses. It does not work out the capital gain, losses, discount, trust income or net income, the 45-day holding rule or other franking integrity rules, the Medicare levy, or any beneficiary’s own tax. It gives no advice on section 100A reimbursement agreements, family trust elections or family trust distribution tax, or distributions to a bucket company and Division 7A: those are out of scope. Results are planning estimates: check them against the trust deed, the resolutions and the ATO’s guidance.
+The calculator does not work an income year that includes 1 July 2027 or a later one: the capital gains rules change from that year, and a minimum tax on discretionary trusts applies to years starting on or after 1 July 2028. It does not decide whether a beneficiary is presently or specifically entitled, whether the deed allows streaming, or whether a resolution was made in time: you enter the entitlements as established. It takes one capital gain and treats the franked distributions as one class (section 207-59); a trust with several gains needs each worked separately. It assumes every beneficiary is a resident not under a legal disability and assessed under section 97, so it leaves out section 98 assessments for minors, beneficiaries under a legal disability and non-residents, Division 6AA, and the trustee’s choice to be assessed on a capital gain (section 115-230). It does not apply section 99 to deceased estates or other section 99A(2) trusts, and does not cover non-resident trusts, managed investment trusts, AMITs, public trading trusts or trust losses. It does not work out the capital gain, losses, discount, trust income or net income, the 45-day holding rule or other franking integrity rules, the Medicare levy, or any beneficiary’s own tax. It gives no advice on section 100A reimbursement agreements, family trust elections or family trust distribution tax, or distributions to a bucket company and Division 7A: those are out of scope. Results are planning estimates: check them against the trust deed, the resolutions and the ATO’s guidance.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -28405,7 +28419,7 @@ One parcel a line: a name, the code, the purchase contract date, the units, the 
 
 Parcels boughtA ABC 2020-08-03 1000 5200 19.95 B ABC 2025-09-15 1000 8000 19.95 SalesABC 2026-02-02 1500 13500 29.95 Other discount capital gains this year (AUD) Other capital gains this year, not discount gains (AUD) Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
 
-Calculate
+Calculate Enter the inputs and calculate.
 
 ## What the share parcels form does not cover
 

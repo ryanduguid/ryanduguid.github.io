@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/leave-provisions/
 
 Annual and long service leave provisions under AASB 119, 2020-21 to 2026-27.
 
-Published 26 November 2026. Last checked 26 November 2026.
+Published 26 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -116,7 +116,7 @@ For 2020-21 to 2026-27, short-term leave lines multiply hours, hourly rate and p
 
 ### How does AASB 101 split leave provisions between current and non-current?
 
-Under AASB 101 paragraph 69, any leave liability where the entity lacks the right at reporting date to defer settlement for at least 12 months is current, and all other lines are non-current. Before 1 January 2024 that right had to be unconditional unless amended early; state statutory entitlements are calculated separately.
+Under AASB 101 paragraph 69, any leave liability where the entity lacks the right at reporting date to defer settlement for at least 12 months is current, and all other lines are non-current. Before 1 January 2024 that right had to be unconditional unless amended early. AASB 18 paragraphs 101 and 102 carry the same test for annual periods beginning on or after 1 January 2027, or 1 January 2028 for not-for-profit entities and superannuation entities applying AASB 1056; state statutory entitlements are calculated separately.
 
 ## Related
 

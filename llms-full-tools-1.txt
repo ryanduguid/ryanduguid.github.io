@@ -833,6 +833,18 @@ Required for every branch: the levy rate and the casual method both depend on it
 
 Leave a monetary amount blank to treat it as $0.00.
 
+Base rate of pay
+
+Enter the base rate pay for this reporting month.
+
+Overtime and penalty rates
+
+Enter overtime and penalty rates paid this reporting month.
+
+Allowances, excluding expense reimbursements
+
+Expense reimbursements are excluded under section 3B(1)(b)(iii). Including them here is a common error.
+
 Salary sacrificed amount
 
 Applies to base rate of pay, ordinary rate of pay and annual salary. It does not apply to casual loading, bonuses, overtime or allowances.
