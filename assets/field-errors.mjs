@@ -90,10 +90,8 @@ function formatBound(control, bound) {
 
 // Dates, months and years read "or later" and "or earlier"; amounts read "or more" and "or less".
 function rangeMessage(control, bound, direction) {
-  const dateWords = { min: 'later', max: 'earlier' };
-  const numberWords = { min: 'more', max: 'less' };
-  const word = (calendarType(control) || isYear(control) ? dateWords : numberWords)[direction];
-  return `Enter ${formatBound(control, bound)} or ${word}.`;
+  const [atLeast, atMost] = calendarType(control) || isYear(control) ? ['later', 'earlier'] : ['more', 'less'];
+  return `Enter ${formatBound(control, bound)} or ${direction === 'min' ? atLeast : atMost}.`;
 }
 
 // A browser without date or month inputs enforces neither min nor max, so an ISO

@@ -164,7 +164,7 @@ function converted(year, item) {
     if (!field) throw error;
     // The amount is translated on the earlier of its kind's 2 days, so a period that starts later starts too late.
     const { time, earlier } = /** @type {{ time: string, earlier: string | null }} */ (KIND_RULES.get(item.kind));
-    const on = [item[time], item[String(earlier)]].filter(Boolean).sort()[0];
+    const on = [item[time], item[String(earlier)]].filter(Boolean).sort()[0]; // eslint-disable-line security/detect-object-injection -- both names come from KIND_RULES
     const late = message.includes('does not contain') && item.average_from > on;
     throw fieldError(message.replace('average_to is before average_from', 'the last day of the averaging period is before its first day')
       .replace(`the ${item.kind} rule`, `the rule for ${KIND_NAMES.get(item.kind)}`)

@@ -403,7 +403,7 @@ test('search lists 8 results, folds the rest, keeps only the latest query and re
 });
 
 test('search finds a page by an everyday, misspelt or longer phrase, and nothing for nonsense', async () => {
-  const { questions } = JSON.parse(readFileSync(new URL('../_data/accounting_questions.json', import.meta.url), 'utf8'));
+  const { questions } = JSON.parse(readFileSync(new URL('../_data/accounting_questions.json', import.meta.url), 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed data file of this repository
   const calculators = '/tools/business-calculators/';
   const rows = [
     [`${calculators}ato-penalties-interest/`, 'ATO penalties and interest calculator', 'Calculator', 'GIC, SIC, penalties and credit interest.'],
@@ -466,9 +466,9 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
       'qwerty zxcvb': none,
       'the of what': none,
     };
-    const got = {};
-    for (const query of Object.keys(expected)) got[query] = await first(query);
-    assert.deepEqual(got, expected);
+    const got = [];
+    for (const query of Object.keys(expected)) got.push([query, await first(query)]);
+    assert.deepEqual(Object.fromEntries(got), expected);
     await first('late BAS penalty');
     assert.equal(status.textContent, 'No page has every word. Closest: 1 result.');
     await first('div 7a');

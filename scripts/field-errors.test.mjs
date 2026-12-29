@@ -98,15 +98,16 @@ test('a year limit reads as a year, not an amount', () => {
 test('every number field whose limits read as years asks for one, on every calculator page', () => {
   const years = [];
   for (const file of globSync(['_includes/**/*.html', 'tools/*/index.html', 'tools/*/*/index.html'], { cwd: new URL('..', import.meta.url) })) {
-    const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-    for (const [tag] of html.matchAll(/<input\b[^>]*type="number"[^>]*>/g)) {
-      const read = (name) => tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1] ?? '';
+    const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- a page of this repository, found by the glob above
+    for (const [tag] of source.matchAll(/<input\b[^>]*type="number"[^>]*>/g)) {
+      const read = (name) => tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1] ?? ''; // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- an attribute named in this test
       const message = fieldErrorMessage(control({ min: read('min'), max: read('max'), rangeOverflow: true }));
       if (/earlier\.$/.test(message)) years.push(`${read('name')}: ${message}`);
       else assert.doesNotMatch(read('name'), /^(?:first-|base-)?year(?:-ended)?$/, `${file}: ${message}`);
     }
   }
-  assert.deepEqual(years.sort(), ['base-year-ended: Enter 2026 or earlier.', 'first-year: Enter 2027 or earlier.', 'first-year: Enter 2027 or earlier.', 'year: Enter 2300 or earlier.']);
+  // A built copy of the site holds each form twice, in its include and its page.
+  assert.deepEqual([...new Set(years)].sort(), ['base-year-ended: Enter 2026 or earlier.', 'first-year: Enter 2027 or earlier.', 'year: Enter 2300 or earlier.']);
 });
 
 test('a number field that takes no minus sign opens a number pad, with a decimal point where cents fit', () => {
@@ -132,17 +133,17 @@ test('an amount a page cannot read marks its own field', () => {
     ['calculators/foreign-resident-withholding', frcgwFormInput, {}, ['market-value', 'price', 'option', 'sale-price']],
     ['calculators/super-crystallisation', crystallisationFormInput, {}, ['interest', 'concessional', 'invalidity', 'cgt', 'undeducted']],
   ]) {
-    const html = readFileSync(new URL(`../_includes/${path}.html`, import.meta.url), 'utf8');
+    const source = readFileSync(new URL(`../_includes/${path}.html`, import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- an include named in this test
     for (const name of names) {
-      assert.throws(() => read(formReader(html, { ...change, [name]: 'zzz' })), { field: name, message: /^For .*: Enter a number using digits only\.$/ }, `${path} ${name}`);
+      assert.throws(() => read(formReader(source, { ...change, [name]: 'zzz' })), { field: name, message: /^For .*: Enter a number using digits only\.$/ }, `${path} ${name}`);
     }
   }
 });
 
 test('each living-away-from-home figure is required, so a blank one is marked', () => {
   // The fieldset that section 31B does not use is disabled, so its blanks do not count.
-  const html = readFileSync(new URL('../_includes/calculators/fbt-lafha.html', import.meta.url), 'utf8');
-  const figures = [...html.matchAll(/<input[^>]*type="number"[^>]*>/g)].map(([tag]) => tag);
+  const source = readFileSync(new URL('../_includes/calculators/fbt-lafha.html', import.meta.url), 'utf8'); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed page include
+  const figures = [...source.matchAll(/<input[^>]*type="number"[^>]*>/g)].map(([tag]) => tag);
   assert.equal(figures.length, 8);
   for (const tag of figures) assert.match(tag, / required \/>$/);
 });
