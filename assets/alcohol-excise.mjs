@@ -317,7 +317,17 @@ export function alcoholInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function alcoholExciseResult(value, aud) {
   const input = alcoholFormInput(value);
-  const r = alcoholExcise(input);
+  let r;
+  try {
+    r = alcoholExcise(input);
+  } catch (error) {
+    const [, at, why] = /^line (\d): pressurised_system is (required|an input only)/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (!at) throw error;
+    // The command counts only the lines with a volume.
+    const n = [1, 2, 3].filter((line) => value(`volume-${line}`).trim() !== '')[Number(at) - 1];
+    throw Object.assign(new Error(why === 'required' ? `Choose Yes or No for whether the containers on line ${n} are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.`
+      : `Choose ‘Not applicable’ for the pressurised gas or pump system on line ${n}: only containers of 8 to 48 litres take it.`), { field: `pressurised-${n}` });
+  }
   const a = (/** @type {string | undefined} */ text) => aud(Number(text));
   /** @type {[string, string][]} */
   const rows = r.return_lines.map((g) => [`Subitem ${g.subitem}: ${g.litres_of_alcohol_truncated} litres of alcohol at $${g.rate_per_litre_of_alcohol}`

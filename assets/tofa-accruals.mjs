@@ -406,7 +406,17 @@ export function tofaResult(value, aud) {
   try {
     r = tofaAccruals(input);
   } catch (error) {
-    if (!(error instanceof Error && 'code' in error && error.code === 'tofa_accruals.approximation_not_confirmed')) throw error;
+    const code = error instanceof Error && 'code' in error ? error.code : '';
+    if (code === 'tofa_accruals.election_not_built') {
+      throw Object.assign(new Error(`The elective method you chose, ${value('elective').replaceAll('_', ' ')}, displaces or changes the accruals method (sections 230-40(4) and (5) and 230-150 and Subdivisions 230-C to 230-F), and this calculator does not apply it.`), { field: 'elective' });
+    }
+    if (code === 'tofa_accruals.term_invalid') {
+      const first = Number(input.year.slice(0, 4));
+      const outside = input.start < `${first}-07-01` || input.start > `${first + 1}-06-30`;
+      throw outside ? Object.assign(new Error(`The day you start to have the arrangement must be in ${input.year}.`), { field: 'start' })
+        : Object.assign(new Error(`The last day of its life must end a whole number of ${input.interval_months}-month intervals from the start, at most 360 of them: shorter first or last intervals (section 230-135(4)) are not worked.`), { field: 'interval' });
+    }
+    if (code !== 'tofa_accruals.approximation_not_confirmed') throw error;
     throw Object.assign(new Error('A straight line is allowed only where its results approximate compounding accruals. Choose Yes once you have established that, or spread by compounding accruals.'), { field: 'approximation' });
   }
   const inputs = tofaInputsText(input, aud);

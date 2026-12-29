@@ -83,7 +83,16 @@ export function fbtInputsText(x, aud) {
 /** The return page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function fbtReturnResult(value, aud) {
   const input = fbtFormInput(value);
-  const r = fbtReturn(input);
+  let r;
+  try {
+    r = fbtReturn(input);
+  } catch (error) {
+    const [, at] = /^benefits\[(\d)\]: an exempt electric car’s taxable value is nil/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (!at) throw error;
+    // The return holds only the benefits with an employee.
+    const n = Array.from({ length: FBT_RETURN_ROWS }, (_, i) => i + 1).filter((row) => value(`b${row}-employee`).trim())[Number(at)];
+    throw Object.assign(new Error(`Enter 0 as the taxable value of benefit ${n}: an exempt electric car’s taxable value is nil (FBTAA s 8A), and its notional taxable value goes in its own field.`), { field: `b${n}-taxable` });
+  }
   const a = (/** @type {string} */ text) => aud(Number(text));
   const rows = ITEM_TEXT.filter(([item]) => item in r.labels).map(([item, label]) => [label, a(r.labels[item])]); // eslint-disable-line security/detect-object-injection -- keys come from this module's own constant table
   const principal = rows.findIndex(([label]) => label.startsWith('Item 19'));

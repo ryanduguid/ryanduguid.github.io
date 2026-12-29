@@ -76,6 +76,19 @@ export function payrollGroupResult(value, aud) {
   try {
     r = payrollTaxGroup(input);
   } catch (error) {
+    const code = error instanceof Error && 'code' in error ? error.code : '';
+    if (code === 'payroll_tax_group.excess_order_invalid') {
+      throw Object.assign(new Error('Queensland’s excess deduction needs a designated group employer, and can go only to another member of its group that has Queensland taxable wages (Payroll Tax Act 1971 (Qld) s 46).'), { field: 'order' });
+    }
+    if (code === 'payroll_tax_group.excess_unnominated') {
+      throw Object.assign(new Error('The group deduction is more than the designated group employer’s wages, and no one is nominated for the excess deduction: that employer nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).'), { field: 'order' });
+    }
+    const [, list, person] = /^(related_bodies_corporate|common_employees) names "([A-D])" twice/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (list) {
+      const kind = list === 'common_employees' ? 'employees' : 'related';
+      const n = [1, 2, 3, 4].find((link) => value(`link-${link}`) === kind && value(`from-${link}`) === value(`to-${link}`));
+      throw Object.assign(new Error(`Link ${n} joins person ${person} to person ${person}: choose 2 different persons.`), { field: `to-${n}` });
+    }
     const unstated = error instanceof Error && /^([A-D])'s interstate_wages is not stated/.exec(error.message);
     if (!unstated) throw error;
     throw Object.assign(new Error(`Enter person ${unstated[1]}’s taxable wages in other states and territories, or 0.`), { field: `interstate-${unstated[1].toLowerCase()}` });

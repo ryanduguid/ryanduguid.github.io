@@ -339,6 +339,11 @@ export function rvfResult(value, aud) {
   try {
     r = residentialVacancyFee(input);
   } catch (error) {
+    const [, basis] = /application_fee_payable for (other|developer)_exemption_certificate:/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (basis) {
+      throw Object.assign(new Error(basis === 'other' ? 'Choose ‘The fee paid, entered below’: under another exemption certificate, the application fee is the Division 7 fee payable for that certificate (Fees Regulations s 45(a)).'
+        : 'Choose ‘The fee schedule, from the consideration’: under a developer’s exemption certificate, the application fee comes from the consideration, the dwelling and the date the application or notice was given (Fees Regulations s 44).'), { field: 'from' });
+    }
     const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
     throw words ? new Error(words) : error;
   }

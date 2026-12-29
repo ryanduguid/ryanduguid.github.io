@@ -574,7 +574,16 @@ export function borrowingInputsText(input, aud) {
  * chosen, the accounting column beside the tax. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function borrowingResult(value, aud) {
   const input = borrowingFormInput(value);
-  const tax = borrowingSchedule(input);
+  let tax;
+  try {
+    tax = borrowingSchedule(input);
+  } catch (error) {
+    const [, n, fact] = /^loan (\d): (loan_start must not be after|refinances must be)/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (!n) throw error;
+    throw fact.startsWith('loan_start')
+      ? Object.assign(new Error(`The money for loan ${n} was first borrowed after the ${input.year} income year ended. Enter an earlier day or choose a later income year.`), { field: `start-${n}` })
+      : Object.assign(new Error(`Loan ${n} can refinance only an earlier loan that was repaid or refinanced on the day the money for loan ${n} was first borrowed, and that no other loan refinances.`), { field: `refinances-${n}` });
+  }
   const money = (/** @type {bigint} */ cents) => aud(Number(cents) / 100);
   const year = input.year;
   const rows = [['Borrowing expenses, all loans', aud(tax.borrowingExpenses)], [`Maximum deduction for ${year}`, aud(tax.maximumDeduction)],

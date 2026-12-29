@@ -335,6 +335,9 @@ export function essDiscountResult(value, aud) {
   try {
     r = essDiscount(input);
   } catch (error) {
+    if (error instanceof Error && error.message.endsWith(': restrictions_lifted is required')) {
+      throw Object.assign(new Error('The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.'), { field: 'restrictions-lifted' });
+    }
     if (!(error instanceof Error && error.message.includes('is not an input of an interest whose treatment is'))) throw error;
     throw Object.assign(new Error('Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.'),
       { field: FORM_DEFERRAL.find((name) => value(name).trim() !== '') });
