@@ -771,7 +771,8 @@ function initialiseCalculators({
 
       if (actionsRow.childElementCount > 0) {
         utilityBar.append(actionsRow, statusEl);
-        output.after(utilityBar);
+        // The style sheet holds the bar's space at the foot of the form, below a download button.
+        (csvDownload ?? output).after(utilityBar);
       }
 
       // Deterministic initialisation precedence:
