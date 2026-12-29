@@ -1,15 +1,15 @@
 Workpaper Review Gate example outputs
 
-Release: review-ready-gate/v1.5.0
-Release commit: c8f2c5adb91cd5558463b5fd33f1add3e872cd9e
-Archive: review-ready-gate-1.5.0-x86_64-pc-windows-msvc.zip, from GitHub Releases
-Archive SHA-256: fb9ba420042298d9da41e090f7e1e51b5bdb5961ac488f8095048fa3bb22196f
-Executable SHA-256: 1d3208a47c61664316efc67dd62a19d68d3407b6452b5c7c0abdc807e60624b0
-Executable: review-ready 1.5.0 (from that archive)
+Release: review-ready-gate/v1.5.1
+Release commit: 91e346bcfacecf5ca2da47aa1492d094270e5488
+Archive: review-ready-gate-1.5.1-x86_64-pc-windows-msvc.zip, from GitHub Releases
+Archive SHA-256: 313020b571479def85e39044c0b76d87cbd96695c6a4dbbed46155ca2d2c380f
+Executable SHA-256: 4ab28866f77e5e2e5322061d6e933d956a8eede5351661b3c877b3ef46381b49
+Executable: review-ready 1.5.1 (from that archive)
 Fixtures: packages/review-ready-gate/examples/bas-ready and bas-not-ready
 at the release commit, unchanged and fictional.
 
-Run on 25 December 2026 on x86_64 Windows, from the extracted source archive:
+Run on 29 December 2026 on x86_64 Windows, from the extracted source archive:
 review-ready gate --profile bas --pack examples/bas-not-ready --output <outside the extracted source>/bas-not-ready
   exit 2: NOT_READY; 3 findings; 1 control not run (paygw_control_gl)
 review-ready gate --profile bas --pack examples/bas-ready --output <outside the extracted source>/bas-ready
@@ -19,5 +19,5 @@ Published outputs, byte for byte:
 findings.csv = bas-not-ready/findings.csv
 findings.csv SHA-256: 185785514456d61d8dfd6e56554789a9cab0bcf3465445c7f82137c2fdd60535
 readiness-summary.md = bas-ready/readiness-summary.md
-readiness-summary.md SHA-256: 38994d07facfc53d6456b895f83317bd0cf4daa48f551fa6b3c0ccbba62c2822
+readiness-summary.md SHA-256: 5a6d582287b611775488c36343447be1ee56aeeff21a41cb795d04bb14cf1548
 A second run produced the same digests.

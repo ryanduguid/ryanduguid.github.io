@@ -160,7 +160,7 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
       + 'by Division 6E present entitlement; capital gains streamed under Subdivision 115-C and franked distributions and '
       + 'franking credits under Subdivision 207-B ITAA 1997 to beneficiaries specifically entitled, the rest by adjusted '
       + 'Division 6 percentage, with the rateable reduction; and the trustee\'s s 99A assessment at 45% with its franking '
-      + 'credit offset, as income tax before the Medicare levy. One capital gain; no s 98 beneficiaries, s 115-230 choice, s 100A, family trust or bucket company advice.',
+      + 'credit offset, as income tax before the Medicare levy. One capital gain; no s 98 beneficiaries, s 115-230 choice, s 100A, family trust or bucket company advice. Not for an income year that includes 1 July 2027 or later.',
     inputSchema: record({
       otherTrustIncome: text('signedCost', 'Trust income other than the capital gain and franked distributions, after expenses charged against it, AUD (may be negative).'),
       otherNetIncome: text('signedCost', 'Net income other than the capital gain, franked distributions and franking credits, AUD (may be negative).'),
@@ -168,7 +168,7 @@ export function trustStreamingTool(kit, trustStreaming, rows) {
       frankingCredits: text('amount', 'Franking credits attached, AUD; "0" when omitted.'),
       frankedDeductions: text('amount', 'Deductions directly relevant to the franked distributions, AUD; "0" when omitted.'),
       capitalGain: text('amount', 'The capital gain before capital losses and concessions, AUD; "0" when omitted.'),
-      capitalGainRemaining: text('amount', 'The gain remaining after steps 1 to 6 of the s 102-5(1) method statement, AUD; "0" when omitted.'),
+      capitalGainRemaining: text('amount', 'The gain remaining after steps 1 to 4 of the s 102-5(1) method statement, AUD; "0" when omitted.'),
       capitalGainConcessions: choice(['none', 'discount', 'small_business', 'both'], 'Concessions the trust applied to the gain; "none" when omitted.'),
       capitalGainTrustIncome: text('amount', 'Amount of the gain included in the trust\'s income, AUD; "0" when omitted.'),
       beneficiaries: { type: 'array', maxItems: rows, items: beneficiary, description: `Up to ${rows} presently entitled beneficiaries, each a resident not under a legal disability.` },

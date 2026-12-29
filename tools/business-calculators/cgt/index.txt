@@ -80,7 +80,7 @@ One parcel a line: a name, the code, the purchase contract date, the units, the 
 
 Parcels boughtA ABC 2020-08-03 1000 5200 19.95 B ABC 2025-09-15 1000 8000 19.95 SalesABC 2026-02-02 1500 13500 29.95 Other discount capital gains this year (AUD) Other capital gains this year, not discount gains (AUD) Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
 
-Calculate
+Calculate Enter the inputs and calculate.
 
 ## What the share parcels form does not cover
 
@@ -157,11 +157,14 @@ Yes. It applies the 50% discount for eligible assets held more than 12 months, i
 - Small business CGT concessions checker
 - Rental property calculator
 - Investments, property and NSW questions
+- ESIC tax offset calculator
+- Employee share scheme discount calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
+- December 2026 determination: https://www.legislation.gov.au/F2026L01736/latest/text
 - ATO’s page on the reform: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/cgt/
@@ -172,3 +175,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Investments, property and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- ESIC tax offset calculator: https://duguid.com.au/tools/business-calculators/esic/
+- Employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/

@@ -145,7 +145,7 @@ fn evaluation_pack_recipes_ignore_trailing_blank_lines_and_need_one_code_block()
     write(root, "sitemap.xml", "<urlset></urlset>");
     write(root, "llms.txt", "");
     let [trailing, doubled, missing] = &contracts::EVALUATION_PACKS;
-    let recipe = site_tools::html::escape(&trailing.reproduction_recipe.join("\n"), false);
+    let recipe = site_tools::html::escape(&trailing.reproduction_recipe().join("\n"), false);
     write(
         root,
         trailing.rel,

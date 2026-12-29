@@ -58,6 +58,14 @@ fn dates(root: &Path) -> Result<BTreeMap<String, String>, String> {
     Ok(dates)
 }
 
+/// Whether a page's text copy differs from the one that was live. A page without a
+/// readable copy on both sides is left to its sitemap date.
+fn text_changed(temp: &Path, url: &str) -> bool {
+    let page = url.trim_start_matches(ORIGIN).trim_start_matches('/');
+    let copy = |side: &str| crate::read(&temp.join(side).join(page).join("index.txt"));
+    matches!((copy("previous"), copy("validated-site")), (Ok(old), Ok(new)) if old != new)
+}
+
 pub fn batches(args: &[String]) -> Result<u8, String> {
     let [directory] = args else {
         return Err("usage: site-tools indexnow_batches DIR".into());
@@ -73,7 +81,7 @@ pub fn batches(args: &[String]) -> Result<u8, String> {
     let changes: BTreeSet<_> = previous
         .keys()
         .chain(current.keys())
-        .filter(|url| previous.get(*url) != current.get(*url))
+        .filter(|url| previous.get(*url) != current.get(*url) || text_changed(temp, url))
         .collect();
     if changes.is_empty() {
         let _ = crate::print_text("IndexNow: 0 URLs submitted\n", false);
