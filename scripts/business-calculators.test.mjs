@@ -7041,6 +7041,7 @@ const ftc = (year, lines, more = {}) => calculations.fuelTaxCredits({ year, line
 const ftcCode = (input) => code(() => calculations.fuelTaxCredits(input));
 
 test('the borrowing expenses page opens on the result its calculation gives, and dates its sources', () => {
+  assert.match(borrowHtml, /name="expenses-1"[^>]* required /, 'a blank loan 1 gets the shared message beside it');
   const example = borrowHtml.match(exampleTagMaybeNote);
   const fields = formDefaults(borrowHtml);
   const result = calculations.borrowingResult((name) => fields[name] ?? '', borrowAud);
@@ -8538,6 +8539,7 @@ const atoFields = (more) => { const fields = { ...formDefaults(atoHtml), ...more
 
 test('the ATO penalties page opens on spec G9 and dates its sources', () => {
   const example = atoHtml.match(exampleTagMaybeNote);
+  assert.match(atoHtml, /name="gic-due"[^>]* required /, 'a blank due date gets the shared message beside it');
   const result = calculations.atoPenaltiesInterestResult(atoFields({}), atoAud);
   assert.deepEqual(exampleFields(result), example.slice(1));
   assert.deepEqual(result.tables.working, [['21 November 2025 to 31 December 2025', '41 days', '10.61% a year'],
@@ -9337,6 +9339,11 @@ test('FBT return page writes a rebatable employer\'s days, entertainment and exe
         taxable_value: '0', electric_car_exempt: true, reportable_taxable_value: '5000' }] });
   // Benefit 1 is not optional: a blank employee is refused rather than dropping its amounts.
   assert.throws(() => calculations.fbtFormInput((name) => (name === 'b1-employee' ? ' ' : value(name))), /Enter the employee for benefit 1\./);
+  for (const label of ['23N', '23P']) {
+    const row = { 'b2-label': label, 'b2-excluded': 'no', 'b2-extra': 'none' };
+    assert.throws(() => calculations.fbtReturnResult((name) => row[name] ?? value(name), shown),
+      { message: `Set ‘Excluded from reporting’ to Yes for benefit 2: category ${label} is always excluded.`, field: 'b2-excluded' });
+  }
   const result = calculations.fbtReturnResult(value, shown);
   const r = calculations.fbtReturn(input);
   assert.match(result.inputs, /rebatable on 200 of 365 days, instalments reported \$1000\.00; A 23E type 1 \$20000\.00 salary packaged entertainment; B 23E type 2 \$300\.00 excluded; C 23A type 1 \$0\.00 exempt electric car, \$5000\.00 reportable$/);
@@ -9358,12 +9365,14 @@ test('FBT return page writes a rebatable employer\'s days, entertainment and exe
   const third = calculations.fbtInstalmentFormInput((name) => ({ ...fields, quarter: '3', vary: 'yes', previous: '', credits: '' })[name] ?? '');
   assert.deepEqual([third.previous_instalments, third.previous_credits], [undefined, undefined]);
   assert.throws(() => instalment({ quarter: '3', vary: 'yes', estimate: '28000', reason: '31', previous: ' ', credits: '' }),
-    { message: /^previous_instalments is required to vary the second, third or fourth instalment/ });
+    { message: 'Enter the instalments for the year that fell due before this one, or 0.', field: 'previous' });
+  assert.throws(() => instalment({ vary: 'no', 'ato-instalment': '' }), { message: 'Enter the ATO instalment amount at F1.', field: 'ato-instalment' });
+  assert.throws(() => instalment({ quarter: '1', vary: 'yes', estimate: '' }), { message: 'Enter the estimated FBT for the year at F2.', field: 'estimate' });
   assert.ok(instalment({ quarter: '3', vary: 'yes', estimate: '28000', reason: '31', previous: '14000', credits: '' }).inputs
     .endsWith('earlier instalments $14000.00 less credits $0.00'));
   const rebatable = (more) => calculations.fbtReturnResult((name) => ({ ...fields, kind: 'rebatable', ...more })[name] ?? '', shown);
   for (const blank of ['rebatable-days', 'employer-days']) {
-    assert.throws(() => rebatable({ [blank]: '' }), { code: 'fbt_return.rebatable_days_invalid' }, blank);
+    assert.throws(() => rebatable({ [blank]: '' }), { message: `Enter the ${blank.replace('-', ' ')} in the year.`, field: blank });
   }
   // $10,000 of type 2 benefits: 10,000 / 0.53 with the cents dropped is $18,867; the ATO's 1.8868 gives $18,868, as the page says.
   const one = { ...fields, kind: 'taxable', 'b1-employee': 'A', 'b1-label': '23E', 'b1-type': 'type_2', 'b1-excluded': 'no', 'b1-gross': '10000',
@@ -9796,7 +9805,7 @@ test('the residential vacancy fee page builds the call each fee route needs and 
   assert.equal(fee({ lodged: 'no' }).liability_status, 'deemed_liable_late_return');
   assert.throws(() => page({ days: '400' }), /whole number no more than the days/);
   assert.throws(() => page({ consideration: 'abc' }), /as a number/);
-  assert.throws(() => page({ basis: 'other_exemption_certificate' }), { code: 'residential_vacancy_fee.application_fee_invalid' });
+  assert.throws(() => fee({ basis: 'other_exemption_certificate' }), { code: 'residential_vacancy_fee.application_fee_invalid' });
   assert.deepEqual(call({ from: 'stated', fee: ' 500 ' }).application_fee_payable, '500');
   const waived = call({ waiver: 'full' });
   const { application_date: _date, ...undated } = waived;
@@ -10229,6 +10238,8 @@ test('the leave and TOFA engines round an exact half cent up after a recurring r
 test('the leave provisions form drops blank lines and sends a short-term line without long-term fields', () => {
   const fields = formDefaults(provisionsHtml);
   const input = calculations.leaveFormInput((name) => ({ ...fields, 'line-3-label': ' ', 'line-3-hours': '' })[name] ?? '');
+  assert.throws(() => calculations.leaveProvisionsResult(() => '', provisionsAud),
+    { message: 'Enter the employee or group and the hours for at least 1 line.', field: 'line-1-label' });
   assert.equal(input.lines.length, 2);
   assert.deepEqual(Object.keys(input.lines[0]), ['label', 'leave', 'hours', 'hourly_rate', 'probability', 'settled_within_12_months']);
   assert.deepEqual([input.lines[1].probability, input.lines[1].salary_growth, input.lines[1].discount_rate, input.lines[1].years_to_settlement],
@@ -10484,7 +10495,7 @@ test('the alcohol excise page shows the command’s duty for every case its form
   const formOf = (call) => ({ year: call.year, used: call.remission_used_this_year, 'manufacturer-from': call.manufacturer_from ?? '',
     'duty-paid': yesNo(call.duty_paid), ...Object.fromEntries(call.lines.flatMap((line, i) => [[`date-${i + 1}`, line.date], [`product-${i + 1}`, line.product],
       [`volume-${i + 1}`, line.volume_litres], [`strength-${i + 1}`, line.strength_percent], [`labelled-${i + 1}`, line.labelled_strength_percent ?? ''],
-      [`container-${i + 1}`, line.container_litres], [`pressurised-${i + 1}`, line.pressurised_system === undefined ? '' : yesNo(line.pressurised_system)],
+      [`container-${i + 1}`, line.container_litres ?? '1'], [`pressurised-${i + 1}`, line.pressurised_system === undefined ? '' : yesNo(line.pressurised_system)],
       [`remission-${i + 1}`, yesNo(line.remission)]])) });
   const cases = s5Enterable('alcohol-excise', formOf, calculations.alcoholFormInput);
   const seen = new Set();
@@ -11225,6 +11236,7 @@ test('the tourist refund page leaves out an empty item row and shows each failin
     partly_consumed: false });
   assert.equal(calculations.touristRefundFormInput((name) => ({ ...form, minutes: '4.5' })[name] ?? '').minutes_before_departure, '4.5');
   assert.throws(() => result({ minutes: '' }), { code: 'tourist_refund.fact_invalid' });
+  assert.throws(() => result({ 'price-2': '' }), { message: 'Enter the price of item 2.', field: 'price-2' });
 });
 
 test('the tourist refund page shows nil wine tax for wine on which wine tax was not borne, as a stated difference', () => {
@@ -11514,17 +11526,201 @@ test('consolidation eliminations keeps the command’s decimal signs, places and
   assert.equal(consolRefusal(consolCall((v) => { v.subsidiaries[0].lines[0].account = 'x'.repeat(201); })), 'consolidation_eliminations.item_invalid');
 });
 
+test('a blank or nil field, or a choice it does not fit, is refused in the page’s words, with the field to mark', () => {
+  /** @type {[string, keyof typeof calculations, Record<string, string>, string, string][]} */
+  const refusals = [
+    ['alcohol-excise', 'alcoholExciseResult', { 'date-1': '' }, 'date-1', 'Enter the day the goods on line 1 were entered.'],
+    ['alcohol-excise', 'alcoholExciseResult', { 'container-1': '' }, 'container-1', 'Enter the beer container size for line 1.'],
+    ['alcohol-excise', 'alcoholExciseResult', { 'container-1': '20' }, 'pressurised-1', 'Choose Yes or No for whether the containers on line 1 are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.'],
+    ['alcohol-excise', 'alcoholExciseResult', { 'volume-1': '', 'date-2': '2026-09-01', 'volume-2': '5000', 'strength-2': '4.8', 'product-2': 'beer', 'container-2': '50', 'pressurised-2': 'yes' }, 'pressurised-2', 'Choose ‘Not applicable’ for the pressurised gas or pump system on line 2: only containers of 8 to 48 litres take it.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { 'gic-amount': '' }, 'gic-amount', 'Enter the amount unpaid at the start of the due day.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { 'gic-paid-2': '0' }, 'gic-paid-on-2', 'Enter the date of payment 2.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { question: 'sic', 'sic-amount': '' }, 'sic-amount', 'Enter the additional income tax on the amended assessment.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { question: 'statement_penalty', 'st-nra-1': 'yes', 'st-tax': '' }, 'st-tax', 'Enter the income tax payable on the return.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { question: 'statement_penalty', 'st-disclosure-1': 'before_examination', 'st-other': '' }, 'st-other', 'Enter the other shortfall amounts disclosed before an examination, or 0.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { question: 'early_payment_interest', 'ep-amount': '' }, 'ep-amount', 'Enter the amount paid early.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { question: 'overpayment_interest', 'op-refunded': '' }, 'op-refunded', 'Enter the amount refunded or applied.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { question: 'failure_to_lodge', 'ftl-due': '' }, 'ftl-due', 'Enter the day the document was due.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { question: 'early_payment_interest', 'ep-notice': '' }, 'ep-notice', 'Enter the day the notice of assessment issued.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { question: 'overpayment_interest', 'op-paid-2': '' }, 'op-paid-2', 'Enter the amount of payment 2.'],
+    ['book-to-tax', 'bookToTaxResult', { adjustments: '0' }, 'adjustments', 'Write reconciling item 1 as label | permanent or temporary | add or subtract | amount, with a label of up to 200 characters and an amount from 0 to 1,000,000,000,000, to the cent and without commas.'],
+    ['book-to-tax', 'bookToTaxResult', { adjustments: 'Fines | permanent | add | 1\n'.repeat(501) }, 'adjustments', 'Enter at most 500 reconciling items.'],
+    ['borrowing-expenses', 'borrowingResult', { 'start-2': '' }, 'start-2', 'Enter the day the money for loan 2 was first borrowed.'],
+    ['borrowing-expenses', 'borrowingResult', { year: '2017-18' }, 'start-1', 'The money for loan 1 was first borrowed after the 2017-18 income year ended. Enter an earlier day or choose a later income year.'],
+    ['borrowing-expenses', 'borrowingResult', { 'refinances-2': '1' }, 'refinances-2', 'Loan 2 can refinance only an earlier loan that was repaid or refinanced on the day the money for loan 2 was first borrowed, and that no other loan refinances.'],
+    ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'amount-1': '' }, 'amount-1', 'Enter the amount borrowed for loan 1.'],
+    ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'rate-2': '' }, 'rate-2', 'Enter the annual interest rate for loan 2.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'billed-amount-1': '' }, 'billed-amount-1', 'Enter the amount of invoice 1, above 0.'],
+    ['deferred-revenue', 'deferredRevenueResult', { 'received-date-1': '', 'received-date-2': '2025-07-01', 'received-amount-2': '0' }, 'received-amount-2', 'Enter the amount of payment 2, above 0.'],
+    ['deferred-revenue', 'deferredRevenueResult', { pattern: 'milestones', 'milestone-label-1': 'Design', 'milestone-date-1': '2025-09-30', 'milestone-amount-1': '' }, 'milestone-amount-1', 'Enter the revenue for milestone 1, above 0.'],
+    ['deferred-revenue', 'deferredRevenueResult', { pattern: 'milestones' }, 'milestone-date-1', 'Enter at least 1 milestone: its name, the day it is reached and its revenue.'],
+    ['deferred-revenue', 'deferredRevenueResult', { pattern: 'milestones', 'milestone-date-2': '2025-09-30', 'milestone-amount-2': '12000' }, 'milestone-label-2', 'Enter a name for milestone 2.'],
+    ['deferred-revenue', 'deferredRevenueResult', { pattern: 'milestones', 'milestone-label-1': 'Design', 'milestone-date-1': '2025-09-30', 'milestone-amount-1': '1' }, 'milestone-amount-1', 'Each milestone must fall from the first to the last day of performance, and the revenue of the milestones must add up to the contract price.'],
+    ['fbt-return', 'fbtReturnResult', { 'b2-gross': '' }, 'b2-gross', 'Enter the gross taxable value of benefit 2.'],
+    ['fbt-return', 'fbtReturnResult', { 'b2-gross': '0' }, 'b2-gross', 'The employee contribution and taxable value of benefit 2 together exceed its gross taxable value.'],
+    ['fbt-return', 'fbtReturnResult', { 'b1-extra': 'ev', 'b1-reportable': '100' }, 'b1-taxable', 'Enter 0 as the taxable value of benefit 1: an exempt electric car’s taxable value is nil (FBTAA s 8A), and its notional taxable value goes in its own field.'],
+    ['fbt-return', 'fbtReturnResult', { 'b1-extra': 'ev', 'b1-taxable': '0' }, 'b1-reportable', 'Enter the notional taxable value of the electric car in benefit 1.'],
+    ['fbt-return', 'fbtReturnResult', { 'b2-extra': 'ev' }, 'b2-extra', 'Benefit 2 cannot be an exempt electric car in category 23P: only a car fringe benefit (23A or 23B) can be.'],
+    ['fbt-return', 'fbtReturnResult', { kind: 'public_benevolent_institution', 'b1-extra': 'ev' }, 'b1-extra', 'This calculator does not work benefit 1 as an exempt electric car for a section 57A employer: section 135Q(1)(c) counts the car as if it were a fringe benefit, and no ATO example shows how it meets the cap.'],
+    ['fbt-return', 'fbtReturnResult', { 'b2-employee': '', 'b3-extra': 'packaged' }, 'b3-extra', 'Choose ‘Nothing more’ for benefit 3: the meal entertainment choices are only for a rebatable employer or one under section 57A.'],
+    ['fbt-return', 'fbtReturnResult', { kind: 'rebatable', 'b2-extra': 'packaged' }, 'b2-extra', 'Benefit 2 cannot be salary packaged entertainment: category 23P holds only benefits outside a salary packaging arrangement or car parking.'],
+    ['fbt-return', 'fbtReturnResult', { kind: 'rebatable', 'b1-extra': 'not-packaged' }, 'b1-excluded', 'Set ‘Excluded from reporting’ to Yes for benefit 1: meal entertainment and entertainment facility leasing outside a salary packaging arrangement are excluded fringe benefits (FBTAA s 5E(3)).'],
+    ['fbt-return', 'fbtReturnResult', { kind: 'rebatable', 'b4-extra': 'packaged' }, 'b4-excluded', 'Set ‘Excluded from reporting’ to No for benefit 4: salary packaged meal entertainment and entertainment facility leasing are not excluded fringe benefits (FBTAA s 5E(3)).'],
+    ['fbt-return', 'fbtReturnResult', { 'b1-employee': '' }, 'b1-employee', 'Enter the employee for benefit 1.'],
+    ['foreign-resident-withholding', 'frcgwResult', { 'vendor-2-rate': '' }, 'vendor-2-rate', 'Enter the varied rate for vendor 2, such as 0.05 for 5%.'],
+    ['foreign-resident-withholding', 'frcgwResult', { 'vendor-3-interest': '0' }, 'vendor-3-interest', 'Enter an interest above 0 for vendor 3.'],
+    ['impairment-test', 'impairmentTestResult', { 'carrying-2': '' }, 'carrying-2', 'Enter the carrying amount of asset 2.'],
+    ['leave-provisions', 'leaveProvisionsResult', { 'line-2-hours': '' }, 'line-2-hours', 'Enter the hours for line 2.'],
+    ['leave-provisions', 'leaveProvisionsResult', { 'line-2-years': '' }, 'line-2-years', 'Enter the years to settlement for line 2.'],
+    ['partnership-net-income', 'partnershipResult', { deductions: '0' }, 'excluded-deductions', 'The deductions under section 290-150 or Division 36 are part of all deductions, so they cannot be more than them.'],
+    ['partnership-net-income', 'partnershipResult', { 'partner-2-interest': '' }, 'partner-2-interest', 'Enter the interest of partner 2.'],
+    ['payroll-tax-group', 'payrollGroupResult', { jurisdiction: 'qld', order: 'A' }, 'order', 'Queensland’s excess deduction needs a designated group employer, and can go only to another member of its group that has Queensland taxable wages (Payroll Tax Act 1971 (Qld) s 46).'],
+    ['payroll-tax-group', 'payrollGroupResult', { 'link-2': 'employees', 'from-2': 'B' }, 'to-2', 'Link 2 joins person B to person B: choose 2 different persons.'],
+    ['payroll-tax-group', 'payrollGroupResult', { 'link-2': 'control' }, 'percent-2', 'Enter the percent for link 2, above 0 and at most 100.'],
+    ['payroll-tax-group', 'payrollGroupResult', { 'business-a': 'yes', 'link-2': 'control', 'test-2': 'sole_owner', 'link-3': 'voting', 'percent-3': '0' }, 'percent-3', 'Enter the percent for link 3, above 0 and at most 100.'],
+    ['payroll-tax-group', 'payrollGroupResult', { 'link-1': 'control', 'test-1': 'board_composition' }, 'business-a', 'Choose Yes or No for whether person A carries on a business: it holds a controlling interest alone, so that decides the group.'],
+    ['payroll-tax-group', 'payrollGroupResult', { jurisdiction: 'qld', 'taxable-a': '1' }, 'order', 'The group deduction is more than the designated group employer’s wages, and no one is nominated for the excess deduction: that employer nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).'],
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { 'estimated-taxable': '0' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'vic', 'estimated-taxable': '0.99' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
+    ['payroll-tax-reconcile', 'payrollTaxReconcileResult', { 'australian-wages': '0' }, 'australian-wages', 'Australian wages are the taxable and interstate wages together, so they cannot be less than the taxable wages in the jurisdiction.'],
+    ['residential-vacancy-fee', 'rvfResult', { basis: 'other_exemption_certificate' }, 'from', 'Choose ‘The fee paid, entered below’: under another exemption certificate, the application fee is the Division 7 fee payable for that certificate (Fees Regulations s 45(a)).'],
+    ['residential-vacancy-fee', 'rvfResult', { basis: 'developer_exemption_certificate', from: 'stated', fee: '100' }, 'from', 'Choose ‘The fee schedule, from the consideration’: under a developer’s exemption certificate, the application fee comes from the consideration, the dwelling and the date the application or notice was given (Fees Regulations s 44).'],
+    ['residential-vacancy-fee', 'rvfResult', { consideration: '0' }, 'consideration', 'Enter a consideration for the dwelling above $0.'],
+    ['residential-vacancy-fee', 'rvfResult', { consideration: '' }, 'consideration', 'Enter a consideration for the dwelling above $0.'],
+    ['residential-vacancy-fee', 'rvfResult', { basis: 'other_exemption_certificate', consideration: '0', ownership: 'tenants_in_common' }, 'from', 'Choose ‘The fee paid, entered below’: under another exemption certificate, the application fee is the Division 7 fee payable for that certificate (Fees Regulations s 45(a)).'],
+    ['residential-vacancy-fee', 'rvfResult', { basis: 'developer_exemption_certificate', from: 'stated', fee: '0' }, 'from', 'Choose ‘The fee schedule, from the consideration’: under a developer’s exemption certificate, the application fee comes from the consideration, the dwelling and the date the application or notice was given (Fees Regulations s 44).'],
+    ['residential-vacancy-fee', 'rvfResult', { basis: 'developer_exemption_certificate', waiver: 'full' }, 'waiver', 'Choose No for ‘Application fee waived’: under a developer’s exemption certificate, the purchaser paid no application fee to waive (Fees Regulations s 44).'],
+    ['residential-vacancy-fee', 'rvfResult', { basis: 'developer_exemption_certificate', kind: 'established' }, 'kind', 'Choose ‘New or near-new’: a developer’s exemption certificate covers only new dwellings and near-new dwelling interests (Fees Regulations s 44).'],
+    ['residential-vacancy-fee', 'rvfResult', { from: 'stated' }, 'fee', 'Enter an application fee above $0.'],
+    ['residential-vacancy-fee', 'rvfResult', { from: 'stated', fee: '0' }, 'fee', 'Enter an application fee above $0.'],
+    ['residential-vacancy-fee', 'rvfResult', { ownership: 'tenants_in_common', share: '' }, 'share', 'Enter the share held as a tenant in common, above 0 and below 1, such as 0.5 for half.'],
+    ['smsf-member-allocation', 'smsfMemberAllocationResult', { 'income-tax': '0' }, 'income-tax', 'The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.'],
+    ['smsf-member-allocation', 'smsfMemberAllocationResult', { year: '2026-27' }, 'transactions', 'Write each transaction as account label | date | type | amount, with a date in the 2026-27 income year (2026-07-01 to 2027-06-30), a type this page lists and an amount above 0, to the cent.'],
+    ['thin-capitalisation', 'thinCapitalisationResult', { associates: '0' }, 'associates', 'The debt deductions of the entity and its associate entities include the entity’s own, so they cannot be less than the total of its debt deductions.'],
+    ['thin-capitalisation-financial-adi', 'thinCapitalisationFinancialAdiResult', { associates: '0' }, 'associates', 'The debt deductions of the entity and its associate entities include the entity’s own, so they cannot be less than the total of its debt deductions.'],
+    ['thin-capitalisation-financial-adi', 'thinCapitalisationFinancialAdiResult', { 'ww-debt': '' }, 'ww-debt', 'Enter the average worldwide debt: the worldwide gearing debt amount uses both the debt and the equity.'],
+    ['thin-capitalisation-financial-adi', 'thinCapitalisationFinancialAdiResult', { 'ww-equity': '' }, 'ww-equity', 'Enter the average worldwide equity: the worldwide gearing debt amount uses both the debt and the equity.'],
+    ['ato-penalties-interest', 'atoPenaltiesInterestResult', { 'gic-to': '' }, 'gic-to', 'Enter a last date from 1 July 2020 to 30 June 2028, the financial years 2020-21 to 2027-28.'],
+    ['impairment-test', 'impairmentTestResult', { 'label-1': '', 'floor-2': '0', 'goodwill-2': 'yes' }, 'floor-2', 'Clear the floor of asset 2: goodwill takes no floor, as it may be reduced to nil (AASB 136 para 104(a)).'],
+    ['thin-capitalisation', 'thinCapitalisationResult', { 'frt-amount-1': '', 'frt-amount-2': '1', 'frt-year-2': '2025-26' }, 'frt-year-2', 'Earlier disallowed amount 2: 2025-26 is not one of the 15 income years before 2025-26 from 2023-24, the first year of the fixed ratio test (s 820-56(2)(b)).'],
+    ['tofa-accruals', 'tofaResult', { turnover: '' }, 'turnover', 'Enter the aggregated turnover for the tested year.'],
+    ['tofa-accruals', 'tofaResult', { assets: '' }, 'assets', 'Enter the value of your assets for that year.'],
+    ['tofa-accruals', 'tofaResult', { financial: '' }, 'financial', 'Enter the value of your financial assets for that year.'],
+    ['tofa-accruals', 'tofaResult', { benefits: '0' }, 'benefits', 'Enter at least 2 financial benefits, each on its own line as date | amount.'],
+    ['tofa-accruals', 'tofaResult', { interval: '11' }, 'end', 'The last day of its life must end a whole number of 11-month intervals from the start, at most 360 of them: shorter first or last intervals (section 230-135(4)) are not worked.'],
+    ['tofa-accruals', 'tofaResult', { year: '2025-26' }, 'start', 'The day you start to have the arrangement must be in 2025-26.'],
+    ['tofa-accruals', 'tofaResult', { elective: 'fair_value' }, 'elective', 'The elective method you chose, fair value, displaces or changes the accruals method (sections 230-40(4) and (5) and 230-150 and Subdivisions 230-C to 230-F), and this calculator does not apply it.'],
+    ['tourist-refund', 'touristRefundResult', { 'date-2': '' }, 'date-2', 'Enter the day item 2 was bought.'],
+    ['tourist-refund', 'touristRefundResult', { 'gst-2': '' }, 'gst-2', 'Enter the GST on the tax invoice for item 2, or 0.'],
+    ['trading-stock', 'tradingStockResult', { 'market-2': '' }, 'market-2', 'Enter the market selling value of item 2: the value elected for it needs this.'],
+    ['asic-fees', 'asicFeesResult', { fee: 'late-lodgement', due: '' }, 'due', 'Enter the due date.'],
+    ['asic-fees', 'asicFeesResult', { fee: 'late-lodgement', received: '' }, 'received', 'Enter the day ASIC received the payment or document.'],
+    ['cgt-rollover', 'cgtRolloverResult', { year: '2026-27' }, 'mb-event-date', 'Enter a CGT event date in the 2026-27 income year, from 2026-07-01 to 2027-06-30.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', year: '2026-27' }, 'sb-last-event', 'Enter a last CGT event in the 2026-27 income year, from 2026-07-01 to 2027-06-30.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', 'sb-capital-gain': '0' }, 'sb-capital-gain', 'Enter the capital gain after earlier concessions and CGT discount, above $0.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', 'sb-disregarded': '0' }, 'sb-disregarded', 'Enter a gain to disregard above $0 and at most the capital gain: the roll-over disregards all or part of the gain (ITAA 1997 s 152-415).'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', 'sb-earnout-due': '2025-08-01' }, 'sb-earnout-due', 'Enter a latest earnout due date on or after the last CGT event.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', 'sb-replacement-assets': '0' }, 'sb-replacement-assets', 'Check the date of replacement asset 1: write each line in the order the label gives, with | between.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', year: '2026-27' }, 'co-event-date', 'Enter a disposal date in the 2026-27 income year, from 2026-07-01 to 2027-06-30.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', 'co-case': 'asset' }, 'co-assets', 'The disposal scope is 1 asset: list only that asset.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', 'co-assets': '' }, 'co-assets', 'Enter the assets disposed of, one per line.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', 'co-assets': '0' }, 'co-assets', 'Check the acquisition date of asset 1: write each line in the order the label gives, with | between.'],
+    ['esic', 'esicResult', { year: '2023-24' }, 'incorporated', 'Choose a year no later than 2023-24, the income year the shares were issued, for when the company was incorporated.'],
+    ['esic', 'esicResult', { registered: '2026-27' }, 'registered', 'Choose a year no later than 2025-26, the income year the shares were issued, for when the company was registered in the ABR.'],
+    ['esic', 'esicResult', { noncash: '' }, 'noncash', 'Enter the non-cash benefit, or 0.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'acquired-1': '' }, 'acquired-1', 'Enter the day line 1 was acquired.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'fuel-1': '', 'quantity-1': '', 'acquired-2': '' }, 'acquired-2', 'Enter the day line 2 was acquired.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'basic-litres': '0' }, 'basic-acquired', 'Enter the day the heavy vehicle’s diesel was acquired.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'basic-litres': '0', 'basic-acquired': '2026-09-15' }, 'basic-public-km', 'Enter either the heavy vehicle’s kilometres on public roads or its total kilometres.'],
+    ['fuel-tax-credits', 'fuelTaxCreditsResult', { 'basic-litres': '0', 'basic-acquired': '2026-09-15', 'basic-total-km': '1' }, 'basic-weight', 'Enter either the rigid truck’s gross weight or its engine report’s litres a kilometre.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'annual-apportionment', 'aa-small': 'no', 'aa-business': 'no' }, 'aa-turnover', 'Enter the GST turnover.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'second-hand-goods', 'shg-resupply-gst': '' }, 'shg-resupply-gst', 'Enter the GST on your taxable supply of the goods.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-proportion': '0' }, 'bd-proportion', 'Enter a taxable proportion above 0%, or leave it blank if it is 100%.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-purpose': '0' }, 'bd-purpose', 'Enter an extent of creditable purpose above 0%, or leave it blank if it is 100%.'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-extent': '0' }, 'bd-extent', 'Enter an extent of consideration above 0%, or leave it blank if it is 100%.'],
+    ['gst-food-retailer', 'gstFoodResult', { year: '2026-27' }, 'start', 'Enter a tax period within 2026-27 (2026-07-01 to 2027-06-30).'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-ended': '2022-05-01', 'cp-disposal': 'no' }, 'cp-ended', /^The day the application ended falls in a tax period that itself ends on 30 June; /],
+    ['payroll-tax-group', 'payrollGroupResult', { 'link-2': 'related', 'from-2': 'B', 'to-2': 'B' }, 'to-2', 'Link 2 joins person B to person B: choose 2 different persons.'],
+    ['gst-food-retailer', 'gstFoodResult', { end: '2026-07-31' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
+    ['gst-food-retailer', 'gstFoodResult', { end: '2025-06-30' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28' }, 'ps-free', 'Enter the GST-free trading stock purchases in the purchases sample.'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28', 'ps-free': '1' }, 'ps-total', 'Enter all trading stock purchases in the purchases sample.'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28', 'ps-free': '2', 'ps-total': '1' }, 'ps-total', 'Enter all trading stock purchases in the purchases sample, above $0 and at least the GST-free amount.'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'snapshot_every_period', 'free-purchases': '0', 'ss-start': '2025-07-01', 'ss-end': '2025-07-14' }, 'ss-free', 'Enter the GST-free trading sales in the sales sample.'],
+    ['gst-food-retailer', 'gstFoodResult', { 'retailer-type-definition-met': 'no' }, 'retailer-type-definition-met', 'The method is not available, as it needs each of these: F2017L01274 s 5 and s 8: the business meets every part of the definition of its kind of retailer.'],
+    ['gst-food-retailer', 'gstFoodResult', { 'same-premises-taxable-and-gst-free-food': 'no', 'adequate-point-of-sale-equipment': 'yes' }, 'same-premises-taxable-and-gst-free-food', 'The method is not available, as it needs each of these: F2017L01274 s 4(1)(a): sells taxable and GST-free food from the same premises; F2017L01274 s 4(1)(c): does not have adequate point-of-sale equipment.'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_every_period' }, 'free-purchases', 'Enter the GST-free trading stock purchases in the tax period.'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples' }, 'ps-start', 'Enter the first day of the purchases sample.'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'snapshot_every_period', 'free-purchases': '0', 'ss-start': '2025-08-01' }, 'ss-end', 'Enter the last day of the sales sample.'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'stock-role': 'converter' }, 'stock-role', 'Choose ‘Reseller’: the stock purchases methods are for resellers only (F2017L01274 s 6(1) and s 8).'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_five_percent', 'free-purchases': '0' }, 'line-1-cost', 'Enter the GST-free purchases of at least 1 product line.'],
+    ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_five_percent', 'free-purchases': '1', 'line-2-cost': '1' }, 'line-2-markup', 'Enter the mark-up of line 2 as a number, with at most 2 decimal places.'],
+    ['insurance-duty', 'insuranceDutyResult', { class: 'nsw/type_c', taken: '' }, 'taken', 'Enter the day the policy was taken out.'],
+    ['portable-lsl-levy', 'plslResult', { jurisdiction: 'act', year: '2023-24' }, 'year', 'Choose another financial year: this calculator holds this scheme’s levy rates for 2024-25, 2025-26 and 2026-27 only.'],
+    ['portable-lsl-levy', 'plslResult', { jurisdiction: 'wa' }, 'scheme', 'There is no portable long service leave scheme for that industry in that state or territory here: choose another industry.'],
+  ];
+  for (const [page, name, change, field, message] of refusals) {
+    const fields = { ...formDefaults(calculatorInclude(page)), ...change };
+    const result = /** @type {(value: (name: string) => string, aud: (value: number) => string) => unknown} */ (calculations[name]);
+    assert.throws(() => result((key) => fields[key] ?? '', String), { message, field }, `${page} ${field}`);
+  }
+  // A refusal the page has no better words for passes through, with no field to mark.
+  for (const [page, name, change, code] of /** @type {[string, string, Record<string, string>, string][]} */ ([
+    ['alcohol-excise', 'alcoholExciseResult', { 'date-1': '2025-07-01' }, 'alcohol_excise.date_outside_year'],
+    ['borrowing-expenses', 'borrowingResult', { 'other-amount': '-1' }, 'borrowing.other_expenses_invalid'],
+    ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'amount-1': '200' }, 'accounting.costs_exceed_amount'],
+    ['cgt-rollover', 'cgtRolloverResult', { 'mb-acquired': '2030-01-01' }, 'cgt_parcels.fact_conflict'],
+    ['consolidation-eliminations', 'consolidationResult', { investment: '0' }, 'consolidation_eliminations.account_invalid'],
+    ['deferred-revenue', 'deferredRevenueResult', { amount: '5' }, 'deferred_revenue.consideration_invalid'],
+    ['esic', 'esicResult', { grant: '200', income: '0' }, 'esic.amount_above_income'],
+    ['fbt-return', 'fbtReturnResult', { instalments: '-1' }, 'input.amount_invalid'],
+    ['fbt-return', 'fbtReturnResult', { 'b1-contribution': '-1' }, 'input.amount_invalid'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-value': '-1' }, 'input.amount_invalid'],
+    ['gst-food-retailer', 'gstFoodResult', { purchases: '-1' }, 'input.amount_invalid'],
+    ['impairment-test', 'impairmentTestResult', { rate: '0' }, 'impairment_test.rate_invalid'],
+    ['insurance-duty', 'insuranceDutyResult', { effected: '2025-07-01' }, 'insurance_duty.date_outside_year'],
+    ['partnership-net-income', 'partnershipResult', { deductions: '-1' }, 'refused'],
+    ['payroll-tax-group', 'payrollGroupResult', { 'taxable-a': '-1' }, 'input.amount_invalid'],
+    ['portable-lsl-levy', 'plslResult', { scheme: '' }, 'portable_lsl_levy.scheme_invalid'],
+    ['residential-vacancy-fee', 'rvfResult', { applied: '2030-01-01' }, 'residential_vacancy_fee.application_date_unsupported'],
+    ['smsf-member-allocation', 'smsfMemberAllocationResult', { method: '' }, 'smsf_member_allocation.method_unsupported'],
+    ['thin-capitalisation', 'thinCapitalisationResult', { associates: '-1' }, 'input.amount_invalid'],
+    ['tofa-accruals', 'tofaResult', { turnover: '-1' }, 'input.amount_invalid'],
+  ])) {
+    const fields = { ...formDefaults(calculatorInclude(page)), ...change };
+    const result = /** @type {(value: (name: string) => string, aud: (value: number) => string) => unknown} */ (calculations[name]);
+    assert.throws(() => result((key) => fields[key] ?? '', String), (error) => error.code === code && error.field === undefined, `${page} ${code}`);
+  }
+  // A refusal already in plain words passes through.
+  const shown = (/** @type {string} */ page, /** @type {Record<string, string>} */ change) => (/** @type {string} */ key) => ({ ...formDefaults(calculatorInclude(page)), ...change })[key] ?? '';
+  assert.throws(() => calculations.asicFeesResult(shown('asic-fees', { fee: 'late-review-payment', due: '2027-01-29', received: '2027-03-01' }), String), /^Error: The first month after the due date ends on a Saturday or Sunday/);
+  assert.throws(() => calculations.fuelTaxCreditsResult(shown('fuel-tax-credits', { year: '2025-26' }), String), /^Error: Line 1 was acquired outside the income year 2025-26/);
+  assert.throws(() => calculations.esicResult(shown('esic', { items: '0' }), String), { message: 'Enter the innovation test items as distinct numbers from 1 to 8, separated by commas.' });
+});
+
 test('consolidation eliminations reads the page’s text areas and lists each journal line', () => {
   const html = calculatorInclude('consolidation-eliminations');
   const fields = formDefaults(html);
   const r = calculations.consolidationResult((name) => fields[name] ?? '', aud);
   assert.equal(r.rows[0][1], '$40,500.00');
   assert.deepEqual(r.tables.journals[0], ['S Ltd: investment and equity at acquisition', 'Share capital', '$60,000.00', '$0.00']);
-  assert.equal(r.tables.journals[1][0], '');
+  assert.equal(r.tables.journals[1][0], 'S Ltd: investment and equity at acquisition');
   assert.deepEqual(r.tables.lines[0], ['Cash', 'asset', '$79,000.00', '$0.00', '$79,000.00']);
-  // A line with too few cells reaches the command, which refuses it by its place.
-  assert.throws(() => calculations.consolidationResult((name) => (name === 'parent-lines' ? 'Cash | asset' : fields[name] ?? ''), aud),
-    { code: 'consolidation_eliminations.item_invalid', message: 'P Ltd line 1: must be a decimal string, at most 2 dp and 1e12 either side of nil.' });
+  // The command refuses a line with too few cells, and the page says which line, cell and text area.
+  const page = (more) => () => calculations.consolidationResult((name) => ({ ...fields, ...more })[name] ?? '', aud);
+  const signed = 'to the cent and without commas, such as 1250.50, up to 1,000,000,000,000 either side of 0.';
+  const unsigned = 'to the cent and without commas, such as 1250.50, from 0 to 1,000,000,000,000.';
+  assert.throws(page({ 'parent-lines': 'Cash | asset' }), { message: `Enter the amount on line 1 of the parent’s trial balance ${signed}`, field: 'parent-lines' });
+  assert.throws(page({ 'sub-lines': '0' }), { message: 'Enter the class on line 1 of the subsidiary’s trial balance as asset, liability, equity, income or expense.', field: 'sub-lines' });
+  assert.throws(page({ equity: '0' }), { message: `Enter the amount on line 1 of the subsidiary’s equity at acquisition ${signed}`, field: 'equity' });
+  assert.throws(page({ equity: '\n' }), { message: 'S Ltd: equity at acquisition must be a list of 1 to 500 entries.', field: 'equity' });
+  assert.throws(page({ balances: '0' }), { message: `Enter the amount on line 1 of the intra-group balances ${unsigned}`, field: 'balances' });
+  assert.throws(page({ transactions: ' | Sales | P Ltd | Cost of sales | 1' }), { message: 'Enter each entity and account on line 1 of the intra-group income and expenses, in up to 200 characters.', field: 'transactions' });
+  assert.throws(page({ unrealised: '0' }), { message: `Enter the profit on line 1 of the unrealised profit in closing inventory ${unsigned}`, field: 'unrealised' });
+  assert.throws(page({ ownership: '0' }), { message: 'Enter the parent’s share of the subsidiary as a fraction above 0 and at most 1, with at most 6 decimal places, such as 0.8.', field: 'ownership' });
+  assert.throws(page({ nci: '0' }), { message: /^Enter the non-controlling interest at acquisition: 0 for a wholly owned subsidiary, /, field: 'nci' });
+  // A refusal already in plain words stands.
+  assert.throws(page({ dividends: 'yes' }), { code: 'consolidation_eliminations.intra_group_dividends' });
   assert.match(calculations.consolidationInputsText(consolCall((v) => { v.subsidiaries[0].ownership = '0.3333'; }), aud), / holds 33\.33% of S Ltd/);
   // One of each reads in the singular; none or more in the plural.
   assert.match(calculations.consolidationInputsText(consolCall((v) => { v.intra_group_balances = []; v.unrealised_profits.push(v.unrealised_profits[0]); }), aud),
@@ -12100,6 +12296,9 @@ test('the JobSeeker payment refuses each case the command refuses and builds eac
   }
   const form = formDefaults(jsHtml);
   const result = (more) => calculations.jobseekerResult((name) => ({ ...form, ...more })[name] ?? '', jsAud);
+  assert.throws(() => result({ situation: 'partnered' }), { message: 'Choose the partner’s payment: ‘None (single)’ is for a single person.', field: 'partner' });
+  assert.throws(() => result({ partner: 'pension' }), { message: 'Choose ‘None (single)’ for a single person.', field: 'partner' });
+  assert.throws(() => result({ 'partner-income': '5' }), { message: 'Enter 0 for a single person.', field: 'partner-income' });
   const pensioner = result({ situation: 'partnered', 'pharmaceutical-allowance': 'yes', partner: 'pension', 'ordinary-income': '300', 'partner-income': '500' });
   assert.equal(pensioner.inputs, 'Partnered, pharmaceutical allowance, 1 October 2026; own ordinary income $300.00 a fortnight, partner receiving a pension with income $500.00 a fortnight');
   assert.deepEqual(pensioner.rows.map(([label]) => label), ['JobSeeker payment a fortnight', 'Maximum rate a fortnight',
@@ -12466,8 +12665,13 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
 // Every Act's deduction turns on the group's Australian wages, so a blank taken as nil can free a liable group: both the
 // engine and the page refuse a group member whose interstate wages are blank in every place, citing that Act's clause.
 test('the payroll tax grouping engine and page refuse a group member whose interstate wages are blank, in every place', () => {
-  const result = (/** @type {Record<string, string>} */ form) => calculations.payrollGroupResult((/** @type {string} */ name) => (
-    { employer: 'A', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A', 'interstate-a': '0', ...form })[name] ?? '', aud);
+  const on = (/** @type {Record<string, string>} */ form) => (/** @type {string} */ name) => (
+    { employer: 'A', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A', 'interstate-a': '0', ...form })[name] ?? '';
+  const result = (/** @type {Record<string, string>} */ form) => calculations.payrollGroupResult(on(form), aud);
+  const refused = (/** @type {Record<string, string>} */ form, /** @type {string} */ message, /** @type {string} */ jurisdiction) => {
+    assert.throws(() => calculations.payrollTaxGroup(calculations.payrollGroupFormInput(on(form))), { code: 'payroll_tax_group.fact_invalid', message }, jurisdiction);
+    assert.throws(() => result(form), { message: 'Enter person B’s taxable wages in other states and territories, or 0.', field: 'interstate-b' }, jurisdiction);
+  };
   // Victoria, A $600,000 and B $300,000: taken as nil, B's blank frees the group; B's $5,000,000 elsewhere leaves it
   // liable with a nil deduction. South Australia, the ACT and Western Australia likewise.
   for (const [jurisdiction, a, b, deduction, clause] of [
@@ -12478,7 +12682,7 @@ test('the payroll tax grouping engine and page refuse a group member whose inter
   ]) {
     const form = { jurisdiction, 'taxable-a': a, 'taxable-b': b };
     const message = `B's interstate_wages is not stated: ${clause}, so state "0.00" where a member paid none.`;
-    assert.throws(() => result(form), { code: 'payroll_tax_group.fact_invalid', message }, jurisdiction);
+    refused(form, message, jurisdiction);
     const r = result({ ...form, 'interstate-b': '5000000' });
     assert.equal(r.rows[r.principal][1], deduction, jurisdiction);
     assert.doesNotMatch(r.note, /no member is liable/, jurisdiction);
@@ -12490,8 +12694,7 @@ test('the payroll tax grouping engine and page refuse a group member whose inter
     ['nt', "Payroll Tax Act 2009 (NT) Sch 1 cl 7 counts the group's actual interstate wages (GIW)"],
   ]) {
     const message = `B's interstate_wages is not stated: ${clause}, so state "0.00" where a member paid none.`;
-    assert.throws(() => result({ jurisdiction, 'taxable-a': '900000', 'taxable-b': '300000', order: 'B', allowed: 'yes' }),
-      { code: 'payroll_tax_group.fact_invalid', message }, jurisdiction);
+    refused({ jurisdiction, 'taxable-a': '900000', 'taxable-b': '300000', order: 'B', allowed: 'yes' }, message, jurisdiction);
   }
   // A business outside the group needs no figure.
   assert.equal(result({ jurisdiction: 'vic', 'taxable-a': '600000', 'taxable-b': '300000', 'interstate-b': '0', 'taxable-c': '1' }).rows[0][1],
@@ -12891,6 +13094,7 @@ test('the TOFA accruals page shows the exclusion, both spreads and each interval
   assert.deepEqual([out.rows, out.principal, out.note], [[['Division 230', 'Does not apply (section 230-455(1))']], 0,
     calculations.tofaAccruals(tofaCall((v) => Object.assign(v, { aggregated_turnover: '1000000', assets: '2000000', financial_assets: '500000',
       qualifying_security: false }))).reason]);
+  assert.throws(() => page({ method: 'straight_line' }), { message: /^A straight line is allowed only where .* Choose Yes once you have established that/, field: 'approximation' });
   const line = page({ method: 'straight_line', approximation: 'yes' });
   assert.deepEqual(line.rows.slice(2).map((r) => r[1]), ['$2,682.16', '$2,682.17', '$2,689.51', '$2,682.16']);
   assert.deepEqual(line.tables.years[0], ['2021-22', '$2,000.00', '$2,682.16']);
@@ -13156,7 +13360,8 @@ test('the book-to-tax page sends each fact and line, and keeps BigInt AUD precis
     ['consolidated', 'tax_consolidated_group'], ['shipping', 'exempt_shipping_income']]) {
     assert.throws(() => b2tPage({ [name]: 'yes' }), { code: `book_to_tax.${code}` });
   }
-  assert.throws(() => b2tPage({ adjustments: 'Fines | permanent | add | 1.00 | extra' }), { code: 'book_to_tax.adjustment_invalid' });
+  assert.throws(() => b2tPage({ profit: '0' }), { message: /^The company can choose at most \$0\.00: /, field: 'deducted' });
+  assert.throws(() => b2tPage({ adjustments: 'Fines | permanent | add | 1.00 | extra' }), { message: /^Write reconciling item 1 as label \| /, field: 'adjustments' });
   const nil = b2tPage({ profit: '-0.00', adjustments: '\n\n', opening: '0.00', deducted: '0.00' });
   assert.equal(nil.inputs, '2025-26; accounting profit $0.00; net exempt income $0.00; earlier tax losses $0.00; tax losses chosen $0.00');
   assert.deepEqual(nil.rows[0], ['Taxable income', '$0.00']);
@@ -13326,6 +13531,9 @@ test('the monthly payroll tax form and result match the page example and cover a
   const fields = formDefaults(html);
   assert.deepEqual(FORM_CALLS.payrollMonthlyAmounts(fields)[0], shownCases['payroll-tax-monthly'].rows[0].call[0]);
   const form = (change) => calculations.payrollMonthlyFormInput((name) => ({ ...fields, ...change })[name] ?? '');
+  for (const blank of [{ jurisdiction: 'nt' }, { jurisdiction: 'wa', interstate: '10000' }]) {
+    assert.throws(() => form({ ...blank, 'stated-deduction': '' }), { message: /^Enter the monthly deduction: /, field: 'stated-deduction' });
+  }
   const qldInter = form({ jurisdiction: 'qld', interstate: '10000', 'estimated-interstate': '120000',
     'stated-deduction': '50000', 'primary-threshold': '500000', 'additional-threshold': '5000000', 'previous-interstate': 'yes' });
   assert.equal(Object.hasOwn(qldInter, 'previous_interstate_wage_payer'), false);

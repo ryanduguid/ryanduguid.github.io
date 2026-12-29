@@ -7,6 +7,7 @@
 // to the cent, the cents left over to the largest shares first). ss 90 to 92 read on the Federal Register of
 // Legislation (Compilation No. 193, 1 October 2026) on 27 November 2026.
 
+import { requireFields } from './money.mjs';
 import { add, cents, cmp, d, div, fixed2, adjusted, isFiniteDec, isPlainDecimal, isZero, mul, parse, quantize, str, sub } from './exact-decimal.mjs';
 
 /** Income years 2024-25 to 2026-27, as the years ending 30 June the command takes. */
@@ -214,7 +215,18 @@ export function partnershipResult(value, aud) {
   if (partners.every((p) => isPlainDecimal(p.interest_percentage)) && Math.abs(total - 100) > 1e-9) {
     throw new Error(`Enter partner interests that total 100%; these total ${Number(total.toPrecision(12))}%.`);
   }
-  const r = partnershipNetIncome(input);
+  let r;
+  try {
+    r = partnershipNetIncome(input);
+  } catch (error) {
+    // The one amount a blank reaches the engine in, whose refusal names no partner.
+    if (error instanceof Error && error.message === 'decimal.InvalidOperation') {
+      requireFields(value, Array.from({ length: PARTNERSHIP_PAGE_PARTNERS }, (_, i) => i + 1).filter((n) => value(`partner-${n}-name`).trim() !== '')
+        .map((n) => [`partner-${n}-interest`, `the interest of partner ${n}`]));
+    }
+    if (!(error instanceof Error && error.message.startsWith('excluded_deductions is part of deductions'))) throw error;
+    throw Object.assign(new Error('The deductions under section 290-150 or Division 36 are part of all deductions, so they cannot be more than them.'), { field: 'excluded-deductions' });
+  }
   const isLoss = Number(r.partnership_loss) > 0;
   const rows = [['Assessable income', aud(Number(r.assessable_income))], ['Deductions counted (s 90)', aud(Number(r.deductions_counted))]];
   const principal = rows.push(isLoss ? ['Partnership loss (s 90)', aud(Number(r.partnership_loss))] : ['Net income (s 90)', aud(Number(r.net_income))]) - 1;

@@ -32,7 +32,7 @@ tool: australian-tax-ai-agents
             <a href="#install">Install Aus Accounting MCP</a>
           </div>
           <p>The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the <a href="#limits">limits</a>.</p>
-    {% include tool-meta.html published="25 August 2026" reviewed="28 December 2026" %}
+    {% include tool-meta.html published="25 August 2026" reviewed="29 December 2026" %}
 {% include tool-facts.html %}
         </div>
         <section class="article-preview" aria-labelledby="mcp-preview-title">
@@ -157,7 +157,7 @@ tool: australian-tax-ai-agents
       <li><strong>GitHub Releases installer (v{{ release.version }}).</strong> Install the signed v{{ release.version }} executable on macOS, Linux or Windows using the pinned installer in the <a href="https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v{{ release.version }}/apps/aus-accounting-mcp/README.md#install">v{{ release.version }} README</a> (uses the GitHub CLI to verify checksums and attestations, with no GitHub sign-in), then configure your MCP client to run <code>aus-accounting-mcp</code>. No Python, uv or separate calculators download is required; <code>AUS_TAX_CALCULATORS_BIN</code> and <code>AUS_TAX_CALCULATORS_SHA256</code> are no longer read.</li>
       <li><strong>Claude Desktop bundle (v{{ release.version }}).</strong> <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle-v{{ release.version }}">aus-accounting-mcp-bundle-v{{ release.version }}</a> holds <code>aus-accounting-mcp-{{ release.version }}.mcpb</code> with the native executable for x86-64 Windows, x86-64 Linux and macOS on Intel or Apple silicon, needing neither Python nor uv.</li>
       <li><strong>PyPI via uvx (v1.0.0, final PyPI release).</strong> The Claude Code and Codex <code>uvx</code> commands below start server 1.0.0, which is also a native executable holding the compiled worksheets with no Python code. Upgrading from 0.17.2 or earlier no longer needs <code>--with australian-tax-calculators</code>. PyPI 1.0.0 checks GST labels only in <code>reconcile_bas</code> and precedes the v1.0.1 audit-log and unknown-field fixes.</li>
-      <li><strong>Tagged Claude Code Skills plugin.</strong> The Claude Code plugin in <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/README.md#install">Skills v0.18.0</a> (commit <code>6228fd90</code>) starts server 0.17.2 from its source commit. On x86-64 Windows and Linux, a 2.3 release of the calculators is installed with it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.</li>
+      <li><strong>Tagged Claude Code Skills plugin.</strong> The Claude Code plugin in <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.19.0/README.md#install">Skills v0.19.0</a> (commit <code>2e3d707d</code>) expects server 1.0.1 on your <code>PATH</code> and does not install it. Install the native <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1">aus-accounting-mcp/v1.0.1</a> executable first (see the release’s <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.19.0/docs/installation.md#claude-code-plugin">installation guide</a>), then check it with <code>aus-accounting-mcp --version</code>. It holds calculators 2.3.7 and needs no Python or uv. That release’s Codex plugin and the copy-only Skills install below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.</li>
     </ul>
     <h3>Release v0.10.0</h3>
     <p>Release <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0">v0.10.0</a> added BSB and bank account number format tests against AusPayNet’s published formats. A valid format establishes no institution, account or payee. This release moved the 14 worksheets to a separately installed calculators executable and corrected the amount the contribution cap worksheet reports as carried forward.</p>
@@ -191,16 +191,16 @@ tool: australian-tax-ai-agents
         <input class="adopt-input" type="radio" name="adopt-route" id="adopt-skills" />
         <label class="adopt-tab" for="adopt-skills">Skills</label>
         <div class="adopt-panel">
-          <p class="install-needs">Needs Git and Node. This installs the 130 workflows in v0.18.0 (commit <code>6228fd90</code>) under the <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/LICENSE">Apache License 2.0</a>.</p>
+          <p class="install-needs">Needs Git and Node. This installs the 130 workflows in v0.19.0 (commit <code>2e3d707d</code>) under the <a href="https://github.com/ryanduguid/australian-accounting-skills/blob/v0.19.0/LICENSE">Apache License 2.0</a>.</p>
           <pre tabindex="0" role="region" aria-label="Skills install command"><code><span class="comment"># Run from the project where you want the released skills</span>
 <span class="cmd">git clone https://github.com/ryanduguid/australian-accounting-skills.git accounting-skills-release</span>
-<span class="cmd">git -C accounting-skills-release checkout --detach v0.18.0</span>
+<span class="cmd">git -C accounting-skills-release checkout --detach v0.19.0</span>
 <span class="cmd">npx --yes skills@1.5.22 add ./accounting-skills-release --agent codex claude-code --skill '*' --yes --copy</span></code></pre>
           <p>This copies the released skills into the current project’s Codex and Claude Code directories and starts no MCP server. An agent runtime is still required.</p>
           <p>Clone once per project. To repeat or retry from that directory, rerun only the checkout and install commands.</p>
           <details>
             <summary>Development installation</summary>
-            <p>This command installs the default branch, which can be ahead of the v0.18.0 release.</p>
+            <p>This command installs the default branch, which can be ahead of the v0.19.0 release.</p>
             <pre tabindex="0" role="region" aria-label="Development skills install command"><code><span class="cmd">npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills</span></code></pre>
           </details>
         </div>
@@ -216,7 +216,7 @@ tool: australian-tax-ai-agents
       <a href="#try-example">Try two tool calls</a> reproduces release 0.2.8, and each
       <a href="/evaluate/">evaluation</a> keeps the release it was run against.
     </p>
-    <p>The Skills commands pin the installer to version 1.5.22. The installation above pins <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0">v0.18.0</a> (commit <code>6228fd90</code>), published on 24 December 2026, with 130 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.</p>
+    <p>The Skills commands pin the installer to version 1.5.22. The installation above pins <a href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0">v0.19.0</a> (commit <code>2e3d707d</code>), published on 28 December 2026, with 130 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.</p>
     <p>
       Current aus-accounting-mcp releases are published on GitHub Releases (v{{ release.version }}),
       whilst 1.0.0 remains the final release on PyPI.
@@ -300,7 +300,7 @@ tool: australian-tax-ai-agents
       "description": "Guide to Aus Accounting MCP v0.2.8 and published v1.0.2, with worksheet scope, BAS review and native installation.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-29",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -337,7 +337,7 @@ tool: australian-tax-ai-agents
       "description": "Guide to Aus Accounting MCP v0.2.8 and published v1.0.2, with worksheet scope, BAS review and native installation.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-29",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"

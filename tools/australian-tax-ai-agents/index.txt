@@ -12,7 +12,7 @@ Inspect 2 sample calls Install Aus Accounting MCP
 
 The server runs on your machine, but a cloud-backed AI host may send tool inputs and results to its model provider; see the limits.
 
-Current release aus-accounting-mcp v1.0.2, 27 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 28 December 2026.
+Current release aus-accounting-mcp v1.0.2, 27 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 25 August 2026. Last reviewed 29 December 2026.
 
 Delivery
 
@@ -95,7 +95,7 @@ Each route runs its own server version:
 - GitHub Releases installer (v1.0.2). Install the signed v1.0.2 executable on macOS, Linux or Windows using the pinned installer in the v1.0.2 README (uses the GitHub CLI to verify checksums and attestations, with no GitHub sign-in), then configure your MCP client to run aus-accounting-mcp. No Python, uv or separate calculators download is required; AUS_TAX_CALCULATORS_BIN and AUS_TAX_CALCULATORS_SHA256 are no longer read.
 - Claude Desktop bundle (v1.0.2). aus-accounting-mcp-bundle-v1.0.2 holds aus-accounting-mcp-1.0.2.mcpb with the native executable for x86-64 Windows, x86-64 Linux and macOS on Intel or Apple silicon, needing neither Python nor uv.
 - PyPI via uvx (v1.0.0, final PyPI release). The Claude Code and Codex uvx commands below start server 1.0.0, which is also a native executable holding the compiled worksheets with no Python code. Upgrading from 0.17.2 or earlier no longer needs --with australian-tax-calculators. PyPI 1.0.0 checks GST labels only in reconcile_bas and precedes the v1.0.1 audit-log and unknown-field fixes.
-- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.18.0 (commit 6228fd90) starts server 0.17.2 from its source commit. On x86-64 Windows and Linux, a 2.3 release of the calculators is installed with it. The Codex plugin in the same release and the copy-only Skills install route below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
+- Tagged Claude Code Skills plugin. The Claude Code plugin in Skills v0.19.0 (commit 2e3d707d) expects server 1.0.1 on your PATH and does not install it. Install the native aus-accounting-mcp/v1.0.1 executable first (see the release’s installation guide), then check it with aus-accounting-mcp --version. It holds calculators 2.3.7 and needs no Python or uv. That release’s Codex plugin and the copy-only Skills install below carry the skills only and start no MCP server; add the server with the Codex or Claude Code command below.
 
 ### Release v0.10.0
 
@@ -137,12 +137,12 @@ codex mcp add aus-accounting -- uvx aus-accounting-mcp@1.0.0
 
 Skills
 
-Needs Git and Node. This installs the 130 workflows in v0.18.0 (commit 6228fd90) under the Apache License 2.0.
+Needs Git and Node. This installs the 130 workflows in v0.19.0 (commit 2e3d707d) under the Apache License 2.0.
 
 ```
 # Run from the project where you want the released skills
 git clone https://github.com/ryanduguid/australian-accounting-skills.git accounting-skills-release
-git -C accounting-skills-release checkout --detach v0.18.0
+git -C accounting-skills-release checkout --detach v0.19.0
 npx --yes skills@1.5.22 add ./accounting-skills-release --agent codex claude-code --skill '*' --yes --copy
 ```
 
@@ -152,7 +152,7 @@ Clone once per project. To repeat or retry from that directory, rerun only the c
 
 Development installation
 
-This command installs the default branch, which can be ahead of the v0.18.0 release.
+This command installs the default branch, which can be ahead of the v0.19.0 release.
 
 ```
 npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
@@ -162,7 +162,7 @@ npx --yes skills@1.5.22 add ryanduguid/australian-accounting-skills
 
 The uvx commands above pin release 1.0.0 (the final PyPI release); use the GitHub Releases installer or Claude Desktop bundle for v1.0.2. Without a version, uvx can run an older copy that is already installed. To upgrade, remove the server from your client and register the newer executable or version. Check which version you are running before you compare a result with anything. The command under Try two tool calls reproduces release 0.2.8, and each evaluation keeps the release it was run against.
 
-The Skills commands pin the installer to version 1.5.22. The installation above pins v0.18.0 (commit 6228fd90), published on 24 December 2026, with 130 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
+The Skills commands pin the installer to version 1.5.22. The installation above pins v0.19.0 (commit 2e3d707d), published on 28 December 2026, with 130 workflows under the Apache License 2.0. For development installs, check the licence in the checkout. The development Skills command installs the default branch, which can include work no tagged release carries. Individual tool pages name the release their worked example reproduces.
 
 Current aus-accounting-mcp releases are published on GitHub Releases (v1.0.2), whilst 1.0.0 remains the final release on PyPI. Source on GitHub, PyPI and registry record. payday-super-checker is already on PyPI. The official Model Context Protocol registry lists this server as io.github.ryanduguid/aus-accounting.
 
@@ -250,14 +250,16 @@ Yes. The listing name is io.github.ryanduguid/aus-accounting. The install comman
 - GST review release 1.3.0: https://github.com/ryanduguid/australian-accounting/releases/tag/gst-review/v1.3.0
 - v1.0.2 README: https://github.com/ryanduguid/australian-accounting/blob/aus-accounting-mcp/v1.0.2/apps/aus-accounting-mcp/README.md#install
 - aus-accounting-mcp-bundle-v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp-bundle-v1.0.2
-- Skills v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/README.md#install
+- Skills v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.19.0/README.md#install
+- aus-accounting-mcp/v1.0.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.1
+- installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.19.0/docs/installation.md#claude-code-plugin
 - v0.10.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.10.0
 - v0.9.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v0.9.0
 - Excel cash flow example: https://duguid.com.au/examples/profit-vs-cash-flow/
 - browser calculator: https://duguid.com.au/tools/coal-lsl-levy/
 - reproducible evaluation: https://duguid.com.au/evaluate/
-- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/LICENSE
-- v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.19.0/LICENSE
+- v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
 - PyPI: https://pypi.org/project/aus-accounting-mcp/
 - registry record: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ryanduguid%2Faus-accounting/versions/latest
 - PyPI: https://pypi.org/project/payday-super-checker/

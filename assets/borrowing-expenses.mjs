@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { financeSchedule } from './finance-schedule.mjs';
-import { ratioCents } from './money.mjs';
+import { ratioCents, requireFields } from './money.mjs';
 
 // Borrowing expenses under ITAA 1997 s 25-25 for several loans and every income year of each:
 // the `borrowing-expenses-schedule` command of ryanduguid/australian-accounting ported line for
@@ -499,6 +499,7 @@ export function borrowingFormInput(value) {
   for (let n = 1; n <= FORM_LOANS; n += 1) {
     if (blank(value(`expenses-${n}`))) continue;
     if (loans.length !== n - 1) throw new Error(`Fill in loan ${n - 1} before loan ${n}.`);
+    requireFields(value, [[`start-${n}`, `the day the money for loan ${n} was first borrowed`]]);
     const optional = (/** @type {string} */ name) => (blank(value(name)) ? null : value(name));
     /** @type {Record<string, unknown>} */
     const loan = { borrowing_expenses: value(`expenses-${n}`), loan_start: value(`start-${n}`), loan_term_end: optional(`term-end-${n}`),
@@ -573,7 +574,16 @@ export function borrowingInputsText(input, aud) {
  * chosen, the accounting column beside the tax. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function borrowingResult(value, aud) {
   const input = borrowingFormInput(value);
-  const tax = borrowingSchedule(input);
+  let tax;
+  try {
+    tax = borrowingSchedule(input);
+  } catch (error) {
+    const [, n, fact] = /^loan (\d): (loan_start must not be after|refinances must be)/.exec(/** @type {Error} */ (error).message) ?? [];
+    if (!n) throw error;
+    throw fact.startsWith('loan_start')
+      ? Object.assign(new Error(`The money for loan ${n} was first borrowed after the ${input.year} income year ended. Enter an earlier day or choose a later income year.`), { field: `start-${n}` })
+      : Object.assign(new Error(`Loan ${n} can refinance only an earlier loan that was repaid or refinanced on the day the money for loan ${n} was first borrowed, and that no other loan refinances.`), { field: `refinances-${n}` });
+  }
   const money = (/** @type {bigint} */ cents) => aud(Number(cents) / 100);
   const year = input.year;
   const rows = [['Borrowing expenses, all loans', aud(tax.borrowingExpenses)], [`Maximum deduction for ${year}`, aud(tax.maximumDeduction)],
@@ -588,7 +598,17 @@ export function borrowingResult(value, aud) {
   };
   const notes = [...tax.loans.flatMap((l) => l.notes), ...tax.warnings];
   if (input.accounting) {
-    const accounts = borrowingAccounting(/** @type {{year: string, loans: unknown[], accounting: unknown}} */ (input), tax);
+    let accounts;
+    try {
+      accounts = borrowingAccounting(/** @type {{year: string, loans: unknown[], accounting: unknown}} */ (input), tax);
+    } catch (error) {
+      // The engine's refusal of a blank names neither the loan nor the field.
+      if (error instanceof Error && error.message === 'Enter a number using digits only.') {
+        requireFields(value, input.loans.flatMap((_, i) => [[`amount-${i + 1}`, `the amount borrowed for loan ${i + 1}`],
+          [`rate-${i + 1}`, `the annual interest rate for loan ${i + 1}`], [`payments-${i + 1}`, `the monthly payments for loan ${i + 1}`]]));
+      }
+      throw error;
+    }
     for (const a of accounts) rows.push([`Loan ${a.loan}: effective interest rate (AASB 9)`, `${a.effectiveAnnualRate.toFixed(4)}% a year`]);
     tables.accounting = accountingTable(tax, accounts, aud);
     const asked = tables.accounting.find((row) => row[0] === year);

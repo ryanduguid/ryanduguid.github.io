@@ -13,6 +13,7 @@
 // Litres of alcohol are held in billionths of a litre and duty in thousandths of a dollar, so each step is exact.
 
 import { dateArg, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { requireFields } from './money.mjs';
 
 export const ALCOHOL_YEARS = ['2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const PARAMS = /** @type {const} */ ([['lines', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);
@@ -282,10 +283,12 @@ export function alcoholFormInput(value) {
   for (let n = 1; n <= LINES_ON_PAGE; n += 1) {
     if (value(`volume-${n}`).trim() === '') continue;
     const product = value(`product-${n}`);
+    requireFields(value, [[`date-${n}`, `the day the goods on line ${n} were entered`], [`strength-${n}`, `the actual strength for line ${n}`]]);
     /** @type {Record<string, unknown>} */
     const line = { date: value(`date-${n}`), product, volume_litres: value(`volume-${n}`), strength_percent: value(`strength-${n}`) };
     if (value(`labelled-${n}`).trim() !== '') line.labelled_strength_percent = value(`labelled-${n}`);
     if (product === 'beer') {
+      requireFields(value, [[`container-${n}`, `the beer container size for line ${n}`]]);
       line.container_litres = value(`container-${n}`);
       if (value(`pressurised-${n}`) !== '') line.pressurised_system = value(`pressurised-${n}`) === 'yes';
     }
@@ -314,7 +317,17 @@ export function alcoholInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function alcoholExciseResult(value, aud) {
   const input = alcoholFormInput(value);
-  const r = alcoholExcise(input);
+  let r;
+  try {
+    r = alcoholExcise(input);
+  } catch (error) {
+    const [, at, why] = /^line (\d): pressurised_system is (required|an input only)/.exec(/** @type {Error} */ (error).message) ?? [];
+    if (!at) throw error;
+    // The command counts only the lines with a volume.
+    const n = [1, 2, 3].filter((line) => value(`volume-${line}`).trim() !== '')[Number(at) - 1];
+    throw Object.assign(new Error(why === 'required' ? `Choose Yes or No for whether the containers on line ${n} are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.`
+      : `Choose ‘Not applicable’ for the pressurised gas or pump system on line ${n}: only containers of 8 to 48 litres take it.`), { field: `pressurised-${n}` });
+  }
   const a = (/** @type {string | undefined} */ text) => aud(Number(text));
   /** @type {[string, string][]} */
   const rows = r.return_lines.map((g) => [`Subitem ${g.subitem}: ${g.litres_of_alcohol_truncated} litres of alcohol at $${g.rate_per_litre_of_alcohol}`

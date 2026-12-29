@@ -296,7 +296,7 @@ function formDeferral(value, share, acquired) {
   const facts = { restrictions_lifted: dayOrNull('restrictions-lifted') };
   if (!share) Object.assign(facts, { exercised: dayOrNull('exercised'), share_restrictions_lifted: dayOrNull('share-lifted') });
   if (acquired < '2022-07-01') facts.employment_ended = dayOrNull('employment-ended');
-  return { ...facts, disposed: dayOrNull('disposed'), cost_base: formAmount(value('cost-base'), 'the cost base'),
+  return { ...facts, disposed: dayOrNull('disposed'), cost_base: formAmount(value('cost-base'), 'the cost base', 'cost-base'),
     taxing_point_value: text('tp-value') ? { date: text('tp-date'), market_value: text('tp-value') } : null };
 }
 
@@ -304,7 +304,7 @@ function formDeferral(value, share, acquired) {
 export function essDiscountFormInput(value) {
   const text = (/** @type {string} */ name) => value(name).trim();
   const share = value('kind') === 'share';
-  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label);
+  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label, name);
   /** @type {Record<string, unknown>} */
   const item = { kind: share ? 'share' : 'right', acquired: text('acquired'), consideration: amount('consideration', 'the amount you paid') };
   if (!share) {
@@ -330,7 +330,18 @@ const TREATMENTS = new Map([['no_discount', 'No discount (s 83A-20)'], ['start_u
 
 /** The page's result. @param {(name: string) => string} value @param {(n: number) => string} aud */
 export function essDiscountResult(value, aud) {
-  const r = essDiscount(essDiscountFormInput(value));
+  const input = essDiscountFormInput(value);
+  let r;
+  try {
+    r = essDiscount(input);
+  } catch (error) {
+    if (error instanceof Error && error.message.endsWith(': restrictions_lifted is required')) {
+      throw Object.assign(new Error('The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.'), { field: 'restrictions-lifted' });
+    }
+    if (!(error instanceof Error && error.message.includes('is not an input of an interest whose treatment is'))) throw error;
+    throw Object.assign(new Error('Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.'),
+      { field: FORM_DEFERRAL.find((name) => value(name).trim() !== '') });
+  }
   const row = /** @type {Record<string, any>} */ (r.interests[0]);
   const money = (/** @type {string} */ key) => aud(Number(new Map(Object.entries(r.amounts)).get(key)));
   const rows = [['Discount on the interest', aud(Number(row.discount))],

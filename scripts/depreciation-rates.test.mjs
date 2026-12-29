@@ -245,8 +245,8 @@ test('the page states the counts and dates the data file records', () => {
   assert.ok(page.includes(`href="${data.source.url}"`));
   // The Register's required words, with the date the source was read, appear as the file gives them.
   assert.ok(page.includes(data.source.attribution.replace(
-    'https://www.legislation.gov.au.',
-    '<a href="https://www.legislation.gov.au">https://www.legislation.gov.au</a>.',
+    'Federal Register of Legislation',
+    '<a href="https://www.legislation.gov.au">Federal Register of Legislation</a>',
   )));
   assert.ok(page.includes(`href="${data.source.licence_url}"`));
 });

@@ -9,6 +9,7 @@
 // doubling for vacancy years from 9 April 2024, the tripled established dwelling fees and the cap floor. The command
 // read the compilations and the ATO and Treasury pages its source names on 24 November 2026.
 
+import { requireFields } from './money.mjs';
 import { addMonths, cmp, decText, flag, formatDay, int, money, monthsEnd, mul, parseDay, parseDec, quantize, readCall, refuse,
   rendered, scopeYear, yearFirst } from './aa-port.mjs';
 
@@ -314,13 +315,23 @@ export function rvfFigures(input) {
   return { applicationFeeBase: Number(r.amounts.application_fee_base), vacancyFee: Number(r.amounts.vacancy_fee_payable) };
 }
 
-const PAGE_REFUSALS = {
-  'input.amount_invalid': 'Enter each amount from $0 to $1,000,000,000,000, to the cent.',
-  'input.decimal_unreadable': 'Enter each amount as a number, such as 1250.50.',
-  'input.date_invalid': 'Enter each date as a day from 1900 to 2100.',
-  'residential_vacancy_fee.days_invalid': 'Enter the days occupied as a whole number no more than the days in the vacancy year.',
-  'residential_vacancy_fee.date_outside_year': 'Choose the financial year the vacancy year starts in.',
-};
+const PAGE_REFUSALS = new Map([
+  ['input.amount_invalid', 'Enter each amount from $0 to $1,000,000,000,000, to the cent.'],
+  ['input.decimal_unreadable', 'Enter each amount as a number, such as 1250.50.'],
+  ['input.date_invalid', 'Enter each date as a day from 1900 to 2100.'],
+  ['residential_vacancy_fee.days_invalid', 'Enter the days occupied as a whole number no more than the days in the vacancy year.'],
+  ['residential_vacancy_fee.date_outside_year', 'Choose the financial year the vacancy year starts in.'],
+]);
+/** How a refusal that a field or choice answers starts, the page's words for it and the field to mark. */
+const FIELD_REFUSALS = [
+  ['Supply application_fee_payable for other_exemption_certificate', 'Choose ‘The fee paid, entered below’: under another exemption certificate, the application fee is the Division 7 fee payable for that certificate (Fees Regulations s 45(a)).', 'from'],
+  ['Omit application_fee_payable for developer_exemption_certificate', 'Choose ‘The fee schedule, from the consideration’: under a developer’s exemption certificate, the application fee comes from the consideration, the dwelling and the date the application or notice was given (Fees Regulations s 44).', 'from'],
+  ['application_fee_waiver cannot be full for developer_exemption_certificate', 'Choose No for ‘Application fee waived’: under a developer’s exemption certificate, the purchaser paid no application fee to waive (Fees Regulations s 44).', 'waiver'],
+  ['dwelling_kind cannot be established for developer_exemption_certificate', 'Choose ‘New or near-new’: a developer’s exemption certificate covers only new dwellings and near-new dwelling interests (Fees Regulations s 44).', 'kind'],
+  ['application_fee_payable must be above nil', 'Enter an application fee above $0.', 'fee'],
+  ['consideration must be above nil', 'Enter a consideration for the dwelling above $0.', 'consideration'],
+  ['ownership_share must be', 'Enter the share held as a tenant in common, above 0 and below 1, such as 0.5 for half.', 'share'],
+];
 const STATUS_WORDS = { not_required: 'No return: not held as a foreign person all year', deemed_liable_late_return: 'Liable: return not lodged on time',
   not_liable_occupied: 'Not liable: occupied 183 days or more', exempt: 'Not liable: exempt', liable_vacant: 'Liable: occupied fewer than 183 days' };
 
@@ -331,8 +342,14 @@ export function rvfResult(value, aud) {
   try {
     r = residentialVacancyFee(input);
   } catch (error) {
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
-    throw words ? new Error(words) : error;
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    // The engine does not say which amount it could not read.
+    if (code === 'input.decimal_unreadable') {
+      requireFields(value, ['application_fee_payable' in input ? ['fee', 'an application fee above $0'] : ['consideration', 'a consideration for the dwelling above $0']]);
+    }
+    const [, words = PAGE_REFUSALS.get(String(code)), field] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
+    if (!words) throw error;
+    throw Object.assign(new Error(words), field ? { field } : {});
   }
   const a = r.amounts;
   const rows = [['Vacancy year', `${r.vacancy_year_start} to ${r.vacancy_year_end}`],

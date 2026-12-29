@@ -9,6 +9,7 @@
 // salary growth, weighted by the probability of payment and discounted (paras 67, 68, 72, 83 to 87 and 155).
 
 import { useFraction, usePercent } from './instant-asset-write-off.mjs';
+import { requireFields } from './money.mjs';
 
 export const LEAVE_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 export const LEAVE_ROWS = 3;
@@ -241,10 +242,14 @@ export function leaveFormInput(value) {
     const field = (/** @type {string} */ name) => value(`line-${n}-${name}`);
     if (!field('label').trim() && !field('hours').trim()) continue;
     const short = field('settled') === 'yes';
+    requireFields(value, [[`line-${n}-label`, `the employee or group for line ${n}`], [`line-${n}-hours`, `the hours for line ${n}`],
+      [`line-${n}-rate`, `the hourly rate for line ${n}`], [`line-${n}-probability`, `the probability of payment for line ${n}`]]);
     /** @type {Record<string, unknown>} */
     const line = { label: field('label'), leave: field('leave'), hours: field('hours').trim(), hourly_rate: field('rate').trim(),
       probability: useFraction(field('probability')), settled_within_12_months: short };
     if (!short) {
+      requireFields(value, [[`line-${n}-years`, `the years to settlement for line ${n}`], [`line-${n}-growth`, `the salary growth for line ${n}`],
+        [`line-${n}-discount`, `the discount rate for line ${n}`]]);
       Object.assign(line, { years_to_settlement: Number(field('years')), salary_growth: useFraction(field('growth')),
         discount_rate: useFraction(field('discount')), can_defer_settlement: field('defer') === 'yes' });
     }
@@ -267,6 +272,7 @@ export function leaveInputsText(x, aud) {
  * @param {(value: number) => string} aud */
 export function leaveProvisionsResult(value, aud) {
   const input = leaveFormInput(value);
+  if (input.lines.length === 0) throw Object.assign(new Error('Enter the employee or group and the hours for at least 1 line.'), { field: 'line-1-label' });
   const r = leaveProvisions(input);
   const rows = [['Annual leave provision', aud(r.annual)], ['Long service leave provision', aud(r.longService)],
     ['Total leave provisions', aud(r.total)], ['Current (AASB 101 para 69)', aud(r.current)], ['Non-current', aud(r.nonCurrent)]];

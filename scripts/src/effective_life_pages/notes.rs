@@ -184,14 +184,11 @@ pub fn source(source: &Source) -> String {
     )
 }
 
-/// The Register's attribution sentence with its address as a link.
+/// The Register's attribution sentence with its name as a link, and its address as plain text.
 fn attribution(text: &str) -> String {
-    let site = "https://www.legislation.gov.au";
-    let escaped = esc(text);
-    match escaped.rsplit_once(site) {
-        Some((before, after)) => format!("{before}<a href=\"{site}\">{site}</a>{after}"),
-        None => escaped,
-    }
+    let name = "Federal Register of Legislation";
+    let link = format!("<a href=\"https://www.legislation.gov.au\">{name}</a>");
+    esc(text).replacen(name, &link, 1)
 }
 
 #[cfg(test)]
@@ -219,10 +216,12 @@ mod tests {
     }
 
     #[test]
-    fn the_attribution_links_the_register_address_only_when_it_names_it() {
+    fn the_attribution_links_the_register_name_and_leaves_its_address_as_text() {
         assert_eq!(
-            attribution("Source: https://www.legislation.gov.au."),
-            "Source: <a href=\"https://www.legislation.gov.au\">https://www.legislation.gov.au</a>."
+            attribution(
+                "From the Federal Register of Legislation. See https://www.legislation.gov.au."
+            ),
+            "From the <a href=\"https://www.legislation.gov.au\">Federal Register of Legislation</a>. See https://www.legislation.gov.au."
         );
         assert_eq!(
             attribution("Source: the Register & co"),
