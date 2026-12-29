@@ -429,7 +429,7 @@
     ]
   },
   "transfer-duty": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-29",
     "function": "transferDuty",
     "example": "As at {checked}, general transfer duty on a {call.0} residential purchase in New South Wales is {result.duty}.",
     "rows": [
@@ -723,7 +723,7 @@
     ]
   },
   "payroll-tax-monthly": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-29",
     "function": "payrollMonthlyAmounts",
     "example": "As at {checked}, a {call.0.jurisdiction=nsw:New South Wales} employer outside a group paying wages all of {call.0.year} has {call.0.taxable_wages} of taxable wages in {call.0.month=2026-08:August} and {call.0.interstate_wages} interstate. Annualised to {result.annualised_wages}, payroll tax is {result.payroll_tax} on {result.taxable_amount} above the threshold.",
     "rows": [
@@ -749,7 +749,7 @@
     ]
   },
   "payroll-tax-reconcile": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-29",
     "function": "payrollReconcileAmounts",
     "example": "In {call.0.year}, a {call.0.regional_employer=false:non-regional} {call.0.jurisdiction=vic:Victorian} employer ({call.0.group_member=false:ungrouped}, {call.0.employed_all_year=true:employing all year}) with taxable wages of {call.0.taxable_wages} in Victoria and {call.0.australian_wages} across Australia deducts {result.deduction} for {result.payroll_tax} payroll tax; against {result.periodic_tax} paid periodically and {call.0.other_refunds} earlier refunded, {result.adjustment_payable} remains payable.",
     "rows": [
@@ -762,7 +762,7 @@
     ]
   },
   "payroll-tax": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-29",
     "function": "payrollTax",
     "example": "As at {checked}, a New South Wales employer outside a group, paying {call.0} of wages for the full year, all of them in New South Wales, deducts {result.deduction} and pays {result.tax} of payroll tax on the {result.taxable} left.",
     "rows": [
@@ -1449,7 +1449,7 @@
     ]
   },
   "franking-account": {
-    "checked": "2026-11-19",
+    "checked": "2026-12-29",
     "function": "frankingAccount",
     "example": "For {call.0.year}, an Australian resident {call.0.entity=public:public company} whose franking account opens at {call.0.opening} and closes at {result.closing}{result.closing<0:, in deficit,} owes {result.fdt} of franking deficit tax and gets a {result.offset} offset against its income tax for that year or a later one. Its only franking credits in the year are {call.0.events.0.type=payg_instalment:PAYG instalments} of {call.0.events.0.amount}, {call.0.events.2.amount} and {call.0.events.4.amount}, {call.0.events.2.type=payg_instalment:all}{call.0.events.4.type=payg_instalment: paid by the company}. The deficit left after its {call.0.distributions.0.credit} of franking credits on a distribution and a {call.0.events.1.amount} {call.0.events.1.type=income_tax_refund:income tax refund} is more than a tenth of those PAYG instalment credits, so the offset is cut by three tenths of that deficit; the {call.0.events.3.amount} {call.0.events.3.type=streaming_determination:debit from a streaming determination} is not counted, and {call.0.determination=false:the Commissioner has not allowed the full offset}.",
     "rows": [
