@@ -55,27 +55,26 @@ tool: coal-lsl-levy
 
       <p id="money-blank-help" class="field-note">Leave a monetary amount blank to treat it as $0.00.</p>
 
-      {%- capture base_rate_fields %}
-      <div class="field">
-        <label for="baseRate">Base rate of pay</label>
-        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="baseRate" name="baseRate" aria-describedby="money-blank-help baseRate-help" />
-        <p id="baseRate-help" class="field-note">Enter the base rate pay for this reporting month.</p>
+      <div id="branch-fields">
+        <div class="field">
+          <label for="baseRate">Base rate of pay</label>
+          <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="baseRate" name="baseRate" aria-describedby="money-blank-help baseRate-help" />
+          <p id="baseRate-help" class="field-note">Enter the base rate pay for this reporting month.</p>
+        </div>
+        <div class="field">
+          <label for="overtime">Overtime and penalty rates</label>
+          <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="overtime" name="overtime" aria-describedby="money-blank-help overtime-help" />
+          <p id="overtime-help" class="field-note">Enter overtime and penalty rates paid this reporting month.</p>
+        </div>
+        <div class="field">
+          <label for="allowances">Allowances, excluding expense reimbursements</label>
+          <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="allowances" name="allowances" aria-describedby="money-blank-help allowances-help" />
+          <p id="allowances-help" class="field-note">
+            Expense reimbursements are excluded under section 3B(1)(b)(iii).
+            Including them here is a common error.
+          </p>
+        </div>
       </div>
-      <div class="field">
-        <label for="overtime">Overtime and penalty rates</label>
-        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="overtime" name="overtime" aria-describedby="money-blank-help overtime-help" />
-        <p id="overtime-help" class="field-note">Enter overtime and penalty rates paid this reporting month.</p>
-      </div>
-      <div class="field">
-        <label for="allowances">Allowances, excluding expense reimbursements</label>
-        <input type="number" data-money step="0.01" min="0" inputmode="decimal" id="allowances" name="allowances" aria-describedby="money-blank-help allowances-help" />
-        <p id="allowances-help" class="field-note">
-          Expense reimbursements are excluded under section 3B(1)(b)(iii).
-          Including them here is a common error.
-        </p>
-      </div>
-{% endcapture %}
-      <div id="branch-fields">{{ base_rate_fields }}</div>
 
       <div class="field">
         <label for="sacrificed">Salary sacrificed amount</label>
@@ -298,9 +297,6 @@ tool: coal-lsl-levy
         </p>
       </div>
     </article>
-
-    <template id="fields-baseRate">
-{{ base_rate_fields }}    </template>
 
     <template id="fields-annual">
       <div class="field">

@@ -997,9 +997,9 @@ test('editing during the GST engine download keeps the new amount', async ({ pag
   await expect(form.locator('output')).toContainText('GST: $20.00');
 });
 
-// Each page has its own part that arrives with the script: its buttons, the list of inputs a link omits,
-// the loading line, the first line of its result or the fields that its opening answers show. The fonts are optional, so a slow first
-// visit keeps the fallback font, whose narrower buttons can take fewer rows.
+// Each page once moved for its own reason: its buttons, the list of inputs that a link omits, the
+// loading line, the first line of its result or the fields that its opening answers show. The fonts are
+// optional, so a slow first visit keeps the fallback font, whose narrower buttons can take fewer rows.
 for (const path of ['business-calculators/gst', 'business-calculators/div7a', 'business-calculators/abn-acn-check', 'business-calculators/cash', 'business-calculators/cgt',
   'individual-tax/division-293', 'individual-tax/income-tax', 'individual-tax/sole-trader', 'coal-lsl-levy',
 ]) for (const [width, font] of [[390, ''], [390, ' in the fallback font'], [1280, '']]) test(`the ${path} page does not move when its calculator loads at ${width} pixels${font}`, async ({ page }) => {
@@ -1033,6 +1033,29 @@ for (const path of ['business-calculators/gst', 'business-calculators/div7a', 'b
   const after = await tops();
   expect(after).toHaveLength(before.length);
   after.forEach((top, index) => expect(Math.abs(top - before[index])).toBeLessThan(3)); // eslint-disable-line security/detect-object-injection -- both lists come from the page the site built
+});
+
+test('the Coal LSL form keeps an amount typed before its script loads and blanks it on a change of branch', async ({ page }) => {
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/field-errors.mjs', async route => {
+    await held;
+    await route.continue();
+  });
+  const base = page.locator('#baseRate');
+  try {
+    await page.goto('/tools/coal-lsl-levy/', { waitUntil: 'commit' });
+    await base.fill('6000');
+  } finally {
+    release();
+  }
+  await expect(page.locator('#reportingMonth')).not.toHaveValue('');
+  await expect(base).toHaveValue('6000');
+  await page.getByRole('radio', { name: 'An annual salary (section 3B(2))', exact: true }).check();
+  await expect(base).toHaveCount(0);
+  await expect(page.locator('#annualSalary')).toBeVisible();
+  await page.getByRole('radio', { name: 'A base rate of pay (section 3B(1))', exact: true }).check();
+  await expect(base).toHaveValue('');
 });
 
 function stubModelContext(host = 'document') {

@@ -879,7 +879,7 @@ pub const CALCULATOR_MARKERS: [&str; 5] = [
     "id=\"bonus-rows\"",
     "type=\"submit\"",
 ];
-pub const CALCULATOR_REQUIRED_IDS: [&str; 31] = [
+pub const CALCULATOR_REQUIRED_IDS: [&str; 30] = [
     "calc-form",
     "branch-fields",
     "sacrificed",
@@ -897,7 +897,6 @@ pub const CALCULATOR_REQUIRED_IDS: [&str; 31] = [
     "result-actions",
     "print-working",
     "employee-reference-help",
-    "fields-baseRate",
     "baseRate",
     "overtime",
     "allowances",

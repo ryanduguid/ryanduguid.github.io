@@ -1446,7 +1446,7 @@ function markEarlyEdit(event) {
   const output = form.querySelector('output[data-example]');
   if (output) {
     output.removeAttribute('data-example');
-    output.replaceChildren(output.querySelector('[data-loading]'));
+    output.replaceChildren(output.querySelector('[data-loading]'), 'Enter the inputs and calculate.');
   }
 }
 
