@@ -1394,7 +1394,7 @@ test('borrowing expenses page works its example, the accounting column and a ref
   await expect(form.locator('table[data-results="accounting"]')).toBeVisible();
   await form.locator('[name="start-1"]').fill('2025-08-01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toContainText(/loan 1: loan_start must not be after the 2024-25 income year ended/i);
+  await expect(form.locator('output')).toContainText(/loan 1 was first borrowed after the 2024-25 income year ended/);
 });
 
 test('borrowing expenses page nets same-lender fees paid and received offline', async ({ page, context }) => {
