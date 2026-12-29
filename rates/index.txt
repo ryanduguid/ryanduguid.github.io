@@ -1,14 +1,12 @@
-# Australian tax rates 2026-27: download as CSV or JSON
+# Maintained Australian accounting rates
 
 Source: https://duguid.com.au/rates/
 
-> Australian income tax, HELP, PAYG withholding, super, Division 7A, GIC, car, FBT and transfer duty rates, checked against source, as CSV files or one JSON file.
+> Australian income tax, HELP, PAYG withholding, super guarantee, Division 7A, GIC, car, FBT and transfer duty rates with source-checked dates and CSVs.
 
 # Rates
 
-Download Australian tax, super and duty rates for 2026-27: all 12 tables as one JSON file, or a CSV for each, such as the income tax rates CSV.
-
-Eleven tables hold enacted rates and one lists announced measures, each linked to its source.
+Australian rates across 11 enacted tables and one table of announced measures. Each entry links to its source and CSV.
 
 Rate changes Year-pinned CSVs Depreciation BAS due dates
 
@@ -160,9 +158,9 @@ Primary source Download CSV
 
 ## General interest charge rate
 
-11.93%
+11.51%
 
-11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax. For October to December 2026 it was 11.51%.
+11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax. From 1 January 2027 it is 11.93%.
 
 Source checked
 
@@ -529,8 +527,6 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 
 ## Links
 
-- all 12 tables as one JSON file: https://duguid.com.au/rates/rates.json
-- income tax rates CSV: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-rates.csv
 - Rate changes: https://duguid.com.au/rates/changelog/
 - Year-pinned CSVs: https://duguid.com.au/rates/changelog/#year-pinned-csvs
 - Depreciation: https://duguid.com.au/tools/depreciation-rates/
@@ -554,6 +550,7 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 - Download CSV: https://duguid.com.au/rates/fbt-rate/fbt-rates.csv
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - Primary source: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
+- Download CSV: https://duguid.com.au/rates/individual-income-tax/individual-income-tax-rates.csv
 - Study and training loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
 - Primary source: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates
 - Download CSV: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-thresholds.csv
@@ -569,6 +566,7 @@ Follow updates with the Atom feed. It covers this site’s recorded changes and 
 - Transfer duty (stamp duty) rates by state and territory: https://duguid.com.au/rates/transfer-duty/
 - Primary source: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
 - Download CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
+- All 12 CSVs (11 enacted rate tables and 1 announced-measures table) as one JSON file: https://duguid.com.au/rates/rates.json
 - rates JSON schema: https://duguid.com.au/rates/rates.schema.json
 - Ryan Duguid Public Attribution Licence 1.0: https://duguid.com.au/licence/
 - plain text: https://duguid.com.au/LICENSE-DATA-AND-ARTWORK

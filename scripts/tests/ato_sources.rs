@@ -561,6 +561,29 @@ fn the_legal_database_home_may_change_but_other_law_pages_may_not() {
     );
 }
 
+const ATO_NOTICES: [&str; 2] = [
+    "Our website is currently unavailable",
+    "Due to a planned shutdown this service is temporarily unavailable",
+];
+
+#[test]
+fn an_ato_notice_is_an_unread_page_even_with_http_200() {
+    for heading in ATO_NOTICES {
+        let notice = format!("\n{heading}\r\n\nPlease try again when the service returns.");
+        let result = classify(PAGE, Some(&page(&notice)), Some(TEXT));
+        assert_eq!(result.failure.as_deref(), Some("ATO service unavailable"));
+        assert!(result.text.is_none() && result.change.is_none() && !result.dead);
+
+        // An article quoting the notice, or a page from another publisher, still counts.
+        let article = format!("{TEXT}\n{heading}");
+        assert_eq!(
+            classify(PAGE, Some(&page(&article)), None).text,
+            Some(article)
+        );
+        assert!(classify(LEVY, Some(&page(&notice)), None).text.is_some());
+    }
+}
+
 #[test]
 fn errors_bad_statuses_empty_text_cut_off_text_and_missing_results_fail() {
     let failure = |page: Option<&Page>| classify(PAGE, page, None).failure.unwrap();
@@ -1346,10 +1369,11 @@ fn list_prints_each_url_with_the_files_citing_it() {
             .collect()
     };
     let expected = format!(
-        "{LEVY}\n  site/a.md\n{}{PAGE}\n  site/a.md\n  site/b.html\n{}33 URLs, 32 of them watched outside the ATO\n",
-        uncited(&[10, 5, 12, 18, 7, 21, 22, 23]),
+        "{LEVY}\n  site/a.md\n{}{PAGE}\n  site/a.md\n  site/b.html\n{}37 URLs, 36 of them watched outside the ATO\n",
+        uncited(&[35, 10, 5, 12, 18, 7, 21, 22, 23]),
         uncited(&[
-            16, 9, 20, 1, 2, 3, 14, 26, 29, 24, 27, 28, 25, 30, 15, 19, 8, 11, 4, 17, 13, 6, 31
+            32, 16, 9, 34, 20, 33, 1, 2, 3, 14, 26, 29, 24, 27, 28, 25, 30, 15, 19, 8, 11, 4, 17,
+            13, 6, 31
         ])
     );
     assert_eq!(String::from_utf8_lossy(&run.stdout), expected);
@@ -2026,6 +2050,20 @@ fn a_page_that_reads_again_ends_a_dead_hold_even_when_its_text_changed() {
 
 #[cfg(unix)]
 #[test]
+fn service_notices_leave_the_last_good_baseline_intact() {
+    let sweep = Sweep::new(&[PAGE], None);
+    let baseline = sweep.root.path().join("baseline").join(baseline_file(PAGE));
+    assert_eq!(sweep.run(&[(PAGE, "200", TEXT)]).status.code(), Some(0));
+    for heading in ATO_NOTICES {
+        let notice = format!("{heading}\n\nPlease try again when the service returns.");
+        assert_eq!(sweep.run(&[(PAGE, "200", &notice)]).status.code(), Some(1));
+        assert_eq!(std::fs::read_to_string(&baseline).unwrap(), TEXT);
+    }
+    assert_eq!(sweep.run(&[(PAGE, "200", TEXT)]).status.code(), Some(0));
+}
+
+#[cfg(unix)]
+#[test]
 fn a_page_that_cannot_be_read_keeps_a_dead_hold() {
     let sweep = Sweep::new(&[PAGE], None);
     assert_eq!(sweep.run(&[(PAGE, "200", TEXT)]).status.code(), Some(0));
@@ -2166,7 +2204,7 @@ fn a_sweep_seeds_the_baseline_then_reports_a_change_with_its_issue() {
     );
     assert_eq!(
         String::from_utf8_lossy(&seeded.stdout),
-        "33 sources read, 33 new to the baseline, 0 changed with nothing to review\n"
+        "37 sources read, 37 new to the baseline, 0 changed with nothing to review\n"
     );
     assert_eq!(
         std::fs::read_to_string(baseline.join(baseline_file(PAGE))).unwrap(),
@@ -2183,7 +2221,7 @@ fn a_sweep_seeds_the_baseline_then_reports_a_change_with_its_issue() {
     }
     let body = std::fs::read_to_string(&issue).unwrap();
     assert!(body.starts_with("The weekly ATO source sweep of "));
-    assert!(body.contains(" read 33 pages: 33 changed substantively,"));
+    assert!(body.contains(" read 37 pages: 37 changed substantively,"));
     assert!(body.contains(&format!("### {LEVY}\n\nChanged since the previous run. Cited in: no file\n\n`2.7%` appears in: no file")));
     let reports: Vec<PathBuf> = std::fs::read_dir(&out)
         .unwrap()

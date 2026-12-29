@@ -105,7 +105,7 @@ fn transient_failures_wait_and_exhaust_for_both_fetchers() {
 }
 
 #[test]
-fn transient_warnings_cover_only_exhausted_rate_limits_server_errors_and_timeouts() {
+fn transient_warnings_cover_only_exhausted_brief_outages() {
     let href = "https://example.com/page";
     let dns = || Err(NetError::Url("failed to lookup address information".into()));
     for (answer, transient, shown) in [
@@ -115,6 +115,13 @@ fn transient_warnings_cover_only_exhausted_rate_limits_server_errors_and_timeout
             Err(NetError::Timeout("timed out".into())),
             true,
             "timed out",
+        ),
+        (
+            Err(NetError::Url(
+                "failed to lookup address information: Temporary failure in name resolution".into(),
+            )),
+            true,
+            "<urlopen error failed to lookup address information: Temporary failure in name resolution>",
         ),
         (http(404), false, "HTTP 404"),
         (http(410), false, "HTTP 410"),

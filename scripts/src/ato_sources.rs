@@ -764,6 +764,17 @@ pub fn classify(url: &str, page: Option<&Page>, previous: Option<&str>) -> Outco
         return failed("page text was cut off");
     }
     let text = tidy(page.text.as_deref().unwrap_or_default());
+    if url.starts_with("https://www.ato.gov.au/")
+        && matches!(
+            text.lines().next(),
+            Some(
+                "Our website is currently unavailable"
+                    | "Due to a planned shutdown this service is temporarily unavailable"
+            )
+        )
+    {
+        return failed("ATO service unavailable");
+    }
     if node::length(&text) < MIN_TEXT {
         return failed("no page text");
     }

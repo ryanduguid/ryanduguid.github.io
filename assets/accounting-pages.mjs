@@ -20,6 +20,7 @@ import {
   readStoredIncomeYear,
   resolveIncomeYear,
   showsFor,
+  typedValue,
   writeStoredIncomeYear,
 } from './calculator-state.mjs';
 import { copyButton, resultText } from './copy-result.mjs';
@@ -225,17 +226,7 @@ function initialiseCalculators({
         }
       }
     });
-    form.addEventListener('paste', event => {
-      const control = event.target;
-      if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-money]')) return;
-      const text = event.clipboardData?.getData('text/plain');
-      if (!text || !/[$,]/.test(text)) return;
-      const digits = fieldErrors.pastedNumber(text, fieldErrors.isMoneyField(control));
-      if (digits === null) return;
-      event.preventDefault();
-      control.value = digits;
-      control.dispatchEvent(new Event('input', { bubbles: true }));
-    });
+    fieldErrors.watchPastedNumbers(form);
     const output = form.querySelector('output');
     // Announce a new result as a whole, in the order the sentence reads.
     output.setAttribute('aria-atomic', 'true');
@@ -265,7 +256,7 @@ function initialiseCalculators({
     let csv = '';
     const cashDownload = form.querySelector('#download-cash');
     const csvDownload = form.querySelector('button[data-csv]');
-    const value = name => form.elements.namedItem(name).value;
+    const value = name => typedValue(form.elements.namedItem(name));
     const money = name => aud(Number(value(name)));
     const conditionalFields = form.querySelectorAll('fieldset[data-show-field]');
     const showFields = () => {
@@ -617,6 +608,12 @@ function initialiseCalculators({
           if (!clear || !schema.fields.has(control.name)) continue;
           if (control.type === 'checkbox') control.checked = false;
           else if (control.type !== 'radio' && control.type !== 'select-one') control.value = '';
+          else if (form.dataset.clearKeeps && !form.dataset.clearKeeps.split(' ').includes(control.name)) {
+            // These answers are facts, so the example's must not decide the result.
+            control.required = true;
+            if (control.type === 'radio') control.checked = false;
+            else control.selectedIndex = -1;
+          }
         }
         showFields();
         markSolved();
@@ -696,15 +693,9 @@ function initialiseCalculators({
         shareFallbackInput.select();
       };
 
+      const excluded = new Set([...schema.fields.values()].filter(spec => !spec.shareable).map(spec => spec.label || spec.name));
+      const note = excluded.size ? ` Links and files omit ${[...excluded].join(', ')}. Check these inputs before calculating.` : '';
       if (!cashDownload) {
-        const excluded = new Set([...schema.fields.values()].filter(spec => !spec.shareable).map(spec => spec.label || spec.name));
-        const note = excluded.size ? ` Links and files omit ${[...excluded].join(', ')}. Check these inputs before calculating.` : '';
-        if (note) {
-          const warning = document.createElement('p');
-          warning.className = 'field-note';
-          warning.textContent = note.trim();
-          utilityBar.append(warning);
-        }
         const showProblem = error => {
           statusEl.textContent = inputMessage(error);
           markProblem(error);
@@ -802,7 +793,7 @@ function initialiseCalculators({
                 form.dataset.scenarioYearLocked = 'true';
                 yearLoadedFromFragment = true;
               }
-              statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : 'Shared scenario loaded. Check the inputs and calculate.';
+              statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : `Shared scenario loaded. Check the inputs and calculate.${note}`;
             }
           } catch (error) {
             statusEl.textContent = inputMessage(error);
@@ -1456,7 +1447,7 @@ function markEarlyEdit(event) {
   const output = form.querySelector('output[data-example]');
   if (output) {
     output.removeAttribute('data-example');
-    output.replaceChildren(output.querySelector('[data-loading]'));
+    output.replaceChildren(output.querySelector('[data-loading]'), 'Enter the inputs and calculate.');
   }
 }
 

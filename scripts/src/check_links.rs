@@ -15,8 +15,8 @@
 //! from a `.gov.au` host is asked again once, after a minute, as those sites drop pages for
 //! moments. A second 404, a 404 from any other host, a 410, a 403 from any other host or any
 //! other error still fails.
-//! With `--transient-warnings`, links still failing with HTTP 429, 5xx or a timeout
-//! after their retries, and web.archive.org snapshots that fail with a transport
+//! With `--transient-warnings`, links still failing with HTTP 429, 5xx, a timeout or a
+//! temporary name lookup failure after their retries, and web.archive.org snapshots that fail with a transport
 //! error, are reported as warnings instead.
 //! Transport, clock and output are passed in so tests can answer for the network.
 use crate::check_links_data::*;
@@ -175,13 +175,15 @@ impl Clock for SystemClock {
     }
 }
 
-/// Whether a fetch that exhausted its retries may be a brief outage: HTTP 429, 5xx or
-/// a timeout. Other HTTP errors, DNS and other transport failures are not.
+/// Whether a fetch that exhausted its retries may be a brief outage: HTTP 429, 5xx,
+/// a timeout or a name lookup the resolver calls temporary. Other HTTP errors, unknown
+/// hosts and other transport failures are not.
 pub fn is_transient(error: &NetError) -> bool {
     match error {
         NetError::Http { code, .. } => *code == 429 || (500..600).contains(code),
         NetError::Timeout(_) => true,
-        _ => false,
+        NetError::Url(reason) => reason.contains("Temporary failure in name resolution"),
+        NetError::Other(_) => false,
     }
 }
 

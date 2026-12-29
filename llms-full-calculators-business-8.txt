@@ -16,7 +16,7 @@ Source: https://duguid.com.au/tools/business-calculators/home-guarantee/
 
 Test a loan against the price cap, loan-to-value ratio and borrower rules for a First Home Guarantee or Family Home Guarantee.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -122,15 +122,15 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ---
 
-# Payroll tax calculator: compare all 8 states, 2026-27
+# Payroll tax calculator for every Australian state, 2026-27
 
 Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 
-> Compare annual payroll tax for 2026-27 across all 8 states and territories, for one employer outside a group, with each deduction, rate and surcharge cited.
+> Annual payroll tax for 2026-27 for one employer outside a group, in all 8 states and territories, with each deduction, rate, surcharge and levy cited.
 
 # Payroll tax calculator
 
-Free, no sign-up: one employer’s annual payroll tax for 2026-27, compared across all 8 Australian states and territories, each step cited to its Act or revenue office.
+One employer’s annual payroll tax for 2026-27 in any Australian state or territory, step by step, each step cited to its Act or revenue office.
 
 Published 17 November 2026. Last checked 24 December 2026.
 
@@ -146,33 +146,15 @@ Each revenue office decides which payments are taxable wages and where they are 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, taxable wages $1,500,000.00, total Australian wages $1,500,000.00. Deduction (Revenue NSW: threshold times NSW wages over Australian wages) $1,200,000.00 Taxable amount: wages less the deduction $300,000.00 Payroll tax at 5.45% on $300,000.00 (Revenue NSW: thresholds and rates) $16,350.00 Payroll tax $16,350.00 An estimate for 2026-27 for one employer that is not a member of a group and pays wages all year, before any exemption, rebate or discount.
 
-## How payroll tax compares by state and territory
-
-Which place charges least depends on the wages. The table covers an employer outside a group that pays wages all year, all in one place. It uses ordinary rates: regional employers in Victoria and Queensland can pay less. No surcharge or levy applies at these amounts, because Victoria’s and Queensland’s start above $10,000,000.
-
-Payroll tax for 2026-27 on wages all paid in one place, by annual wages (AUD)
-
-State or territory | $1,500,000 | $3,000,000 | $5,000,000 | $10,000,000
-New South Wales | $16,350.00 | $98,100.00 | $207,100.00 | $479,600.00
-Victoria | $24,250.00 | $97,000.00 | $242,500.00 | $485,000.00
-Queensland | $10,857.17 | $92,285.76 | $200,857.17 | $492,171.47
-Western Australia | $31,730.77 | $126,923.08 | $253,846.15 | $550,000.00
-South Australia | $0.00 | $118,800.00 | $217,800.00 | $465,300.00
-Tasmania | $10,000.00 | $91,000.00 | $213,000.00 | $518,000.00
-Australian Capital Territory | $0.00 | $84,375.00 | $219,375.00 | $556,875.00
-Northern Territory | $0.00 | $41,250.00 | $206,250.00 | $550,000.00
-
-When you calculate, a second table puts your own figures through each place’s rules, as if the same taxable wages were paid there and total Australian wages stayed the same. It uses Victoria’s ordinary rate, even if you choose the regional one. South Australia taxes nothing until Australian wages are more than $1,500,000, so its deduction can appear beside no tax. Each revenue office has its own rules on which payments are taxable wages, so the wages themselves could differ from place to place.
-
 ## How the payroll tax calculator works
 
-The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in the state or territory you choose. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and the first 2 those of the deduction and each surcharge or levy; dropping is not rounding.
+The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in one state or territory. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and the first 2 those of the deduction and each surcharge or levy; dropping is not rounding.
 
 Where a revenue office publishes worked figures, the tests hold them. Revenue NSW: $1,500,000 of NSW wages are taxed on $300,000, and $900,000 of $3,000,000 has a threshold of $360,000. The Victorian State Revenue Office: $80 million in Victoria and $70 million in New South Wales give surcharge thresholds of $5,333,333.33 and $53,333,333.33, so each surcharge is $506,666 with its cents dropped. The Queensland Revenue Office rounds the deduction on $1,356,789 of $1,789,776 up to $932,460; the Act drops the cents, so this calculator gives $932,459. RevenueWA: annual wages of $1,104,000 give $6,600; its other 2 examples round the deduction to the dollar and come out 1 and 3 cents lower than this calculator. RevenueSA: $800,000 of $1,600,000 has a deduction of $300,000 and $500,000 of $2,000,000 one of $150,000. The Tasmanian State Revenue Office: $2,400,000 gives $54,400, and $2,400,000 of $3,000,000 gives $72,800. The ACT Revenue Office and the Territory Revenue Office publish no worked figures that could be read, so the tests work examples from the Acts by hand: $84,375 on $3,000,000 in the Australian Capital Territory and $41,250 on $3,000,000 in the Northern Territory. This calculator opens on Revenue NSW’s first example.
 
 ## What the payroll tax calculator does not compute
 
-The payroll tax calculator gives annual estimates and no advice. It does not decide which payments are taxable wages or where they are taxable, and does not cover:
+The payroll tax calculator gives one annual estimate and no advice. It does not decide which payments are taxable wages or where they are taxable, and does not cover:
 
 - an employer that is a member of a group, whose threshold and rate depend on the group’s wages and which members share the deduction: the payroll tax grouping calculator works the group’s deduction;
 - an employer that paid wages for only part of 2026-27, whose threshold every jurisdiction reduces by the days it employed;
@@ -222,10 +204,6 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 ### Which jurisdictions and years does the payroll tax calculator cover?
 
 The payroll tax calculator works out annual 2026-27 payroll tax for one employer outside a group across all 8 Australian states and territories, showing each threshold, deduction, rate, surcharge and levy with its statutory citation.
-
-### Which state has the lowest payroll tax in 2026-27?
-
-The state with the lowest payroll tax depends on the wages. At ordinary rates, an employer outside a group with all its wages in one place pays no payroll tax on $1,500,000 in South Australia, the ACT or the Northern Territory. On $3,000,000 the Northern Territory charges least, $41,250, and Western Australia most, $126,923.08. On $10,000,000 South Australia charges least, $465,300, and the ACT most, $556,875. Regional employers in Victoria and Queensland can pay less.
 
 ### How are interstate Australian wages handled in the threshold deduction?
 
@@ -620,15 +598,15 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ---
 
-# Payday Super due date and SGC calculator
+# Super guarantee charge and Payday Super due date calculator
 
 Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 > Payday Super due dates with business days, days late and the super guarantee charge for one employee: notional earnings, uplift and the old quarterly charge.
 
-# Payday Super due date and SGC calculator
+# SGC and Payday Super calculator
 
-Free, no sign-up: Payday Super due dates and the super guarantee charge for one employee, each step cited.
+Payday Super due dates in business days, and the super guarantee charge for one employee, each step cited.
 
 Published 18 November 2026. Last checked 23 December 2026.
 
@@ -652,11 +630,11 @@ Business days are from the Payday Super calendar; GIC rates from the GIC table. 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: payday 30 July 2026, the usual 7 business days, qualifying earnings $1,000.00, on time $0.00, late $120.00, assessment 1 December 2026, no disqualifying ATO assessment or estimate, no approved voluntary disclosure. Fund must receive it by (7 business days after payday) Tuesday 11 August 2026 SG amount, 12% $120.00 Late contributions received Tuesday 25 August 2026, 14 days late Business days from payday to receipt 17 Base shortfall $120.00 Late contributions applied $120.00 Final shortfall $0.00 Notional earnings, 14 days to 25 August 2026 $0.53 Administrative uplift, 40% $0.21 SG charge for the payday, before any choice loading $0.74
 
-## How the Payday Super due date and SGC calculator works
+## How the SGC and Payday Super calculator works
 
 From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If a holiday with unresolved status (the 2026 WA King’s Birthday or Melbourne Cup Day, or the Christmas Eve or New Year’s Eve evening holiday) changes the due date, the calculator leads with the earliest possible date, because a contribution the fund receives by then is on time on every reading listed. It then lists the later possible dates and gives the charge only if it is the same on every date. If the late receipt or assessment date is too early for the due date, the result still shows the due date and shortfall and says which date to enter. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component.
 
-## What the Payday Super due date and SGC calculator does not cover
+## What the SGC and Payday Super calculator does not cover
 
 The calculator gives an estimate for one employee and one payday or quarter, and no advice. It does not cover:
 
@@ -686,7 +664,7 @@ The calculator tests check the results below using fictional inputs, including v
 
 27 boundary cases
 
-Boundary cases: Payday Super due date and SGC calculator
+Boundary cases: SGC and Payday Super calculator
 
 Case | Inputs | Result
 ATO’s 30 July 2026 payday, due a day later for NT Picnic Day, and paid 14 days late | Payday 30 July 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 25 August 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; no disclosure | Due Tuesday 11 August 2026, 14 days of notional earnings, notional earnings $0.53, uplift 40%, uplift $0.21, SG charge $0.74
@@ -725,9 +703,9 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1.
 
-### What does the Payday Super due date and SGC calculator include when a payment is late?
+### What does the Payday Super SGC calculator include when a payment is late?
 
-The Payday Super due date and SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
+The Payday Super SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
 
 ## Related
 
@@ -775,7 +753,7 @@ Ordinary time earnings each payday, one employee (AUD)
 
 Include salary sacrificed to super and other qualifying earnings (section 10A(1)). For a payroll, work out each employee, rounded to the cent, and add the results.
 
-Due dates follow the Payday Super calendar and the Payday Super due date and SGC calculator.
+Due dates follow the Payday Super calendar and the SGC and Payday Super calculator.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: July to September 2026, paid fortnightly from 2 July 2026, one employee’s ordinary time earnings $10,000.00 each payday. Payday 2 July 2026: $1,200.00, fund must receive it by Monday 13 July 2026, 107 days before the quarterly date Payday 16 July 2026: $1,200.00, fund must receive it by Monday 27 July 2026, 93 days before the quarterly date Payday 30 July 2026: $1,200.00, fund must receive it by Tuesday 11 August 2026, 78 days before the quarterly date Payday 13 August 2026: $1,200.00, fund must receive it by Monday 24 August 2026, 65 days before the quarterly date Payday 27 August 2026: $1,200.00, fund must receive it by Monday 7 September 2026, 51 days before the quarterly date Payday 10 September 2026: $1,200.00, fund must receive it by Monday 21 September 2026, 37 days before the quarterly date Payday 24 September 2026: $1,200.00, fund must receive it by Wednesday 7 October 2026 (earliest possible), 21 days before the quarterly date Quarterly rule: $8,400.00 for the quarter, fund to receive it by Wednesday 28 October 2026 Average days earlier, weighted by amount 64.6 Peak held 7 October 2026 (earliest possible) to 27 October 2026, at most 21 days Peak extra working capital $8,400.00 Earliest possible date for the 24 September 2026 payday: 28 September 2026 has unresolved status.
 
@@ -793,7 +771,7 @@ Until 30 June 2026 an employer could hold a quarter’s super guarantee until 28
 
 The calculator is an estimate for planning and gives no advice. It does not cover:
 
-- the longer periods for a first contribution for a new employee or to a new fund, out-of-cycle pay, an ATO exceptional circumstances determination or bunched contributions: use the Payday Super due date and SGC calculator for those due dates;
+- the longer periods for a first contribution for a new employee or to a new fund, out-of-cycle pay, an ATO exceptional circumstances determination or bunched contributions: use the SGC and Payday Super calculator for those due dates;
 - earnings that change from one payday to the next, extra or irregular paydays, and the April to June 2026 quarter’s contributions;
 - each employee’s maximum contributions base of $270,830 for 2026-27: enter only earnings on which super guarantee is payable;
 - Norfolk Island salary or wages, which have a transitional rate of 11% for 2026-27;
@@ -841,7 +819,7 @@ Where a payday’s deadline turns on 28 September, 3 November, 24 December or 31
 
 ## Related
 
-- Payday Super due date and SGC calculator
+- SGC and Payday Super calculator
 - 13-week cash forecast
 - Monthly payroll tax calculator for payroll tax due in the same months
 
@@ -850,7 +828,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
-- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

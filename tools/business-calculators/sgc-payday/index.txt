@@ -1,12 +1,12 @@
-# Payday Super due date and SGC calculator
+# Super guarantee charge and Payday Super due date calculator
 
 Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 > Payday Super due dates with business days, days late and the super guarantee charge for one employee: notional earnings, uplift and the old quarterly charge.
 
-# Payday Super due date and SGC calculator
+# SGC and Payday Super calculator
 
-Free, no sign-up: Payday Super due dates and the super guarantee charge for one employee, each step cited.
+Payday Super due dates in business days, and the super guarantee charge for one employee, each step cited.
 
 Published 18 November 2026. Last checked 23 December 2026.
 
@@ -30,11 +30,11 @@ Business days are from the Payday Super calendar; GIC rates from the GIC table. 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: payday 30 July 2026, the usual 7 business days, qualifying earnings $1,000.00, on time $0.00, late $120.00, assessment 1 December 2026, no disqualifying ATO assessment or estimate, no approved voluntary disclosure. Fund must receive it by (7 business days after payday) Tuesday 11 August 2026 SG amount, 12% $120.00 Late contributions received Tuesday 25 August 2026, 14 days late Business days from payday to receipt 17 Base shortfall $120.00 Late contributions applied $120.00 Final shortfall $0.00 Notional earnings, 14 days to 25 August 2026 $0.53 Administrative uplift, 40% $0.21 SG charge for the payday, before any choice loading $0.74
 
-## How the Payday Super due date and SGC calculator works
+## How the SGC and Payday Super calculator works
 
 From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If a holiday with unresolved status (the 2026 WA King’s Birthday or Melbourne Cup Day, or the Christmas Eve or New Year’s Eve evening holiday) changes the due date, the calculator leads with the earliest possible date, because a contribution the fund receives by then is on time on every reading listed. It then lists the later possible dates and gives the charge only if it is the same on every date. If the late receipt or assessment date is too early for the due date, the result still shows the due date and shortfall and says which date to enter. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component.
 
-## What the Payday Super due date and SGC calculator does not cover
+## What the SGC and Payday Super calculator does not cover
 
 The calculator gives an estimate for one employee and one payday or quarter, and no advice. It does not cover:
 
@@ -64,7 +64,7 @@ The calculator tests check the results below using fictional inputs, including v
 
 27 boundary cases
 
-Boundary cases: Payday Super due date and SGC calculator
+Boundary cases: SGC and Payday Super calculator
 
 Case | Inputs | Result
 ATO’s 30 July 2026 payday, due a day later for NT Picnic Day, and paid 14 days late | Payday 30 July 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 25 August 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; no disclosure | Due Tuesday 11 August 2026, 14 days of notional earnings, notional earnings $0.53, uplift 40%, uplift $0.21, SG charge $0.74
@@ -103,9 +103,9 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1.
 
-### What does the Payday Super due date and SGC calculator include when a payment is late?
+### What does the Payday Super SGC calculator include when a payment is late?
 
-The Payday Super due date and SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
+The Payday Super SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
 
 ## Related
 

@@ -1,7 +1,7 @@
 # Review preview provenance
 
 Both captures use the unchanged fictional fixtures in
-accounting-review-pipeline. No client records or live APIs were used.
+MonthEndgame. No client records or live APIs were used.
 
 Monthly Close Controls source: 1ce98d50f1c81d9f9873d47986a33a42f40f4e96,
 packages/monthly-close-control-plane, the unreleased native 1.0.0 source.
@@ -36,6 +36,10 @@ exit 2, REVIEW, 9 exceptions and 6 draft queries. The ninth row says the
 year-to-date roll-forward check was not run, because the 2 report dates fall in
 different financial years. The website carries that run's exceptions.csv;
 client-queries.csv is unchanged.
+
+Reproduced on 29 December 2026 with close-control 2.2.0, from the published
+x86_64 Windows archive: exit 2, REVIEW, 9 exceptions and 6 draft queries. Both
+CSV files match the website's copies apart from line endings.
 
 Workpaper Review Gate source: tag review-ready-gate/v0.1.3, commit
 2de565b3ce3916afe718b2b895d5474930030aee, packages/review-ready-gate,

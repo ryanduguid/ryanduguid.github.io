@@ -53,13 +53,14 @@ allows five attempts and at most 30 seconds of accumulated waiting; this is
 separate from each request's 30-second timeout. Exhausted retries and permanent
 HTTP errors still fail the live check, except on pull requests that run live
 link checks: there `check_site --ci` passes `--transient-warnings`, and a link
-still failing with HTTP 429, 5xx or a timeout after its retries is reported as a
-warning (a `WARN` line and an Actions annotation) instead, as is a
-`web.archive.org` snapshot that fails with any transport error (such as a
-refused connection), because the archive refuses bursts of automated requests.
+still failing with HTTP 429, 5xx, a timeout or a temporary name lookup failure
+after its retries is reported as a warning (a `WARN` line and an Actions
+annotation) instead, as is a `web.archive.org` snapshot that fails with any
+transport error (such as a refused connection), because the archive refuses
+bursts of automated requests.
 HTTP 4xx other than the refusals below, including a 404 from the
-archive, and DNS and other transport failures on other hosts still fail pull
-requests, and an own-repository link that warns still gets its identity and
+archive, and unknown hosts and other transport failures on other hosts still
+fail pull requests, and an own-repository link that warns still gets its identity and
 archive lookup. The weekly scheduled and manual runs keep
 every failure strict, so a host that stays down fails within a week.
 
@@ -196,7 +197,7 @@ the Privacy page says no analytics script is delivered.
 The ATO refuses GitHub runners, so a scheduled task on the maintainer's machine
 reads its pages every week instead of this workflow. The command
 `site-tools check_ato_sources` reads the ATO pages cited in this repository and
-in accounting-review-pipeline, au-fpa-pack, australian-accounting and
+in MonthEndgame, au-fpa-pack, australian-accounting and
 australian-accounting-skills through a local Chrome (`nodriver batch`), compares
 each page's text with the copy in its `--baseline` folder and writes a dated
 Markdown report to its `--out` folder (a live run needs both). A page that
@@ -234,11 +235,13 @@ a later run. A page with a permanent redirect, or answers or rate rows to rechec
 longest ago, so its finding is raised every run unless left-over and new pages fill the run. `site-tools check_ato_sources --list` prints the URLs and citing files
 offline. Its tests run through the site check command.
 
-The same sweep reads 32 pages outside the ATO whose figures their publishers
+The same sweep reads 36 pages outside the ATO whose figures their publishers
 revise, listed in `scripts/src/watched_pages.txt`: the Coal LSL levy
 (2.7%), land tax, transfer duty and payroll tax rates by one figure from each
 scale, ASIC fees, the Services Australia rates and tests behind the Centrelink
-calculators, and WorkSafe Victoria's industry rates. South Australia's payroll
+calculators, WorkSafe Victoria's industry rates, the Fair Work 2027 public
+holidays, the ACT motor vehicle duty scale, the Victorian portable long service
+levy and the Help to Buy income thresholds. South Australia's payroll
 tax page is left out, because its text can differ between 2 reads of the same
 page. It reads them whether or not a file cites them. When one changes,
 the report also lists every file containing each watched value, because the

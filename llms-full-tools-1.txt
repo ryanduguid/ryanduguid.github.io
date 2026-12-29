@@ -265,7 +265,7 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Works with Xero, MYOB and Claude: https://duguid.com.au/works-with/
 - Xero trial balance CSV export tool: https://duguid.com.au/tools/xero-trial-balance/
 - Try an example: https://duguid.com.au/evaluate/xero-trial-balance-integrity/
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export
 - Subcontractor ledger skills for construction and mining: https://duguid.com.au/tools/subcontractor-ledgers/
 - Evaluation procedure: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - Source code: https://github.com/ryanduguid/australian-accounting-skills
@@ -289,9 +289,9 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - Try an example: https://duguid.com.au/tools/ozzit/#worked-example
 - Source code: https://github.com/ryanduguid/Ozzit
 - Try an example: https://duguid.com.au/evaluate/manager-review-gate/
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/review-ready-gate
 - Try an example: https://duguid.com.au/tools/monthly-close-controls/#worked-example
-- Source code: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane
+- Source code: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/monthly-close-control-plane
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - Try an example: https://duguid.com.au/tools/australian-tax-ai-agents/#try-example
 - Source code: https://github.com/ryanduguid/australian-accounting/tree/main/apps/aus-accounting-mcp
@@ -304,8 +304,8 @@ OpenAccountants tax guides for coding agents Xero Python SDK (official) Xero Nod
 - known limitations: https://duguid.com.au/tools/limitations/
 - AI governance for accounting firms: https://duguid.com.au/tools/ai-governance-accounting-firms/
 - Download Ozzit (Excel workbook): https://duguid.com.au/tools/ozzit/#download
-- Power Query and VBA ledger toolkit: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/adapters/accounting-excel-toolkit
-- Power BI accounting project: https://github.com/ryanduguid/accounting-review-pipeline/tree/main/apps/australian-accounting-power-bi
+- Power Query and VBA ledger toolkit: https://github.com/ryanduguid/MonthEndgame/tree/main/adapters/accounting-excel-toolkit
+- Power BI accounting project: https://github.com/ryanduguid/MonthEndgame/tree/main/apps/australian-accounting-power-bi
 - Tax prompt guide and refusal examples: https://duguid.com.au/tools/refusals/#drdebits
 - OpenAccountants tax guides for coding agents: https://github.com/openaccountants/openaccountants
 - Xero Python SDK (official): https://github.com/XeroAPI/xero-python
@@ -545,12 +545,12 @@ A refusal shows that a configured gate tripped on the supplied input. It does no
 
 - changelog: https://duguid.com.au/changelog/
 - Workpaper Review Gate: https://duguid.com.au/tools/workpaper-review-gate/
-- examples/bas-not-ready: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-not-ready
-- examples/bas-blocked: https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-blocked
-- fictional current_trial_balance.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/monthly-close-control-plane/examples/current_trial_balance.csv
+- examples/bas-not-ready: https://github.com/ryanduguid/MonthEndgame/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-not-ready
+- examples/bas-blocked: https://github.com/ryanduguid/MonthEndgame/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/examples/bas-blocked
+- fictional current_trial_balance.csv: https://github.com/ryanduguid/MonthEndgame/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/monthly-close-control-plane/examples/current_trial_balance.csv
 - Xero trial balance CSV export: https://duguid.com.au/tools/xero-trial-balance/
-- failing_movement.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_movement.csv
-- failing_ytd.csv: https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_ytd.csv
+- failing_movement.csv: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_movement.csv
+- failing_ytd.csv: https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/fixtures/failing_ytd.csv
 - Payday Super timing: https://duguid.com.au/tools/payday-super/
 - business day: https://duguid.com.au/tools/payday-super/business-days/#unresolved-days
 - Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
@@ -833,6 +833,18 @@ Required for every branch: the levy rate and the casual method both depend on it
 
 Leave a monetary amount blank to treat it as $0.00.
 
+Base rate of pay
+
+Enter the base rate pay for this reporting month.
+
+Overtime and penalty rates
+
+Enter overtime and penalty rates paid this reporting month.
+
+Allowances, excluding expense reimbursements
+
+Expense reimbursements are excluded under section 3B(1)(b)(iii). Including them here is a common error.
+
 Salary sacrificed amount
 
 Applies to base rate of pay, ordinary rate of pay and annual salary. It does not apply to casual loading, bonuses, overtime or allowances.
@@ -1000,7 +1012,7 @@ Source: https://duguid.com.au/tools/payday-super/
 
 # Payday Super receipt evidence
 
-The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time. To work out a due date, use the Payday Super due date and SGC calculator.
+The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
 
 Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
 
@@ -1022,7 +1034,7 @@ The fixed evaluation stays pinned to v0.1.3; the command below is pinned to v1.0
 
 ## Receipt dates and amounts
 
-Since 1 July 2026, super must generally reach the fund within 7 business days of payday; the business-day calendar lists the weekday public holidays that do not count, and the Payday Super due date and SGC calculator works out the due date for a payday. Proof of sending does not prove timely receipt. Check the applicable timing pathway.
+Since 1 July 2026, super must generally reach the fund within 7 business days of payday; the business-day calendar lists the weekday public holidays that do not count, and the SGC and Payday Super calculator works out the due date for a payday. Proof of sending does not prove timely receipt. Check the applicable timing pathway.
 
 The current checker requires amount evidence for a timely receipt. A $120 obligation with a timely receipt date but neither matched_amount nor remitted_amount returns UNKNOWN and exit 2. A late receipt without an amount remains LATE, but cannot reduce the shortfall and uses the as-at date for the maximum estimate.
 
@@ -1108,7 +1120,6 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 
 ## Links
 
-- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
 - GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
@@ -1116,6 +1127,7 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 - Read the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
 - business-day calendar: https://duguid.com.au/tools/payday-super/business-days/
+- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - current source workbook: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker/workbooks
 - 22 September verification record: https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md
 - uv installed: https://docs.astral.sh/uv/

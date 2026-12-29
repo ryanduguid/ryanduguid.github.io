@@ -3,7 +3,7 @@
 GitHub Pages serves the static site. Ryan Duguid also publishes the
 [Aus Accounting connector](https://github.com/ryanduguid/australian-accounting/tree/main/tools/aus-accounting-connector)
 as a Cloudflare Worker at `https://duguid.com.au/mcp`. It accepts keyless Streamable
-HTTP calls with public, non-confidential inputs only.
+HTTP calls with public or fictional inputs only.
 Verify the deployed release, commit and cut-off in the `x-connector-release`
 header before relying on it.
 See [Works with Claude](https://duguid.com.au/works-with/claude/) for setup and
