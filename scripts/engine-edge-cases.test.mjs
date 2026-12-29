@@ -844,3 +844,14 @@ test('the FBT return page refuses a type 1 loan, debt waiver or board benefit', 
     assert.ok(calculations.fbtReturnResult(formReader(fbtForm, { ...form, 'b1-type': 'type_2' }), aud).rows.some((row) => row.includes('$9,434.00')), label);
   }
 });
+
+// australian-tax-calculators 2.3.8 (29 December 2026): 7, 1 and 10 of 18 parts of $371,736.60 leave 1 cent and 3 equal remainders,
+// which working precision cuts at different places. The cent goes to the first vendor.
+test('an odd cent of foreign resident withholding goes to the first of the vendors with equal remainders', () => {
+  const { vendors, amounts } = calculations.foreignResidentWithholding({ payment: 'capital_gains', acquisition_date: '2026-03-15',
+    asset: 'taxable_australian_real_property', market_value: '2478244', cost_base_first_element: '2478244', option_payments: '0', sale_price: '2478244',
+    vendors: ['7', '1', '10'].map((interest) => ({ interest, document: 'none' })), exclusion: null, class_variation_to_nil: false, year: '2025-26',
+    scope_confirmed: true });
+  assert.deepEqual(vendors.map((vendor) => vendor.amount), ['144564.24', '20652.03', '206520.33']);
+  assert.equal(amounts.amount_payable, '371736.60');
+});

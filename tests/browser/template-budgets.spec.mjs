@@ -50,7 +50,8 @@ test('the header scrolls away on phones and stays one sticky line on wide screen
     expect(header.position).not.toBe('sticky');
     const menu = page.getByRole('button', { name: 'Menu', exact: true });
     await expect(menu).toBeVisible();
-    await page.evaluate(() => window.scrollTo(0, 1200));
+    // The page scrolls smoothly, so without 'instant' the toggle is measured on its way out.
+    await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }));
     const toggle = await menu.boundingBox();
     expect(toggle.y + toggle.height).toBeLessThanOrEqual(0);
   } else {
