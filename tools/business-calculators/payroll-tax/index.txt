@@ -71,7 +71,7 @@ The Tasmanian State Revenue Office’s example 2: $72,800 | Tasmania, wages $2,4
 The ACT, worked from the Act: $3,000,000 at 6.75% | Australian Capital Territory, wages $3,000,000.00, Australian wages $3,000,000.00 | Deduction $1,750,000.00, taxable amount $1,250,000.00, payroll tax $84,375.00, total $84,375.00
 The Northern Territory, worked from the Act: the deduction tapers to $2,250,000 | Northern Territory, wages $3,000,000.00, Australian wages $3,000,000.00 | Deduction $2,250,000.00, taxable amount $750,000.00, payroll tax $41,250.00, total $41,250.00
 Australian wages below the state’s wages are refused | New South Wales, wages $2,000,000.00, Australian wages $1,000,000.00 | Refused: enter total Australian wages of at least the wages in the state or territory
-Negative wages are refused | New South Wales, wages -$1.00, Australian wages -$1.00 | Refused: enter an amount between 0 and 100000000000
+Negative wages are refused | New South Wales, wages -$1.00, Australian wages -$1.00 | Refused: enter an amount between 0 and 100,000,000,000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

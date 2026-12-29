@@ -135,7 +135,7 @@ South Australia’s general rate on primary production land, worked by hand | So
 The top of the ACT’s nil band for commercial land (DI2026-155, Table 3) | Australian Capital Territory, $2,100,000.00, commercial or other land | Duty $0.00
 The ACT’s 5% on the whole value of commercial land, worked by hand | Australian Capital Territory, $3,000,000.00, commercial or other land | Duty $150,000.00
 NSW land over the premium threshold that is not residential is refused | New South Wales, $5,000,000.00, commercial or other land | Refused: not computed: NSW land worth more than $3,870,000 may pay premium duty on a residential part, or on 2 hectares of a larger residential parcel (Duties Act 1997 (NSW) ss 32A, 32B and 32C). If no part is residential land under section 32A, duty is $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
-Cents are refused | New South Wales, $1,350,000.50 | Refused: enter a whole number between 1 and 1000000000
+Cents are refused | New South Wales, $1,350,000.50 | Refused: enter a whole number between 1 and 1,000,000,000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

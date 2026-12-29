@@ -58,7 +58,7 @@ Case | Inputs | Result
 The form’s example | 2025-26, tax free and taxed $140,000.00, untaxed $0.00, other $0.00 | Cap $125,000.00, assessable $7,500.00, offset $0.00
 A full year at the 2026-27 cap of $131,250 exactly: nothing over it | 2026-27, tax free and taxed $131,250.00, untaxed $0.00, other $0.00 | Cap $131,250.00, assessable $0.00, offset $0.00
 A dollar over the 2017-18 cap of $100,000: 50 cents assessable | 2017-18, tax free and taxed $100,001.00, untaxed $0.00, other $0.00 | Cap $100,000.00, assessable $0.50, offset $0.00
-Concessional treatment from 1 January 2024 in a 366-day year: the cap is pro-rated and rounded up | 2023-24, tax free and taxed $100,000.00, untaxed $0.00, other $0.00, first day 2024-01-01 | Cap $59,051.00, assessable $20,474.50, offset $0.00
+Concessional treatment from 1 January 2024 in a 366-day year: the cap is pro-rated and rounded up | 2023-24, tax free and taxed $100,000.00, untaxed $0.00, other $0.00, first day 1 January 2024 | Cap $59,051.00, assessable $20,474.50, offset $0.00
 Untaxed elements of $50,000 under the cap keep the full $5,000 offset | 2025-26, tax free and taxed $50,000.00, untaxed $50,000.00, other $0.00 | Cap $125,000.00, assessable $0.00, offset $5,000.00
 Other defined benefit income above the cap reduces it to nil | 2025-26, tax free and taxed $10,000.00, untaxed $10,000.00, other $200,000.00 | Cap $0.00, assessable $5,000.00, offset $0.00
 

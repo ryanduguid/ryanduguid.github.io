@@ -36,7 +36,7 @@ Calculate
 
 A line marked for the remission states that the manufacturer meets item 10 (a), (b), (d) and (e) of the Excise Regulation 2015: duty payable by it, independence, at least 70% fermented or distilled by it and, for a distillery after its first 2 years, the still test. The cap is $350,000 a financial year to 2025-26 and $400,000 from 2026-27.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; 5000 litres of beer at 4.8% on 2026-09-01 in 50 litre containers; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $0.00. Subitem 1.11: 182.5 litres of alcohol at $43.39 $7,918.67 Subitem 3.10: 160.0 litres of alcohol at $110.15, remission claimed $17,624.00 Excise duty $25,542.67 Remission under the cap $17,624.00 Net duty payable $7,918.67 Remission cap $400,000.00 for the year, $400,000.00 left before these goods.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; 5000 litres of beer at 4.8% on 1 September 2026 in 50 litre containers; 400 litres of spirits at 40% on 15 October 2026, remission claimed; remission already used this year $0.00. Subitem 1.11: 182.5 litres of alcohol at $43.39 $7,918.67 Subitem 3.10: 160.0 litres of alcohol at $110.15, remission claimed $17,624.00 Excise duty $25,542.67 Remission under the cap $17,624.00 Net duty payable $7,918.67 Remission cap $400,000.00 for the year, $400,000.00 left before these goods.
 
 ## How the alcohol excise calculator works
 
@@ -63,9 +63,9 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Alcohol excise calculator
 
 Case | Inputs | Result
-Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 litres of beer at 4.8% on 2026-09-01 in 50 litre containers; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $0.00 | Excise duty $25,542.67, net duty $7,918.67
-Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 2025-11-01 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
-The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
+Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 litres of beer at 4.8% on 1 September 2026 in 50 litre containers; 400 litres of spirits at 40% on 15 October 2026, remission claimed; remission already used this year $0.00 | Excise duty $25,542.67, net duty $7,918.67
+Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 1 November 2025 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
+The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 15 October 2026, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

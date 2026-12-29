@@ -38,7 +38,7 @@ Calculate
 
 Enter the dutiable value the registration office uses: usually the market value or the price including GST and accessories, whichever is higher. Only the questions for the chosen state or territory are used.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: NSW; passenger vehicle; dutiable value $50,000.00; duty date 2026-09-01. Dutiable value $50,000.00 Motor vehicle duty $1,600.00 Revenue NSW and Service NSW: $3 for every $100, or part, to $44,999; $1,350 plus $5 for every $100, or part, over $45,000 (Duties Act 1997 (NSW) Chapter 9).
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: NSW; passenger vehicle; dutiable value $50,000.00; duty date 1 September 2026. Dutiable value $50,000.00 Motor vehicle duty $1,600.00 Revenue NSW and Service NSW: $3 for every $100, or part, to $44,999; $1,350 plus $5 for every $100, or part, over $45,000 (Duties Act 1997 (NSW) Chapter 9).
 
 ## How the motor vehicle duty calculator works
 
@@ -65,9 +65,9 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Motor vehicle duty calculator
 
 Case | Inputs | Result
-New South Wales, $50,000: $1,350 plus $5 for every $100 over $45,000 | NSW; passenger vehicle; dutiable value $50,000.00; duty date 2026-09-01 | Duty $1,600.00
-Victoria, $85,000 above the luxury car threshold: $10.40 for every $200 | VIC; passenger vehicle; dutiable value $85,000.00; duty date 2026-09-01 | Duty $4,420.00
-Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; dutiable value $40,000.00; duty date 2026-09-01 | Duty $2,000.00
+New South Wales, $50,000: $1,350 plus $5 for every $100 over $45,000 | NSW; passenger vehicle; dutiable value $50,000.00; duty date 1 September 2026 | Duty $1,600.00
+Victoria, $85,000 above the luxury car threshold: $10.40 for every $200 | VIC; passenger vehicle; dutiable value $85,000.00; duty date 1 September 2026 | Duty $4,420.00
+Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; dutiable value $40,000.00; duty date 1 September 2026 | Duty $2,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
