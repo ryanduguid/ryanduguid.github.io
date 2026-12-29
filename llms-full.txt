@@ -5214,6 +5214,18 @@ Required for every branch: the levy rate and the casual method both depend on it
 
 Leave a monetary amount blank to treat it as $0.00.
 
+Base rate of pay
+
+Enter the base rate pay for this reporting month.
+
+Overtime and penalty rates
+
+Enter overtime and penalty rates paid this reporting month.
+
+Allowances, excluding expense reimbursements
+
+Expense reimbursements are excluded under section 3B(1)(b)(iii). Including them here is a common error.
+
 Salary sacrificed amount
 
 Applies to base rate of pay, ordinary rate of pay and annual salary. It does not apply to casual loading, bonuses, overtime or allowances.
@@ -28407,7 +28419,7 @@ One parcel a line: a name, the code, the purchase contract date, the units, the 
 
 Parcels boughtA ABC 2020-08-03 1000 5200 19.95 B ABC 2025-09-15 1000 8000 19.95 SalesABC 2026-02-02 1500 13500 29.95 Other discount capital gains this year (AUD) Other capital gains this year, not discount gains (AUD) Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
 
-Calculate
+Calculate Enter the inputs and calculate.
 
 ## What the share parcels form does not cover
 
