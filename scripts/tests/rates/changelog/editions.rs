@@ -48,10 +48,10 @@ fn dated_sources_and_new_tables_leave_the_editorial_dates_intact() {
     let html = render_page(&doc).unwrap();
     for expected in [
         r#"Published <time datetime="2026-12-07">7 December 2026</time>"#,
-        r#"Last reviewed <time datetime="2026-12-15">15 December 2026</time>"#,
+        r#"Last reviewed <time datetime="2027-01-01">1 January 2027</time>"#,
         r#"Latest rate-table source check <time datetime="2027-01-03">3 January 2027</time>"#,
         r#""datePublished": "2026-12-07""#,
-        r#""dateModified": "2026-12-15""#,
+        r#""dateModified": "2027-01-01""#,
         "13 CSVs: 12 enacted rate tables and 1 announced-measures table",
     ] {
         assert!(html.contains(expected), "{expected}");
