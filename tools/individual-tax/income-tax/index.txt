@@ -18,7 +18,7 @@ Income year 2027-28 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 Residency for tax purposes Australian resident Foreign resident Working holiday maker (visa 417 or 462) Part-year resident
 
-Taxable income (whole dollars) Reportable fringe benefits total (whole dollars) Reportable super contributions, such as salary sacrificed to super (whole dollars) Total net investment loss, including net rental losses (whole dollars) Do you have a study or training loan, such as HELP? No Yes
+Taxable income (whole dollars) Reportable fringe benefits total (whole dollars) Reportable super contributions, such as salary sacrificed to super (whole dollars) Total net investment loss, including net rental losses (whole dollars) Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Days without private patient hospital cover, for you or, in a family, your spouse or a dependant Did you have a spouse all year? No Yes
 

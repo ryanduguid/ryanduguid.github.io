@@ -3489,6 +3489,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Related
 
+- Depreciation rates and effective lives
+- Depreciation pools and capital works calculator
 - Cents per kilometre rate for car expenses
 - Rates changelog: how the car limit and other rates changed
 - Business use share calculator
@@ -3508,6 +3510,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - motor vehicle purchase guidance: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/motor-vehicle-and-transport/gst-and-motor-vehicles/purchasing-a-motor-vehicle
 - vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Source and contact: https://github.com/ryanduguid
+- Depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
+- Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Rates changelog: how the car limit and other rates changed: https://duguid.com.au/rates/changelog/
 - Business use share calculator: https://duguid.com.au/tools/business-calculators/business-use/
@@ -3595,7 +3599,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Car limit for depreciation
 - FBT car calculator
 - FBT living-away-from-home allowance calculator
-- Payroll and super questions
+- Question: the FBT rate and gross-up rates
 - About Ryan Duguid
 
 ## Links
@@ -3612,7 +3616,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - FBT living-away-from-home allowance calculator: https://duguid.com.au/tools/business-calculators/fbt-lafha/
-- Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Question: the FBT rate and gross-up rates: https://duguid.com.au/tools/accounting-questions/company-compliance/#q115
 - About Ryan Duguid: https://duguid.com.au/about/
 
 ---
@@ -4381,7 +4385,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 ## Related
 
 - Transfer duty calculator
-- Individual income tax rates for residents
+- Foreign purchaser surcharge calculator
+- First home owner grant calculator
 - About Ryan Duguid
 
 ## Links
@@ -4399,10 +4404,11 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - ACT duty determination DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Download the table as CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
+- first home buyer schemes: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- surcharges on foreign purchasers: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - home concession: https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/
 - RevenueSA, Information Circular 103: https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103
 - Source and contact: https://github.com/ryanduguid
-- Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - About Ryan Duguid: https://duguid.com.au/about/
 
 ---
@@ -4417,7 +4423,7 @@ Source: https://duguid.com.au/tools/
 
 Browse collections or find a business calculator. Each tool links to its version’s licence.
 
-Last reviewed 25 December 2026.
+Last reviewed 2 January 2027.
 
 ## Try a worked example
 
@@ -5704,7 +5710,7 @@ The quarterly BAS for October to December 2026 is due on 28 February 2027, wheth
 
 The dates for tax returns through a tax agent follow.
 
-Published 15 November 2026. Last reviewed 1 January 2027. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
+Published 15 November 2026. Last reviewed 2 January 2027. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
 
 ## Monthly BAS due dates for 2026-27
 
@@ -5869,6 +5875,14 @@ Each ATO page below was read on 29 December 2026.
 - ATO, Lodging your FBT return and paying, last updated 10 September 2026: the 21 May date.
 - ATO, When are PAYG instalments due?, last updated 3 March 2026: the quarterly dates and when a notice need not be lodged.
 
+## Related
+
+- GST calculator
+- PAYG instalments calculator
+- ATO penalties and interest calculator, for a BAS lodged or paid late
+- ATO payment plan calculator
+- GST and BAS questions
+
 ## Links
 
 - Tuesday 2 March 2027: https://duguid.com.au/tools/bas-due-dates/#weekends
@@ -5900,6 +5914,11 @@ Each ATO page below was read on 29 December 2026.
 - Public holidays: https://www.safework.sa.gov.au/resources/public-holidays
 - Public holidays: https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays
 - About the lodgment program: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/about-the-lodgment-program
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
+- ATO penalties and interest calculator, for a BAS lodged or paid late: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 ---
 
@@ -8220,7 +8239,7 @@ Source: https://duguid.com.au/tools/accounting-questions/
 
 Search across all topics or choose one to read its answers and download a checklist. Check the year and circumstances before relying on an answer.
 
-Last reviewed 1 January 2027. Each topic page shows when its answers were checked.
+Last reviewed 2 January 2027. Each topic page shows when its answers were checked.
 
 Open the business calculators or try the fictional Newcastle cash flow workbook.
 
@@ -13822,7 +13841,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ---
 
-# Rental property calculator: deductions and net rent
+# Rental property calculator: net rent and negative gearing
 
 Source: https://duguid.com.au/tools/business-calculators/rental-property/
 
@@ -13830,7 +13849,7 @@ Source: https://duguid.com.au/tools/business-calculators/rental-property/
 
 # Rental property calculator
 
-Income, deductions and net rent for one rental property, one owner and one year.
+Income, deductions and net rent, or the negative gearing loss, for one investment property, one owner and one year.
 
 Published 22 November 2026. Last checked 22 November 2026.
 
@@ -13925,7 +13944,7 @@ The calculator makes 2 counting choices the ATO gives no worked example for, as 
 
 ## What the rental property calculator does not cover
 
-The calculator works the income years 2020-21 to 2026-27 and refuses 2027-28, from which section 26-155 can limit residential rental deductions. The ATO’s page on the change says it will generally apply to an established residential rental property acquired, or contracted for, after 7:30 pm AEST on 12 May 2026: a net rental loss will reduce net rent from residential rental properties and eligible gains from selling them, but not other income. Any unused loss carries forward for use against the same kinds of income and gain, and the ATO says some details are not yet law. The calculator also refuses a holiday home whose costs section 26-50 denies (TR 2026/1), a loan redrawn or drawn further in the year (TR 2000/2 paragraphs 23 to 25), an asset acquired on 9 May 2017, the day section 40-27 starts at 7.30 pm, and the effect on tax before 2024-25. It also refuses works or an asset first used after you first held the property in a year it was not available every day, as the days of rental use are then not known.
+The calculator works the income years 2020-21 to 2026-27 and refuses 2027-28, from which section 26-155 can limit residential rental deductions. The ATO’s page on the negative gearing change says it will generally apply to an established residential rental property acquired, or contracted for, after 7:30 pm AEST on 12 May 2026: a net rental loss will reduce net rent from residential rental properties and eligible gains from selling them, but not other income. Any unused loss carries forward for use against the same kinds of income and gain, and the ATO says some details are not yet law. The calculator also refuses a holiday home whose costs section 26-50 denies (TR 2026/1), a loan redrawn or drawn further in the year (TR 2000/2 paragraphs 23 to 25), an asset acquired on 9 May 2017, the day section 40-27 starts at 7.30 pm, and the effect on tax before 2024-25. It also refuses works or an asset first used after you first held the property in a year it was not available every day, as the days of rental use are then not known.
 
 Not covered: a business of letting; a company, trust or other entity; letting part of a dwelling or at less than market rent; GST on short stays; the 4% rate for build to rent or short-term traveller accommodation; vacant land under section 26-102; a tax loss under Division 36; and the Medicare levy, the surcharge, offsets and study loan repayments. The calculator never derives construction expenditure from a price or a valuation. A value or total of $70,368,744,177,664 or more is refused, as the page cannot show it to the cent. Have a registered tax agent confirm the result before you lodge.
 
@@ -14001,7 +14020,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - section 40-27: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-27
 - Treasury Laws Amendment (Housing Tax Integrity) Act 2017: https://www.legislation.gov.au/C2017A00126/asmade/text
 - Rental properties guide 2026: https://www.ato.gov.au/forms-and-instructions/rental-properties-2026
-- ATO’s page on the change: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/negative-gearing-changes-for-rental-properties
+- ATO’s page on the negative gearing change: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/negative-gearing-changes-for-rental-properties
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/rental-property/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -15610,6 +15629,7 @@ No. Enter each benefit’s taxable value from the separate FBT benefit calculato
 
 ## Related
 
+- FBT rate and gross-up rates
 - FBT car calculator
 - Meal entertainment calculator
 - FBT car parking calculator for the threshold test and taxable value
@@ -15632,6 +15652,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
+- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - Meal entertainment calculator: https://duguid.com.au/tools/business-calculators/fbt-meal-entertainment/
 - FBT car parking calculator for the threshold test and taxable value: https://duguid.com.au/tools/business-calculators/fbt-car-parking/
@@ -16932,7 +16953,7 @@ Unless the individual passes the results test or holds a personal services busin
 
 - PCG 2021/4 risk scorer
 - Sole trader tax set-aside calculator
-- Companies and trusts questions
+- Whether the personal services income rules apply to contracting income
 
 Planning estimate. Confirm tax treatment separately.
 
@@ -16947,7 +16968,7 @@ Planning estimate. Confirm tax treatment separately.
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
-- Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
+- Whether the personal services income rules apply to contracting income: https://duguid.com.au/tools/accounting-questions/business-setup/#q28
 
 ---
 
@@ -19266,7 +19287,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ---
 
-# First home owner grant calculator: all 8 states (2026)
+# First home owner grant calculator: all 8 states (2026-27)
 
 Source: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 
@@ -19984,7 +20005,7 @@ Income year 2027-28 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 Residency for tax purposes Australian resident Foreign resident Working holiday maker (visa 417 or 462) Part-year resident
 
-Taxable income (whole dollars) Reportable fringe benefits total (whole dollars) Reportable super contributions, such as salary sacrificed to super (whole dollars) Total net investment loss, including net rental losses (whole dollars) Do you have a study or training loan, such as HELP? No Yes
+Taxable income (whole dollars) Reportable fringe benefits total (whole dollars) Reportable super contributions, such as salary sacrificed to super (whole dollars) Total net investment loss, including net rental losses (whole dollars) Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Days without private patient hospital cover, for you or, in a family, your spouse or a dependant Did you have a spouse all year? No Yes
 
@@ -20327,11 +20348,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/individual-tax/take-home-pay/
 
-> Take-home pay after tax, Medicare levy, surcharge and study loan, with salary sacrifice, super guarantee and PAYG withholding from 2021-22, each step cited.
+> Take-home (net) pay after tax, Medicare levy, surcharge and HECS or HELP loan, with salary sacrifice, super guarantee and PAYG withholding from 2021-22.
 
 # Take-home pay calculator
 
-Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and study loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
+Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and a HECS or HELP loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
 
 Published 17 November 2026. Last checked 19 November 2026.
 
@@ -20347,7 +20368,7 @@ Salary for each pay period (dollars and cents) Pay period of the salary and sacr
 
 Does that amount include super? No, super is paid on top Yes, it is a package including super guarantee
 
-Salary sacrificed to super each pay period (dollars and cents) Do you have a study or training loan, such as HELP? No Yes
+Salary sacrificed to super each pay period (dollars and cents) Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Did you have private patient hospital cover all year? Yes No
 
@@ -20790,7 +20811,7 @@ Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22
 
 Business income for the year, excluding GST (dollars and cents) Deductible business expenses, excluding GST (dollars and cents) Wages from a job for the year, before tax (dollars and cents) Tax agent fees and gifts claimed (dollars and cents) Personal super contributions claimed (dollars and cents) Does the business qualify for the small business income tax offset? Yes: aggregated turnover under $5 million, not personal services income No
 
-Do you have a study or training loan, such as HELP? No Yes
+Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Did you have private patient hospital cover all year? Yes No
 
@@ -22932,7 +22953,7 @@ Pay period Weekly Fortnightly Monthly
 
 Payee Australian resident claiming the tax-free threshold (scale 2) Foreign resident (scale 3)
 
-Has the payee told you of a study or training loan, such as HELP? No Yes
+Has the payee told you of a study or training loan, such as HELP (HECS)? No Yes
 
 Gross earnings this pay, without the bonus or back payment (dollars and cents) Schedule 5 method Method A: the payment spread over the pays in a year Method B: B(i) for back pay of earlier pays this year, B(ii) for the rest
 
@@ -23074,7 +23095,7 @@ Residency for tax purposes all year Australian resident Foreign resident
 
 Salary for the year before packaging, without super (whole dollars) Benefits your employer gets no GST credit for, such as mortgage, rent or loan payments and other bills (Type 2, dollars and cents) Benefits your employer claims a GST credit for (Type 1, dollars and cents) Salary packaged meal entertainment and venue hire (dollars and cents) Does your employer claim GST credits on the meal entertainment? Yes: Type 1 No: Type 2
 
-Do you have a study or training loan, such as HELP? No Yes
+Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Private patient hospital cover all year? Yes No
 
@@ -23218,7 +23239,7 @@ Has the lessor held the car for more than 4 years before this FBT year? No Yes: 
 
 ## Your tax, use and costs
 
-Do you have a study or training loan, such as HELP? No Yes
+Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Private patient hospital cover all year? Yes No
 
@@ -29889,11 +29910,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/age-pension/
 
-> Work one fortnight’s age pension from income, deemed financial assets and assets, at the rates in force on the day, with each source.
+> Work one fortnight’s Centrelink age pension from income, deemed financial assets and assets, at the rates in force on the day, with each source.
 
 # Age pension calculator
 
-One fortnight’s age pension under the income and assets tests, at the rates in force on the day.
+One fortnight’s Centrelink age pension under the income and assets tests, at the rates in force on the day.
 
 Published 30 November 2026. Last checked 29 December 2026.
 
@@ -30064,11 +30085,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
-> Work one fortnight’s JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
+> Work one fortnight’s Centrelink JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
 
 # JobSeeker payment calculator
 
-One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
+One fortnight’s Centrelink JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
 Published 2 December 2026. Last checked 24 December 2026.
 
@@ -30215,11 +30236,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/rent-assistance/
 
-> Work one fortnight’s rent assistance for a single person, sharer or couple from 1 July 2026 to 19 March 2027, with each provision and rate source.
+> Work one fortnight’s Centrelink rent assistance for a single person, sharer or couple from 1 July 2026 to 19 March 2027, with each provision and rate source.
 
 # Rent assistance calculator
 
-One fortnight’s rent assistance without dependent children under Part 3.7 of the Social Security Act 1991, at the rates in force on the day.
+One fortnight’s Centrelink rent assistance without dependent children under Part 3.7 of the Social Security Act 1991, at the rates in force on the day.
 
 Published 2 December 2026. Last checked 2 December 2026.
 
@@ -30335,11 +30356,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/ftb-part-b/
 
-> Calculate annual Family Tax Benefit Part B for 2025-26 and 2026-27 from age, income limits, couple taper and supplements under Schedule 1 Part 4.
+> Calculate annual Centrelink Family Tax Benefit Part B for 2025-26 and 2026-27 from age, income limits, couple taper and supplements under Schedule 1 Part 4.
 
 # Family Tax Benefit Part B calculator
 
-Estimate an annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4, with each threshold, supplement and source cited.
+Estimate an annual Centrelink Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4, with each threshold, supplement and source cited.
 
 Published 2 December 2026. Last checked 2 December 2026.
 

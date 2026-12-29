@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/individual-tax/take-home-pay/
 
-> Take-home pay after tax, Medicare levy, surcharge and study loan, with salary sacrifice, super guarantee and PAYG withholding from 2021-22, each step cited.
+> Take-home (net) pay after tax, Medicare levy, surcharge and HECS or HELP loan, with salary sacrifice, super guarantee and PAYG withholding from 2021-22.
 
 # Take-home pay calculator
 
-Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and study loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
+Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and a HECS or HELP loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
 
 Published 17 November 2026. Last checked 19 November 2026.
 
@@ -22,7 +22,7 @@ Salary for each pay period (dollars and cents) Pay period of the salary and sacr
 
 Does that amount include super? No, super is paid on top Yes, it is a package including super guarantee
 
-Salary sacrificed to super each pay period (dollars and cents) Do you have a study or training loan, such as HELP? No Yes
+Salary sacrificed to super each pay period (dollars and cents) Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Did you have private patient hospital cover all year? Yes No
 

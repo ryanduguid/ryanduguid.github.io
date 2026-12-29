@@ -115,7 +115,7 @@ Unless the individual passes the results test or holds a personal services busin
 
 - PCG 2021/4 risk scorer
 - Sole trader tax set-aside calculator
-- Companies and trusts questions
+- Whether the personal services income rules apply to contracting income
 
 Planning estimate. Confirm tax treatment separately.
 
@@ -130,4 +130,4 @@ Planning estimate. Confirm tax treatment separately.
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 - Sole trader tax set-aside calculator: https://duguid.com.au/tools/individual-tax/sole-trader/
-- Companies and trusts questions: https://duguid.com.au/tools/accounting-questions/company-compliance/
+- Whether the personal services income rules apply to contracting income: https://duguid.com.au/tools/accounting-questions/business-setup/#q28

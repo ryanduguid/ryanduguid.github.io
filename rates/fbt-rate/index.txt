@@ -76,7 +76,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Car limit for depreciation
 - FBT car calculator
 - FBT living-away-from-home allowance calculator
-- Payroll and super questions
+- Question: the FBT rate and gross-up rates
 - About Ryan Duguid
 
 ## Links
@@ -93,5 +93,5 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - FBT living-away-from-home allowance calculator: https://duguid.com.au/tools/business-calculators/fbt-lafha/
-- Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Question: the FBT rate and gross-up rates: https://duguid.com.au/tools/accounting-questions/company-compliance/#q115
 - About Ryan Duguid: https://duguid.com.au/about/

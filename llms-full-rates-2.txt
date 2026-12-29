@@ -294,6 +294,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Related
 
+- Depreciation rates and effective lives
+- Depreciation pools and capital works calculator
 - Cents per kilometre rate for car expenses
 - Rates changelog: how the car limit and other rates changed
 - Business use share calculator
@@ -313,6 +315,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - motor vehicle purchase guidance: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/motor-vehicle-and-transport/gst-and-motor-vehicles/purchasing-a-motor-vehicle
 - vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Source and contact: https://github.com/ryanduguid
+- Depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
+- Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Rates changelog: how the car limit and other rates changed: https://duguid.com.au/rates/changelog/
 - Business use share calculator: https://duguid.com.au/tools/business-calculators/business-use/
@@ -400,7 +404,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Car limit for depreciation
 - FBT car calculator
 - FBT living-away-from-home allowance calculator
-- Payroll and super questions
+- Question: the FBT rate and gross-up rates
 - About Ryan Duguid
 
 ## Links
@@ -417,7 +421,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
 - FBT living-away-from-home allowance calculator: https://duguid.com.au/tools/business-calculators/fbt-lafha/
-- Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
+- Question: the FBT rate and gross-up rates: https://duguid.com.au/tools/accounting-questions/company-compliance/#q115
 - About Ryan Duguid: https://duguid.com.au/about/
 
 ---
@@ -1186,7 +1190,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 ## Related
 
 - Transfer duty calculator
-- Individual income tax rates for residents
+- Foreign purchaser surcharge calculator
+- First home owner grant calculator
 - About Ryan Duguid
 
 ## Links
@@ -1204,8 +1209,9 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - ACT duty determination DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Download the table as CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
+- first home buyer schemes: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- surcharges on foreign purchasers: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - home concession: https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/
 - RevenueSA, Information Circular 103: https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103
 - Source and contact: https://github.com/ryanduguid
-- Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - About Ryan Duguid: https://duguid.com.au/about/

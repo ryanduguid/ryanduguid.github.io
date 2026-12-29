@@ -18,7 +18,7 @@ Pay period Weekly Fortnightly Monthly
 
 Payee Australian resident claiming the tax-free threshold (scale 2) Foreign resident (scale 3)
 
-Has the payee told you of a study or training loan, such as HELP? No Yes
+Has the payee told you of a study or training loan, such as HELP (HECS)? No Yes
 
 Gross earnings this pay, without the bonus or back payment (dollars and cents) Schedule 5 method Method A: the payment spread over the pays in a year Method B: B(i) for back pay of earlier pays this year, B(ii) for the rest
 

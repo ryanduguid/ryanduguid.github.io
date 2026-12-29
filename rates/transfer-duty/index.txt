@@ -160,7 +160,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 ## Related
 
 - Transfer duty calculator
-- Individual income tax rates for residents
+- Foreign purchaser surcharge calculator
+- First home owner grant calculator
 - About Ryan Duguid
 
 ## Links
@@ -178,8 +179,9 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - ACT duty determination DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Download the table as CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
+- first home buyer schemes: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- surcharges on foreign purchasers: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - home concession: https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/
 - RevenueSA, Information Circular 103: https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103
 - Source and contact: https://github.com/ryanduguid
-- Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - About Ryan Duguid: https://duguid.com.au/about/

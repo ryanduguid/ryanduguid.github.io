@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/business-calculators/age-pension/
 
-> Work one fortnight’s age pension from income, deemed financial assets and assets, at the rates in force on the day, with each source.
+> Work one fortnight’s Centrelink age pension from income, deemed financial assets and assets, at the rates in force on the day, with each source.
 
 # Age pension calculator
 
-One fortnight’s age pension under the income and assets tests, at the rates in force on the day.
+One fortnight’s Centrelink age pension under the income and assets tests, at the rates in force on the day.
 
 Published 30 November 2026. Last checked 29 December 2026.
 

@@ -16,7 +16,7 @@ Source: https://duguid.com.au/tools/
 
 Browse collections or find a business calculator. Each tool links to its version’s licence.
 
-Last reviewed 25 December 2026.
+Last reviewed 2 January 2027.
 
 ## Try a worked example
 

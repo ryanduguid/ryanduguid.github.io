@@ -12,7 +12,7 @@ The quarterly BAS for October to December 2026 is due on 28 February 2027, wheth
 
 The dates for tax returns through a tax agent follow.
 
-Published 15 November 2026. Last reviewed 1 January 2027. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
+Published 15 November 2026. Last reviewed 2 January 2027. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
 
 ## Monthly BAS due dates for 2026-27
 
@@ -177,6 +177,14 @@ Each ATO page below was read on 29 December 2026.
 - ATO, Lodging your FBT return and paying, last updated 10 September 2026: the 21 May date.
 - ATO, When are PAYG instalments due?, last updated 3 March 2026: the quarterly dates and when a notice need not be lodged.
 
+## Related
+
+- GST calculator
+- PAYG instalments calculator
+- ATO penalties and interest calculator, for a BAS lodged or paid late
+- ATO payment plan calculator
+- GST and BAS questions
+
 ## Links
 
 - Tuesday 2 March 2027: https://duguid.com.au/tools/bas-due-dates/#weekends
@@ -208,3 +216,8 @@ Each ATO page below was read on 29 December 2026.
 - Public holidays: https://www.safework.sa.gov.au/resources/public-holidays
 - Public holidays: https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays
 - About the lodgment program: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/about-the-lodgment-program
+- GST calculator: https://duguid.com.au/tools/business-calculators/gst/
+- PAYG instalments calculator: https://duguid.com.au/tools/business-calculators/payg-instalments/
+- ATO penalties and interest calculator, for a BAS lodged or paid late: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- GST and BAS questions: https://duguid.com.au/tools/accounting-questions/gst-bas/
