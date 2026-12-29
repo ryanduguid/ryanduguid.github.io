@@ -2950,8 +2950,7 @@ input:is([type="radio"], [type="checkbox"]):focus-visible {
 
 /* A refused field scrolls into view by its label, and a refused choice by its group,
    so keep room below each for the box and the message. */
-.field,
-.field > label {
+label {
   scroll-margin-bottom: 9rem;
 }
 
