@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, number, ratioCents } from './money.mjs';
+import { cents, fieldError, number, ratioCents } from './money.mjs';
 // business-core.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
 import { GIC_QUARTERS } from './business-core.mjs';
 
@@ -47,7 +47,7 @@ const longDay = (day) => new Date(day * DAY).toLocaleDateString('en-AU',
 /** @param {number} day @returns {string} '11 August 2026' */
 const plainDay = (day) => new Date(day * DAY).toLocaleDateString('en-AU',
   { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-/** @param {number} year from 2026 to 2031, where every fourth year is a leap year */
+/** @param {number} year from 2022 to 2031, where every fourth year is a leap year */
 const yearDays = (year) => (year % 4 === 0 ? 366 : 365);
 
 /** A real date as a day number, or NaN. @param {unknown} value */
@@ -245,15 +245,27 @@ export function paydaySuperCharge(inputs) {
       + (assessment <= latest + 1 ? ` and an assessment date from ${plainDay(latest + 2)}` : '');
   } else if (received !== null && assessment > latest && received >= assessment) {
     throw new Error('A contribution the fund receives on or after the assessment day does not count for it: leave it out.');
-  } else if (assessment < assessableFrom) advice = `enter an assessment date from ${plainDay(assessableFrom)}`;
+  } else if (assessment < assessableFrom) {
+    // A disclosure needs a day of its own between the due date and the assessment.
+    advice = `enter an assessment date from ${plainDay(inputs.disclosure === 'lodged' ? Math.max(assessableFrom, earliest + 2) : assessableFrom)}`;
+  }
 
-  let upliftPercent = 60 - (inputs.assessed === 'no' ? 20 : 0);
+  const startPercent = 60 - (inputs.assessed === 'no' ? 20 : 0);
+  let [disclosed, reduction] = [Infinity, 0];
   if (inputs.disclosure === 'lodged') {
+    // The ATO: a statement is invalid unless lodged after the due date has passed and before the assessment.
+    if (!advice && assessment === earliest + 1) {
+      throw fieldError('A disclosure counts only if it is lodged after the due date and before the assessment day, and these dates leave no such day. Choose ‘None’.', 'disclosure');
+    }
     // An assessment date that has to change sets no limit on the disclosure.
-    const lodged = dateField(inputs.lodged, 'the day the approved voluntary disclosure statement was lodged', inputs.payday,
-      advice && assessment <= latest + 1 ? LATEST : isoOf(assessment - 1));
+    const lastDay = advice && assessment <= latest + 1 ? dayOf(LATEST) : assessment - 1;
+    disclosed = realDay(inputs.lodged);
+    if (!(disclosed > earliest && disclosed <= lastDay)) {
+      const days = lastDay === earliest + 1 ? `as ${plainDay(lastDay)}` : `from ${plainDay(earliest + 1)} to ${plainDay(lastDay)}`;
+      throw fieldError(`Enter the day the approved voluntary disclosure statement was lodged ${days}. One lodged on any other day does not count: choose ‘None’.`, 'disclosed');
+    }
     // DISCLOSURE ends at Infinity, so a band always matches.
-    upliftPercent -= /** @type {number[]} */ (DISCLOSURE.find(([upTo]) => lodged - qe <= upTo))[1];
+    reduction = /** @type {number[]} */ (DISCLOSURE.find(([upTo]) => disclosed - qe <= upTo))[1];
   } else if (inputs.disclosure !== 'none') {
     throw new Error('Choose whether an approved voluntary disclosure statement was lodged before the assessment day.');
   }
@@ -279,6 +291,7 @@ export function paydaySuperCharge(inputs) {
     const last = final === 0 && received !== null ? received : assessment - 1;
     const { rates, assumedDays } = gicRates(dueDay + 1, last, assumed);
     const notional = compoundedEarnings(short, rates);
+    const upliftPercent = startPercent - (disclosed > dueDay ? reduction : 0);
     const uplift = Number(ratioCents(BigInt(final + notional) * BigInt(upliftPercent), 100n));
     return { applied: applied / 100, final: final / 100,
       businessDays: received !== null && received <= dayOf(CALENDAR_END)
@@ -306,8 +319,8 @@ const QUARTER_YEARS = { '2022-23': [1050, 6022000], '2023-24': [1100, 6227000], 
  * the individual shortfall (old s 19, with the charge percentage reduced by contributions under
  * old s 23), nominal interest at 10% a year from the quarter's first day to the day the charge is
  * payable (old s 31, reg 13, old s 46) and the $20 administration component (old s 32). The ATO
- * divides by the days in the year; for a period with a 29 February it does not say which year,
- * so the engine refuses one. The late payment offset (old s 23A) is not applied.
+ * divides each part of the period by the days in its own calendar year, 366 in a leap year (instructions for
+ * the quarterly statement, QC 17278, archived in 2020, read 30 December 2026). The late payment offset (old s 23A) is not applied.
  * @param {QuarterCharge} inputs @returns {QuarterResult} */
 export function quarterlySgCharge(inputs) {
   const year = QUARTER_YEARS[inputs.year];
@@ -323,11 +336,6 @@ export function quarterlySgCharge(inputs) {
   const lodgmentDay = Date.UTC(first, month + 4, 28) / DAY;
   const lodged = dateField(inputs.lodged, 'the day the statement was or will be lodged', isoOf(contributionsDue + 1), LATEST);
   const payable = Math.max(lodgmentDay, lodged);
-  for (let day = start; day < payable; day += 1) {
-    if (isoOf(day).endsWith('-02-29')) {
-      throw new Error('The nominal interest period includes 29 February, and the ATO does not say whether that year has 365 or 366 days.');
-    }
-  }
   const wages = Math.min(cents(inputs.wages), maximum);
   const ote = Math.min(cents(inputs.ote), maximum);
   const contributions = cents(inputs.contributions);
@@ -339,7 +347,10 @@ export function quarterlySgCharge(inputs) {
     : [BigInt(Math.max(0, percent * ote - 10000 * contributions)), 10000n * BigInt(ote)];
   const shortfall = Number(ratioCents(BigInt(wages) * top, bottom));
   const days = payable - start;
-  const interest = Number(ratioCents(BigInt(shortfall) * BigInt(days) * 10n, 36500n));
+  // Each day is 1/365 or 1/366 of its year, summed exactly over 365 x 366 and rounded once.
+  let share = 0n;
+  for (let day = start; day < payable; day += 1) share += yearDays(new Date(day * DAY).getUTCFullYear()) === 366 ? 365n : 366n;
+  const interest = Number(ratioCents(BigInt(shortfall) * share, 10n * 365n * 366n));
   const administration = shortfall > 0 ? 2000 : 0;
   return { start: isoOf(start), contributionsDue: isoOf(contributionsDue), lodgmentDay: isoOf(lodgmentDay),
     payable: isoOf(payable), chargePercent: Number((top * 10000n * 2n + bottom) / (2n * bottom)) / 100,
@@ -366,11 +377,13 @@ function refuseNorfolkIsland(answer) {
   if (answer !== 'no') throw new Error('Say whether any of the pay is Norfolk Island salary or wages.');
 }
 
-/** The page's inputs, rows and note for either regime.
+/** The page's inputs, rows and note for either regime. For a payday, a blank earlier, on-time or late amount is nil,
+ * and a blank assessment date reads as one too early, so the due date and SG amount show and the note asks for the date.
  * @param {(name: string) => string} value the form's value for a field
  * @param {(amount: number) => string} aud money as the page writes it */
 export function sgcPaydayResult(value, aud) {
-  const money = (/** @type {string} */ name) => aud(cents(value(name)) / 100);
+  const amount = (/** @type {string} */ name) => value(name) || '0';
+  const money = (/** @type {string} */ name) => aud(cents(amount(name)) / 100);
   refuseNorfolkIsland(value('norfolk-island'));
   if (value('regime') === 'quarter') {
     const inputs = /** @type {QuarterCharge} */ ({ year: value('year'), quarter: value('quarter'), wages: value('wages'),
@@ -390,9 +403,16 @@ export function sgcPaydayResult(value, aud) {
       : r.chargePercent === 0 ? 'Contributions counted for the quarter bring the charge percentage to nil, so there is no SG charge'
         : `Salary or wages of ${money('wages')} give no individual SG shortfall, so there is no SG charge` };
   }
+  // A blank amount counts as nil for a due date alone. A charge, or a late receipt date, needs it stated.
+  for (const [name, when] of [['on-time', 'on time'], ['late', 'late']]) {
+    if (!value(name) && (value('assessment') || (name === 'late' && value('received')))) {
+      throw fieldError(`Enter the contributions received ${when}, or 0 if there were none.`, name);
+    }
+  }
+  if (cents(amount('late')) > 0 && !value('received')) throw fieldError('Enter the day the fund received the late contributions.', 'received');
   const inputs = /** @type {PaydayCharge} */ ({ payday: value('payday'), timing: value('timing'), nextPayday: value('next-payday'),
-    determination: value('determination'), earnings: value('earnings'), earlier: value('earlier'), onTime: value('on-time'),
-    late: value('late'), received: value('received'), assessment: value('assessment'), assessed: value('assessed'),
+    determination: value('determination'), earnings: value('earnings'), earlier: amount('earlier'), onTime: amount('on-time'),
+    late: amount('late'), received: value('received'), assessment: value('assessment') || START, assessed: value('assessed'),
     disclosure: value('disclosure'), lodged: value('disclosed'), assumedRate: value('assumed-rate') });
   const r = paydaySuperCharge(inputs);
   const timing = TIMING[inputs.timing];
@@ -401,7 +421,7 @@ export function sgcPaydayResult(value, aud) {
   const stated = `payday ${plainDay(dayOf(inputs.payday))}, ${timing}${extra}, qualifying earnings ${money('earnings')}`
     + `${cents(inputs.earlier) ? ` after ${money('earlier')} earlier in 2026-27` : ''}, on time ${money('on-time')}`;
   const lodged = inputs.disclosure === 'lodged' ? `approved voluntary disclosure lodged ${plainDay(dayOf(inputs.lodged))}` : 'no approved voluntary disclosure';
-  const all = `${stated}, late ${money('late')}, assessment ${plainDay(dayOf(inputs.assessment))}, `
+  const all = `${stated}, late ${money('late')}, ${value('assessment') ? `assessment ${plainDay(dayOf(inputs.assessment))}` : 'no assessment date'}, `
     + `${inputs.assessed === 'no' ? 'no' : 'a'} disqualifying ATO assessment or estimate, ${lodged}`;
   const later = r.possible.slice(1);
   const rows = later.length ? [[`Fund must receive it by, to be on time on every possible due date (${r.rule})`, longDay(dayOf(r.due))],

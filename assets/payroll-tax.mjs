@@ -199,7 +199,8 @@ const STEPS = {
   'AU-NT': { name: 'Northern Territory', deduction: 'Payroll Tax Act 2009 (NT), Sch 1 cl 3 and 5', tax: 's 7A and Sch 1 cl 5' },
 };
 
-/** The page's result: its inputs sentence, a row for each step and the note.
+/** The page's result: its inputs sentence, a row for each step, the note and the same wages in each
+ * state and territory, with Victoria at its ordinary rate.
  * @param {string} wages @param {string} australian @param {string} place @param {(value: number) => string} aud */
 export function payrollTaxResult(wages, australian, place, aud) {
   const r = payrollTax(wages, australian, place);
@@ -220,7 +221,11 @@ export function payrollTaxResult(wages, australian, place, aud) {
   const using = levied === r.australian ? '' : `, using Australian wages of ${aud(levied)}`;
   if (steps.levy && steps.extraLevy) rows.push([steps.levy + using, aud(r.levy)], [steps.extraLevy + using, aud(r.extraLevy)]);
   rows.push([steps.total ?? 'Payroll tax', aud(r.total)]);
+  const places = Object.entries(STEPS).filter(([code]) => code !== 'AU-VIC-REGIONAL').map(([code, { name }]) => {
+    const p = payrollTax(wages, australian, code);
+    return [name, aud(p.deduction), aud(p.tax), aud(p.levy + p.extraLevy), aud(p.total)];
+  });
   return { inputs: `${steps.name}, taxable wages ${aud(entered(wages))}, `
     + `total Australian wages ${aud(entered(all))}`, rows, principal: rows.length - 1,
-  note: 'An estimate for 2026-27 for one employer that is not a member of a group and pays wages all year, before any exemption, rebate or discount' };
+  note: 'An estimate for 2026-27 for one employer that is not a member of a group and pays wages all year, before any exemption, rebate or discount', tables: { places } };
 }

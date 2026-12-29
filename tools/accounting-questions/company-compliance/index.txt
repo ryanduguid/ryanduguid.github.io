@@ -2,13 +2,13 @@
 
 Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
-> Fifteen questions on companies and trusts for Australian businesses, each with practical steps, a record checklist, official guidance and any linked calculator.
+> Answers on the 25% company tax rate, Division 7A loans, trust distributions, franking credits, FBT, electric cars and small business CGT concessions.
 
 # Companies and trusts
 
 Practical steps, records and official guidance on companies and trusts.
 
-15 of 15 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+15 of 15 answers checked 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
 
 Search or build a checklist
 
@@ -37,7 +37,7 @@ The calculator applies the base rate entity test to the figures you enter; accou
 
 Company tax and franking calculator · Corporate tax measures and assurance · Changes to company tax rates
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 81
 
@@ -54,7 +54,7 @@ Changing the ledger label does not change the underlying transaction. The calcul
 
 Salary or dividend calculator · Corporate tax measures and assurance · Using business money and assets · Types of payments to employees · Loans by private companies
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 82
 
@@ -71,7 +71,7 @@ The calculator gives a minimum yearly repayment; it does not decide whether a lo
 
 Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Loans by private companies · Question 101: unpaid trust distributions to a company
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 83
 
@@ -79,7 +79,7 @@ Link to question 83
 
 ### How do I calculate the minimum yearly repayment on a complying Division 7A loan?
 
-The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27 and 8.37% for 2025-26 for a 30 June year end), the unpaid balance and the remaining term. The maximum term is 7 years, or 25 years for a loan fully secured by a registered mortgage over real property. Use the minimum yearly repayment calculation for an established complying loan and the correct year.
+The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27 and 8.37% for 2025-26 for a 30 June year end), the unpaid balance and the remaining term. The maximum term is 7 years, or 25 years for a loan fully secured by a registered mortgage over real property worth at least 110% of the loan, after debts secured ahead of it, when the loan is first made. Use the minimum yearly repayment calculation for an established complying loan and the correct year.
 
 1. Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.
 2. Work out the minimum repayment with the calculator, keep the inputs and compare the amount with the actual qualifying repayments.
@@ -90,9 +90,9 @@ Result: $19,715.97 minimum yearly repayment. In a fictional 2026-27 example, a c
 
 Eligibility, amalgamation and repayment classification must already have been reviewed.
 
-Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Division 7A benchmark interest rate on this site
+Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Division 7A benchmark interest rate on this site · Loans by private companies
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 84
 
@@ -109,7 +109,7 @@ A credit to a director loan account is not automatically a qualifying Division 7
 
 Division 7A loan schedule · Private company benefits - Division 7A dividends · Division 7A myths debunked
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 85
 
@@ -126,7 +126,7 @@ The tool cannot validate a deed or cure a late or ineffective trustee decision.
 
 Trust distributions example · Trusts · Trustee resolutions · Question 101: unpaid trust distributions to a company
 
-The bold answer was checked on 16 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 86
 
@@ -143,7 +143,7 @@ A stated franking credit does not automatically establish entitlement to use the
 
 Company tax and franking calculator · Investments and assets · Refund of franking credits for individuals
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 87
 
@@ -160,7 +160,7 @@ The calculator values one car. Other benefits, such as a private expense you pay
 
 Car fringe benefit calculator · Fringe benefits tax (FBT) · FBT rate and gross-up rates on this site · How FBT applies to cars · Expense payment fringe benefits
 
-The bold answer was checked on 23 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 88
 
@@ -177,7 +177,7 @@ A forecast does not establish acceptance, interest relief or removal of other ob
 
 ATO payment plan calculator · Paying the ATO · Payment plans
 
-The bold answer was checked on 16 November 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 89
 
@@ -194,7 +194,7 @@ Separate company names or accounts do not by themselves prevent payroll tax grou
 
 Payroll tax grouping calculator · Revenue NSW payroll tax · What is payroll tax grouping?, Revenue NSW
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 90
 
@@ -211,7 +211,7 @@ The law may change. The government has consulted on bringing unpaid entitlements
 
 Division 7A loan schedule · Decision impact statement on Bendel · Taxation Determination TD 2022/11 · Consultation on unpaid entitlements, 8 July 2026
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 101
 
@@ -228,7 +228,7 @@ For an employee’s income statement, use the type 2 rate for reportable fringe 
 
 FBT rate and gross-up rates by year · Fringe benefits tax rates and thresholds · FBT rate and gross-up rates on this site
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 115
 
@@ -245,7 +245,7 @@ The franking rate can differ from the rate the company pays this year, because i
 
 Company tax and franking calculator · Changes to company tax rates · Allocating franking credits
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 116
 
@@ -262,7 +262,7 @@ A plug-in hybrid has not qualified since 1 April 2025, except in certain conditi
 
 Novated lease calculator · Electric cars exemption · Electric car discount: proposed changes · Car thresholds from 1 July
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 117
 
@@ -279,7 +279,7 @@ Shares in a company and interests in a trust must meet extra conditions, and dep
 
 Small business CGT concessions checker · Small business CGT concessions eligibility overview · Maximum net asset value test · Small business 15-year exemption · Small business retirement exemption
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 118
 

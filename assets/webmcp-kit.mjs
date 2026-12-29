@@ -32,6 +32,8 @@ const PATTERNS = {
   signedTrillionCost: /^-?\d{1,13}$|^-?\d{1,13}\.\d{1,2}$/,
   identifier: /^[0-9 ]{1,40}$/,
 };
+/** The patterns that take an amount of dollars, or a number such as hours written the same way. */
+const MONEY = [PATTERNS.amount, PATTERNS.cost, PATTERNS.trillionCost, PATTERNS.signedCost, PATTERNS.signedTrillionCost, PATTERNS.signedNilTrillionCost];
 
 /**
  * @typedef {{type: 'string' | 'boolean' | 'integer' | 'array' | 'object', description?: string,
@@ -91,25 +93,51 @@ export function checked(value, schema, name, budget) {
     if (typeof value !== 'string' || value.length > 2 * (schema.maxLength ?? 4096)
         || [...value].length < (schema.minLength ?? 0) || [...value].length > (schema.maxLength ?? 4096)
         || (pattern && !pattern.test(value)) || (schema.enum && !schema.enum.includes(value))) {
-      throw new Error(`${name} does not match its description: ${schema.description}`);
+      const hint = schema.enum ? ` Use one of: ${schema.enum.join(', ')}.`
+        : pattern && MONEY.includes(pattern) ? ' Send the number alone, as text, with no dollar sign, commas or units, for example "1500".' : '';
+      throw new Error(`${name} does not match its description: ${schema.description}${hint}`);
     }
   }
   return value;
 }
 
+/** Every input name and option of a schema, at any depth. @param {Schema} schema @returns {string[]} */
+const schemaWords = ({ properties = {}, items, enum: options = [] }) => [...options, ...(items ? schemaWords(items) : []),
+  ...Object.entries(properties).flatMap(([name, inner]) => [name, ...schemaWords(inner)])];
+
+/** A calculator's refusal with its own names for the inputs changed to the tool's: `names` first, then each
+ * underscore word that is no input or option of the tool but is an input in camel case. The error and its code stay the same.
+ * @param {unknown} error @param {Schema} schema @param {[RegExp, string][]} names */
+function inToolNames(error, schema, names) {
+  if (error instanceof Error) {
+    const words = new Set(schemaWords(schema));
+    error.message = names.reduce((message, [pattern, name]) => message.replace(pattern, name), error.message)
+      .replace(/\w+/g, (word) => (!words.has(word) && words.has(camel(word)) ? camel(word) : word));
+  }
+  return error;
+}
+
 /**
  * A read-only tool whose calculation runs only on input its schema accepts. Its description
- * ends by saying the result is general information.
+ * ends by saying the result is general information. `names` gives the tool's name for each input
+ * a calculator's refusal names in a way camel case does not reach.
  * @param {{name: string, title: string, description: string, inputSchema: Schema,
- *   run: (input: Record<string, any>) => Record<string, unknown>}} spec
+ *   run: (input: Record<string, any>) => Record<string, unknown>, names?: [RegExp, string][]}} spec
  */
-function tool({ name, title, description, inputSchema, run }) {
+function tool({ name, title, description, inputSchema, run, names = [] }) {
   return {
     name, title, description: `${description} General information only, not advice.`, inputSchema,
     annotations: { readOnlyHint: true, untrustedContentHint: true },
     /** @param {unknown} [input] */
     async execute(input = {}) {
-      const result = run(checked(input, inputSchema, 'input'));
+      const given = checked(input, inputSchema, 'input');
+      /** @type {Record<string, unknown>} */
+      let result;
+      try {
+        result = run(given);
+      } catch (error) {
+        throw inToolNames(error, inputSchema, names);
+      }
       if (new TextEncoder().encode(JSON.stringify(result)).length > 256 * 1024) {
         throw new Error('The result exceeds 256 KiB. Use the calculator page for the full result.');
       }

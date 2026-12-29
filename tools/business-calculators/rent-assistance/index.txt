@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/business-calculators/rent-assistance/
 
-> Work one fortnight’s rent assistance for a single person, sharer or couple from 1 July 2026 to 19 March 2027, with each provision and rate source.
+> Work one fortnight’s Centrelink rent assistance for a single person, sharer or couple from 1 July 2026 to 19 March 2027, with each provision and rate source.
 
 # Rent assistance calculator
 
-One fortnight’s rent assistance without dependent children under Part 3.7 of the Social Security Act 1991, at the rates in force on the day.
+One fortnight’s Centrelink rent assistance without dependent children under Part 3.7 of the Social Security Act 1991, at the rates in force on the day.
 
 Published 2 December 2026. Last checked 2 December 2026.
 
@@ -35,6 +35,13 @@ Calculate
 Enter each fact as established. Any ‘No’ stops the calculation with the provision that falls outside scope.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, 1 October 2026; fortnightly rent $400.00. Rent assistance a fortnight $181.65 Rent threshold a fortnight $157.80 Rate A (over threshold) $181.65 Maximum rate a fortnight $223.80 Provision s 1070L item 1, s 1070Q item 1 Rates applied from 20 September 2026 (2026-27) Services Australia decides whether rent is paid and how much counts; thresholds and rates change on 20 March and 20 September.
+
+## Sources applied
+
+- The calculation: Part 3.7 (sections 1070 to 1070X) and indexation (section 1191) of the Social Security Act 1991 (compilation 234, in force from 20 September 2026), and Schedule 1 Part 5 Division 2B (clauses 38B to 38H) of the A New Tax System (Family Assistance) Act 1999 (compilation 124, in force from 1 July 2026), read 2 December 2026.
+- Thresholds and maximum rates from 1 July 2026 to 19 March 2027 ($154.80 and $219.40 single, $250.80 and $206.80 couple from 20 March 2026; $157.80 and $223.80 single, $255.80 and $211.00 couple from 20 September 2026): DSS Social Security Guide 5.1.7.10 and 5.2.6.10, read 2 December 2026.
+- Services Australia, How much Rent Assistance you can get and A guide to Australian Government payments (20 September to 31 December 2026, page 37), read 2 December 2026.
+- Supplied by you: the day, family situation, fortnightly rent and each established fact.
 
 ## How the rent assistance calculator works
 
@@ -95,6 +102,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Social Security Act 1991: https://www.legislation.gov.au/C2004A04121/2026-09-20/text
+- A New Tax System (Family Assistance) Act 1999: https://www.legislation.gov.au/C2004A00490/2026-07-01/text
+- 5.1.7.10: https://guides.dss.gov.au/social-security-guide/5/1/7/10
+- 5.2.6.10: https://guides.dss.gov.au/social-security-guide/5/2/6/10
+- How much Rent Assistance you can get: https://www.servicesaustralia.gov.au/how-much-rent-assistance-you-can-get
+- A guide to Australian Government payments: https://www.servicesaustralia.gov.au/sites/default/files/2026-09/co029-2609.pdf
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/rent-assistance/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

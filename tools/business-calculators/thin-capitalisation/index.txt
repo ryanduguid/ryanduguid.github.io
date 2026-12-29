@@ -40,7 +40,9 @@ Interest and amounts like interest in assessable income (AUD) Taxable income, or
 
 Fixed ratio test only
 
-Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60, optional, AUD) Earlier disallowed amount 1 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
+Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60, optional, AUD)
+
+Earlier disallowed amount 1 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
 
 Earlier disallowed amount 2 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
 
@@ -51,6 +53,11 @@ Calculate
 Enter the year’s figures as established, in AUD. Debt deductions are after any disallowance under Subdivision 820-EAA (s 820-31).
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; fixed ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $5,000,000.00; debt deductions with associates $5,000,000.00; interest income $1,000,000.00; taxable income $0.00; Division 40 and 43 deductions $2,000,000.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; excess tax EBITDA amount $4,000,000.00. Debt deductions disallowed $1,000,000.00 Debt deductions allowed $4,000,000.00 Debt deductions $5,000,000.00 Net debt deductions $4,000,000.00 Tax EBITDA $10,000,000.00 Fixed ratio earnings limit $3,000,000.00 Special deduction for earlier disallowed amounts $0.00 Exemption None
+
+## Sources applied
+
+- Subdivision 820-AA and the exemptions: sections 820-35, 820-37, 820-39, 820-46, 820-50 to 820-60 and 820-427A of the Income Tax Assessment Act 1997, compilation 268 (C2026C00471), read 30 November 2026.
+- Supplied by you: the year, the test, the entity’s facts and each amount as established.
 
 ## How the thin capitalisation calculator works
 
@@ -108,6 +115,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
 - Subdivisions 820-B to 820-E for financial entities and authorised deposit-taking institutions: https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

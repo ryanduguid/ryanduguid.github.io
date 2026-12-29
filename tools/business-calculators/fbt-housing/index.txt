@@ -22,6 +22,12 @@ Each rule reads its own fields. Applies to a usual residence; excludes LAFHA, wo
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, Australia (non-remote) base year, market rent $41,600.00 over 365 days, recipient’s rent $5,200.00, Type 2 gross-up. Statutory valuation rule s 26(1)(c), s 26(2)(a) Statutory annual value $41,600.00 Gross taxable value $41,600.00 Recipient’s rent applied $5,200.00 Excess rent $0.00 Taxable value $36,400.00 Grossed-up taxable value (Type 2) $68,679.25 FBT at 47% $32,279.25 Reportable fringe benefits amount (standalone, s 135P) $68,679.00 Standalone reportable fringe benefits amount uses Type 2 (1.8868) in whole dollars, cents dropped (s 135P(2)), regardless of employer FBT type; combine with other non-excluded benefits. Residential accommodation is ordinarily an input-taxed supply with no GST credits, so Type 2 (1.8868) applies unless credits are claimable. Excludes ss 60 and 61C reductions, s 65J rebates and s 57A caps.
 
+## Sources applied
+
+- Division 6 (ss 25 to 28), ss 5B, 58ZC, 135P, 140 and 149A, Fringe Benefits Tax Assessment Act 1986 (Compilation No. 97, C2026C00332, 1 July 2026), read 15 December 2026.
+- ATO FBT guide, ch 10 and ATO FBT rates and thresholds (Table 11 housing indexation factors for the year ending 31 March 2027, updated 20 May 2026; not in a Taxation Determination), read 15 December 2026.
+- 47% FBT, Type 1 (2.0802) and Type 2 (1.8868), FBT rate table; cents rounded half up; standalone RFBA in whole dollars, cents dropped (s 135P(2)).
+
 ## How the FBT housing fringe benefits calculator works
 
 The FBT housing fringe benefits calculator values one housing fringe benefit for 1 April 2026 to 31 March 2027 (365 days) under Division 6 (sections 25 to 28) and section 58ZC of the Fringe Benefits Tax Assessment Act 1986. A housing fringe benefit arises when an employer grants an employee a lease or licence to occupy a unit of accommodation as their usual place of residence (section 25).
@@ -91,10 +97,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Fringe Benefits Tax Assessment Act 1986: https://www.legislation.gov.au/C2004A03280/latest/text
+- ATO FBT guide, ch 10: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00011
+- ATO FBT rates and thresholds: https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds
+- FBT rate table: https://duguid.com.au/rates/fbt-rate/
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-housing/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT residual fringe benefits calculator: https://duguid.com.au/tools/business-calculators/fbt-residual/

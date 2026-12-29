@@ -29,7 +29,8 @@ export function motorVehicleDutyTool(kit, motorVehicleDuty) {
       greenCar: flag('Victoria only: true for a green car.'), primaryProducer: flag('Victoria only: true for a primary producer passenger car.'),
       emissionsCategory: choice(['aaa', 'aa', 'a', 'b', 'c', 'd', 'non_rated'], 'ACT only: the emissions category.'),
       newVehicle: flag('ACT only: true for a new vehicle.'), fleetDiscount: flag('Tasmania only: true for a manufacturer\'s fleet discount.'),
-      electric: flag('Northern Territory only: true for an electric vehicle.'), scopeConfirmed: scope,
+      electric: flag('Northern Territory only: true for a battery electric vehicle or a plug-in hybrid (s 92A(5)); false for a hydrogen fuel '
+        + 'cell vehicle or a hybrid that cannot be charged from an external source.'), scopeConfirmed: scope,
     }, ['jurisdiction', 'dutiableValue', 'dutyDate']),
     run(input) {
       /** @type {Record<string, unknown>} */

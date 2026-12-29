@@ -10,6 +10,7 @@
 // for 1 July 2026 to 30 June 2027, so the page takes any day of 2025-26 or 2026-27 and states that check instead.
 
 import { field, flag, longDay as day, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const HELP_TO_BUY_YEARS = ['2025-26', '2026-27'];
 
@@ -171,12 +172,28 @@ export function helpToBuy(call) {
 
 const APPLICANTS = { single: 'single applicant', single_parent: 'single parent', joint: 'joint applicants' };
 
+/** The form's name for a fact. @param {string} key */
+const factField = (key) => `fact-${key.replaceAll('_', '-')}`;
+
+/** Refuses a fact answered No in the page's words, marking the first. The command takes a No and a blank alike as not
+ * stated, which suits only the blank. @param {(name: string) => string} value */
+function refuseNo(value) {
+  const no = HELP_TO_BUY_FACTS.filter(([key]) => value(factField(key)) === 'no');
+  if (!no.length) return;
+  // Financial capacity is Housing Australia's belief (s 20), so a No leaves it not established.
+  const said = (/** @type {string} */ how, /** @type {typeof no} */ facts) => (facts.length
+    ? ` ${how} on the answers given: ${facts.map(([, words]) => words).join('; ')}.` : '');
+  throw fieldError(`Not computed: the arrangement needs every condition met.${said('Not met', no.filter(([key]) => key !== 'financial_capacity'))}`
+    + said('Not established', no.filter(([key]) => key === 'financial_capacity')), factField(no[0][0]));
+}
+
 /** The command's call from the page's form. @param {(name: string) => string} value */
 export function helpToBuyFormInput(value) {
+  refuseNo(value);
   return { area: value('area'), property: value('property'), purchase_price: value('price'), agreed_percentage: value('share'),
     deposit: value('deposit'), lender_valuation: value('valuation'), applicants: value('applicants'), taxable_income: value('income'),
     application_date: value('date'),
-    facts: Object.fromEntries(HELP_TO_BUY_FACTS.map(([key]) => [key, value(`fact-${key.replaceAll('_', '-')}`) === 'yes'])),
+    facts: Object.fromEntries(HELP_TO_BUY_FACTS.map(([key]) => [key, value(factField(key)) === 'yes'])),
     year: value('year'), scope_confirmed: true };
 }
 

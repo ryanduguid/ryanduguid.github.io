@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/individual-tax/take-home-pay/
 
-> Take-home pay after tax, Medicare levy, surcharge and study loan, with salary sacrifice, super guarantee and PAYG withholding from 2021-22, each step cited.
+> Take-home (net) pay after tax, Medicare levy, surcharge and HECS or HELP loan, with salary sacrifice, super guarantee and PAYG withholding from 2021-22.
 
 # Take-home pay calculator
 
-Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and study loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
+Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and a HECS or HELP loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
 
 Published 17 November 2026. Last checked 19 November 2026.
 
@@ -22,7 +22,7 @@ Salary for each pay period (dollars and cents) Pay period of the salary and sacr
 
 Does that amount include super? No, super is paid on top Yes, it is a package including super guarantee
 
-Salary sacrificed to super each pay period (dollars and cents) Do you have a study or training loan, such as HELP? No Yes
+Salary sacrificed to super each pay period (dollars and cents) Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Did you have private patient hospital cover all year? Yes No
 
@@ -42,9 +42,33 @@ For one employer with super paid on top, enter one payment per line as date, gro
 
 Dated payments (optional)
 
-Tax and PAYG assume one job paid evenly all year, a single person with no dependants, no other income and no claimed deductions. For weekly, fortnightly or monthly pay, the calculator shows withholding under that year’s schedules.
+Tax and PAYG assume one job paid evenly all year, a single person with no dependants, no other income and no claimed deductions. With 2 jobs, enter the total of both as a yearly salary to see the year’s tax and study loan repayment, and claim the tax-free threshold from only 1 employer. For weekly, fortnightly or monthly pay, the calculator shows withholding under that year’s schedules.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, Australian resident, salary $75,000.00 a year plus super, $0.00 a year sacrificed to super, no study or training loan, with private hospital cover. Salary for the year $75,000.00 Salary sacrificed to super $0.00 Estimated employer super guarantee $9,000.00 Standard deduction for work-related expenses $1,000.00 Income tax less offsets $12,720.00 Medicare levy $1,480.00 Medicare levy surcharge $0.00 Study and training loan repayment $0.00 Take-home pay for the year $60,800.00 Each month, a twelfth $5,066.67 Each fortnight, a 26th $2,338.46 Each week, a 52nd $1,169.23 The year’s tax on this salary spread evenly, not the amounts an employer withholds each pay.
+
+## Sources applied
+
+- Income tax, the low income tax offset, the low and middle income tax offset for 2021-22, the Medicare levy and the Medicare levy surcharge: as the income tax calculator works them out and cites them, on the salary in whole dollars, less any amount sacrificed and any standard deduction, as taxable income. Without cover all year, the surcharge is a single person’s for every day of the year.
+- Standard deduction for work-related expenses, from 2026-27: section 25-130 of the Income Tax Assessment Act 1997 (Compilation No. 268, 1 October 2026), read 17 November 2026: an Australian resident with assessable labour income deducts the lesser of $1,000 and that income, less the work-related deductions that section 25-130(2) lists; under section 25-130(3) premiums for income protection, sickness or accident insurance and trade, business or professional association fees do not reduce it. With the salary less any sacrifice as the only income and no deductions claimed, it is the lesser of $1,000 and that amount. ATO: Standard deduction for work-related expenses (last updated 2 November 2026), read 17 November 2026, says the ATO applies it automatically from the 2026-27 return. A foreign resident, and a working holiday maker taken as one, gets none.
+- Salary sacrificed to super: ATO: Salary sacrificing super (last updated 21 April 2026), read 18 November 2026: the amount sacrificed is not assessable income and is not subject to PAYG withholding, it counts in reportable super contributions, and the employer must still pay the full super guarantee as though there were no sacrifice (for 2026-27, qualifying earnings include it under section 10A(1)(h) of the Superannuation Guarantee (Administration) Act 1992). So the sacrifice, in whole dollars, joins repayment income for a study loan and income for surcharge purposes.
+- Concessional contributions cap: section 291-20 of the Income Tax Assessment Act 1997 (Compilation No. 268), read 18 November 2026, with the general cap from ATO: Contributions caps (Table 1.1, last updated 11 September 2026): $32,500 for 2026-27, $30,000 for 2024-25 and 2025-26 and $27,500 for 2021-22 to 2023-24. The super guarantee and the amount sacrificed are concessional contributions (section 291-25). Above the cap the calculator says so and assumes unused cap amounts carried forward under section 291-20(3) cover the excess; it does not work excess concessional contributions.
+- Division 293: section 293-20 of the same Act: when income for surcharge purposes, less reportable super contributions, plus the concessional contributions exceeds $250,000, the lesser of the contributions and the excess are taxable contributions. The calculator names that amount and does not work the tax, which is assessed separately; the Division 293 tax calculator works it.
+- PAYG withholding, 2026-27: Schedule 1, Coefficients to use in formulas for withholding from weekly payments, Using a formula and Working out the weekly earnings, and Schedule 8 for the study loan component (each published 17 June 2026, for payments from 1 July 2026), read 18 November 2026. The results match all 288 scale 2 and scale 3 amounts in the ATO’s withholding amounts sample data.
+- PAYG withholding, every year: scale 2 (tax-free threshold claimed) for a resident and scale 3 for a foreign resident: y = ax − b on the weekly equivalent of each pay, in whole dollars plus 99 cents, rounded to the nearest dollar, doubled for a fortnight and times 13 ÷ 3 for a month. Each pay is the year’s salary less the sacrifice, divided by 52, 26 or 12 to the cent.
+- PAYG withholding, 2021-22: the Taxation Administration Act Withholding Schedules 2021, as made on the Federal Register of Legislation, read 19 November 2026.
+- PAYG withholding, 2022-23: the Taxation Administration Withholding Schedules 2022, as made on the Federal Register of Legislation, read 19 November 2026.
+- PAYG withholding, 2023-24: the Taxation Administration Withholding Schedules 2023, as made on the Federal Register of Legislation, read 19 November 2026. The 2023 instrument prints the end of its 3.5% band as $1,44.99; the next band starts at $1,445, so the band ends at $1,444.99.
+- PAYG withholding, 2024-25: the Taxation Administration (Withholding Schedules) Instrument 2024, as made on the Federal Register of Legislation, read 19 November 2026.
+- PAYG withholding, 2025-26: the Taxation Administration (Withholding Schedules) Instrument 2025 (from 1 July 2025) and (No. 2) 2025 (from 24 September 2025), as made on the Federal Register of Legislation, read 19 November 2026.
+- PAYG withholding, 2021-22 to 2025-26: Schedule 1’s coefficients are those for payments from 13 October 2020 in the 2021 to 2023 instruments and those of 2024 in the 2024 and 2025 ones; the results match all 288 scale 2 and scale 3 amounts in each instrument’s sample data. Until 23 September 2025, Schedule 8’s study loan component was a rate of the whole weekly equivalent, from 1% to 10% by band, rounded to the nearest dollar; from 24 September 2025 it is y = ax − b, as for 2026-27. So 2025-26 works every pay under the later schedule and also shows the component for pays before 24 September 2025.
+- Study and training loan repayment: as the study and training loan repayment calculator works it out and cites it, with the same taxable income and the amount sacrificed as repayment income.
+- Super guarantee, 2026-27: the charge percentage of 12 in section 17A(2) of the Superannuation Guarantee (Administration) Act 1992 (Compilation No. 78, 1 July 2026), read 17 November 2026, on qualifying earnings up to the maximum contributions base of $270,830 for the year (section 10A(5)).
+- Super guarantee, 2021-22 to 2025-26: 10%, 10.5%, 11%, 11.5% and 12% on ordinary time earnings up to a quarterly base of $58,920, $60,220, $62,270, $65,070 and $62,500, which is 4 times that for a year paid evenly.
+- Super guarantee rates: the general rates, not the Norfolk Island transitional rates. Rates and bases from ATO: Super guarantee (Tables 21, 23 and 24, last updated 17 April 2026), read 18 November 2026, and this site’s super guarantee and maximum contribution base tables. Table 24 starts at 2021-22, so 2020-21 is not offered here.
+- For dated payments from 1 July 2026, section 10A(6) caps cumulative qualifying earnings and section 17A(2) combines qualifying earnings on the same payday. The ATO’s How to work out and pay super, last updated 20 October 2026 and read 21 November 2026, gives rounding to 2 decimal places. For earlier dates, the calculator caps ordinary time earnings separately in each quarter.
+- A package including super splits so that salary and super add back to it: super is the rate ÷ (100 + the rate) of the package, or the most the base allows. Each amount rounds half up to the cent.
+- Withholding under another schedule, 2024-25 to 2026-27: a port of the australian-accounting commands daily-casual-withholding, horticulture-shearing-withholding, entertainer-withholding, return-to-work-withholding, annuity-withholding, seniors-pensioners-withholding, voluntary-agreement-withholding, upward-variation-withholding, working-holiday-maker-withholding and no-abn-withholding, with their inputs, rounding and refusals. Schedules 2, 3, 4, 6, 9, 10, 14 and 15 and Schedule 1’s daily or casual steps, scales 1 to 6, tax offsets and Medicare levy adjustment: the Taxation Administration (Withholding Schedules) Instrument 2024, 2025 and (No. 2) 2025 for 2024-25 and 2025-26, and the 2026 instrument for 2026-27, each as made, read 26 November 2026: their coefficients and rates are those the calculator holds. The ATO’s Tax table for daily and casual workers (for payments from 1 July 2026) and its version from 1 July 2024 (last updated 17 June 2024), read 26 November 2026: 5 times the day’s earnings in whole dollars plus 99 cents on scale 2, a fifth of the weekly amount, less 0.38% of the tax offsets claimed, each rounded to the nearest dollar. The ATO’s Schedule 15, Schedule 9, Schedule 10 and Schedule 4 pages, read the same day, give the same rates. No ABN: section 12-190 of Schedule 1 to the Taxation Administration Act 1953, sections 4, 26 and 38 of the Taxation Administration Regulations 2017 and section 29-80.01 of the A New Tax System (Goods and Services Tax) Regulations 2019, as australian-accounting read them on 22 November 2026, and the ATO’s Withholding if ABN not provided (last updated 11 June 2025), read 26 November 2026: the top rate of 47% of the payment, cents ignored, unless the payments for the supply are $75 or less excluding GST. The port agrees with a release build of the commands on 3,983 cases (and on all 203,956 calls the commands’ own tests make).
+- Supplied by you: the year, your residency, the salary, its pay period and whether it includes super, the amount sacrificed, whether you have a loan, whether you had hospital cover and any payslip tax withheld to check; with another schedule, its payment and the payee’s answers that schedule asks for.
 
 ## How the take-home pay calculator works
 
@@ -136,12 +160,43 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- What is the Medicare levy: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy
+- claim the tax-free threshold from only 1 employer: https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/tax-free-threshold/paying-tax-on-multiple-sources-of-income
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
+- ATO: Standard deduction for work-related expenses: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim/work-related-deductions/standard-deduction-for-work-related-expenses
+- ATO: Salary sacrificing super: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/salary-sacrificing-super
+- ATO: Contributions caps: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps
+- Division 293 tax calculator: https://duguid.com.au/tools/individual-tax/division-293/
+- Coefficients to use in formulas for withholding from weekly payments: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/coefficients-to-use-in-formulas-for-withholding-from-weekly-payments
+- Using a formula: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/using-a-formula
+- Working out the weekly earnings: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/working-out-the-weekly-earnings
+- Schedule 8: https://www.ato.gov.au/tax-rates-and-codes/schedule-8-statement-of-formulas-for-calculating-study-and-training-support-loans-components
+- withholding amounts sample data: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-1-statement-of-formulas-for-calculating-amounts-to-be-withheld/sample-data/withholding-amounts-sample-data
+- Taxation Administration Act Withholding Schedules 2021: https://www.legislation.gov.au/F2021L00779/asmade/2021-06-18/text
+- Taxation Administration Withholding Schedules 2022: https://www.legislation.gov.au/F2022L00819/asmade/2022-06-24/text
+- Taxation Administration Withholding Schedules 2023: https://www.legislation.gov.au/F2023L00743/asmade/2023-06-08/text
+- Taxation Administration (Withholding Schedules) Instrument 2024: https://www.legislation.gov.au/F2024L00664/asmade/2024-06-11/text
+- Taxation Administration (Withholding Schedules) Instrument 2025: https://www.legislation.gov.au/F2025L00647/asmade/2025-06-04/text
+- (No. 2) 2025: https://www.legislation.gov.au/F2025L01016/asmade/2025-09-01/text
+- study and training loan repayment calculator: https://duguid.com.au/tools/individual-tax/study-loan/
+- Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
+- ATO: Super guarantee: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
+- super guarantee: https://duguid.com.au/rates/super-guarantee/
+- maximum contribution base: https://duguid.com.au/rates/maximum-contribution-base/
+- ATO’s How to work out and pay super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/how-to-work-out-and-pay-super
+- australian-accounting: https://github.com/ryanduguid/australian-accounting
+- 2026 instrument: https://www.legislation.gov.au/F2026L00716/asmade/text
+- Tax table for daily and casual workers: https://www.ato.gov.au/tax-rates-and-codes/tax-table-daily-and-casual-workers
+- version from 1 July 2024: https://www.ato.gov.au/tax-rates-and-codes/tax-table-daily-and-casual-workers-01-july-2024-to-30-june-2026
+- Schedule 15: https://www.ato.gov.au/tax-rates-and-codes/schedule-15-tax-table-for-working-holiday-makers
+- Schedule 9: https://www.ato.gov.au/tax-rates-and-codes/schedule-9-tax-table-for-seniors-and-pensioners
+- Schedule 10: https://www.ato.gov.au/tax-rates-and-codes/payg-withholding-schedule-10-tax-table-for-payments-made-under-voluntary-agreements
+- Schedule 4: https://www.ato.gov.au/tax-rates-and-codes/schedule-4-tax-table-for-return-to-work-payments
+- Withholding if ABN not provided: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/payg-withholding/payments-you-need-to-withhold-from/withholding-from-suppliers/withholding-if-abn-not-provided
+- What is the Medicare levy: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/take-home-pay/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
 - 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
 - PAYG withholding coefficients: https://duguid.com.au/rates/payg-withholding/
-- Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/

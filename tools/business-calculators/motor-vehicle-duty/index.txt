@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/
 
 Duty on registering one passenger vehicle in any state or territory, for 2026-27.
 
-Published 27 November 2026. Last checked 24 November 2026.
+Published 27 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -32,7 +32,9 @@ ACT only: a new vehicle No Yes
 
 Tasmania only: a new vehicle with a manufacturer’s fleet discount No Yes
 
-Northern Territory only: an electric vehicle No Yes
+Northern Territory only: a battery electric vehicle or a plug-in hybrid No Yes
+
+Northern Territory: answer No for a hydrogen fuel cell vehicle, or for a hybrid that cannot be charged from an external source.
 
 Calculate
 
@@ -40,9 +42,20 @@ Enter the dutiable value the registration office uses: usually the market value 
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: NSW; passenger vehicle; dutiable value $50,000.00; duty date 2026-09-01. Dutiable value $50,000.00 Motor vehicle duty $1,600.00 Revenue NSW and Service NSW: $3 for every $100, or part, to $44,999; $1,350 plus $5 for every $100, or part, over $45,000 (Duties Act 1997 (NSW) Chapter 9).
 
+## Sources applied
+
+- New South Wales: Revenue NSW, Motor vehicle duty, and Service NSW, Check motor vehicle stamp duty, read 24 November 2026 (Duties Act 1997 (NSW) Chapter 9).
+- Victoria: section 218 of the Duties Act 2000 (Vic) (authorised version 141), read 24 November 2026, with the 2026-27 luxury car tax threshold of $80,809.
+- Queensland: section 383 and Schedule 4C of the Duties Act 2001 (Qld), read 24 November 2026.
+- Western Australia: section 236 of the Duties Act 2008 (WA), read 24 November 2026.
+- South Australia: Schedule 2 clause 2 of the Stamp Duties Act 1923 (SA) (version 15.9.2026), read 24 November 2026.
+- Tasmania: section 197 of the Duties Act 2001 (Tas), read 24 November 2026.
+- ACT: section 208 of the Duties Act 1999 (ACT) and the motor vehicle duty determinations DI2025-152 and DI2026-154 (from 1 February 2027), read 24 November 2026.
+- Northern Territory: Schedule 1 of the Stamp Duty Act 1978 (NT), read 24 November 2026, and section 92A, as in force at 27 November 2026, read 30 December 2026. Under section 92A(5) an electric motor vehicle uses an electric motor for propulsion, with or without an internal combustion engine, takes and stores energy from an external source of electricity, and has no hydrogen fuel cell.
+
 ## How the motor vehicle duty calculator works
 
-The calculator works out the duty on registering, or transferring the registration of, one passenger vehicle with a duty date in 2026-27, on the dutiable value you enter in whole dollars. Each state and territory charges a rate for every $100, or part of $100 ($200 in Victoria), of the value or of the part over a threshold: New South Wales $3, and $1,350 plus $5 over $45,000; Victoria $8.40 to the luxury car tax threshold, then $10.40, $14 and $18, or $8.40 throughout for a green car or a primary producer’s car; Queensland by the engine row, $2 more above $100,000; South Australia’s banded scale with a $5 minimum; Tasmania’s scale or its fleet discount rate; the ACT’s rate for the emissions category under the determination in force on the duty date, used vehicles other than Category AAA paying Category C’s; and the Northern Territory’s $3, with the first $50,000 of an electric vehicle exempt. Western Australia charges 2.75% to $25,000, a rate rising to 6.5% at $50,000 and 6.5% above, rounded down to 5 cents. It is a port of the motor-vehicle-duty command in the australian-accounting repository, checked against that command case by case.
+The calculator works out the duty on registering, or transferring the registration of, one passenger vehicle with a duty date in 2026-27, on the dutiable value you enter in whole dollars. Each state and territory charges a rate for every $100, or part of $100 ($200 in Victoria), of the value or of the part over a threshold: New South Wales $3, and $1,350 plus $5 over $45,000; Victoria $8.40 to the luxury car tax threshold, then $10.40, $14 and $18, or $8.40 throughout for a green car or a primary producer’s car; Queensland by the engine row, $2 more above $100,000; South Australia’s banded scale with a $5 minimum; Tasmania’s scale or its fleet discount rate; the ACT’s rate for the emissions category under the determination in force on the duty date, used vehicles other than Category AAA paying Category C’s; and the Northern Territory’s $3, with the first $50,000 of a battery electric vehicle or a plug-in hybrid exempt. A hybrid that cannot be charged from an external source and a hydrogen fuel cell vehicle do not get that exemption. Western Australia charges 2.75% to $25,000, a rate rising to 6.5% at $50,000 and 6.5% above, rounded down to 5 cents. It is a port of the motor-vehicle-duty command in the australian-accounting repository, checked against that command case by case.
 
 ## What the motor vehicle duty calculator does not cover
 
@@ -75,7 +88,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ### How does the calculator handle Victorian green cars and NT electric vehicles in 2026-27?
 
-Victoria charges $8.40 per $200 (or part) throughout for a green or primary producer’s car, instead of stepping up to $10.40 above $80,809, $14 above $100,000 and $18 above $150,000. The Northern Territory exempts the first $50,000 of an electric vehicle before charging $3 per $100 (or part).
+Victoria charges $8.40 per $200 (or part) throughout for a green or primary producer’s car, instead of stepping up to $10.40 above $80,809, $14 above $100,000 and $18 above $150,000. The Northern Territory exempts the first $50,000 of a battery electric vehicle or a plug-in hybrid before charging $3 per $100 (or part).
 
 ### Which vehicles are excluded from the motor vehicle duty calculator?
 
@@ -91,6 +104,17 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Motor vehicle duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/motor-vehicle-duty
+- Check motor vehicle stamp duty: https://www.service.nsw.gov.au/transaction/check-motor-vehicle-stamp-duty
+- Duties Act 2000 (Vic): https://www.legislation.vic.gov.au/in-force/acts/duties-act-2000
+- Duties Act 2001 (Qld): https://www.legislation.qld.gov.au/view/html/inforce/current/act-2001-071
+- Duties Act 2008 (WA): https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a147233.html
+- Stamp Duties Act 1923 (SA): https://www.legislation.sa.gov.au/lz?path=/c/a/stamp%20duties%20act%201923
+- Duties Act 2001 (Tas): https://www.legislation.tas.gov.au/view/html/inforce/current/act-2001-015
+- Duties Act 1999 (ACT): https://www.legislation.act.gov.au/a/1999-7/
+- DI2025-152: https://www.legislation.act.gov.au/di/2025-152/
+- DI2026-154: https://www.legislation.act.gov.au/di/2026-154/
+- Stamp Duty Act 1978 (NT): https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

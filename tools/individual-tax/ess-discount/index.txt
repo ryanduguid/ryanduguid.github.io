@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/individual-tax/ess-discount/
 
 The taxable discount on employee shares and rights, 2020-21 to 2026-27.
 
-Published 27 November 2026. Last checked 27 November 2026.
+Published 27 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -18,7 +18,7 @@ Day acquired Income year2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 InterestShares Rights (options) to acquire shares Amount you paid for them Market value when acquired
 
-Enter totals for the parcel. For rights valued by the regulations’ tables, leave the market value blank.
+Enter parcel totals. For rights valued by the regulations’ tables, leave the market value blank.
 
 Rights only
 
@@ -36,15 +36,25 @@ Deferred taxing point (Subdivision 83A-C)
 
 Day the restrictions and forfeiture risk ended Rights: day exercised Rights: day the resulting shares’ restrictions ended Acquired before 1 July 2022: day employment ended Day disposed of Cost base Deferred taxing point Market value at that point
 
-For a deferred interest, leave blank any day that has not happened, including the day employment ended if you are still employed. The calculator asks for the value at the taxing point when it falls in the year.
+For a deferred interest, leave blank any day that has not happened, including the day employment ended if still employed. The calculator asks for the taxing point’s value if it falls in the year.
 
 Income test for the $1,000 reduction (s 83A-35)
 
 Taxable income Reportable fringe benefits Reportable super contributions Total net investment loss
 
+Taxable income: before the $1,000 reduction, without first home super saver amounts.
+
 Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; share acquired 2025-09-01 for $0.00, worth $2,500.00. Discount on the interest $2,500.00 Treatment Taxed upfront, eligible for the reduction (s 83A-25) Upfront discounts eligible for the reduction (label D) $2,500.00 Other upfront discounts (label E) $0.00 Deferred discounts (label F) $0.00 Less the reduction (s 83A-35) $1,000.00 Assessable discount for 2025-26 (label B) $1,500.00 Amounts are rounded to the cent.
+
+## Sources applied
+
+- The rules: Income Tax Assessment Act 1997 Division 83A (ss 83A-10 to 83A-45, 83A-105 to 83A-125 and 83A-305 to 83A-315), compilation 268 (1 October 2026), and Act No. 8 of 2022 Schedule 10, which ended cessation of employment as a taxing point from 1 July 2022; read 22 November 2026, the source the australian-accounting ess-discount command cites.
+- The tables for unlisted rights: Income Tax Assessment (1997 Act) Regulations 2021 ss 83A-315.01 to 83A-315.09, compilation 16 (27 June 2026), read 22 November 2026.
+- The calculator agrees with the command on 701 test cases, refusals included.
+- Taxable income for the income test: section 83A-35(2)(b)(i) counts any amount the reduction would take off and leaves out an assessable first home super saver released amount, read 30 December 2026.
+- Supplied by you: the year, each value, condition and date, and the income test amounts.
 
 ## How the employee share scheme discount calculator works
 
@@ -99,6 +109,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
+- section 83A-35(2)(b)(i): https://www.ato.gov.au/law/view/document?docid=PAC/19970038/83A-35
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/ess-discount/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

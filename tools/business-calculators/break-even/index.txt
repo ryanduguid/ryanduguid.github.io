@@ -18,6 +18,11 @@ Fixed costs for the period (AUD) Selling price per unit (AUD) Variable cost per 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: fixed costs $1,000.00, selling price $30.00 per unit, variable cost $18.00 per unit. Contribution per unit $12.00 Break-even 84 whole units, or $2,520.00 in sales
 
+## Sources applied
+
+- Formulas: contribution per unit = price − variable cost; required units = fixed costs / contribution, rounded up to a whole unit; required sales = whole units × price.
+- Figures: supplied by you. No statutory rate or threshold is applied. Definitions follow Business Queensland: break-even and profit, read 13 November 2026.
+
 ## How the break-even calculator works
 
 The break-even sales calculator works out how many whole units, and how much in sales, cover the fixed costs for a period. Contribution per unit = price − variable cost per unit. Required units = fixed costs / contribution, rounded up. Required sales = whole units × price. Price must exceed variable cost per unit, or no break-even exists.

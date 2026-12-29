@@ -7,9 +7,12 @@
 /** @typedef {{HELP_INDEXATION_YEARS: string[], MAX_ENTRIES: number,
  *   helpIndexation: typeof import('./help-indexation.mjs').helpIndexation}} HelpIndexationEngine */
 
-/** The tool's optional amounts and the command inputs they fill. */
-const AMOUNTS = [['compulsoryRepayments', 'compulsory_repayments'], ['assessmentIncreases', 'assessment_increases'],
-  ['assessmentReductions', 'assessment_reductions'], ['currentRepayments', 'current_repayments'], ['proposedRepayment', 'proposed_repayment']];
+/** The tool's optional amounts, the command inputs they fill and their descriptions. */
+const AMOUNTS = [['compulsoryRepayments', 'compulsory_repayments', 'Compulsory repayments assessed from the previous 1 June to 31 May, taken off before indexation'],
+  ['assessmentIncreases', 'assessment_increases', 'Increases in compulsory repayments from amended assessments, taken off before indexation'],
+  ['assessmentReductions', 'assessment_reductions', 'Reductions in compulsory repayments from amended assessments, added back before indexation'],
+  ['currentRepayments', 'current_repayments', 'Repayments of the debts incurred 1 July to 31 December, taken off those debts, which are not indexed'],
+  ['proposedRepayment', 'proposed_repayment', 'A voluntary repayment the person is thinking of making, compared before 1 June and on or after it']];
 
 /** @param {ToolKit} kit @param {HelpIndexationEngine} engine */
 export function helpIndexationTool(kit, { HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation }) {
@@ -25,7 +28,7 @@ export function helpIndexationTool(kit, { HELP_INDEXATION_YEARS, MAX_ENTRIES, he
   }, ['date', 'amount']);
   /** @param {ReturnType<typeof record>} items @param {string} description */
   const list = (items, description) => (/** @type {const} */ ({ type: 'array', maxItems: MAX_ENTRIES, items, description }));
-  const amounts = Object.fromEntries(AMOUNTS.map(([name]) => [name, text('trillionCost', `Optional ${name} in AUD; see the description.`)]));
+  const amounts = Object.fromEntries(AMOUNTS.map(([name, , description]) => [name, text('trillionCost', `${description}. Optional, in AUD.`)]));
   return tool({
     name: 'calculate_help_indexation',
     title: 'HELP indexation calculator',

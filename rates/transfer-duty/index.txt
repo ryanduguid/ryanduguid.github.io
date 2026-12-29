@@ -111,7 +111,7 @@ Over $1,455,000 | $4.54 for every $100 of the whole value
 
 Source: Table 2 of the ACT duty determination DI2026-155, for a transaction that is not an eligible owner occupier transaction.
 
-### Northern Territory, as in force at 1 July 2025
+### Northern Territory, from 1 July 2017
 
 Dutiable value | Duty
 $0 to $525,000 | (0.06571441 × V × V) + 15V, where V is the value divided by 1,000
@@ -125,7 +125,7 @@ Download the table as CSV. Each row of the CSV gives the page it was read from (
 
 ## What the scales leave out
 
-Concessions, exemptions, first home buyer schemes and the surcharges on foreign purchasers and trusts change the duty payable and are not in these tables. The transfer duty calculator names each jurisdiction’s schemes. The Australian Capital Territory charges lower rates on an eligible owner occupier transaction, and Victoria on a principal place of residence; neither is listed.
+Concessions, exemptions, first home buyer schemes and the surcharges on foreign purchasers and trusts change the duty payable and are not in these tables. The transfer duty calculator names each jurisdiction’s schemes. The Australian Capital Territory, Victoria, Queensland and, for homes worth up to $200,000, Western Australia charge lower rates to eligible buyers who will live in the home; none is listed. In Queensland the home concession is not only for first home buyers and saves up to $7,175 (both pages read on 29 December 2026).
 
 The scales assume residential land. In South Australia no duty arises on qualifying land, which is neither residential nor primary production land, transferred on or after 1 July 2018 unless the contract was made before then (RevenueSA, Information Circular 103). In the Australian Capital Territory, land used partly or wholly for a commercial purpose pays nothing up to $2,100,000 and $5.00 per $100 of the whole value above it (DI2026-155, Table 3). Both were read on 22 December 2026.
 
@@ -160,7 +160,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 ## Related
 
 - Transfer duty calculator
-- Individual income tax rates for residents
+- Foreign purchaser surcharge calculator
+- First home owner grant calculator
 - About Ryan Duguid
 
 ## Links
@@ -178,7 +179,9 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - ACT duty determination DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Download the table as CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
+- first home buyer schemes: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
+- surcharges on foreign purchasers: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
+- home concession: https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/
 - RevenueSA, Information Circular 103: https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103
 - Source and contact: https://github.com/ryanduguid
-- Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
 - About Ryan Duguid: https://duguid.com.au/about/

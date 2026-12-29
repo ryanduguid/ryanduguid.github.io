@@ -438,8 +438,9 @@ The ten examples use the documented release's function index. Edit the reviewed 
 `site-tools build_ozzit_reference --write`. The builder takes the documented tag
 and workbook hash from `scripts/release_record.json`, so a release bump adds the
 tagged index, function reference and reference record in `assets/`, updates the
-release record and edits the page prose. It
-fails when a page states a function, help-table or named-formula count that
+release record and edits the page prose. Start the index with the UTF-8 marker
+(bytes EF BB BF), so that Excel shows the λ at the end of each function name. The
+builder fails when a page states a function, help-table or named-formula count that
 differs from the index. The ordinary site checks
 require the generated include to match both inputs. They also require every
 formula to match the native Excel inputs and results. When the documented release
@@ -610,7 +611,7 @@ files still tell agents to install it.
 | The first passage of 12 or more words under a heading | no dangling opener such as 'This', 'It' or 'However' |
 | The page's passages of 12 or more words without a dangling opener | at least 85% |
 
-The limits, phrase lists and first-sentence rule come from `thresholds.json` in [seo-skills/geo-audit-skill](https://github.com/seo-skills/geo-audit-skill) 1.2.1 (MIT). They are that project's heuristics; no study shows that meeting them causes a citation. The site differs in 3 ways. The page lead limit covers the whole paragraph, which is stricter. A section ends at the next heading, not the next H2, because a question or Ozzit page holds many short H3 answers and each answer is the passage a reader lifts. The dangling opener is a failure for a section's first passage, where the 85% share alone would let a section open on 'It'.
+The limits, phrase lists and first-sentence rule come from `thresholds.json` in [seo-skills/geo-audit-skill](https://github.com/seo-skills/geo-audit-skill) 1.2.1 (MIT). They are that project's heuristics; no study shows that meeting them causes a citation. The site differs in 4 ways. The page lead limit covers the whole paragraph, which is stricter. A section ends at the next heading, not the next H2, because a question or Ozzit page holds many short H3 answers and each answer is the passage a reader lifts. The dangling opener is a failure for a section's first passage, where the 85% share alone would let a section open on 'It'. A calculator's 'Sources applied' list is not judged, because it holds references, not prose.
 
 Fix a failure by rewording, splitting a paragraph or adding a heading that names the topic. Change a limit only with a stated reason in the pull request.
 

@@ -155,7 +155,7 @@ function checkedFacts(a) {
     throw refuse('foreign_resident_withholding.payment_unsupported', 'Only payment capital_gains (TAA Sch 1 s 14-200) is built. The s 14-205 amount for a look-through earnout, interest, dividend and royalty withholding (Subdivision 12-F), managed investment trust fund payments (Subdivision 12-H) and s 12-315 payments are not.');
   }
   if (typeof a.asset !== 'string' || !ASSETS.includes(a.asset)) {
-    throw refuse('foreign_resident_withholding.asset_unsupported', 'asset must be taxable_australian_real_property or company_title_interest. For another indirect Australian real property interest or an option or right, s 14-210(1)(a) to (d) turn on what the purchaser knows or believes and s 14-225 declarations can apply.');
+    throw refuse('foreign_resident_withholding.asset_unsupported', 'asset must be taxable_australian_real_property or company_title_interest. From 1 October 2026 an option or right to acquire taxable Australian real property is itself taxable Australian real property (ITAA 1997 s 855-20(d)), so s 14-210(1)(e) applies unless the vendor gives a clearance certificate. For any other option or right, or another indirect Australian real property interest, s 14-210(1)(a) to (d) turn on what the purchaser knows or believes and s 14-225 declarations can apply.');
   }
   const first = Number(year.slice(0, 4));
   const start = /** @type {number} */ (day(`${first}-07-01`));
@@ -202,7 +202,8 @@ function vendorAmounts(vendors, base, salePrice, full, nil) {
     let left = payable;
     const remainders = rows.map((row, i) => {
       const down = quantize(row.amount, -2, 'down');
-      const remainder = sub(row.amount, down, P);
+      // Past 24 places equal remainders differ only by where each row was cut.
+      const remainder = quantize(sub(row.amount, down, P), -24, 'half_even');
       left = sub(left, down, P);
       row.amount = down;
       return { remainder, i };

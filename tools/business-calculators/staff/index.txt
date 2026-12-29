@@ -18,6 +18,11 @@ Annual wages (AUD) Annual super amount (AUD) Other annual costs (AUD)
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: wages $51.30, super $0.00, other costs $0.00. Annual staff cost $51.30 Monthly average $4.28
 
+## Sources applied
+
+- Formulas: annual cost = wages + super amount + other annual costs; monthly average = annual cost / 12.
+- Figures: supplied by you. No statutory rate or threshold is applied. The super amount is the figure you enter; the super guarantee rate is a separate table and is not applied by this calculator.
+
 ## How the staff cost calculator works
 
 The staff cost calculator adds up the annual cost of one staff member from figures you supply. Annual cost = wages + supplied super amount + other annual costs. Monthly average = annual cost / 12. Include expected insurance, payroll tax, recruitment, relief staff and equipment in other costs. Paid leave already within salary must not be added again.

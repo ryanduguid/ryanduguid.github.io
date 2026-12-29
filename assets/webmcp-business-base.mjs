@@ -219,17 +219,57 @@ const companyTaxTool = (companyTax, companyTaxStatement) => tool({
 });
 
 const SURCHARGE_PLACES = ['AU-NSW', 'AU-VIC', 'AU-QLD', 'AU-WA', 'AU-SA', 'AU-TAS', 'AU-ACT', 'AU-NT'];
-/** Optional yes or no answers of the foreign surcharge tool, false when omitted. */
+/** Yes or no answers of the foreign surcharge tool: one that surchargeFacts does not ask for is false when omitted. */
 const SURCHARGE_FLAGS = {
   nzResident: 'Victorian duty, New Zealand citizen: ordinarily resident in Australia for 6 consecutive months within the 12 months before or after settlement.',
   resides: 'The individual ordinarily resides in Australia (Victorian and Queensland land tax, ACT).',
-  absent: 'The individual was away from Australia on the land tax day or for over 6 months of the year before it (Victoria and Queensland).',
+  absent: 'The individual was away from Australia on the land tax day, for 6 months or more of the calendar year ending that day (Victoria) or for more than half of the financial year ending that day (Queensland).',
   home: 'ACT: the individual will live in the home as their principal place of residence.',
   overseas: 'A company incorporated outside Australia.',
   amendable: 'Discretionary trust: the deed could be amended so a foreign person can benefit.',
   control: 'Discretionary trust: a foreign person is a trustee or appointor.',
   named: 'Discretionary trust: a beneficiary, object or taker in default named in the deed is a foreign person (for Victorian land tax, an absentee).',
 };
+const SURCHARGE_FLAG_RULE = 'Refused when omitted where the answer turns on it, otherwise false when omitted.';
+/** What each place's test of a discretionary trust reads; Victoria's 2 tests read different facts, so surchargeFacts holds them. */
+const SURCHARGE_TRUST_FACTS = new Map([['AU-NSW', ['capitalPercent', 'amendable']], ['AU-QLD', ['defaultsPercent']],
+  ['AU-WA', ['control', 'defaultsPercent']], ['AU-SA', ['control', 'named', 'defaultsPercent']], ['AU-TAS', ['capitalPercent']],
+  ['AU-ACT', ['named', 'capitalPercent']]]);
+
+/** The facts an individual's tests turn on. New South Wales decides a permanent visa holder or New Zealand citizen by
+ * days in Australia, and its 2 surcharges cover the same property. A true answer that settles a test ends it.
+ * @param {Record<string, any>} input @param {boolean} duty @param {boolean} land */
+function individualFacts({ place, status, resides, absent, home }, duty, land) {
+  if (place === 'AU-NSW') return ['permanent', 'nz'].includes(status) ? ['daysBefore', ...(land ? ['daysToDecember'] : [])] : [];
+  if (place === 'AU-ACT') return land && status === 'other' && !resides && !home ? ['resides', 'home'] : [];
+  const absentee = land && ['AU-VIC', 'AU-QLD'].includes(place) && ['nz', 'other'].includes(status) && !resides && absent !== false;
+  return [...(duty && place === 'AU-VIC' && status === 'nz' ? ['nzResident'] : []), ...(absentee ? ['resides', 'absent'] : [])];
+}
+
+/** Whether the facts given for a discretionary trust settle its test, whatever the others are. Western Australia's
+ * result states the takers in default's share, so it is always asked for. @param {Record<string, any>} input */
+const trustSettled = ({ place, amendable, capitalPercent, control, named, defaultsPercent }) => (place === 'AU-NSW' ? amendable || Number(capitalPercent) > 0
+  : place === 'AU-SA' ? control || named || Number(defaultsPercent) > 0 : place === 'AU-ACT' && named === false);
+
+/** The inputs that decide who is foreign in assets/foreign-surcharge.mjs for this place, buyer and property. None is
+ * asked for where the place charges nothing, for land tax on no land or where a fact given settles the test.
+ * @param {Record<string, any>} input @returns {string[]} */
+function surchargeFacts(input) {
+  const { place, buyer, use, overseas } = input;
+  const victoria = place === 'AU-VIC';
+  const duty = use === 'residential' ? !['AU-ACT', 'AU-NT'].includes(place) : use === 'primary' && place === 'AU-TAS';
+  const land = input.landValue > 0 && (victoria || place === 'AU-QLD' || (use === 'residential' && ['AU-NSW', 'AU-TAS', 'AU-ACT'].includes(place)));
+  if (!duty && !land) return [];
+  if (buyer === 'individual') return individualFacts(input, duty, land);
+  if (buyer === 'discretionary' && trustSettled(input)) return [];
+  if (buyer === 'discretionary') return SURCHARGE_TRUST_FACTS.get(place) ?? [...(duty ? ['capitalPercent'] : []), ...(land ? ['named'] : [])];
+  // The largest interest is part of all of them, so it is nil where they are.
+  if (place === 'AU-NSW') return Number(input.foreignPercent ?? 1) === 0 ? [] : ['largestForeignPercent', 'foreignPercent'];
+  const company = buyer === 'company';
+  if (company && overseas) return [];
+  return [...(company ? ['overseas'] : []), ...(duty || !victoria ? ['foreignPercent'] : []),
+    ...(victoria && land && buyer !== 'smsf' ? ['absenteePercent'] : [])];
+}
 
 /** @param {Pick<typeof import('./business-calculators.mjs'), 'foreignSurcharge' | 'firbApplicationFee'>} calculate */
 const foreignSurchargeTool = ({ foreignSurcharge, firbApplicationFee }) => tool({
@@ -239,7 +279,7 @@ const foreignSurchargeTool = ({ foreignSurcharge, firbApplicationFee }) => tool(
     + 'surcharge for a full year, in one Australian state or territory, each with that jurisdiction\'s own test of whether the '
     + 'buyer is foreign, worded as the result. The Northern Territory charges neither, the ACT no duty surcharge, and Western '
     + 'Australia and South Australia no land tax surcharge. It does not work out exemptions, refunds or relief, which each '
-    + 'Commissioner decides, or the status of a partner or retirement visa holder. A New South Wales discretionary trust a foreign '
+    + 'Commissioner decides, or the status of a partner or retirement visa holder. Leaving out a fact the answer turns on is refused, never taken as no or nil. A New South Wales discretionary trust a foreign '
     + 'person could benefit from is treated as foreign without the transitional rules that exempt some discretionary and Australian '
     + 'testamentary trusts (Duties Act 1997 Sch 1 cl 139(3) and (4); Land Tax Management Act 1956 Sch 2 cl 66(3) and (4), with '
     + 'Land Tax Act 1956 s 5D). An explicit FIRB application gives the 2026-27 '
@@ -267,14 +307,12 @@ const foreignSurchargeTool = ({ foreignSurcharge, firbApplicationFee }) => tool(
     absenteePercent: text('percent', 'Victorian land tax, company or fixed trust: interests of absentee persons together, with associates, in per cent, for a company the higher of shares and votes; foreign interests are not absentee ones.'),
     capitalPercent: text('percent', 'Discretionary trust: most of the capital the trustee could give foreign persons, in per cent.'),
     defaultsPercent: text('percent', 'Discretionary trust: foreign takers in default\'s share, in per cent.'),
-    ...Object.fromEntries(Object.entries(SURCHARGE_FLAGS).map(([key, description]) => [key, { type: 'boolean', description }])),
+    ...Object.fromEntries(Object.entries(SURCHARGE_FLAGS).map(([key, description]) => [key, { type: 'boolean', description: `${description} ${SURCHARGE_FLAG_RULE}` }])),
   }, ['place', 'buyer', 'status', 'use', 'value', 'share', 'landValue']),
   run(input) {
-    // New South Wales decides these 2 statuses by days in Australia, so a missing count is not taken as none.
-    if (input.place === 'AU-NSW' && input.buyer === 'individual' && ['permanent', 'nz'].includes(input.status)
-      && (input.daysBefore === undefined || input.daysToDecember === undefined)) {
-      throw new Error('New South Wales tests a permanent visa holder or New Zealand citizen by days in Australia: give daysBefore and daysToDecember.');
-    }
+    const supplied = new Map(Object.entries(input));
+    const missing = surchargeFacts(input).filter((name) => !supplied.has(name));
+    if (missing.length) throw new Error(`The answer turns on facts not given, and none is taken as no or nil: give ${missing.join(' and ')}.`);
     const r = foreignSurcharge({ type: input.buyer, status: input.status, daysBefore: String(input.daysBefore ?? 0),
       daysDecember: String(input.daysToDecember ?? 0), largest: input.largestForeignPercent ?? '0', combined: input.foreignPercent ?? '0', absentee: input.absenteePercent ?? '0',
       capital: input.capitalPercent ?? '0', defaults: input.defaultsPercent ?? '0', exemption: false,
@@ -282,9 +320,10 @@ const foreignSurchargeTool = ({ foreignSurcharge, firbApplicationFee }) => tool(
       home: input.home ?? false, overseas: input.overseas ?? false, amendable: input.amendable ?? false,
       control: input.control ?? false, named: input.named ?? false },
     { place: input.place, use: input.use, value: String(input.value), share: String(input.share), land: String(input.landValue) });
+    const untested = !input.landValue && surchargeFacts({ ...input, landValue: 1 }).some((name) => !supplied.has(name));
     const result = {
       dutySurchargeRatePercent: r.dutyRate, dutySurcharge: dollars(r.duty), dutyTest: r.dutyTest,
-      landTaxSurcharge: dollars(r.land), landTaxTest: r.landTest, currency: 'AUD',
+      landTaxSurcharge: dollars(r.land), landTaxTest: untested ? 'Not tested: no taxable land value entered' : r.landTest, currency: 'AUD',
       basis: 'Each jurisdiction\'s rate and test of a foreign buyer as its revenue office states them, read 18 November 2026; the revenue office decides.',
       source: `${CALCULATORS}foreign-surcharge/`,
     };
@@ -345,6 +384,7 @@ const longServiceLeaveTool = (longServiceLeave) => tool({
 const borrowingTool = (borrowingSchedule, years) => tool({
   name: 'calculate_borrowing_expenses',
   title: 'Borrowing expenses section 25-25 schedule',
+  names: [[/\bloan_start\b/, 'firstBorrowed'], [/\bloan_term_end\b/, 'contractEnd']],
   description: 'Borrowing expenses deductions under ITAA 1997 s 25-25 for up to 20 loans and every income year of each: each year’s '
     + 'remaining expenditure, days, maximum deduction and deduction at the income use, the year asked about’s totals in AUD, and the $100 '
     + 'rule of s 25-25(6) across loans first drawn in the same year. A refinancing is the earlier loan repaid on the new loan’s first '

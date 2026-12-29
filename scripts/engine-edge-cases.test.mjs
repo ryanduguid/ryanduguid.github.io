@@ -126,12 +126,12 @@ const sgcPage = (changes) => sgcPaydayResult(formReader(readFileSync('_includes/
 
 test('an SGC payday past the interest table, with a determination, a disclosure and an assessment that disqualifies', () => {
   const r = sgcPage({ timing: 'out-of-cycle-exceptional', 'next-payday': '2026-08-06', determination: '2026-08-03', late: '0',
-    assessment: '2027-06-01', assessed: 'yes', disclosure: 'lodged', disclosed: '2026-08-20' });
+    assessment: '2027-06-01', assessed: 'yes', disclosure: 'lodged', disclosed: '2026-09-10' });
   assert.equal(r.inputs, 'payday 30 July 2026, out-of-cycle earnings and an exceptional circumstances determination, regular qualifying '
     + 'earnings paid 6 August 2026, determination made 3 August 2026, qualifying earnings $1,000.00, on time $0.00, late $0.00, '
-    + 'assessment 1 June 2027, a disqualifying ATO assessment or estimate, approved voluntary disclosure lodged 20 August 2026');
-  // 60% less 40 points for a disclosure lodged 21 days after the payday.
-  assert.ok(r.rows.some(([label]) => label === 'Administrative uplift, 20%'));
+    + 'assessment 1 June 2027, a disqualifying ATO assessment or estimate, approved voluntary disclosure lodged 10 September 2026');
+  // 60% less 35 points for a disclosure lodged 42 days after the payday, once the 31 August due date had passed.
+  assert.ok(r.rows.some(([label]) => label === 'Administrative uplift, 25%'));
   assert.equal(r.note, '61 days after March 2027 use the assumed GIC rate of 11.93%');
 });
 
@@ -185,6 +185,12 @@ test('the tax invoice refuses an unknown issuer, an overlong name, a missing or 
   }
   assert.throws(() => invoice({ supplier_business_number: undefined }), /enter the supplier’s ABN as 11 digits\.$/);
   assert.throws(() => invoice({ recipient_business_number: '123' }), /enter the recipient’s ABN as 11 digits, or leave it blank\.$/);
+  // A recipient that issues the invoice must give its ABN, so its refusal does not offer a blank.
+  assert.throws(() => invoice({ issuer: 'recipient', recipient_name: 'B', recipient_business_number: '123', rcti_conditions_met: true }),
+    /enter the recipient’s ABN as 11 digits\.$/);
+  const line = { description: 'Desk', treatment: 'taxable' };
+  assert.throws(() => invoice({ lines: [{ ...line, unit_price: '110.00' }] }), { message: 'Enter the quantity on line 1.' });
+  assert.throws(() => invoice({ lines: [{ ...line, quantity: '1' }] }), { message: 'Enter the unit price on line 1.' });
 });
 
 test('an RCTI whose GST rounds to nil says no GST is payable by the supplier', () => {
@@ -804,4 +810,48 @@ test('payroll-tax-group stops at an excluded corporation and adds the interests 
   assert.deepEqual(group(['a', 'b', 'x'], [['a', 'b', '100'], ['b', 'x', '100']], ['x']), ['a', 'b']);
   assert.deepEqual(group(['a', 'r', 's', 'p', 'q', 't'], [['a', 'r', '50'], ['a', 's', '50'], ['r', 'p', '40'], ['r', 'q', '40'],
     ['s', 'p', '40'], ['s', 'q', '40'], ['p', 't', '100'], ['q', 't', '100']]), ['a', 'r', 's', 'p', 'q', 't']);
+});
+
+// ATO, 'Making a voluntary disclosure for Payday Super': a statement is invalid unless it is lodged after the due date for
+// the payday has passed and before the assessment.
+test('a Payday Super disclosure counts only from the day after the due date', () => {
+  const result = (changes) => sgcPage({ late: '0', disclosure: 'lodged', ...changes });
+  const uplift = (r) => r.rows.find(([label]) => label.startsWith('Administrative uplift'))[0];
+  for (const disclosed of ['2026-07-30', '2026-08-11']) {
+    assert.throws(() => result({ disclosed }), { message: 'Enter the day the approved voluntary disclosure statement was lodged from 12 August 2026 to 30 November 2026. One lodged on any other day does not count: choose ‘None’.', field: 'disclosed' });
+  }
+  assert.equal(uplift(result({ disclosed: '2026-08-12' })), 'Administrative uplift, 0%');
+  assert.equal(uplift(result({ disclosure: 'none' })), 'Administrative uplift, 40%');
+  assert.throws(() => result({ assessment: '2026-08-12', disclosed: '2026-08-12' }), (error) => error.field === 'disclosure' && /leave no such day/.test(error.message));
+  // With 1 valid day the message names it, and advice to change the assessment date leaves room for a disclosure.
+  assert.throws(() => result({ assessment: '2026-08-13', disclosed: '2026-08-13' }), { message: /was lodged as 12 August 2026\. One lodged/ });
+  assert.match(result({ received: '', assessment: '2026-08-11' }).note, /enter an assessment date from 13 August 2026/);
+  assert.match(result({ received: '', assessment: '2026-08-11', disclosure: 'none' }).note, /enter an assessment date from 12 August 2026/);
+  // The payday of 22 December 2026 has 3 possible due dates, 5 to 7 January 2027. On $1 of earnings no interest is due by
+  // 9 January, so only a statement lodged between those dates, which counts for some of them, makes the charge differ.
+  const small = (disclosed) => result({ payday: '2026-12-22', earnings: '1', received: '', assessment: '2027-01-09', disclosed });
+  assert.equal(uplift(small('2027-01-08')), 'Administrative uplift, 0%');
+  assert.match(small('2027-01-06').note, /The charge is not worked out, because it is not the same on every possible due date/);
+});
+
+// ATO, Fringe benefits tax: a guide for employers, chapters 8 and 13: loans, debt waivers and board are always grossed up at the type 2 rate.
+test('the FBT return page refuses a type 1 loan, debt waiver or board benefit', () => {
+  const fbtForm = readFileSync('_includes/calculators/fbt-return.html', 'utf8');
+  for (const label of ['23C', '23D', '23J']) {
+    const form = { 'b1-label': label, 'b1-gross': '5000', 'b1-taxable': '5000', 'b2-employee': '', 'b3-employee': '', 'b4-employee': '' };
+    assert.throws(() => calculations.fbtReturnResult(formReader(fbtForm, { ...form, 'b1-type': 'type_1' }), aud),
+      (error) => { assert.deepEqual([error.message, error.field], ['Set the GST type of benefit 1 to Type 2: loan, debt waiver and board benefits are always Type 2.', 'b1-type']); return true; });
+    assert.ok(calculations.fbtReturnResult(formReader(fbtForm, { ...form, 'b1-type': 'type_2' }), aud).rows.some((row) => row.includes('$9,434.00')), label);
+  }
+});
+
+// australian-tax-calculators 2.3.8 (29 December 2026): 7, 1 and 10 of 18 parts of $371,736.60 leave 1 cent and 3 equal remainders,
+// which working precision cuts at different places. The cent goes to the first vendor.
+test('an odd cent of foreign resident withholding goes to the first of the vendors with equal remainders', () => {
+  const { vendors, amounts } = calculations.foreignResidentWithholding({ payment: 'capital_gains', acquisition_date: '2026-03-15',
+    asset: 'taxable_australian_real_property', market_value: '2478244', cost_base_first_element: '2478244', option_payments: '0', sale_price: '2478244',
+    vendors: ['7', '1', '10'].map((interest) => ({ interest, document: 'none' })), exclusion: null, class_variation_to_nil: false, year: '2025-26',
+    scope_confirmed: true });
+  assert.deepEqual(vendors.map((vendor) => vendor.amount), ['144564.24', '20652.03', '206520.33']);
+  assert.equal(amounts.amount_payable, '371736.60');
 });

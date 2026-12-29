@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/consolidation-eliminati
 
 Consolidate a parent and its subsidiary under AASB 10, with each elimination journal.
 
-Published 30 November 2026. Last checked 1 December 2026.
+Published 30 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -22,7 +22,9 @@ Subsidiary Parent’s share of the subsidiary, as a fraction such as 0.8 Parent�
 
 One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side.
 
-Parent’s trial balance: account | class | amountCash | asset | 46000.00 Investment in S Ltd | asset | 80000.00 Receivable from S Ltd | asset | 10000.00 Inventory | asset | 30000.00 Share capital | equity | 100000.00 Retained earnings | equity | 50000.00 Sales | income | 160000.00 Cost of sales | expense | 120000.00 Income tax expense | expense | 24000.00 Subsidiary’s trial balance: account | class | amountCash | asset | 33000.00 Inventory | asset | 15000.00 Plant | asset | 80000.00 Payable to P Ltd | liability | 10000.00 Share capital | equity | 60000.00 Retained earnings | equity | 30000.00 Sales | income | 100000.00 Cost of sales | expense | 60000.00 Income tax expense | expense | 12000.00 Subsidiary’s equity at acquisition: account | amountShare capital | 60000.00 Retained earnings | 20000.00 Intra-group balances: receivable entity | account | payable entity | account | amountP Ltd | Receivable from S Ltd | S Ltd | Payable to P Ltd | 10000.00 Intra-group income and expenses: income entity | account | expense entity | account | amountS Ltd | Sales | P Ltd | Cost of sales | 40000.00 Unrealised profit in closing inventory: seller | buyer | inventory account | cost of sales account | profit | income tax expense account | deferred tax accountS Ltd | P Ltd | Inventory | Cost of sales | 5000.00 | Income tax expense | Deferred tax asset
+For unrealised profit, a seller with no tax needs its tax line at 0.00.
+
+Parent’s trial balance: account | class | amountCash | asset | 46000.00 Investment in S Ltd | asset | 80000.00 Receivable from S Ltd | asset | 10000.00 Inventory | asset | 30000.00 Share capital | equity | 100000.00 Retained earnings | equity | 50000.00 Sales | income | 160000.00 Cost of sales | expense | 120000.00 Income tax expense | expense | 24000.00 Subsidiary’s trial balance: account | class | amountCash | asset | 33000.00 Inventory | asset | 15000.00 Plant | asset | 80000.00 Payable to P Ltd | liability | 10000.00 Share capital | equity | 60000.00 Retained earnings | equity | 30000.00 Sales | income | 100000.00 Cost of sales | expense | 60000.00 Income tax expense | expense | 12000.00 Subsidiary’s equity at acquisition: account | amountShare capital | 60000.00 Retained earnings | 20000.00 Intra-group balances: receivable entity | account | payable entity | account | amountP Ltd | Receivable from S Ltd | S Ltd | Payable to P Ltd | 10000.00 Intra-group income and expenses: income entity | account | expense entity | account | amountS Ltd | Sales | P Ltd | Cost of sales | 40000.00 Unrealised profit in closing inventory: seller | buyer | inventory account | cost of sales account | profit | income tax expense or income account | deferred tax accountS Ltd | P Ltd | Inventory | Cost of sales | 5000.00 | Income tax expense | Deferred tax asset
 
 ## Facts outside the worksheet
 
@@ -42,9 +44,16 @@ Enter each trial balance and each elimination as established. The worksheet comb
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3. Consolidated profit $40,500.00 Profit attributable to owners of the parent $35,600.00 Profit attributable to non-controlling interests $4,900.00 Goodwill $20,000.00 Non-controlling interests $26,900.00 Equity attributable to owners of the parent $193,600.00 Total assets $220,500.00 Total liabilities $0.00
 
+## Sources applied
+
+- Combining like items and the eliminations: AASB 10 Consolidated Financial Statements paragraphs 19 to 24 and B86 to B96 (compilation ACOMPnov24_01-26), read 26 November 2026, on the Australian Accounting Standards Board site.
+- Goodwill and the non-controlling interest at acquisition: AASB 3 Business Combinations paragraphs 18, 19, 32, 34 to 36 and 42, compilation 5 (F2023C00389), read 26 November 2026, and compilation 6 (F2026C01023), from 1 July 2026, read 1 December 2026: these paragraphs are the same in both.
+- The tax effect of eliminated unrealised profit, at the rate you state: AASB 10 paragraph B86(c), last sentence, and AASB 112 Income Taxes paragraphs 11, 24 and 47 and Illustrative Examples B item 11 (compilation AASB112_08-15_COMPsep23_01-23), read 30 November 2026. AASB 112 paragraph 58 takes that deferred tax to profit or loss and sets no limit at the seller’s own tax, read 30 December 2026.
+- Supplied by you: each trial balance, the acquisition, each intra-group balance, transaction and unrealised profit, and the facts outside the worksheet.
+
 ## How the consolidation eliminations calculator works
 
-The calculator combines the parent’s and the subsidiary’s trial balances line by line and posts the elimination journals AASB 10 requires. It eliminates the parent’s investment against the subsidiary’s equity at acquisition, recognising goodwill as the consideration and the non-controlling interest less that equity. It gives the non-controlling interest its share of each equity line’s movement since acquisition, removes intra-group balances, income and expenses in full and removes unrealised profit in the buyer’s closing inventory, with its deferred tax at your rate. Profit is split between the owners of the parent and the non-controlling interest, whose share is reduced by the subsidiary’s own after-tax unrealised profit. Each journal shows the paragraph it applies.
+The calculator combines the parent’s and the subsidiary’s trial balances line by line and posts the elimination journals AASB 10 requires. It eliminates the parent’s investment against the subsidiary’s equity at acquisition, recognising goodwill as the consideration and the non-controlling interest less that equity. It gives the non-controlling interest its share of each equity line’s movement since acquisition, removes intra-group balances, income and expenses in full and removes unrealised profit in the buyer’s closing inventory, with its deferred tax at your rate. That deferred tax reduces the seller’s tax expense line, below nil if it is the larger, or adds to its tax income line; a seller with no tax line needs one at 0.00. Profit is split between the owners of the parent and the non-controlling interest, whose share is reduced by the subsidiary’s own after-tax unrealised profit. Each journal shows the paragraph it applies.
 
 Enter the non-controlling interest at acquisition as AASB 3 paragraph 19 measures it, chosen for each business combination: at fair value, or at its proportionate share of the subsidiary’s recognised identifiable net assets. The 2 measures give different goodwill. The worksheet takes an amount above nil for a partly owned subsidiary and nil for a wholly owned one, so it refuses the nil or negative amount paragraph 19(b) gives when identifiable net assets are nil or negative, and any other component of non-controlling interest in a subsidiary whose ordinary shares the parent holds in full.
 
@@ -101,6 +110,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Australian Accounting Standards Board: https://standards.aasb.gov.au/aasb-10-nov-2024-0
+- F2023C00389: https://www.legislation.gov.au/F2023C00389/latest/text
+- F2026C01023: https://www.legislation.gov.au/F2026C01023/latest/text
+- AASB 112: https://standards.aasb.gov.au/aasb-112-sep-2023
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

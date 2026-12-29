@@ -58,6 +58,37 @@ The group is worked from the links you enter, as the Act groups them; the commis
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, 2026-27, wages all year; employer A; taxable wages A $2,000,000.00, B $1,000,000.00 (and $1,000,000.00 interstate); A and B related bodies corporate; designated group employer A. Group taxable wages in the jurisdiction (GTW) $3,000,000.00 Group interstate wages (GIW) $1,000,000.00 Group Australian wages (GTW + GIW) $4,000,000.00 Deduction on the group’s Australian wages $1,200,000.00 That deduction shared by GTW over the Australian wages $900,000.00 The group’s single deduction $900,000.00 The group is A, B: A, B by related bodies corporate (Payroll Tax Act 2007 (NSW) s 70). A is the designated group employer and alone deducts it.
 
+## Sources applied
+
+- New South Wales: the Payroll Tax Act 2007, opened on 30 November 2026: grouping in the sections the table below gives, and the group’s deduction in Schedule 1 clauses 8, 9(2) and (3) and 12. The Act’s own site showed a bot challenge, so its section and clause numbers were read in the Parliament of New South Wales’s copies of the Payroll Tax Bill 2007 and, for section 79(8), the Revenue, Fines and Other Legislation Amendment Bill 2023, each as introduced.
+- Victoria: the Payroll Tax Act 2007 (Vic), opened on 30 November 2026: grouping in the sections the table below gives, and the group’s deduction in Schedule 1 clauses 7A, 8, 9A(3), 9B(3) and 12. Schedule 2 clause 23, read 24 December 2026, drops the cents of the group’s wages in the formula and of the deduction.
+- Queensland: the Payroll Tax Act 1971 (Qld), opened on 30 November 2026: grouping in sections 69 to 75 and 74E to 74G, and the group’s deduction in sections 32, 33 and 45 to 48. Section 95, read 24 December 2026, drops the cents of the group’s wages in the formula and of the deduction; a deduction that covers all the group’s Queensland wages covers their cents.
+- Western Australia: the Pay-roll Tax Assessment Act 2002 (WA), opened on 30 November 2026: grouping in sections 30 to 39, and the group’s deduction in section 17(2)(a) and (c) and (3A).
+- South Australia: the Payroll Tax Act 2009 (SA), opened on 30 November 2026: grouping in the sections the table below gives, and the group’s deduction in Schedule 1 clauses 7, 8 and 9(2) and (3). Schedule 2 clause 21, read 24 December 2026, drops the cents of the group’s wages in the formula, not those of the deduction.
+- Tasmania: the Payroll Tax Act 2008 (Tas), opened on 30 November 2026: grouping in the sections the table below gives, and the group’s deduction in Schedule 1 clauses 8, 9, 9A, 9B and 12.
+- Australian Capital Territory: the Payroll Tax Act 2011 (ACT), opened on 30 November 2026: grouping in the sections the table below gives, and the group’s deduction in sections 1.7, 1.8, 1.9(2) and (3) and Part 1.4.
+- Northern Territory: the Payroll Tax Act 2009 (NT), opened on 30 November 2026: grouping in the sections the table below gives, and the group’s deduction in Schedule 1 clauses 7, 8, 9 and 12.
+- Threshold and deduction in New South Wales for 2026-27: Revenue NSW, $1,200,000, read 30 November 2026.
+- Threshold and deduction in Victoria for 2026-27: Victorian State Revenue Office, $1,000,000, less half the wages above $3,000,000, read 30 November 2026.
+- Threshold and deduction in Queensland for 2026-27: Queensland Revenue Office, $1,300,000, less $1 for every $7 above it, read 30 November 2026.
+- Threshold and deduction in Western Australia for 2026-27: RevenueWA, $1,000,000, falling to nil at $7,500,000, read 30 November 2026.
+- Threshold and deduction in South Australia for 2026-27: RevenueSA, $600,000; threshold $1,500,000, read 30 November 2026.
+- Threshold and deduction in Tasmania for 2026-27: Tasmanian State Revenue Office, $1,250,000, read 30 November 2026.
+- Threshold and deduction in the Australian Capital Territory for 2026-27: ACT Revenue Office, $1,750,000, read 30 November 2026.
+- Threshold and deduction in the Northern Territory for 2026-27: Territory Revenue Office, $2,500,000, less $1 for every $2 above it, read 30 November 2026.
+- Supplied by you: each business’s taxable wages in the state or territory and elsewhere in Australia for the whole of 2026-27, the links between them, the designated group employer and any exclusion. Except where an Act drops its cents, the deduction is worked exactly and rounds half up to the cent once.
+
+Grouping sections in each Act
+
+Grouped by | NSW, Vic, SA, Tas, ACT and NT | Queensland | Western Australia
+Related bodies corporate | s 70 | s 69 | s 30
+Common employees | s 71 | s 70 | s 31
+Common control, passed along chains and to a related body corporate | s 72 | s 71 | ss 32 to 34
+Tracing of interests in corporations | s 73 and ss 76 to 78 | s 72 and ss 74E to 74G | ss 35A to 35D
+Smaller groups subsumed | s 74 | s 73 | s 36
+Exclusion by the commissioner | s 79 | s 74 | s 38
+Designated group employer | s 80 | s 75 | s 39
+
 ## How the payroll tax grouping calculator works
 
 The calculator finds the payroll tax group an employer belongs to in one state or territory for the whole of 2026-27, and the single deduction the group shares. Businesses are grouped when they are related bodies corporate, share employees, or one controls another (more than 50% of the votes, capital, profits or trust interests, or control of the board), with control passed along chains and interests traced through chains of corporations. Groups that share members merge, and a smaller group whose members together control a business takes that business in. The group’s deduction is worked on the group’s wages as if it were one employer: the jurisdiction’s deduction on the group’s Australian wages, shared by its taxable wages there over its Australian wages. The designated group employer alone claims it. Everywhere but Queensland, nothing is payable when the group’s wages in Australia are not more than the threshold: no member of a group with a designated group employer is liable, and in Western Australia the group’s tax is nil. In Queensland the designated group employer takes the deduction up to its own wages and the excess goes to the member you nominate. In Tasmania, above $2,000,000, the designated group employer also deducts the group’s share of the top bracket.
@@ -129,6 +160,24 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Payroll Tax Act 2007: https://legislation.nsw.gov.au/view/whole/html/inforce/2026-07-10/act-2007-021
+- Payroll Tax Bill 2007: https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact/First%20Print.pdf?serverRelativeUrl=%2Fbill%2Ffiles%2F342%2FFirst+Print.pdf
+- Revenue, Fines and Other Legislation Amendment Bill 2023: https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact/First%20Print.pdf?serverRelativeUrl=%2Fbill%2Ffiles%2F18471%2FFirst+Print.pdf
+- Payroll Tax Act 2007 (Vic): https://www.legislation.vic.gov.au/in-force/acts/payroll-tax-act-2007
+- Payroll Tax Act 1971 (Qld): https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-10-22/act-1971-037
+- Pay-roll Tax Assessment Act 2002 (WA): https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a6335.html
+- Payroll Tax Act 2009 (SA): https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/payroll-tax-act-2009/current/2009.22.auth.pdf
+- Payroll Tax Act 2008 (Tas): https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2008-016
+- Payroll Tax Act 2011 (ACT): https://www.legislation.act.gov.au/a/2011-18/
+- Payroll Tax Act 2009 (NT): https://legislation.nt.gov.au/en/Legislation/PAYROLL-TAX-ACT-2009
+- Revenue NSW: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates
+- Victorian State Revenue Office: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/payroll-tax-current-rates
+- Queensland Revenue Office: https://qro.qld.gov.au/payroll-tax/calculate/rates-thresholds/
+- RevenueWA: https://www.wa.gov.au/government/multi-step-guides/payroll-tax-employer-guide/calculation-payroll-tax-employer-guide
+- RevenueSA: https://www.revenuesa.sa.gov.au/payrolltax/rates-and-thresholds
+- Tasmanian State Revenue Office: https://www.sro.tas.gov.au/payroll-tax/rates-thresholds
+- ACT Revenue Office: https://www.revenue.act.gov.au/business-taxes-and-levies/payroll-tax/about-payroll-tax
+- Territory Revenue Office: https://treasury.nt.gov.au/dtf/territory-revenue-office/payroll-tax/payroll-tax-rates-and-thresholds
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

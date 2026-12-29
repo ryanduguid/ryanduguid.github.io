@@ -361,8 +361,8 @@ test('the train 7 tools pass their optional inputs to the commands and refuse a 
   const nrw = tools['non-resident-withholding'];
   const interest = await nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '1000' });
   assert.equal(interest.withholding, '100.00');
-  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '1000', frankedAmount: '1' }), /franked_amount/);
-  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '1000', conduitForeignIncome: '1' }), /conduit_foreign_income/);
+  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '1000', frankedAmount: '1' }), /frankedAmount/);
+  await assert.rejects(nrw.execute({ incomeYear: '2025-26', paymentType: 'interest', payment: '1000', conduitForeignIncome: '1' }), /conduitForeignIncome/);
   const dividend = await nrw.execute({ incomeYear: '2025-26', paymentType: 'dividend', payment: '1000' });
   assert.equal(dividend.withholding, '300.00');
   const trust = tools['trust-loss-tests'];

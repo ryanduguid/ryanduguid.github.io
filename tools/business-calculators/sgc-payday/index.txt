@@ -1,14 +1,14 @@
-# Super guarantee charge and Payday Super due date calculator
+# Payday Super due date and SGC calculator
 
 Source: https://duguid.com.au/tools/business-calculators/sgc-payday/
 
 > Payday Super due dates with business days, days late and the super guarantee charge for one employee: notional earnings, uplift and the old quarterly charge.
 
-# SGC and Payday Super calculator
+# Payday Super due date and SGC calculator
 
-Payday Super due dates in business days, and the super guarantee charge for one employee, each step cited.
+Free, no sign-up: Payday Super due dates and the super guarantee charge for one employee, each step cited.
 
-Published 18 November 2026. Last checked 23 December 2026.
+Published 18 November 2026. Last checked 30 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -18,23 +18,37 @@ Law Payday Super, 2026-27 Quarterly, 2022-23 to 2025-26 Is any of the pay Norfol
 
 Payday Super: one payday
 
-Payday Time the fund has 7 business days 20 business days: first contribution to this fund Out of cycle ATO determination First contribution, out of cycle Out of cycle, ATO determination Next scheduled payday (only if regular qualifying earnings were paid that day) Determination date Qualifying earnings (AUD) Earlier earnings in 2026-27 (AUD) Received on time (AUD) Received late (AUD) Late receipt date Assessment date Disqualifying ATO assessment or estimate No Yes
+Payday Time the fund has 7 business days 20 business days: first contribution to this fund Out of cycle ATO determination First contribution, out of cycle Out of cycle, ATO determination
+
+Qualifying earnings (AUD) Earlier earnings in 2026-27 (AUD) Received on time (AUD) Received late (AUD) Late receipt date Assessment date Disqualifying ATO assessment or estimate No Yes
 
 Choose Yes for an ATO action from 1 July 2026 through payday. Count a positive, unrevoked SGC estimate or a positive assessment still in force on payday, initiated by the ATO or prompted by an invalid section 33 disclosure.
 
-Approved voluntary disclosure before the assessment day None Lodged in the approved form
+Approved voluntary disclosure, after the due date and before the assessment day None Lodged in the approved form
 
 GIC rate after March 2027 (%)
 
-Business days are from the Payday Super calendar; GIC rates from the GIC table. The rate after March 2027 starts at the latest one in that table.
+For only the due date and the 12% amount under Payday Super, leave the contributions and the assessment date blank. Blank earlier earnings count as nil. Business days are from the Payday Super calendar; GIC rates from the GIC table. The rate after March 2027 starts at the latest one in that table.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: payday 30 July 2026, the usual 7 business days, qualifying earnings $1,000.00, on time $0.00, late $120.00, assessment 1 December 2026, no disqualifying ATO assessment or estimate, no approved voluntary disclosure. Fund must receive it by (7 business days after payday) Tuesday 11 August 2026 SG amount, 12% $120.00 Late contributions received Tuesday 25 August 2026, 14 days late Business days from payday to receipt 17 Base shortfall $120.00 Late contributions applied $120.00 Final shortfall $0.00 Notional earnings, 14 days to 25 August 2026 $0.53 Administrative uplift, 40% $0.21 SG charge for the payday, before any choice loading $0.74
 
-## How the SGC and Payday Super calculator works
+## Sources applied
 
-From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If a holiday with unresolved status (the 2026 WA King’s Birthday or Melbourne Cup Day, or the Christmas Eve or New Year’s Eve evening holiday) changes the due date, the calculator leads with the earliest possible date, because a contribution the fund receives by then is on time on every reading listed. It then lists the later possible dates and gives the charge only if it is the same on every date. If the late receipt or assessment date is too early for the due date, the result still shows the due date and shortfall and says which date to enter. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component.
+- Payday Super: sections 6(1) (business day, usual period, extended usual period, late period), 10A(5) and (6), 16B, 17A, 18C, 18D, 19A and 19B of the Superannuation Guarantee (Administration) Act 1992 (Compilation No. 78, 1 July 2026), read 18 November 2026. The SG amount is 12% of qualifying earnings up to the year’s maximum contributions base; contributions the fund receives within the due period reduce it to the base shortfall; late contributions received before the assessment reduce that to the final shortfall. Notional earnings compound daily on the base shortfall at the GIC rate for each day, from the day after the due date to the day before the assessment, or to and including the day the fund receives a late contribution that clears the shortfall, as paragraph 84 of ATO: LCR 2026/3 Payday Super: calculation and assessment of the superannuation guarantee charge says; both rulings read 18 November 2026. The Node tests reproduce the notional earnings and uplift in its Employer Co example.
+- Due dates: section 18C(2) items 1 to 3 of the same Act, the latest applying where more than one does. For item 2, use the next scheduled regular payday only if the employer actually paid regular qualifying earnings that day. If it did not, select the applicable timing without the out-of-cycle extension. Example 9 of ATO: LCR 2026/2 Payday Super: eligible contributions (5 August 2026) shows how the periods overlap. See the worked examples in ATO: Payment deadlines for Payday Super (last updated 29 September 2026), read 18 November 2026. The Node tests reproduce each of its due dates.
+- Administrative uplift starts at 60% under section 19B. Regulation 13C reduces it by 20 percentage points if the employer has no qualifying Commissioner-initiated assessment still in force on the payday and no qualifying estimate. Both must have been made within the 24 months ending on the payday, which starts on 1 July 2026 for paydays through 30 June 2028. Disregard an estimate revoked or reduced to nil by the payday. A qualifying assessment under regulation 13C(4) and (5) is a positive Payday Super assessment made on the Commissioner’s initiative or in response to a purported disclosure that failed section 33. Regulation 13D reduces the uplift by 40, 35, 30 or 15 points for a statement in the approved form lodged after the due date and before the assessment day, on days 1 to 30, 31 to 60, 61 to 120 or later, respectively. The payday counts as day 1. See the Superannuation Guarantee (Administration) Regulations 2018 (Compilation No. 8, 1 July 2026), read 18 November 2026.
+- Worked examples: ATO: What happens if you don’t pay super correctly and ATO: Making a voluntary disclosure for Payday Super (both last updated 11 December 2026), read 23 December 2026. Its Juliet example lodges a statement 29 days after the payday, which is day 30 when the payday is day 1, as this page counts under regulation 13D, so both give the 40-point reduction.
+- Figures: the 12% charge percentage and the $270,830 maximum contributions base for 2026-27 (Table 23), and the quarterly maximum contribution bases of $60,220, $62,270, $65,070 and $62,500 for 2022-23 to 2025-26 (Table 24), and the Norfolk Island transitional rates it refuses (Table 21, read 19 November 2026), from ATO: Key superannuation rates and thresholds, super guarantee (last updated 17 April 2026), read 18 November 2026. GIC rates to March 2027 from ATO: General interest charge rates (last updated 7 December 2026), read 12 December 2026; each day’s rate is the annual rate divided by the days in its calendar year (section 8AAD of the Taxation Administration Act 1953).
+- Transition: Schedule 1 items 182 and 186 of the Treasury Laws Amendment (Payday Superannuation) Act 2025, read 18 November 2026: the new law applies to paydays from 1 July 2026, and the old law, as in force on a quarter’s last day, to quarters ending before then.
+- Quarterly super: sections 6(1) (ordinary time earnings), 17, 19, 23, 31, 32 and 46 of the Superannuation Guarantee (Administration) Act 1992 as at 27 March 2026 (Compilation No. 77), and regulation 13 of the Superannuation Guarantee (Administration) Regulations 2018 as at 18 October 2022 (Compilation No. 7), both read 18 November 2026. The shortfall is the charge percentage of salary or wages up to the quarterly base, with the percentage reduced by contributions as a share of ordinary time earnings; nominal interest is 10% a year from the quarter’s first day to the day the charge is payable, the later of the lodgment day (the 28th of the second month after the quarter) and the day the statement is lodged; the administration component is $20. The method and the Imogen example follow ATO: Module 6, rectifying late payments (last updated 16 March 2026) and the ATO: Guide to completing the super guarantee charge statement (last updated 25 June 2026), both read 18 November 2026.
+- Days in the year: each day of nominal interest is divided by the days in its own calendar year, 366 in a leap year. That is the ATO’s rule for a period inside 1 calendar year and across 2, in its instructions for the quarterly statement (QC 17278, last modified 2 December 2019, archived in 2020), read 30 December 2026. The calculator rounds only the total, whereas the ATO’s example across 2 years rounds each part of the year to 2 decimal places.
+- Supplied by you: the payday or quarter, the earnings, the contributions and when the fund received them in a form it could allocate to the employee (section 18A(1)), the assessment date, any approved disclosure date and whether an assessment or estimate disqualifies the employer from the history reduction. Amounts are worked exactly in cents; the SG amount, notional earnings, uplift, shortfall and interest each round half up to the cent once.
 
-## What the SGC and Payday Super calculator does not cover
+## How the Payday Super due date and SGC calculator works
+
+From 1 July 2026, under Payday Super, an employer owes super guarantee for each payday, and the employee’s fund must receive it within 7 business days, or a longer period for a first contribution, out-of-cycle pay or an ATO determination. The calculator finds that due date from the site’s business days calendar, then works out the super guarantee charge for one employee if the fund received less than 12% of qualifying earnings by then: the final shortfall still unpaid at the assessment, notional earnings at the GIC rate on the amount that was late, and the administrative uplift, which may be reduced based on the employer’s qualifying assessment and estimate history and any approved disclosure lodged after the due date and before the assessment day. A contribution counts from the day the fund received it with what it needs to allocate it to the employee. If a holiday with unresolved status (the 2026 WA King’s Birthday or Melbourne Cup Day, or the Christmas Eve or New Year’s Eve evening holiday) changes the due date, the calculator leads with the earliest possible date, because a contribution the fund receives by then is on time on every reading listed. It then lists the later possible dates and gives the charge only if it is the same on every date. If the assessment date is blank, or the late receipt or assessment date is too early for the due date, the result still shows the due date and shortfall and says which date to enter. For a quarter that ended by 30 June 2026 it applies the old law instead: the shortfall at that year’s charge percentage, 10% nominal interest and the $20 administration component. Each day of nominal interest is divided by the days in its own calendar year, 366 in a leap year.
+
+## What the Payday Super due date and SGC calculator does not cover
 
 The calculator gives an estimate for one employee and one payday or quarter, and no advice. It does not cover:
 
@@ -64,7 +78,7 @@ The calculator tests check the results below using fictional inputs, including v
 
 27 boundary cases
 
-Boundary cases: SGC and Payday Super calculator
+Boundary cases: Payday Super due date and SGC calculator
 
 Case | Inputs | Result
 ATO’s 30 July 2026 payday, due a day later for NT Picnic Day, and paid 14 days late | Payday 30 July 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 25 August 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; no disclosure | Due Tuesday 11 August 2026, 14 days of notional earnings, notional earnings $0.53, uplift 40%, uplift $0.21, SG charge $0.74
@@ -86,12 +100,12 @@ A contribution received on the due date | Payday 30 July 2026; 7 business days; 
 A contribution received on the assessment day | Payday 30 July 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 1 December 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; no disclosure | Refused: a contribution the fund receives on or after the assessment day does not count for it: leave it out
 A payday before Payday Super began | Payday 30 June 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 25 August 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; no disclosure | Refused: enter a payday from 1 July 2026 to 30 June 2027
 A due date past the business day calendar | Payday 30 June 2027; out of cycle, next regular payday 30 August 2027; earnings $1,000.00; on time $120.00 | Refused: that due date falls after 31 August 2027, where the business day calendar ends
-A voluntary disclosure lodged on the assessment day | Payday 30 July 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 25 August 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; disclosure lodged 1 December 2026 | Refused: enter the day the approved voluntary disclosure statement was lodged from 30 July 2026 to 30 November 2026
+A voluntary disclosure lodged on the assessment day | Payday 30 July 2026; 7 business days; earnings $1,000.00; on time $0.00; late $120.00 received 25 August 2026; assessed 1 December 2026; no earlier ATO-initiated assessment; disclosure lodged 1 December 2026 | Refused: enter the day the approved voluntary disclosure statement was lodged from 12 August 2026 to 30 November 2026. One lodged on any other day does not count: choose ‘None’
 ATO module 6: one of Imogen’s 30 employees, quarter 1 of 2025-26, statement lodged before 28 November | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 20 November 2025 | Payable Friday 28 November 2025, shortfall $1,440.00, 150 days, nominal interest $59.18, administration component $20.00, SG charge $1,519.18
 Contributions of 6% of ordinary time earnings leave 6% of salary or wages, and interest runs to a late statement | Quarter 2 of 2025-26; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $600.00; lodged 10 March 2026 | Payable Tuesday 10 March 2026, charge percentage 6.00%, shortfall $720.00, 160 days, nominal interest $31.56, administration component $20.00, SG charge $771.56
 Salary or wages above the $62,500 quarterly base count only to it | Quarter 4 of 2025-26; salary or wages $80,000.00; ordinary time earnings $80,000.00; contributions $0.00; lodged 20 August 2026 | Payable Friday 28 August 2026, shortfall $7,500.00, 149 days, nominal interest $306.16, administration component $20.00, SG charge $7,826.16
 Contributions of 11.5% of ordinary time earnings in 2024-25 leave no charge | Quarter 2 of 2024-25; salary or wages $10,000.00; ordinary time earnings $10,000.00; contributions $1,150.00; lodged 1 March 2025 | Charge percentage 0.00%, shortfall $0.00, SG charge $0.00
-Interest across 29 February 2024 | Quarter 3 of 2023-24; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 20 May 2024 | Refused: the nominal interest period includes 29 February, and the ATO does not say whether that year has 365 or 366 days
+Interest across 29 February 2024 divides by 366 days | Quarter 3 of 2023-24; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 20 May 2024 | Payable Tuesday 28 May 2024, shortfall $1,320.00, 148 days, nominal interest $53.38, administration component $20.00, SG charge $1,393.38
 Contributions with no ordinary time earnings | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $0.00; contributions $100.00; lodged 20 November 2025 | Refused: enter the ordinary time earnings for the quarter: contributions reduce the charge percentage in proportion to them
 A statement lodged by the contribution due date | Quarter 1 of 2025-26; salary or wages $12,000.00; ordinary time earnings $10,000.00; contributions $0.00; lodged 28 October 2025 | Refused: enter the day the statement was or will be lodged from 29 October 2025 to 30 June 2031
 
@@ -103,9 +117,9 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 From 1 July 2026, an employee’s super fund must receive the 12% super guarantee contribution within 7 business days after payday, or 20 business days for a first contribution to a fund under subsection 18C(2) item 1. The old quarterly due dates cover only pay up to 30 June 2026, so super for October to December 2026 is not due on 28 January 2027: each payday has its own due date.
 
-### What does the Payday Super SGC calculator include when a payment is late?
+### What does the Payday Super due date and SGC calculator include when a payment is late?
 
-The Payday Super SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
+The Payday Super due date and SGC calculator finds the due date from the Payday Super business days calendar, which excludes weekends and public holidays applying across any whole State, the ACT or the NT. It then calculates the super guarantee charge for one employee: final shortfall, daily general interest charge notional earnings and any applicable uplift.
 
 ## Related
 
@@ -120,6 +134,23 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Payday Super calendar: https://duguid.com.au/tools/payday-super/business-days/
 - GIC table: https://duguid.com.au/rates/general-interest-charge/
+- Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
+- ATO: LCR 2026/3 Payday Super: calculation and assessment of the superannuation guarantee charge: https://www.ato.gov.au/law/view/document?DocID=COG%2FLCR20263%2FNAT%2FATO%2F00001
+- ATO: LCR 2026/2 Payday Super: eligible contributions: https://www.ato.gov.au/law/view/document?DocID=COG%2FLCR20262%2FNAT%2FATO%2F00001
+- ATO: Payment deadlines for Payday Super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
+- Superannuation Guarantee (Administration) Regulations 2018: https://www.legislation.gov.au/F2018L01289/latest/text
+- ATO: What happens if you don’t pay super correctly: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/missed-or-late-payday-super-payments/what-happens-if-you-dont-pay-super-correctly
+- ATO: Making a voluntary disclosure for Payday Super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/missed-or-late-payday-super-payments/what-to-do-if-you-miss-a-payday-super-contribution/making-a-voluntary-disclosure-for-payday-super
+- ATO: Key superannuation rates and thresholds, super guarantee: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
+- ATO: General interest charge rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
+- Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
+- Treasury Laws Amendment (Payday Superannuation) Act 2025: https://www.legislation.gov.au/C2025A00057/asmade/text
+- Superannuation Guarantee (Administration) Act 1992 as at 27 March 2026: https://www.legislation.gov.au/C2004A04402/2026-03-27/text
+- Superannuation Guarantee (Administration) Regulations 2018 as at 18 October 2022: https://www.legislation.gov.au/F2018L01289/2022-10-18/text
+- ATO: Module 6, rectifying late payments: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/quarterly-super-to-30-june-2026/super-guarantee-employer-obligations-online-course/module-6-rectifying-late-payments
+- ATO: Guide to completing the super guarantee charge statement: https://www.ato.gov.au/forms-and-instructions/guide-to-completing-the-super-guarantee-charge-statement
+- inside 1 calendar year: https://web.archive.org/web/20200922012919/https://www.ato.gov.au/Forms/Superannuation-guarantee-charge-statement---quarterly-form-and-instructions/?page=6
+- across 2: https://web.archive.org/web/20200812201144/https://www.ato.gov.au/Forms/Superannuation-guarantee-charge-statement---quarterly-form-and-instructions/?page=7
 - Tax and Superannuation Laws Amendment (Norfolk Island Reforms) Act 2015: https://www.legislation.gov.au/C2015A00053/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
