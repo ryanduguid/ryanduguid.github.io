@@ -266,6 +266,10 @@ export function debtForgivenessResult(value, aud) {
     r = debtForgiveness(input);
   } catch (error) {
     const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    if (code === 'debt_forgiveness.forgone_exceeds_provisional') {
+      const n = input.debts.findIndex((debt) => message.startsWith(`${debt.label}: forgone_by_creditor ${debt.forgone_by_creditor} `)) + 1;
+      throw fieldError(message.replace(/forgone_by_creditor \S+/, 'the capital loss or deduction forgone'), `forgone-${n}`);
+    }
     if (code !== 'debt_forgiveness.forgone_not_eligible') throw error;
     const n = message.charAt('debt '.length);
     throw fieldError(`Choose Yes for ‘The agreement meets s 245-90’ for debt ${n}, or clear the capital loss or deduction forgone: it counts only where `

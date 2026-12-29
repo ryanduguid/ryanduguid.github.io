@@ -509,6 +509,7 @@ export function payrollMonthlyResult(value, aud) {
     r = payrollTaxMonthly(input);
   } catch (error) {
     const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    if (code === 'payroll_tax_monthly.deduction_above_cap') throw fieldError(message.replace('stated_deduction', 'The stated or nominated monthly deduction'), 'stated-deduction');
     if (code !== 'payroll_tax_monthly.last_period') throw error;
     throw fieldError(message.replace(/Use payroll-tax with .*$/, 'Use the annual payroll tax reconciliation calculator.'), 'month');
   }

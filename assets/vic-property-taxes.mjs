@@ -224,7 +224,9 @@ export function vicPropertyResult(value, aud) {
   try {
     r = vicPropertyTaxes(input);
   } catch (error) {
-    if (!/** @type {Error} */ (error).message.startsWith('new_residential_concession was claimed')) throw error;
+    const { message } = /** @type {Error} */ (error);
+    if (message.startsWith('entry_date is 31 December')) throw fieldError(message.replace('entry_date', 'The entry date'), 'entry');
+    if (!message.startsWith('new_residential_concession was claimed')) throw error;
     throw fieldError('The section 88EB concession does not apply in 2025: it needs an exemption under section 88EA in an earlier tax year, '
       + 'and section 88EA commenced on 1 January 2025.', 'concession');
   }
