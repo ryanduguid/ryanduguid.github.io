@@ -53,22 +53,47 @@ const TAKE_HOME_DESCRIPTION = 'Take-home pay in AUD from one salary for a full i
   + 'australian-accounting command gives, with incomeYear as its year; inputs a schedule does not take are refused. '
   + `Sources on ${INDIVIDUAL}take-home-pay/.`;
 
+/** What each amount and yes or no input of otherSchedule is, and the schedules that take it. */
+const SCHEDULE_LABELS = new Map([
+  ['earnings', 'The day’s earnings for daily or casual pay, one performance’s for Schedule 3, and the pay period’s for Schedules 2, 9 and 14'],
+  ['payment', 'The whole payment for Schedules 4 and 10 and for no ABN quoted, and the pay period’s for Schedules 6 and 15'],
+  ['gst_included', 'GST included in the payment, for Schedule 10 and for no ABN quoted'],
+  ['supply_total_excluding_gst', 'All payments for the supply, excluding GST, for no ABN quoted'],
+  ['additional_amount', 'Additional amount to withhold each pay, for Schedule 14'],
+  ['deductible_amount', 'Deductible amount of the annuity for the income year, for Schedule 6'],
+  ['payments_before', 'Payments to the working holiday maker earlier in the income year, for Schedule 15'],
+  ['tax_offsets', 'Tax offsets claimed on the payee’s Withholding declaration for the year; optional, for Schedules 3, 6 and 14 and for daily or casual pay'],
+  ['tfn_quoted', 'The payee has given a tax file number, for Schedules 2, 3, 4 and 15 and for daily or casual pay.'],
+  ['foreign_resident', 'The payee is a foreign resident, for Schedules 2, 3 and 4 and for daily or casual pay, and with scale 4 only for Schedules 6 and 14.'],
+  ['tax_free_threshold_claimed', 'The payee has claimed the tax-free threshold from the payer, for Schedules 2 and 3 and for daily or casual pay.'],
+  ['working_holiday_maker', 'The payee is a working holiday maker, which is refused, for Schedules 2, 3 and 4 and for daily or casual pay.'],
+  ['labour_mobility_scheme', 'The worker is under the Pacific Australia Labour Mobility scheme, which is refused, for Schedule 2.'],
+  ['agreement_in_force', 'The voluntary agreement is in force, for Schedule 10; false is refused.'],
+  ['abn_quoted', 'The payee quotes an ABN in force, for Schedule 10; false is refused.'],
+  ['agreement_applies_instalment_rate', 'The agreement says the Commissioner’s instalment rate applies even below 20%, for Schedule 10.'],
+  ['employer_registered', 'The payer is registered with the ATO as an employer of working holiday makers, for Schedule 15.'],
+  ['extra_pay_withholding', 'Add the additional amount for 53 weekly or 27 fortnightly pays; optional, for Schedules 6 and 14.'],
+  ['study_loan', 'The payee has a study or training loan; optional, for Schedule 9.'],
+]);
 const SCHEDULE_FLAGS = ['tfn_quoted', 'foreign_resident', 'tax_free_threshold_claimed', 'working_holiday_maker', 'labour_mobility_scheme',
   'agreement_in_force', 'abn_quoted', 'agreement_applies_instalment_rate', 'employer_registered', 'extra_pay_withholding', 'study_loan'];
 const SCHEDULE_AMOUNTS = ['earnings', 'payment', 'gst_included', 'supply_total_excluding_gst', 'additional_amount', 'deductible_amount',
   'payments_before', 'tax_offsets'];
 /** The take-home pay tool's otherSchedule: an australian-accounting withholding command and its inputs. @param {string[]} commands */
 const otherScheduleSchema = (commands) => record({
-  command: choice(commands, 'The australian-accounting command for the schedule.'),
-  ...Object.fromEntries(SCHEDULE_AMOUNTS.map((k) => [k, text('amount', `${k} in AUD with at most 2 decimal places, as the command takes it.`)])),
-  ...Object.fromEntries(SCHEDULE_FLAGS.map((k) => [k, { type: 'boolean', description: `${k}, as the command takes it.` }])),
+  command: choice(commands, 'The schedule, by its australian-accounting command: horticulture-shearing-withholding is Schedule 2, entertainer-withholding 3, '
+    + 'return-to-work-withholding 4, annuity-withholding 6, seniors-pensioners-withholding 9, voluntary-agreement-withholding 10, '
+    + 'upward-variation-withholding 14 and working-holiday-maker-withholding 15; daily-casual-withholding is daily or casual pay and '
+    + 'no-abn-withholding a supplier who quoted no ABN.'),
+  ...Object.fromEntries(SCHEDULE_AMOUNTS.map((k) => [k, text('amount', `${SCHEDULE_LABELS.get(k)}, in AUD with at most 2 decimal places.`)])),
+  ...Object.fromEntries(SCHEDULE_FLAGS.map((k) => [k, { type: 'boolean', description: SCHEDULE_LABELS.get(k) }])),
   instalment_rate: text('percent', 'The payee’s Commissioner’s instalment rate in per cent, for Schedule 10.'),
-  pay_period: choice(['weekly', 'fortnightly', 'monthly', 'quarterly'], 'The pay period; quarterly for Schedules 6 and 14 only.'),
+  pay_period: choice(['weekly', 'fortnightly', 'monthly', 'quarterly'], 'The pay period, for Schedules 6, 9, 14 and 15; quarterly for Schedules 6 and 14 only.'),
   scale: whole(1, 6, 'The Schedule 1 scale for Schedules 6 and 14; 4 is no TFN, with foreign_resident.'),
   instalments: whole(1, 366, 'Annuity instalments in the income year, for Schedule 6.'),
   performances_per_week: whole(1, 1000, 'Performances in the week, for Schedule 3.'),
   performances_per_day: whole(1, 1000, 'Performances on the day paid for, for Schedule 3.'),
-  medicare_adjustment_children: whole(0, 30, 'Dependent children for a Medicare levy adjustment, scales 2 and 6.'),
+  medicare_adjustment_children: whole(0, 30, 'Dependent children for a Medicare levy adjustment; optional, for Schedules 6 and 14 on scales 2 and 6.'),
   status: choice(['single', 'illness_separated', 'couple'], 'The payee’s status, for Schedule 9.'),
   medicare_levy_exemption: choice(['none', 'full', 'half'], 'A Medicare levy exemption claimed, for Schedule 9.'),
   pay_date: text('date', 'The pay date in YYYY-MM-DD form, for Schedule 9 with a study loan in 2025-26.'),

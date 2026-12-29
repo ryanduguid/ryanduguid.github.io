@@ -2903,6 +2903,11 @@ test('employee share scheme tool returns the page example, a deferred right and 
   /conditions cannot be given with forfeiture/);
   // Acquired after 30 June 2022 with no day passed: no cessation fact, no value asked for, the 15-year point.
   const pending = await tool.execute({ incomeYear: '2025-26', interests: [{ ...shares, acquired: '2023-09-01',
+  const { interests: list, incomeTest: test83A35 } = confirmed.inputSchema.properties;
+  // The turnover is the company's and the income test amounts the person's, so neither is described as the parcel's.
+  for (const { description } of [list.items.properties.startUp.properties.aggregatedTurnover, ...Object.values(test83A35.properties)]) {
+    assert.doesNotMatch(description, /parcel/);
+  }
     conditions: { ...shares.conditions, realRiskOfForfeiture: true }, deferral: { costBase: '0' } }] });
   assert.deepEqual([pending.interests[0].deferred_taxing_point, pending.interests[0].value_at_taxing_point, pending.amounts.assessable_discount],
     ['2038-08-31', null, '0.00']);
