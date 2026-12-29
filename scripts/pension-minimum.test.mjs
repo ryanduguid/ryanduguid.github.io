@@ -75,6 +75,22 @@ test('a transition to retirement income stream adds the 10% maximum, down to the
   assert.equal(code(() => ttr('-1', 365, null)), 'input.flag_invalid');
 });
 
+test('the 10% maximum ends at 65: shown at 64, left out at 65 and 66', () => {
+  const page = (age, ttr = 'yes', started = '') => pensionMinimumResult(ask({ year: '2026-27', balance: '600000', age, started, ttr }), aud);
+  const maximum = ['Transition to retirement maximum, 10% of the balance', '$60,000.00'];
+  assert.deepEqual([page('63').rows.at(-1), page('63').note], [maximum, 'The whole year from 1 July; $5 rounds up']);
+  assert.deepEqual([page('64').rows.at(-1), page('64').note],
+    [maximum, 'The whole year from 1 July; $5 rounds up. The 10% maximum ends on the member’s 65th birthday']);
+  for (const age of ['65', '66']) {
+    const r = page(age);
+    assert.deepEqual(r.rows, page(age, 'no').rows, age);
+    assert.equal(r.note, 'The whole year from 1 July; $5 rounds up. No 10% maximum applies, because the member has reached 65');
+  }
+  assert.match(page('65', 'yes', '2027-06-15').note, /in the last 30 days of the year\. No 10% maximum applies/);
+  // Another pension has no maximum to end, and the command's own answer still carries one at 65.
+  assert.equal(page('65', 'no').note, 'The whole year from 1 July; $5 rounds up');
+});
+
 test('the form counts the days from the start day to 30 June', () => {
   const input = (fields) => pensionMinimumFormInput(ask({ year: '2027-28', balance: '1000', age: '70', ...fields }));
   assert.equal(input({ started: '' }).days, 366);

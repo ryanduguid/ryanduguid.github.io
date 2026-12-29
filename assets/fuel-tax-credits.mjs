@@ -389,8 +389,12 @@ export function fuelFormInput(value) {
   const lines = [];
   for (let i = 1; i <= FORM_LINES; i += 1) {
     const fuel = value(`fuel-${i}`);
-    if (fuel === '') continue;
     const [quantity, cost, price] = [`quantity-${i}`, `cost-${i}`, `price-${i}`].map(value);
+    if (fuel === '') {
+      // Line 2 opens filled, so 'No line' is how to leave it out; lines 3 and 4 open blank.
+      if (i > 2 && ![quantity, cost, price].every(blank)) throw fieldError(`Line ${i}: choose the fuel, or clear its amounts.`, `fuel-${i}`);
+      continue;
+    }
     const line = { fuel, use: value(`use-${i}`), acquired: value(`acquired-${i}`) };
     if (!blank(quantity) && (!blank(cost) || !blank(price))) {
       throw fieldError(`Line ${i}: enter the ${FTC_FUELS[/** @type {keyof typeof FTC_FUELS} */ (fuel)]?.unit ?? 'quantity'}, or the cost and the average price, not both.`, `quantity-${i}`);

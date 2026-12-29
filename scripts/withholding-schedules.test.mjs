@@ -115,6 +115,56 @@ test('the take-home page offers each schedule and works it beside the take-home 
   }
 });
 
+test('Schedule 14 adds the study loan component to the normal amount', () => {
+  const work = (/** @type {object} */ changes) => withholdingSchedule('upward-variation-withholding', { earnings: '2000', pay_period: 'weekly',
+    scale: 2, additional_amount: '50', ...year('2026-27'), ...changes }).amounts;
+  // LI 2026/18 Schedule 1: $2,000 a week on scale 2 is $459. Schedule 8: 15% of $2,000.99 less $200.5615 is $100.
+  assert.deepEqual(work({ study_loan: true }), { weekly_earnings_used: '2000.99', weekly_withholding: '459.00', normal_withholding: '459.00',
+    study_loan_component: '100.00', additional_amount: '50.00', withholding: '609.00' });
+  assert.deepEqual(work({ study_loan: false }), work({}));
+  assert.equal(work({}).withholding, '509.00');
+  // Schedule 8's own examples: $193 a week on $2,608.36, $260 a fortnight on $4,409.75 and, without the tax-free threshold, $979 a month
+  // on $10,627.88.
+  const component = (/** @type {object} */ changes) => work({ study_loan: true, ...changes }).study_loan_component;
+  assert.equal(component({ earnings: '2608.36' }), '193.00');
+  assert.equal(component({ earnings: '4409.75', pay_period: 'fortnightly' }), '260.00');
+  assert.equal(component({ earnings: '10627.88', pay_period: 'monthly', scale: 1 }), '979.00');
+  // Below and above each table's first dollar of component, then a foreign resident on the claimed table.
+  assert.deepEqual([component({ earnings: '1336' }), component({ earnings: '1341' }), component({ earnings: '986', scale: 1 }),
+    component({ earnings: '991', scale: 1 }), component({ scale: 3 })], ['0.00', '1.00', '0.00', '1.00', '100.00']);
+  // None without a TFN, or with the Medicare levy reduced for dependants and a low family income.
+  assert.equal(component({ scale: 4, foreign_resident: false }), '0.00');
+  assert.equal(component({ medicare_adjustment_children: 1 }), '0.00');
+  // 2025-26 needs the pay date, from 24 September 2025; $2,000.99 x 15% less $140.7692 is $159 without the threshold.
+  assert.equal(component({ ...year('2025-26'), pay_date: '2025-09-24', scale: 1 }), '159.00');
+  for (const [changes, code] of /** @type {[object, string][]} */ ([[{ ...year('2025-26') }, 'input.missing_field'],
+    [{ ...year('2025-26'), pay_date: '2025-09-23' }, 'payg.pay_date_before_schedule'], [{ ...year('2024-25') }, 'period.unsupported'],
+    [{ study_loan: false, pay_date: '2026-09-01' }, 'payg.pay_date_without_study_loan']])) {
+    assert.throws(() => work({ study_loan: true, ...changes }), { code });
+  }
+});
+
+test('the take-home form adds the study loan to Schedule 14 and says Schedule 6 leaves it out', () => {
+  const other = (/** @type {Record<string, string>} */ fields) => scheduleResult(form({ year: '2026-27', period: 'week', 'ws-payment': '2000',
+    'study-loan': 'yes', 'withholding-schedule': 'sch14', ...fields }), aud);
+  const total = (/** @type {Record<string, string>} */ fields) => other(fields)?.rows.at(-1)?.[1];
+  assert.deepEqual(other({})?.rows.slice(-4), [['Schedule 1 amount', '$459.00'], ['Study and training loan component', '$100.00'],
+    ['Additional amount agreed in writing', '$50.00'], ['Schedule 14: amount to withhold', '$609.00']]);
+  assert.equal(total({ 'study-loan': 'no' }), '$509.00');
+  // Twice the week's $559 for a fortnight; for a month of $8,666.67, 13/3 of $459 and of $100: $1,989 and $433.
+  assert.equal(total({ period: 'fortnight', 'ws-payment': '4000' }), '$1,168.00');
+  assert.equal(total({ period: 'month', 'ws-payment': '8666.67' }), '$2,472.00');
+  // 47% of $2,000 and the $50, with no component.
+  assert.equal(total({ 'ws-tfn': 'no' }), '$990.00');
+  assert.equal(total({ 'ws-tfn': 'no', year: '2024-25' }), '$990.00');
+  assert.match(other({ year: '2025-26' })?.note ?? '', /\. The study loan component is Schedule 8’s for payments from 24 September 2025$/);
+  assert.equal(other({ year: '2024-25' })?.note, 'Schedule 14 is not worked: with a study loan it is worked for 2025-26 and 2026-27 only');
+  const annuity = (/** @type {string} */ loan) => other({ 'withholding-schedule': 'sch6', 'study-loan': loan });
+  assert.match(annuity('yes')?.note ?? '', /\. The amount leaves out any study loan component$/);
+  assert.doesNotMatch(annuity('no')?.note ?? '', /study loan/);
+  assert.deepEqual(annuity('yes')?.rows, annuity('no')?.rows);
+});
+
 test('the take-home pay WebMCP tool works another schedule beside the year', async () => {
   const { individualTaxTools } = await import('../assets/webmcp-tools.mjs');
   const { engines } = await import('../assets/individual-tax-results.mjs');

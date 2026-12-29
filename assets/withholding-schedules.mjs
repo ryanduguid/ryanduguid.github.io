@@ -11,8 +11,8 @@
 import {
   add, arg, cmp, count, date, dec, div, down, flag, halfUp, int, money, mul, pick, pyDecimal, refuse, scope, sub, cents,
 } from './withholding-decimal.mjs';
-import { SCHEDULE_1, SCHEDULE_8, SCHEDULE_8_FROM, YEARS, choices, forPeriod, formula, payPeriod, schedule1, scheduleScale,
-  weeklyEarnings } from './withholding-schedule-1.mjs';
+import { SCHEDULE_1, SCHEDULE_8, SCHEDULE_8_FROM, SCHEDULE_8_NO_THRESHOLD, YEARS, choices, forPeriod, formula, payPeriod, schedule1,
+  scheduleScale, weeklyEarnings } from './withholding-schedule-1.mjs';
 import { SCHEDULE_3, SCHEDULE_9 } from './withholding-tables.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
@@ -58,17 +58,32 @@ function horticulture(a) {
   return result([{ id: 'earnings_used', value: used }, { id: 'withholding', value: halfUp(mul(dec(rate), used)) }], [['rate', rate]]);
 }
 
-/** Schedule 14: the Schedule 1 amount plus the additional amount agreed in writing. @param {Record<string, Arg>} a @param {import('./withholding-schedule-1.mjs').Options} o */
-function upward(a, o) {
+/** Schedule 8's rows for a payee with no study loan component. @type {import('./withholding-schedule-1.mjs').Row[]} */
+const NO_COMPONENT = [[null, '0', '0']];
+/** Schedule 14: the normal amount, Schedule 1's and any study loan component of Schedule 8, plus the additional amount agreed in writing.
+ * The published command has no study_loan input; without it the answer is the command's.
+ * @param {Record<string, Arg>} a @param {import('./withholding-schedule-1.mjs').Options} o @param {Arg} loan @param {Arg | undefined} payDate */
+function upward(a, o, loan, payDate) {
   const year = scope(a.scope_confirmed, a.year, YEARS);
   const earnings = money(a.earnings);
   const period = payPeriod(a.pay_period, true);
   const scale = scheduleScale(a.scale, year);
   const additional = money(a.additional_amount);
-  const w = schedule1(year, earnings, period, scale, choices(o, scale, period));
+  const c = choices(o, scale, period);
+  const w = schedule1(year, earnings, period, scale, c);
   const normal = /** @type {Step} */ (w.steps.pop());
-  w.steps.push({ id: 'normal_withholding', value: normal.value }, { id: 'additional_amount', value: additional },
-    { id: 'withholding', value: add(normal.value, additional) });
+  w.steps.push({ id: 'normal_withholding', value: normal.value });
+  // Schedule 8: no component without a TFN, or with the Medicare levy reduced for dependants and a low family income.
+  const none = flag(loan, 'study_loan') && (scale === 4 || c.children !== null);
+  const loanRows = none ? NO_COMPONENT : studyLoanRows(year, loan, payDate, scale === 1 ? SCHEDULE_8_NO_THRESHOLD : SCHEDULE_8);
+  let component = int(0);
+  if (loanRows) {
+    const { a: ca, b: cb, y } = formula(weeklyEarnings(earnings, period), loanRows);
+    component = forPeriod(y, period);
+    w.steps.push({ id: 'study_loan_component', value: component });
+    w.rates.push(['component_a', ca], ['component_b', cb]);
+  }
+  w.steps.push({ id: 'additional_amount', value: additional }, { id: 'withholding', value: add(add(normal.value, component), additional) });
   return result(w.steps, w.rates);
 }
 
@@ -240,8 +255,9 @@ function workingHolidayMaker(a) {
     [['rate', rate]], basis);
 }
 
-/** Schedule 8's component for a Schedule 9 payee with a study loan, checked with its pay date. @param {string} year @param {Arg} loan @param {Arg | undefined} payDate */
-function seniorsLoanRows(year, loan, payDate) {
+/** Schedule 8's component for a payee with a study loan, checked with its pay date. @param {string} year @param {Arg} loan
+ * @param {Arg | undefined} payDate @param {typeof SCHEDULE_8} rows by income year */
+function studyLoanRows(year, loan, payDate, rows) {
   if (!flag(loan, 'study_loan')) {
     if (payDate) refuse('payg.pay_date_without_study_loan', 'pay_date is given only with study_loan true.');
     return null;
@@ -255,7 +271,7 @@ function seniorsLoanRows(year, loan, payDate) {
     if (day < days(`${start}-07-01`) || day > days(`${start + 1}-06-30`)) refuse('payg.pay_date_outside_year', `pay_date is outside the ${year} income year.`);
     if (day < days(from)) refuse('payg.pay_date_before_schedule', `Schedule 8's coefficients for ${year} apply to payments made on or after ${from}.`);
   } else if (from !== `${start}-07-01`) refuse('input.missing_field', `pay_date is required for ${year}.`);
-  return pick(SCHEDULE_8, year);
+  return pick(rows, year);
 }
 /** Schedule 9: withholding from one payment to a senior or pensioner. @param {Record<string, Arg>} a @param {Arg} loan @param {Arg | undefined} payDate */
 function seniorsPensioners(a, loan, payDate) {
@@ -267,7 +283,7 @@ function seniorsPensioners(a, loan, payDate) {
   const exemption = a.medicare_levy_exemption.kind === 'text' ? ['none', 'full', 'half'].indexOf(a.medicare_levy_exemption.value) : -1;
   if (exemption < 0) refuse('input.medicare_levy_exemption_invalid', 'medicare_levy_exemption must be none, full or half.');
   const scale = exemption * 3 + status + 1;
-  const loanRows = seniorsLoanRows(year, loan, payDate);
+  const loanRows = studyLoanRows(year, loan, payDate, SCHEDULE_8);
   const x = weeklyEarnings(earnings, period);
   const { a: ca, b: cb, y } = formula(x, SCHEDULE_9[year === '2026-27' ? 2026 : 2024][scale - 1]);
   const withholding = forPeriod(y, period);
@@ -289,7 +305,7 @@ const PAYG_OPTIONS = ['foreign_resident', 'tax_offsets', 'medicare_adjustment_ch
 const COMMANDS = {
   'horticulture-shearing-withholding': { params: ['$earnings', ...PAYEE.slice(1), 'labour_mobility_scheme'], optional: [] },
   'upward-variation-withholding': { params: ['$earnings', 'pay_period', 'scale', '$additional_amount', 'year', 'scope_confirmed'],
-    optional: PAYG_OPTIONS, },
+    optional: [...PAYG_OPTIONS, 'study_loan', 'pay_date'], },
   'daily-casual-withholding': { params: ['$earnings', ...PAYEE.slice(1)], optional: ['tax_offsets'], },
   'no-abn-withholding': { params: ['$payment', '$gst_included', '$supply_total_excluding_gst', 'year', 'scope_confirmed'], optional: [],
     },
@@ -329,9 +345,11 @@ export function withholdingSchedule(command, input) {
   const optional = (key, decimal) => (given.has(key) ? arg(given.get(key), decimal, key) : undefined);
   const options = () => ({ offsets: optional('tax_offsets', true), foreign: optional('foreign_resident', false),
     children: optional('medicare_adjustment_children', false), extra: optional('extra_pay_withholding', false) });
+  /** @returns {Arg} */
+  const loan = () => optional('study_loan', false) ?? { kind: 'bool', value: false };
   switch (command) {
     case 'horticulture-shearing-withholding': return horticulture(a);
-    case 'upward-variation-withholding': return upward(a, options());
+    case 'upward-variation-withholding': return upward(a, options(), loan(), optional('pay_date', false));
     case 'daily-casual-withholding': return dailyCasual(a, optional('tax_offsets', true));
     case 'no-abn-withholding': return noAbn(a);
     case 'entertainer-withholding': return entertainer(a, optional('tax_offsets', true));
@@ -339,6 +357,6 @@ export function withholdingSchedule(command, input) {
     case 'annuity-withholding': return annuity(a, options());
     case 'voluntary-agreement-withholding': return voluntary(a, optional('instalment_rate', true));
     case 'working-holiday-maker-withholding': return workingHolidayMaker(a);
-    default: return seniorsPensioners(a, optional('study_loan', false) ?? { kind: 'bool', value: false }, optional('pay_date', false));
+    default: return seniorsPensioners(a, loan(), optional('pay_date', false));
   }
 }

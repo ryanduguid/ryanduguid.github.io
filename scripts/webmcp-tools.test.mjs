@@ -582,7 +582,8 @@ test('income tax tool works a part-year resident with the pro-rated threshold an
   await assert.rejects(tool.execute({ ...base, residency: 'resident', partYear }), /partYear with residency part-year only/);
   await assert.rejects(tool.execute({ ...base, incomeYear: '2023-24', partYear }), /covers 2024-25 to 2026-27/);
   await assert.rejects(tool.execute({ ...base, studyLoan: true, partYear }), /full-year resident only/);
-  await assert.rejects(tool.execute({ ...base, partYear: { ...partYear, nonResidentDays: 357 } }), /from 0 to 356/);
+  await assert.rejects(tool.execute({ ...base, partYear: { ...partYear, nonResidentDays: 357 } }), /from 88 to 356/);
+  await assert.rejects(tool.execute({ ...base, partYear: { ...partYear, nonResidentDays: 87 } }), /from 88 to 356/);
   assert.doesNotMatch(tool.description, /a part-year residency,/);
 });
 
@@ -2774,6 +2775,10 @@ test('pension minimum tool covers full years, pro-rating, 1 June nil and leap ye
   assert.equal(full.maximumPayment, null);
   const ttr = await tool.execute({ incomeYear: '2025-26', accountBalance: '400000', age: 62, startDate: '2026-01-01', transitionToRetirement: true });
   assert.deepEqual([ttr.minimumPayment, ttr.maximumPayment], ['7930.00', '40000.00']);
+  // Reaching 65 ends the 10% maximum (SISR reg 6.01(2) and Schedule 1 item 106).
+  const maximumAt = async (age) => (await tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age, transitionToRetirement: true })).maximumPayment;
+  assert.deepEqual([await maximumAt(64), await maximumAt(65), await maximumAt(66)], ['60000.00', null, null]);
+  assert.match(confirmed.description, /maximumPayment is null at 65 or over/);
   assert.doesNotThrow(() => JSON.stringify(full));
   const thavi = await tool.execute({ incomeYear: '2024-25', accountBalance: '250000', age: 66, startDate: '2025-01-01' });
   assert.deepEqual([thavi.daysCounted, thavi.clause, thavi.minimumBeforeRounding, thavi.minimumPayment], [181, 'cl 3', '6198.63', '6200.00']);

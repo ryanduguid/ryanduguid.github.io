@@ -71,7 +71,7 @@ const otherScheduleSchema = (commands) => record({
   medicare_adjustment_children: whole(0, 30, 'Dependent children for a Medicare levy adjustment, scales 2 and 6.'),
   status: choice(['single', 'illness_separated', 'couple'], 'The payee’s status, for Schedule 9.'),
   medicare_levy_exemption: choice(['none', 'full', 'half'], 'A Medicare levy exemption claimed, for Schedule 9.'),
-  pay_date: text('date', 'The pay date in YYYY-MM-DD form, for Schedule 9 with a study loan in 2025-26.'),
+  pay_date: text('date', 'The pay date in YYYY-MM-DD form, for Schedule 9 or 14 with a study loan in 2025-26.'),
 }, ['command']);
 
 const BONUS_WITHHOLDING_DESCRIPTION = 'PAYG withholding in AUD from one 2026-27 weekly, fortnightly or monthly pay that includes a '
@@ -119,7 +119,8 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
         + 'hire payments, less the deductions that relate to them (ITAA 1997 s 61-155(2)), for the working Australians tax offset.'),
       partYear: { ...record({
         monthsResident: whole(1, 12, 'Months of the income year in which the person was a resident on at least 1 day.'),
-        nonResidentDays: whole(0, 365, 'Days in the income year the person was not a resident.'),
+        nonResidentDays: whole(0, 365, 'Days in the income year the person was not a resident: at least the days outside the '
+          + 'months of residence, so 88 or more for 9 months, and 0 only for 12 months.'),
         eligiblePensioner: { type: 'boolean', description: 'true when the person was an eligible pensioner for the year '
           + '(Income Tax Rates Act 1986 s 16), who keeps the full $18,200 threshold.' },
       }, ['monthsResident', 'nonResidentDays', 'eligiblePensioner']), description: 'Required with residency part-year only.' },

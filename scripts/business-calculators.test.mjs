@@ -1330,6 +1330,25 @@ test('the buyer comparison adds a foreign surcharge only where it applies to the
   assert.equal(surcharge('AU-TAS', 'residential'), aud(80000));
 });
 
+test('Northern Territory duty and payroll tax go down to a multiple of 5 cents, once', () => {
+  // 4.95% of $1,000,001 is $49,500.0495, which half up to the cent is $49,500.05; $1,000,100 gives $49,504.95, a multiple.
+  const duty = (value) => transferDuty(value, transferDutyScales['AU-NT']).duty;
+  assert.deepEqual([duty('1000000'), duty('1000001'), duty('1000100')], [49500, 49500, 49504.95]);
+  // 5.5% of $3,000,001 less a $2,249,999.50 deduction is $41,250.0825; of $3,000,000 less $2,250,000, $41,250.
+  const territory = (wages) => payrollTax(wages, '', 'AU-NT');
+  assert.deepEqual([territory('3000001').lines[0].amount, territory('3000001').tax, territory('3000001').total, territory('3000000').total],
+    [41250.05, 41250.05, 41250.05, 41250]);
+  const year = (wages, periodic = {}) => calculations.payrollTaxReconcile({ jurisdiction: 'nt', taxable_wages: wages, australian_wages: wages,
+    group_member: false, employed_all_year: true, year: '2026-27', scope_confirmed: true, ...periodic }).amounts;
+  assert.deepEqual([year('3000001').payroll_tax, year('3000001').total, year('3000000').total], ['41250.05', '41250.05', '41250.00']);
+  assert.equal(year('3000001', { periodic_tax: '41000', other_refunds: '0' }).adjustment_payable, '250.05');
+  // 5.5% of $200,123 is $11,006.765, and of $200,000 is $11,000.
+  const month = (wages) => calculations.payrollTaxMonthly({ jurisdiction: 'nt', month: '2026-08', taxable_wages: wages, interstate_wages: '0',
+    estimated_taxable_wages: '3601476', estimated_interstate_wages: '0', stated_deduction: '100000', group_member: false, employed_all_year: true,
+    year: '2026-27', scope_confirmed: true }).amounts;
+  assert.deepEqual([month('300123').payroll_tax, month('300123').total, month('300000').total], ['11006.75', '11006.75', '11000.00']);
+});
+
 // Typed from Stamp Duties Act 1923 (SA) s 105A, DI2026-155 (ACT) s 7 Table 3 and Revenue NSW's general scale, read 22 December 2026.
 test('duty on commercial and primary production land follows each jurisdiction’s own rule', () => {
   const duty = (value, place, use) => landTransferDuty(value, transferDutyScales[place], place, use, 'general');
@@ -1417,8 +1436,9 @@ test('transfer duty at the top of a band uses that band and rejects a broken tab
   assert.equal(transferDuty('725001', transferDutyScales['AU-WA']).duty, 28458.15);
   assert.equal(transferDuty('103000', transferDutyScales['AU-NSW']).duty, 1662.5);
   // NT: (0.06571441 x 525^2) + 15 x 525 = 25,987.53425625, then 4.95% of the whole value.
-  assert.equal(transferDuty('525000', transferDutyScales['AU-NT']).duty, 25987.53);
-  assert.equal(transferDuty('525001', transferDutyScales['AU-NT']).duty, 25987.55);
+  // Each goes down to a multiple of 5 cents (Taxation Administration Act 2007 (NT) s 27), 25,987.5495 included.
+  assert.equal(transferDuty('525000', transferDutyScales['AU-NT']).duty, 25987.5);
+  assert.equal(transferDuty('525001', transferDutyScales['AU-NT']).duty, 25987.5);
   // Duties Act 2000 (Vic) s 28(1), read 24 November 2026: to the nearest whole dollar, 50 cents down.
   // $350 + 2.4% of $1 is $350.024, so $350; 1.4% of $25 is $0.35, so nil; 1.4% of $50 is $0.70, so $1.
   assert.equal(transferDuty('25001', transferDutyScales['AU-VIC']).duty, 350);
@@ -13529,11 +13549,23 @@ const PTM_CODES = ['jurisdiction_invalid', 'month_invalid', 'grouped', 'part_yea
   'interstate_unworked', 'regional_discount', 'deduction_above_cap', 'surcharge_negative', 'nomination_above_wages',
   'rate_unset', 'rate_unsettled'];
 
+// Taxation Administration Act 2007 (NT) s 27 takes the tax down to a multiple of 5 cents, where the command rounds it half up to the cent.
+const territoryRow = (call, got, want) => call.jurisdiction === 'nt' && got.amounts.total !== want.amounts.total;
+/** Such a row: the same steps to the tax, then up to 5 cents less than the command's. */
+function assertFiveCentsDown(got, want, source) {
+  const cents = (text) => Math.round(Number(text) * 100);
+  const gap = cents(want.amounts.total) - cents(got.amounts.total);
+  assert.ok(cents(got.amounts.total) % 5 === 0 && gap > 0 && gap <= 5, `${source}: ${got.amounts.total}, ${want.amounts.total}`);
+  assert.deepEqual([got.amounts.payroll_tax, got.amounts.deduction, got.amounts.taxable_amount, got.rates],
+    [got.amounts.total, want.amounts.deduction, want.amounts.taxable_amount, want.rates], source);
+}
+
 test('the monthly payroll tax engine agrees with australian-accounting on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-monthly-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /^australian-tax-calculators 2\.3\.5 /);
   assert.deepEqual([cases.length, cases.filter((c) => c.refused).length], [588, 208]);
   const codes = new Set();
+  let territory = 0;
   for (const { source, call, refused, message, command: _command, ...want } of cases) {
     if (refused) {
       codes.add(refused);
@@ -13543,8 +13575,14 @@ test('the monthly payroll tax engine agrees with australian-accounting on every 
     }
     let got;
     try { got = calculations.payrollTaxMonthly(call); } catch (e) { assert.fail(`${source}: refused with ${e.code ?? e}`); }
+    if (territoryRow(call, got, want)) {
+      territory += 1;
+      assertFiveCentsDown(got, want, source);
+      continue;
+    }
     assert.deepEqual(got, want, source);
   }
+  assert.equal(territory, 24);
   for (const code of PTM_CODES) assert.ok(codes.has(`payroll_tax_monthly.${code}`), code);
 });
 
@@ -13841,6 +13879,7 @@ test('the annual payroll tax reconciliation engine agrees with australian-accoun
   assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length],
     [728, 109, 63]);
   const codes = new Set();
+  let territory = 0;
   for (const { source, call, refused, message, command: _command, ...want } of cases) {
     if (refused) {
       codes.add(refused);
@@ -13848,8 +13887,15 @@ test('the annual payroll tax reconciliation engine agrees with australian-accoun
       if (refused.startsWith('payroll_tax.')) assert.throws(() => calculations.payrollTaxReconcile(call), { message }, source);
       continue;
     }
-    assert.deepEqual(calculations.payrollTaxReconcile(call), want, source);
+    const got = calculations.payrollTaxReconcile(call);
+    if (territoryRow(call, got, want)) {
+      territory += 1;
+      assertFiveCentsDown(got, want, source);
+      continue;
+    }
+    assert.deepEqual(got, want, source);
   }
+  assert.equal(territory, 35);
   for (const code of ['jurisdiction_invalid', 'grouped', 'part_year', 'wages_conflict']) {
     assert.ok(codes.has(`payroll_tax.${code}`), code);
   }

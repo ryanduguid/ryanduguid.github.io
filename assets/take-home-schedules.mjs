@@ -6,6 +6,7 @@
 // and the rows and note it adds to the page's result.
 import { withholdingSchedule } from './withholding-schedules.mjs';
 import { pick } from './withholding-decimal.mjs';
+import { SCHEDULE_8_FROM } from './withholding-schedule-1.mjs';
 
 /** Each option: its command, its name in the result and what its payment is. */
 const SCHEDULES = /** @type {Record<string, {command: string, name: string, payment: string}>} */ ({
@@ -49,6 +50,21 @@ function scale(value, foreign) {
 /** The yearly tax offsets claimed, when any. @param {(name: string) => string} value */
 const offsets = (value) => (Number(value('ws-offsets')) > 0 ? { tax_offsets: value('ws-offsets') } : {});
 
+/** Schedule 14's study loan inputs. The form asks for no pay date there, so the component is the one from the first day of the
+ * year's Schedule 8, as in the page's PAYG estimate. @param {(name: string) => string} value */
+function agreedLoan(value) {
+  if (value('study-loan') !== 'yes') return {};
+  if (value('year') === '2024-25' && value('ws-tfn') === 'yes') fail('with a study loan it is worked for 2025-26 and 2026-27 only');
+  return { study_loan: true, ...(Object.hasOwn(SCHEDULE_8_FROM, value('year')) ? { pay_date: pick(SCHEDULE_8_FROM, value('year')) } : {}) };
+}
+/** What to add to the note about a study loan. @param {string} key @param {(name: string) => string} value */
+function loanNote(key, value) {
+  if (value('study-loan') !== 'yes') return '';
+  if (key === 'sch6') return '. The amount leaves out any study loan component';
+  return key === 'sch14' && value('year') === '2025-26' && value('ws-tfn') === 'yes'
+    ? '. The study loan component is Schedule 8’s for payments from 24 September 2025' : '';
+}
+
 /** The command's input for the chosen schedule. @param {string} key @param {(name: string) => string} value */
 function scheduleInput(key, value) {
   const residency = value('residency');
@@ -77,7 +93,7 @@ function scheduleInput(key, value) {
       agreement_applies_instalment_rate: value('ws-cir-applies') === 'yes', ...base,
       ...(value('ws-cir').trim() ? { instalment_rate: value('ws-cir').trim() } : {}) };
     case 'sch14': return { earnings: payment, pay_period: period, ...scale(value, foreign), additional_amount: value('ws-additional'),
-      ...base, ...offsets(value) };
+      ...base, ...offsets(value), ...agreedLoan(value) };
     case 'sch15': return { payment, payments_before: value('ws-before'), employer_registered: value('ws-registered') === 'yes',
       tfn_quoted: value('ws-tfn') === 'yes', pay_period: period, ...base };
     default: return { payment, gst_included: value('ws-gst'), supply_total_excluding_gst: value('ws-supply'), ...base };
@@ -98,7 +114,7 @@ export function scheduleResult(value, aud) {
     const rows = Object.entries(r.amounts).map(([id, amount]) => [id === 'withholding' ? `${chosen.name}: amount to withhold`
       : pick(LABELS, id), aud(Number(amount))]);
     const rates = Object.entries(r.rates).map(([k, v]) => `${k} ${v}`).join(', ');
-    return { rows, inputs, note: `${chosen.name} (${chosen.command}): ${r.withholding_basis ?? rates}` };
+    return { rows, inputs, note: `${chosen.name} (${chosen.command}): ${r.withholding_basis ?? rates}${loanNote(key, value)}` };
   } catch (error) {
     return { rows: [], inputs, note: `${chosen.name} is not worked: ${/** @type {Error} */ (error).message.replace(/\.$/, '')}` };
   }

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { fieldError, number, ratioCents } from './money.mjs';
+import { fieldError, fiveCentsDown, number, ratioCents } from './money.mjs';
 
 // Annual payroll tax for 2026-27 for one employer that is not a member of a group and pays wages
 // for the whole year. The figures are those of the page's data file,
@@ -139,7 +139,7 @@ const rateText = ([n, d]) => {
  * Each amount is worked exactly and rounds half up to the cent once; the payroll tax and the total
  * add the amounts shown. In Victoria, Queensland and South Australia the formulas take the taxable and
  * the interstate wages without their cents, and in Victoria and Queensland the deduction and each
- * surcharge or levy, amounts a formula gives, lose theirs.
+ * surcharge or levy, amounts a formula gives, lose theirs. The Northern Territory's tax, 1 line, goes down to a multiple of 5 cents.
  * @param {string} wages @param {string} australian @param {string} place */
 export function payrollTax(wages, australian, place) {
   const rule = RULES.get(place);
@@ -166,7 +166,8 @@ export function payrollTax(wages, australian, place) {
     // The employer's share of the slice, wages × slice ÷ Australian wages, or the wages less a deduction in whole dollars.
     const size = tn * fd - fn * td;
     const [n, d] = levy ? taxable : [part * size, over * td * fd];
-    return { rate: rateText([rn, rd]), on: shown([n, d]), amount: shown([n * rn, d * rd]) };
+    const amount = place === 'AU-NT' ? Number(fiveCentsDown(n * rn, d * rd)) / 100 : shown([n * rn, d * rd]);
+    return { rate: rateText([rn, rd]), on: shown([n, d]), amount };
   });
   /** @param {Levy | undefined} due */
   const charge = (due) => (due ? shown([wholeDollars(part * due.size * due.rate[0], (due.of || 1n) * due.rate[1]), 1n]) : 0);
@@ -196,7 +197,7 @@ const STEPS = {
   'AU-TAS': { name: 'Tasmania', deduction: 'Payroll Tax Act 2008 (Tas), Sch 1 cl 4', tax: 'Sch 1 cl 1 and 4' },
   'AU-ACT': { name: 'Australian Capital Territory', deduction: 'Payroll Tax Act 2011 (ACT), Sch 1 s 1.5',
     tax: 'Sch 1 s 1.5 and DI2026-151 s 5' },
-  'AU-NT': { name: 'Northern Territory', deduction: 'Payroll Tax Act 2009 (NT), Sch 1 cl 3 and 5', tax: 's 7A and Sch 1 cl 5' },
+  'AU-NT': { name: 'Northern Territory', deduction: 'Payroll Tax Act 2009 (NT), Sch 1 cl 3 and 5', tax: 's 7A and Sch 1 cl 5, down to a multiple of 5 cents under Taxation Administration Act 2007 (NT) s 27' },
 };
 
 /** The page's result: its inputs sentence, a row for each step and the note.

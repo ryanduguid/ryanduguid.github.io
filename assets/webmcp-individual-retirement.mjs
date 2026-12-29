@@ -57,7 +57,8 @@ export function pensionMinimumTool(kit, { pensionMinimum, PENSION_MINIMUM_YEARS 
       + '$10 with $5 rounded up. Omit startDate for a pension running on 1 July; supply startDate for a first year '
       + 'pro-rated to 30 June (nil when starting on or after 1 June, the last 30 days). Excludes halved 2019-20 to '
       + '2022-23 factors, market-linked pensions and death years. With transitionToRetirement true it also returns the SISR reg '
-      + '6.01(2) maximum: 10% of the same balance, down to the cent, not pro-rated.',
+      + '6.01(2) maximum: 10% of the same balance, down to the cent, not pro-rated. maximumPayment is null at 65 or over, as '
+      + 'reaching 65 ends that maximum (SISR Schedule 1 item 106); at 64 it ends on the 65th birthday.',
     inputSchema: record({
       incomeYear: choice(PENSION_MINIMUM_YEARS, `Income year, ${PENSION_MINIMUM_YEARS[0]} to ${PENSION_MINIMUM_YEARS.at(-1)}.`),
       accountBalance: text('trillionCost', 'Account balance on 1 July (or startDate in the first year) in AUD.'),
@@ -78,7 +79,7 @@ export function pensionMinimumTool(kit, { pensionMinimum, PENSION_MINIMUM_YEARS 
         incomeYear: r.year, accountBalance: r.amounts.account_balance_used, age, startDate: startDate ?? null,
         daysCounted: r.days, daysInYear: r.daysInYear, percentageFactorPercent: r.factor, clause: r.clause,
         minimumBeforeRounding: r.amounts.minimum_before_rounding, minimumPayment: r.amounts.minimum_payment,
-        maximumPayment: r.amounts.maximum_payment ?? null, currency: 'AUD', source: `${INDIVIDUAL}pension-minimum/`,
+        maximumPayment: age < 65 ? r.amounts.maximum_payment ?? null : null, currency: 'AUD', source: `${INDIVIDUAL}pension-minimum/`,
       };
     },
   });

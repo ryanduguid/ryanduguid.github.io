@@ -15,7 +15,7 @@ import { superCrystallisation } from '../../assets/super-crystallisation.mjs';
 import { HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation } from '../../assets/help-indexation.mjs';
 import { CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount } from '../../assets/ess-discount.mjs';
 import { PENSION_MINIMUM_YEARS, pensionMinimum } from '../../assets/pension-minimum.mjs';
-import { LODGMENT_YEARS, STATED, lodgmentRequired } from '../../assets/lodgment-required.mjs';
+import { LODGMENT_YEARS, STATED, lodgmentAnswer } from '../../assets/lodgment-required.mjs';
 import {
   ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions,
   label, transferBalance, yearOf,
@@ -675,9 +675,9 @@ const esicOffset: string = calculate.esic({}).amounts.tax_offset;
 const esicMet: boolean | null = calculate.esic({}).tests[0].met;
 const rvfFee: string = calculate.residentialVacancyFee({}).amounts.vacancy_fee_payable;
 const plslLevy: string = calculate.portableLslLevy({}).amounts.levy;
-void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
-// @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentRequired.
-lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentRequired });
+void lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentAnswer })['lodgment-required'].execute({ incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: ['payg_withheld'] });
+// @ts-expect-error lodgmentRequiredTools requires STATED alongside the years and lodgmentAnswer.
+lodgmentRequiredTools({ LODGMENT_YEARS, lodgmentAnswer });
 const ftbInput = {
   relationship: 'single',
   youngest_child_age: 4,

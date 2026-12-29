@@ -502,6 +502,8 @@ function statementRefusal(error, value, aud) {
 
 /** The statement for the page's form. @param {(name: string) => string} value @param {(value: number) => string} aud */
 function pageStatement(value, aud) {
+  const undated = [1, 2].find((n) => value(`statement-loss-${n}-year`) === '' && Number(value(`statement-loss-${n}-amount`)) > 0);
+  if (undated) throw fieldError(`Prior-year tax loss ${undated}: choose the year it was incurred, or set its amount to 0.`, `statement-loss-${undated}-year`);
   try {
     return companyTaxStatement(statementFormInput(value));
   } catch (error) {

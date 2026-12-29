@@ -8,7 +8,7 @@
 // rounded half up to cents, where the command's 40-digit decimals can take an exact half cent under it.
 
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
-import { fieldError } from './money.mjs';
+import { fieldError, fiveCentsDown } from './money.mjs';
 import { CENTS_CLAUSES } from './payroll-tax.mjs';
 import { saPhased } from './payroll-tax-group.mjs';
 import { cents, cmp, dec, down, exact, int, max, q } from './withholding-decimal.mjs';
@@ -359,7 +359,8 @@ function workNt(m) {
     refuse('payroll_tax_monthly.deduction_above_cap', 'stated_deduction cannot be more than the threshold amount over 12, $208,333.33 (Payroll Tax Act 2009 (NT) Sch 2 cll 6(1) and 7(2)).');
   }
   const taxable = aboveNil(sub(m.tw, deduction));
-  const tax = mul(taxable, dec('0.055'));
+  const exactTax = mul(taxable, dec('0.055'));
+  const tax = q(fiveCentsDown(exactTax.p * 100n, exactTax.q), 100n);
   return {
     steps: [['deduction', deduction], ['taxable_amount', taxable], ['payroll_tax', tax]],
     charges: 1,
