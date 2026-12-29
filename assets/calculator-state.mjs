@@ -506,6 +506,15 @@ function isValidValue(spec, value) {
 }
 
 /**
+ * A control's value, with the 0 that a typed '.5' leaves out and the calculators need.
+ * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} control
+ */
+export function typedValue(control) {
+  const { inputMode, type, value } = control;
+  return type === 'number' || inputMode === 'decimal' ? value.replace(/^-?(?=\.)/, '$&0') : value;
+}
+
+/**
  * Reads current field values from a calculator form into a Map. A field out of use is left out if it holds pasted rows,
  * or a value its limits refuse: neither the calculation nor the visitor sees it, so it must not stop a link or file.
  * A form marked data-share-shown leaves out every field of a set that is not on show.
@@ -530,7 +539,7 @@ export function readFormValues(form, schema) {
       const el = form.elements.namedItem(name);
       if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) continue;
       if (el.closest(':disabled, [hidden]') && (el instanceof HTMLTextAreaElement || !isValidValue(spec, el.value))) continue;
-      values.set(name, el.value);
+      values.set(name, typedValue(el));
     }
   }
   return values;
