@@ -28,7 +28,7 @@ Choose an answer Yes No, and I applied for registration No, and the Commissioner
 
 Property and supplier for the valuation
 
-Choose an answer The property had improvements on 1 July 2000 The property was unimproved on 1 July 2000 and the supplier is outside the Commonwealth, state and territory governments The property was unimproved on 1 July 2000 and the Commonwealth, a state or a territory is the supplier
+Choose an answer The property had improvements on 1 July 2000 Other supplier (not the Commonwealth, a state or a territory), property unimproved on 1 July 2000 Commonwealth, state or territory supplier, property unimproved on 1 July 2000
 
 Date GST registration took effect, if you answered No Date you applied for GST registration, if you answered No and applied
 

@@ -211,7 +211,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
+- When is payday super due: https://duguid.com.au/tools/payday-super/business-days/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - About Ryan Duguid: https://duguid.com.au/about/

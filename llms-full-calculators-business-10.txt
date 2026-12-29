@@ -654,7 +654,9 @@ Interest and amounts like interest in assessable income (AUD) Taxable income, or
 
 Fixed ratio test only
 
-Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60, optional, AUD) Earlier disallowed amount 1 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
+Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60, optional, AUD)
+
+Earlier disallowed amount 1 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
 
 Earlier disallowed amount 2 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
 

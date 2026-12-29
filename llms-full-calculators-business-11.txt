@@ -58,7 +58,9 @@ Average borrowed securities amount (AUD) Average cost-free debt capital (AUD) Av
 
 Average controlled foreign entity debt (AUD) Average controlled foreign entity equity (AUD)
 
-Average non-debt liabilities (AUD) Average zero-capital amount (AUD) Average associate entity excess amount (AUD) Average on-lent amount (AUD)
+Average non-debt liabilities (AUD)
+
+Average zero-capital amount (AUD) Average associate entity excess amount (AUD) Average on-lent amount (AUD)
 
 Worldwide gearing figures (optional, s 820-110)
 

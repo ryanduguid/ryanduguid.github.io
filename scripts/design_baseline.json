@@ -96,37 +96,37 @@
       "14265372b3b5858e38c3fc7e1e5cbd8a922a63f5996c1856d53ceb0f72fdfb9a"
     ],
     "tools/accounting-questions/bookkeeping-close/index.html": [
-      "a4b67b7b95ed88538540b8bdb6284269cbd56410ff57aae119e47f57f95bdf80"
+      "861b370561b88df2c445eb8916771e69257b3fbe12b23d202fda953359cf071d"
     ],
     "tools/accounting-questions/business-setup/index.html": [
-      "7e396ea78c44b6940988b2d021ab5ae10e82a76e593d5e4f08c0ac67fb280425"
+      "18fedb7c8cff4d31e74b1d46d14db70242edb5e5c6d849c8d4855c8c60a94046"
     ],
     "tools/accounting-questions/cash-flow/index.html": [
-      "e68154f980e972d10212c9386446e5bc846e70e821293a14ffda0703d645f8d1"
+      "69e3189fd6fff9ff5e0ed940c7763a5b235fc743c35a7b839df75ace613c3281"
     ],
     "tools/accounting-questions/company-compliance/index.html": [
-      "fe10d8c4e89488480aedb3bcf1184f7e1d78fd5643c500b792b538e5b4ec5ac0"
+      "bd4f82b52b0bae446217adcfa7db48da075bdf3f54be7d045173396d286da561"
     ],
     "tools/accounting-questions/deductions/index.html": [
-      "ca09affffea46e00a05369d544030856ac23f20372a4568b100575e0c8d78247"
+      "77db9914af768507b781e1c069caef2fd23ef6fb1c6d29b44a919d444f3e42ac"
     ],
     "tools/accounting-questions/general-tax/index.html": [
-      "507d44a2aef1c56ca5e4e47d6adc19f96ca1cea966af7e949e94e7b253e7e7ee"
+      "f94fab4dd40b7211035142841c45fe23390871f73ec70e004b504b9b562ca80a"
     ],
     "tools/accounting-questions/gst-bas/index.html": [
-      "ccf9f4f32a10b276c260b2743c1f6d226afaa087da2d72a8f78fe4ee7cebbd74"
+      "5b48ca16800af5a160bfa822e6ca344dfb067fe09061aa70d4dca14311795144"
     ],
     "tools/accounting-questions/index.html": [
-      "dfef9169ee2b03e677a0caf2bc15900252559954a7b35a4454b8c6ef32f13642"
+      "b491977ee5dcd367f0bfa46ce77cb18d8ef0342ac9a029dbf47a01c1edc3f67c"
     ],
     "tools/accounting-questions/investments-local/index.html": [
-      "8137cf1c457b2209e9e876fedc4b94aed806d82866bc2c481eb72d9b5ddf77cd"
+      "fe4e7ab96cc8bd040e06ebad9cc714a60acadbc84f16a8627f20f3f2f646dcf0"
     ],
     "tools/accounting-questions/management-reporting/index.html": [
-      "166a9a9d6fb6332b7ca544674bf0bac7d08fd4bfe6a72cdcd24efba17d83a0a4"
+      "4d4e4ae4981ad2870e039c9ba98e3e7aa42bfcdcbc58c851e3359c74b2fd1f87"
     ],
     "tools/accounting-questions/payroll-super/index.html": [
-      "4f9b64bef7a30292cb6507cc281a02b77569945a6f747d7c04e8b782033e0592"
+      "aadce97caff06b30f3d706c93b7581600e5b1b70dec7f6c04314435c825696d7"
     ],
     "tools/ai-governance-accounting-firms/index.html": [
       "e0e4b5e4ff13229de81a0886cd501e5ffb8f8133e2fba202818d9e2629c1ec74"
@@ -324,7 +324,7 @@
       "32a488011b3b2ab16ac7d69d35488c2a6e362a4ab51435dae2c0b0f1e1bd5b44"
     ],
     "tools/business-calculators/jobseeker-payment/index.html": [
-      "663f3c928a3e89173b479109486560e5eba32051a939362d2352d08d964a6d69"
+      "acb11b1219204760c53fdd52b0ecadcfb5646305dbf7b4e3f2ed616185368909"
     ],
     "tools/business-calculators/land-tax/index.html": [
       "33b22392d8f396ea1c2576d57e19665044890fa3d43f4301bfb36b08ffc0b7f6"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "73807494344eb3d3ec5d6761ddef41ca3b75f1d59a60dc3a679279f134104e9c"
+    "sitemap.xml": "79798becbf6f34f6f88c7551d0eae7bc5def32147228e1ba7c898f09e30b5252"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -686,7 +686,7 @@
       "/rates/super-guarantee/super-guarantee-rates.csv",
       "/tools/business-calculators/sgc-payday/",
       "https://github.com/ryanduguid",
-      "/tools/payday-super/",
+      "/tools/payday-super/business-days/",
       "/rates/maximum-contribution-base/",
       "/tools/australian-tax-ai-agents/",
       "/rates/div7a-benchmark-rate/",
