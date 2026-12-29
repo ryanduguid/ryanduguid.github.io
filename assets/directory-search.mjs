@@ -5,7 +5,7 @@
 const aliases = new Map(Object.entries({
   'abn-acn-check': ['ABN check', 'ACN check'],
   'age-pension': ['pension', 'Centrelink'],
-  'bas-due-dates': ['BAS', 'when is my BAS due', 'March June September December quarter BAS', 'quarterly BAS', 'lodgment dates', 'lodgement dates', 'tax return deadline', 'FBT due date'],
+  'bas-due-dates': ['BAS', 'when is my BAS due', 'March June September December quarter BAS', 'quarterly BAS', 'lodgment dates', 'lodgement dates', 'tax return deadline', 'FBT due date', 'company tax return due date', 'SMSF annual return due date'],
   'break-even': ['breakeven'],
   'concessional-catch-up': ['carry forward super', 'carried forward super'],
   'crypto-cgt': ['bitcoin'],
