@@ -438,8 +438,9 @@ The ten examples use the documented release's function index. Edit the reviewed 
 `site-tools build_ozzit_reference --write`. The builder takes the documented tag
 and workbook hash from `scripts/release_record.json`, so a release bump adds the
 tagged index, function reference and reference record in `assets/`, updates the
-release record and edits the page prose. It
-fails when a page states a function, help-table or named-formula count that
+release record and edits the page prose. Start the index with the UTF-8 marker
+(bytes EF BB BF), so that Excel shows the λ at the end of each function name. The
+builder fails when a page states a function, help-table or named-formula count that
 differs from the index. The ordinary site checks
 require the generated include to match both inputs. They also require every
 formula to match the native Excel inputs and results. When the documented release
