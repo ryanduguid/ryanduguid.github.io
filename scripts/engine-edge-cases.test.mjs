@@ -126,12 +126,12 @@ const sgcPage = (changes) => sgcPaydayResult(formReader(readFileSync('_includes/
 
 test('an SGC payday past the interest table, with a determination, a disclosure and an assessment that disqualifies', () => {
   const r = sgcPage({ timing: 'out-of-cycle-exceptional', 'next-payday': '2026-08-06', determination: '2026-08-03', late: '0',
-    assessment: '2027-06-01', assessed: 'yes', disclosure: 'lodged', disclosed: '2026-08-20' });
+    assessment: '2027-06-01', assessed: 'yes', disclosure: 'lodged', disclosed: '2026-09-10' });
   assert.equal(r.inputs, 'payday 30 July 2026, out-of-cycle earnings and an exceptional circumstances determination, regular qualifying '
     + 'earnings paid 6 August 2026, determination made 3 August 2026, qualifying earnings $1,000.00, on time $0.00, late $0.00, '
-    + 'assessment 1 June 2027, a disqualifying ATO assessment or estimate, approved voluntary disclosure lodged 20 August 2026');
-  // 60% less 40 points for a disclosure lodged 21 days after the payday.
-  assert.ok(r.rows.some(([label]) => label === 'Administrative uplift, 20%'));
+    + 'assessment 1 June 2027, a disqualifying ATO assessment or estimate, approved voluntary disclosure lodged 10 September 2026');
+  // 60% less 35 points for a disclosure lodged 42 days after the payday, once the 31 August due date had passed.
+  assert.ok(r.rows.some(([label]) => label === 'Administrative uplift, 25%'));
   assert.equal(r.note, '61 days after March 2027 use the assumed GIC rate of 11.93%');
 });
 

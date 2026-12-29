@@ -247,13 +247,18 @@ export function paydaySuperCharge(inputs) {
     throw new Error('A contribution the fund receives on or after the assessment day does not count for it: leave it out.');
   } else if (assessment < assessableFrom) advice = `enter an assessment date from ${plainDay(assessableFrom)}`;
 
-  let upliftPercent = 60 - (inputs.assessed === 'no' ? 20 : 0);
+  const startPercent = 60 - (inputs.assessed === 'no' ? 20 : 0);
+  let [disclosed, reduction] = [Infinity, 0];
   if (inputs.disclosure === 'lodged') {
+    // The ATO: a statement is invalid unless lodged after the due date has passed and before the assessment.
+    if (!advice && assessment === earliest + 1) {
+      throw fieldError('A disclosure counts only if it is lodged after the due date and before the assessment day, and these dates leave no such day. Choose ‘None’.', 'disclosure');
+    }
     // An assessment date that has to change sets no limit on the disclosure.
-    const lodged = dateField(inputs.lodged, 'the day the approved voluntary disclosure statement was lodged', inputs.payday,
+    disclosed = dateField(inputs.lodged, 'the day the approved voluntary disclosure statement was lodged', isoOf(earliest + 1),
       advice && assessment <= latest + 1 ? LATEST : isoOf(assessment - 1));
     // DISCLOSURE ends at Infinity, so a band always matches.
-    upliftPercent -= /** @type {number[]} */ (DISCLOSURE.find(([upTo]) => lodged - qe <= upTo))[1];
+    reduction = /** @type {number[]} */ (DISCLOSURE.find(([upTo]) => disclosed - qe <= upTo))[1];
   } else if (inputs.disclosure !== 'none') {
     throw new Error('Choose whether an approved voluntary disclosure statement was lodged before the assessment day.');
   }
@@ -279,6 +284,7 @@ export function paydaySuperCharge(inputs) {
     const last = final === 0 && received !== null ? received : assessment - 1;
     const { rates, assumedDays } = gicRates(dueDay + 1, last, assumed);
     const notional = compoundedEarnings(short, rates);
+    const upliftPercent = startPercent - (disclosed > dueDay ? reduction : 0);
     const uplift = Number(ratioCents(BigInt(final + notional) * BigInt(upliftPercent), 100n));
     return { applied: applied / 100, final: final / 100,
       businessDays: received !== null && received <= dayOf(CALENDAR_END)

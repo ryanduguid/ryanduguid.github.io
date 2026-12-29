@@ -5228,14 +5228,15 @@ test('a real late receipt or assessment date too early for the due date withhold
     'The charge is not worked out, because it is not the same on every possible due date');
   // The disclosure date is checked even when another date has to change first.
   const lodged = (date) => charge({ assessment: '2026-12-01', disclosure: 'lodged', lodged: date });
-  for (const date of ['', '2026-02-30', '2026-12-13']) {
+  // A statement lodged before the due date of 23 December 2026 has passed is invalid.
+  for (const date of ['', '2026-02-30', '2026-12-14', '2026-12-23']) {
     assert.throws(() => lodged(date),
-      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 30 June 2031.' }, date);
+      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 30 June 2031.' }, date);
   }
-  assert.match(lodged('2026-12-14').withheld, /^To work out the charge, /);
+  assert.match(lodged('2026-12-24').withheld, /^To work out the charge, /);
   // An assessment date that can stand still limits it, though the receipt date has to change.
   assert.throws(() => charge({ received: '2026-12-23', disclosure: 'lodged', lodged: '2027-02-01' }),
-    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 31 January 2027.' });
+    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 31 January 2027.' });
   assert.throws(() => charge({ payday: '2026-12-22', assessment: '' }), { message: 'Enter the assessment date from 8 January 2027 to 30 June 2031.' });
   // A date that is missing, not real or outside the form's range is still refused.
   for (const assessment of ['', '2026-12-32', '2026-06-30', '2031-07-01']) {
@@ -5332,7 +5333,7 @@ test('the Payday Super form identifies the statutory facts needed for its inputs
   assert.match(html, /positive assessment still in force on payday/);
   assert.match(html, /positive, unrevoked SGC estimate/);
   assert.match(html, /initiated by the ATO or prompted by an invalid section 33 disclosure/);
-  assert.match(html, /Approved voluntary disclosure before the assessment day/);
+  assert.match(html, /Approved voluntary disclosure, after the due date and before the assessment day/);
 });
 
 test('the SGC form shows only the fields of the chosen law, and each date only for the choice that uses it', () => {

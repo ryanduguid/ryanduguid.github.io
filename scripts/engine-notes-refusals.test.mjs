@@ -23,7 +23,7 @@ import { aud, formReader, readCalculatorInclude } from './form-fields.mjs';
 const FORMS = new Map([
   ['income-tax', readCalculatorInclude('income-tax', (path) => readFileSync(path, 'utf8'))],
   ...['residency-days', 'pension-minimum', 'rental-property', 'contractor-employee', 'sgc-payday', 'cgt',
-    'franking-account', 'luxury-car-tax', 'lease'].map((name) => [name, readFileSync(`_includes/calculators/${name}.html`, 'utf8')]), // eslint-disable-line security/detect-non-literal-fs-filename -- name is one of the fixed calculator includes
+    'franking-account', 'luxury-car-tax', 'lease', 'fbt-return'].map((name) => [name, readFileSync(`_includes/calculators/${name}.html`, 'utf8')]), // eslint-disable-line security/detect-non-literal-fs-filename -- name is one of the fixed calculator includes
 ]);
 const page = (name, changes = {}) => formReader(/** @type {string} */ (FORMS.get(name)), changes);
 const rowsOf = (/** @type {{rows: string[][]}} */ r) => new Map(r.rows);
@@ -330,4 +330,30 @@ test('the minors’ income engine refuses amounts that are not text, text over 8
   assert.equal(minorsIncome(call({ other_assessable_income: `${'0'.repeat(8188)}1000` })).total, 38544);
   assert.equal(code({ excepted_person: 5 }),
     'minors_income.excepted_person_invalid: excepted_person must be none or a ground of ITAA 1936 s 102AC(2).');
+});
+
+// ATO, 'Making a voluntary disclosure for Payday Super': a statement is invalid unless it is lodged after the due date for
+// the payday has passed and before the assessment.
+test('a Payday Super disclosure counts only from the day after the due date', () => {
+  const result = (changes) => calculations.sgcPaydayResult(page('sgc-payday', { late: '0', disclosure: 'lodged', ...changes }), aud);
+  const uplift = (r) => r.rows.find(([label]) => label.startsWith('Administrative uplift'))[0];
+  for (const disclosed of ['2026-07-30', '2026-08-11']) {
+    assert.throws(() => result({ disclosed }), { message: 'Enter the day the approved voluntary disclosure statement was lodged from 12 August 2026 to 30 November 2026.' });
+  }
+  assert.equal(uplift(result({ disclosed: '2026-08-12' })), 'Administrative uplift, 0%');
+  assert.equal(uplift(result({ disclosure: 'none' })), 'Administrative uplift, 40%');
+  assert.throws(() => result({ assessment: '2026-08-12', disclosed: '2026-08-12' }), (error) => error.field === 'disclosure' && /leave no such day/.test(error.message));
+  // The payday of 22 December 2026 has 3 possible due dates, 5 to 7 January 2027, and a statement lodged between them counts for only some.
+  const between = result({ payday: '2026-12-22', received: '', assessment: '2027-02-01', disclosed: '2027-01-06' });
+  assert.match(between.note, /The charge is not worked out, because it is not the same on every possible due date/);
+});
+
+// ATO, Fringe benefits tax: a guide for employers, chapter 8: loans and debt waivers 'are always grossed up at the type 2 rate'.
+test('the FBT return page refuses a type 1 loan or debt waiver', () => {
+  for (const label of ['23C', '23D']) {
+    const form = { 'b1-label': label, 'b1-gross': '5000', 'b1-taxable': '5000', 'b2-employee': '', 'b3-employee': '', 'b4-employee': '' };
+    assert.throws(() => calculations.fbtReturnResult(page('fbt-return', { ...form, 'b1-type': 'type_1' }), aud),
+      (error) => { assert.deepEqual([error.message, error.field], ['Set the GST type of benefit 1 to Type 2: loan and debt waiver benefits are always Type 2.', 'b1-type']); return true; });
+    assert.ok(calculations.fbtReturnResult(page('fbt-return', { ...form, 'b1-type': 'type_2' }), aud).rows.some((row) => row.includes('$9,434.00')), label);
+  }
 });
