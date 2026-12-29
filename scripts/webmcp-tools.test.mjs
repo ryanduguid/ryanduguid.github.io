@@ -345,6 +345,12 @@ test('Coal LSL levy tool refuses pay that the levy would not count at all', asyn
     [{ reportingMonth: '2026-09', branch: 'baseRate', annualSalary: '100000' }, /in annualSalary: give baseRate/],
     [{ reportingMonth: '2026-09', branch: 'annual', overtime: '100' }, /in overtime: give annualSalary/],
   ]) await assert.rejects(levy.execute(input), message);
+  // A salary wholly sacrificed is given as nil and still counts, so pay for another branch is only named.
+  const wholly = { reportingMonth: '2026-09', branch: 'annual', sacrificed: '9000', allowances: '300' };
+  const sacrificed = await levy.execute({ ...wholly, annualSalary: '0' });
+  assert.deepEqual([sacrificed.eligibleWages, sacrificed.levy, sacrificed.ignored], ['9000.00', '243.00', ['allowances']]);
+  await assert.rejects(levy.execute(wholly), /in allowances: give annualSalary/);
+  await assert.rejects(levy.execute({ ...wholly, annualSalary: '0', sacrificed: '0' }), /in allowances: give annualSalary/);
   // Before 2024 the base pay counts whatever the loading answers are.
   assert.equal((await levy.execute({ ...casual, reportingMonth: '2023-12' })).levy, '135.00');
 });
@@ -459,6 +465,10 @@ test('foreign surcharge tool asks for each fact the answer turns on', async () =
     [{ buyer: 'individual' }, 'resides and absent'], [{ buyer: 'individual', absent: true }, 'resides'],
     [{ buyer: 'individual', place: 'AU-QLD', resides: false }, 'absent'], [{ buyer: 'individual', status: 'nz', resides: true }, 'nzResident'],
     [{ buyer: 'individual', place: 'AU-ACT', resides: false }, 'home'],
+    [{ buyer: 'discretionary', place: 'AU-NSW', amendable: false }, 'capitalPercent'], [{ buyer: 'discretionary', place: 'AU-NSW', capitalPercent: '0' }, 'amendable'],
+    [{ buyer: 'discretionary', place: 'AU-SA', control: false, defaultsPercent: '0' }, 'named'],
+    [{ buyer: 'discretionary', place: 'AU-ACT', named: true }, 'capitalPercent'], [{ buyer: 'discretionary', place: 'AU-WA', control: true }, 'defaultsPercent'],
+    [{ place: 'AU-NSW', foreignPercent: '20' }, 'largestForeignPercent'],
   ]) {
     await assert.rejects(run(change), { message: `The answer turns on facts not given, and none is taken as no or nil: give ${names}.` }, JSON.stringify(change));
   }
@@ -469,10 +479,24 @@ test('foreign surcharge tool asks for each fact the answer turns on', async () =
     [{ buyer: 'individual', absent: false }, ['80000.00', '0.00']], [{ buyer: 'individual', landValue: 0 }, ['80000.00', '0.00']],
     [{ buyer: 'individual', status: 'citizen' }, ['0.00', '0.00']], [{ place: 'AU-NT' }, ['0.00', '0.00']],
     [{ place: 'AU-ACT', use: 'other' }, ['0.00', '0.00']], [{ buyer: 'individual', place: 'AU-ACT', home: true }, ['0.00', '0.00']],
+    [{ buyer: 'discretionary', place: 'AU-NSW', amendable: true }, ['90000.00', '25000.00']],
+    [{ buyer: 'discretionary', place: 'AU-NSW', capitalPercent: '100' }, ['90000.00', '25000.00']],
+    [{ buyer: 'discretionary', place: 'AU-SA', control: true }, ['70000.00', '0.00']], [{ buyer: 'discretionary', place: 'AU-SA', named: true }, ['70000.00', '0.00']],
+    [{ buyer: 'discretionary', place: 'AU-SA', defaultsPercent: '1' }, ['70000.00', '0.00']],
+    [{ buyer: 'discretionary', place: 'AU-ACT', named: false }, ['0.00', '0.00']], [{ place: 'AU-NSW', foreignPercent: '0' }, ['0.00', '0.00']],
   ]) {
     const r = await run(change);
     assert.deepEqual([r.dutySurcharge, r.landTaxSurcharge], amounts, JSON.stringify(change));
   }
+  // With no land, a land tax test with a fact missing is not worded as an answer, and one with its facts keeps its own words.
+  const landTest = async (/** @type {Record<string, unknown>} */ change) => (await run({ landValue: 0, ...change })).landTaxTest;
+  const untested = 'Not tested: no taxable land value entered';
+  const trust = { buyer: 'discretionary', capitalPercent: '100' };
+  assert.deepEqual([await landTest(trust), await landTest({ place: 'AU-QLD', use: 'other' }), await landTest({ buyer: 'individual', place: 'AU-ACT' })],
+    [untested, untested, untested]);
+  assert.match(await landTest({ ...trust, named: true }), /^Foreign: a specified \(named\) beneficiary is an absentee/);
+  assert.match(await landTest({ buyer: 'individual', status: 'citizen' }), /^Not an absentee: an Australian citizen/);
+  assert.match(await landTest({ buyer: 'individual', place: 'AU-WA' }), /charges no foreign owner land tax surcharge/);
 });
 
 test('foreign surcharge tool uses separate federal consideration and the legal share for an FIRB fee', async () => {
@@ -2877,11 +2901,12 @@ test('HELP indexation tool returns the page example, the 2025 reduction and the 
 
 test('a refusal says what to send and names the tool’s own inputs', async () => {
   await assert.rejects(tools['asic-fees'].execute({ fee: 'Annual review fee' }), /^Error: fee does not match its description: .* Use one of: [\w-]+(?:, [\w-]+){10}\.$/);
-  const amount = / Send the number alone, as text, with no dollar sign or commas, for example "23640\.00"\.$/;
+  const amount = / Send the number alone, as text, with no dollar sign, commas or units, for example "1\.50"\.$/;
   await assert.rejects(tool.execute({ amount: '$23,640' }), amount);
   await assert.rejects(tool.execute({ amount: 1100 }), amount);
   await assert.rejects(tools['company-tax'].execute({ turnover: '1', assessableIncome: '1', passiveIncome: '0', taxableIncome: '1', existedLastYear: false,
     dividend: '0', frankingPercent: '$5', marginalRate: '0' }), (error) => /frankingPercent does not match/.test(error.message) && !amount.test(error.message));
+  await assert.rejects(tools['fixed-fee'].execute({ rate: '100', hours: '8h' }), amount);
   // The refusal keeps its code, and its names are inputs the tool takes.
   const penalties = tools['ato-penalties-interest'];
   await assert.rejects(penalties.execute({ question: 'failure_to_lodge', incomeYear: '2026-27', dueDate: '2026-07-15', givenOn: '2026-08-20' }),
@@ -2892,13 +2917,51 @@ test('a refusal says what to send and names the tool’s own inputs', async () =
     interstateWages: '0', estimatedTaxableWages: '1200000', estimatedInterstateWages: '0', groupMember: false, employedAllYear: true }), /^Error: regionalEmployer is required/);
   await assert.rejects(tools['rental-property'].execute({ incomeYear: '2025-26', ownershipShare: '1', acquiredDate: '2025-07-20', daysAvailable: 346,
     borrowingLoans: [{ borrowingExpenses: '500', firstBorrowed: '2025-02-30', incomeUse: '1' }] }), /firstBorrowed must be/);
+  const loan = { borrowingExpenses: '500', firstBorrowed: '2025-08-01', incomeUse: '1' };
+  const ess = { incomeYear: '2025-26', scopeConfirmed: true };
+  const share = { acquired: '2025-09-01', consideration: '0', conditions: { employed: true, ordinarySharesOnly: true, notShareTradingCompany: true,
+    minimumHoldingPeriod: true, tenPercentLimit: true, nonDiscriminatory: true, realRiskOfForfeiture: false, salarySacrifice: false } };
+  const june = { year: '2026-27', month: '2027-06', taxableWages: '100000', interstateWages: '0', estimatedTaxableWages: '1200000',
+    estimatedInterstateWages: '0', groupMember: false, employedAllYear: true };
+  const home = { contractDate: '2026-08-01', home: 'built', facts: { person: true, citizen: true, first: true, residence: true } };
+  /** Every input name of a schema, at any depth. @param {Record<string, any>} schema @returns {string[]} */
+  const inputs = ({ properties = {}, items }) => [...Object.entries(properties).flatMap(([name, inner]) => [name, ...inputs(inner)]), ...(items ? inputs(items) : [])];
+  for (const [refusing, input, message, names, taker = refusing] of /** @type {[any, Record<string, unknown>, string | RegExp, string[], any?][]} */ ([
+    [individual['lodgment-required'], { incomeYear: '2025-26', residency: 'part_year', taxableIncome: '15000', dividendsAndFrankingCredits: '0', conditions: [] },
+      'part_year needs monthsResident, a whole number from 1 to 12.', ['monthsResident']],
+    [tools['first-home-owner-grant'], { ...home, place: 'AU-QLD', value: 300000, facts: { ...home.facts, contract: false } },
+      /needs another fact stated: contractPrice, or facts\.contract true where that price is at least the grant\.$/, ['contractPrice', 'facts', 'contract']],
+    [tools['first-home-owner-grant'], { ...home, place: 'AU-VIC', value: 900000, facts: { ...home.facts, contract: true } },
+      /not the land and building total entered: give contractPrice\.$/, ['contractPrice']],
+    [penalties, { question: 'gic', incomeYear: '2025-26', amount: '100', dueDate: '2025-08-01' }, 'question gic: toDate is required.', ['toDate']],
+    ...[[tools['borrowing-expenses'], { year: '2025-26', loans: [{ ...loan, contractEnd: '2025-07-01' }] }],
+      [tools['rental-property'], { incomeYear: '2025-26', ownershipShare: '1', acquiredDate: '2025-07-20', daysAvailable: 346,
+        borrowingLoans: [{ ...loan, contractEnd: '2025-07-01' }] }]].map(([borrower, input]) => [borrower, input,
+      'loan 1: contractEnd must be null or a YYYY-MM-DD date no earlier than firstBorrowed.', ['contractEnd', 'firstBorrowed']]),
+    [tools['borrowing-expenses'], { year: '2025-26', loans: [{ ...loan, firstBorrowed: '2025-02-30' }] },
+      'loan 1: firstBorrowed must be a YYYY-MM-DD date from 1900 to 2100.', ['firstBorrowed']],
+    [individual['ess-discount'], { ...ess, interests: [{ ...share, kind: 'share' }] }, 'interest 1: marketValue is required', ['marketValue']],
+    [individual['ess-discount'], { ...ess, interests: [{ ...share, kind: 'right', exercisePrice: '1', lastExerciseDay: '2030-01-01', valuation: 'market_value', marketValue: '5' }] },
+      'interest 1: shareMarketValue is required', ['shareMarketValue']],
+    ...['lowest', 'obsolescence'].map((method) => [tools['trading-stock'], { incomeYear: '2025-26', entity: 'other', openingValue: '40000',
+      items: [{ cost: '100', method, ...(method === 'obsolescence' ? { obsolescenceValue: '50' } : {}) }] },
+    new RegExp(`${method} needs cost, marketSellingValue and replacementValue\\.$`), ['cost', 'marketSellingValue', 'replacementValue']]),
+    [tools['payroll-tax-monthly'], { ...june, jurisdiction: 'nsw' }, /Use calculate_payroll_tax_reconcile with periodicTax and otherRefunds\.$/,
+      ['periodicTax', 'otherRefunds'], tools['payroll-tax-reconcile']],
+    [tools['payroll-tax-monthly'], { ...june, jurisdiction: 'qld', previousInterstateWagePayer: false }, /Use calculate_payroll_tax_reconcile with periodicTax and periodicLevy\.$/,
+      ['periodicTax', 'periodicLevy'], tools['payroll-tax-reconcile']],
+  ])) {
+    await assert.rejects(refusing.execute(input), { message }, String(message));
+    for (const name of names) assert.ok(inputs(taker.inputSchema).includes(name), `${taker.name} takes ${name}`);
+  }
+  assert.equal(tools['payroll-tax-reconcile'].name, 'calculate_payroll_tax_reconcile');
   // An option keeps its spelling where an input has the same words.
   const { TOOL_KIT } = await import('../assets/webmcp-kit.mjs');
-  const refusing = TOOL_KIT.tool({ name: 'test_names', title: 'Test', description: 'Names',
+  const invented = TOOL_KIT.tool({ name: 'test_names', title: 'Test', description: 'Names',
     inputSchema: TOOL_KIT.record({ basis: TOOL_KIT.choice(['market_value'], 'Basis.'), marketValue: TOOL_KIT.text('amount', 'Value.'), kept_name: TOOL_KIT.flag('Kept.'),
       keptName: TOOL_KIT.flag('Other.'), otherName: TOOL_KIT.flag('Renamed.') }, []),
     run() { throw new Error('market_value, kept_name, unknown_name and other_name'); } });
-  await assert.rejects(refusing.execute({}), { message: 'market_value, kept_name, unknown_name and otherName' });
+  await assert.rejects(invented.execute({}), { message: 'market_value, kept_name, unknown_name and otherName' });
 });
 
 test('employee share scheme tool returns the page example, a deferred right and a forfeiture, and refuses what the command refuses', async () => {

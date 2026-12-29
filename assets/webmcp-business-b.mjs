@@ -349,6 +349,8 @@ export function firstHomeOwnerGrantTool(kit, calculate) {
   return tool({
     name: 'calculate_first_home_owner_grant',
     title: 'First home owner grant calculator',
+    names: [[/the building contract price is at least the grant/, 'contractPrice, or facts.contract true where that price is at least the grant'],
+      [/not the land and building total entered/, 'not the land and building total entered: give contractPrice']],
     description: 'First home owner grant in AUD across all 8 Australian states and territories for a new home bought or '
       + `built under a contract from ${calculate.FHOG_FIRST} to ${calculate.FHOG_LAST}, returning the grant amount, value `
       + 'cap, the amounts the cap tested (capTested: relay it with the grant, as without capValue only the price or total value '

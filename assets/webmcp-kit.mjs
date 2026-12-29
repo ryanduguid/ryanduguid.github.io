@@ -32,7 +32,7 @@ const PATTERNS = {
   signedTrillionCost: /^-?\d{1,13}$|^-?\d{1,13}\.\d{1,2}$/,
   identifier: /^[0-9 ]{1,40}$/,
 };
-/** The patterns that take dollars. */
+/** The patterns that take an amount of dollars, or a number such as hours written the same way. */
 const MONEY = [PATTERNS.amount, PATTERNS.cost, PATTERNS.trillionCost, PATTERNS.signedCost, PATTERNS.signedTrillionCost, PATTERNS.signedNilTrillionCost];
 
 /**
@@ -94,7 +94,7 @@ export function checked(value, schema, name, budget) {
         || [...value].length < (schema.minLength ?? 0) || [...value].length > (schema.maxLength ?? 4096)
         || (pattern && !pattern.test(value)) || (schema.enum && !schema.enum.includes(value))) {
       const hint = schema.enum ? ` Use one of: ${schema.enum.join(', ')}.`
-        : pattern && MONEY.includes(pattern) ? ' Send the number alone, as text, with no dollar sign or commas, for example "23640.00".' : '';
+        : pattern && MONEY.includes(pattern) ? ' Send the number alone, as text, with no dollar sign, commas or units, for example "1.50".' : '';
       throw new Error(`${name} does not match its description: ${schema.description}${hint}`);
     }
   }
