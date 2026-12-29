@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, fieldError, number } from './money.mjs';
+import { cents, count, fieldError, number } from './money.mjs';
 
 // Which small business CGT concessions in Division 152 of the Income Tax Assessment Act 1997 are
 // open for a capital gain from CGT event A1 (a disposal) of an asset used in a business, on a sale
@@ -221,9 +221,6 @@ const listed = (items) => (items.length < 2 ? items.join('') : `${items.slice(0,
 /** @param {boolean} met */
 const verdict = (met) => (met ? 'met' : 'not met');
 
-/** `1 day`, `2,736 days`. @param {number} n */
-const dayCount = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'day' : 'days'}`;
-
 /** What the form was given, as the result restates it. @param {ConcessionAnswers} x @param {(cents: number) => string} money */
 function inputsOf(x, money) {
   const turnover = (/** @type {string} */ business, /** @type {string} */ amount) => (business === 'yes' ? money(cents(amount)) : 'no business');
@@ -231,7 +228,7 @@ function inputsOf(x, money) {
     + `sold ${longDate(x.event)}`, `${BUSINESS[x.business]}; turnover ${turnover(x.previousBusiness, x.previous)} the previous year, `
     + `${turnover(x.earlierBusiness, x.earlier)} the year before, ${money(cents(x.likely))} likely and ${money(cents(x.actual))} actual this year`,
   `net value of CGT assets ${money(cents(x.netAssets))}, ${PASSIVE[x.passive]}`,
-  `active for ${dayCount(Number(x.active))}${x.ceased ? `, business ceased ${longDate(x.ceased)}`
+  `active for ${count(Number(x.active).toLocaleString('en-AU'), 'day')}${x.ceased ? `, business ceased ${longDate(x.ceased)}`
     + `${x.extension === 'yes' ? ' with a longer period allowed' : ''}` : ''}`,
   `born ${longDate(x.born)}${x.retiring === 'yes' ? ', retiring' : ''}${x.incapacitated === 'yes' ? ', permanently incapacitated' : ''}`];
   if (x.entity !== 'individual') {
@@ -330,7 +327,7 @@ export function cgtConcessionsResult(value, aud) {
     ['Maximum net asset value test (section 152-15)', `${money(r.netValue)}, ${r.netAssets ? 'not more than' : 'more than'} `
       + `$6,000,000: ${verdict(r.netAssets)}`],
     ['Passively held asset (subsection 152-10(1A) or (1B))', `${r.passive ? 'Yes' : 'No'}, as you answered`],
-    ['Active asset test (section 152-35)', `Active for ${r.activeDays.toLocaleString('en-AU')} of the ${dayCount(r.testDays)} from `
+    ['Active asset test (section 152-35)', `Active for ${r.activeDays.toLocaleString('en-AU')} of the ${count(r.testDays.toLocaleString('en-AU'), 'day')} from `
       + `${longDate(r.testFrom)} to ${longDate(r.testTo)}, ${r.over15 ? 'against the 7.5 years needed for an asset owned more than 15 years'
         : 'against the half needed for an asset owned 15 years or less'}: ${verdict(r.activeAsset)}`],
     ...concessionRows(r, x),

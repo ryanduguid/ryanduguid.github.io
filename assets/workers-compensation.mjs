@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { fieldError, number, parseField } from './money.mjs';
+import { count, fieldError, number, parseField } from './money.mjs';
 
 // One employer's workers compensation premium for a 2026-27 policy, from the wages it declares
 // and the industry or premium rate its insurer gives it. The rate is the user's: no industry rate
@@ -326,7 +326,7 @@ export function workersCompensationResult(value, aud) {
   /** @type {Partial<Record<WcPlace, string>>} */
   const schemeFacts = {
     'AU-NSW': `${apprentices}, dust diseases rate ${x.dust}%, Safe Employer Reward ${x.reward}%`,
-    'AU-VIC': `, ${x.vicEmployer === 'new' ? 'a new' : 'a small'} employer registered ${x.days} ${Number(x.days) === 1 ? 'day' : 'days'}${x.buyout === 'yes' ? ', excess bought out' : ''}`,
+    'AU-VIC': `, ${x.vicEmployer === 'new' ? 'a new' : 'a small'} employer registered ${count(x.days, 'day')}${x.buyout === 'yes' ? ', excess bought out' : ''}`,
     'AU-QLD': `, policy commencing ${QLD_STARTS[/** @type {keyof typeof QLD_MINIMUM} */ (x.qldStart)]}${apprentices}`,
     'AU-SA': `${x.firstYear === 'yes' ? ', first full financial year registered' : `, claims costs ${aud(r.claims)}`}${apprentices}`,
   };

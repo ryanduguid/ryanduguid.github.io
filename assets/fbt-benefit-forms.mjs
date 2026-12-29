@@ -7,6 +7,7 @@
 // tests bind to the ATO's FBT rates and thresholds page as the include cites it.
 
 import { lafha } from './fbt-lafha-page.mjs';
+import { count } from './money.mjs';
 
 const PARKING_METHODS = { station: 'commercial parking station method', market: 'market value method',
   average: 'average cost method', register: '12-week register method', spaces: 'spaces method' };
@@ -16,9 +17,6 @@ const parkingInputs = (value) => ({ method: value('method'), fee: value('fee'), 
   firstYear: value('first-year'), rate: value('rate'), spaceDays: value('space-days'), spaces: value('spaces'),
   employeesStart: value('employees-start'), employeesEnd: value('employees-end'), spacesStart: value('spaces-start'),
   spacesEnd: value('spaces-end'), contribution: value('contribution') });
-
-// `1 day`, `2 days`.
-const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
 
 // The inputs the chosen method reads, as the result's first line names them.
 function parkingSummary(p, money) {
@@ -323,7 +321,7 @@ function residual(form, calculate, { aud, value, money }) {
       ? [['In-house reduction, section 62', 'Not available (salary-packaged, s 62(2))']] : []);
   const rows = [
     ['Statutory valuation rule', r.provision],
-    ...(r.periodDays === undefined ? [] : [['Period length (within FBT year)', `${r.periodDays} ${r.periodDays === 1 ? 'day' : 'days'}`]]),
+    ...(r.periodDays === undefined ? [] : [['Period length (within FBT year)', count(r.periodDays, 'day')]]),
     ['Value before contribution', aud(r.gross)],
     ['Employee contribution applied', aud(r.contributionApplied)],
     ['Excess contribution', aud(r.excess)],

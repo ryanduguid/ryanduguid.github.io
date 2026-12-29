@@ -14340,6 +14340,10 @@ test('the thin capitalisation financial and ADI page matches its served example 
     'ov-audited': 'yes' });
   assert.ok(overPage.rows.some(([k, v]) => k === 'Australian assets share of statement worldwide assets' && v === '0.500000000083…'));
   assert.equal(overPage.rows.some(([k]) => k === 'Worldwide gearing debt amount'), false);
+  // The command writes very large, very small and nil ratios with an E; the page never does.
+  for (const [debt, equity, shown] of [['0', '100000000', '0'], ['100000000', '0.01', '10000000000'], ['0.01', '100000000', '0.0000000001']]) {
+    assert.deepEqual(page({ 'ww-debt': debt, 'ww-equity': equity }).rows.find(([k]) => k === 'Worldwide gearing ratio'), ['Worldwide gearing ratio', shown]);
+  }
   const unauditedPage = page({ vehicle: 'yes', 'fe-assets': '140000000.00', 'fe-zero': '5000000.00', 'ww-debt': '', 'ww-equity': '', 'ov-audited': 'no' });
   assert.match(unauditedPage.inputs, /not audited consolidated statements$/);
   assert.equal(unauditedPage.rows.some(([k]) => k === 'Worldwide gearing debt amount'), false);

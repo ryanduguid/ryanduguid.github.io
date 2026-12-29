@@ -20,7 +20,7 @@
 // Income tax on each side is the take-home pay and sole trader engines' (resident, full year, no other
 // income). Amounts are in cents; every rate product is exact and rounds half up to the cent once.
 
-import { fieldError, ratioCents, ratioPercent, number } from './money.mjs';
+import { count, fieldError, ratioCents, ratioPercent, number } from './money.mjs';
 import { CONCESSIONAL_CAP, SUPER_GUARANTEE, takeHomePay } from './take-home-pay.mjs';
 import { soleTraderSetAside } from './sole-trader.mjs';
 
@@ -207,9 +207,6 @@ function pageRefusal(error, input) {
   const [, field, words] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
   return field ? fieldError(words, field) : error;
 }
-
-/** `1 day`, `2 days`. @param {unknown} n @param {string} unit */
-const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function contractorEmployeeResult(value, aud) {

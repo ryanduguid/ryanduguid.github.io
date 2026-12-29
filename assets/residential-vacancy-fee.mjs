@@ -10,7 +10,7 @@
 // read the compilations and the ATO and Treasury pages its source names on 24 November 2026.
 
 import { longDay } from './aa-command.mjs';
-import { requireFields } from './money.mjs';
+import { count, requireFields } from './money.mjs';
 import { addMonths, cmp, decText, flag, formatDay, int, money, monthsEnd, mul, parseDay, parseDec, quantize, readCall, refuse,
   rendered, scopeYear, yearFirst } from './aa-port.mjs';
 
@@ -298,7 +298,7 @@ const BASIS_WORDS = { notifiable_action: 'notified', developer_exemption_certifi
 
 /** How a call reads on the page. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function rvfInputsText(x, aud) {
-  const parts = [`${x.year}; vacancy year from ${longDay(x.vacancy_year_start)}; ${x.residentially_occupied_days} ${x.residentially_occupied_days === 1 ? 'day' : 'days'} occupied`];
+  const parts = [`${x.year}; vacancy year from ${longDay(x.vacancy_year_start)}; ${count(x.residentially_occupied_days, 'day')} occupied`];
   if (!x.held_full_vacancy_year) parts.push('not held all year');
   if (!x.return_lodged_on_time) parts.push('return late');
   if (x.exemption) parts.push(String(x.exemption).replace(/_/g, ' '));

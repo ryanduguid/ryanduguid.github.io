@@ -17,7 +17,12 @@ import * as port from '../assets/aa-port.mjs';
 import * as command from '../assets/aa-command.mjs';
 import * as duty from '../assets/aa-decimal.mjs';
 import * as withholding from '../assets/withholding-decimal.mjs';
-import { number, commandCents, ratioCents, ratioPercent } from '../assets/money.mjs';
+import { count, number, commandCents, ratioCents, ratioPercent } from '../assets/money.mjs';
+
+test('a count takes the plural of its unit, except for 1', () => {
+  assert.deepEqual([count(1, 'day'), count('1', 'day'), count('1.0', 'litre'), count(0, 'day'), count('1.5', 'hour'), count('2,736', 'day')],
+    ['1 day', '1 day', '1.0 litre', '0 days', '1.5 hours', '2,736 days']);
+});
 
 test('decimal helpers reject unsafe exponents, unknown rounding modes and non-terminating division', () => {
   for (const bad of ['1e999999999', '1e-999999999', '9'.repeat(8193), null, 2, ['2']]) assert.equal(exact.parse(bad), null);

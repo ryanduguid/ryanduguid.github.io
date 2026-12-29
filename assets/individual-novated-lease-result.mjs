@@ -1,6 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { count } from './money.mjs';
 import { NOVATED_YEARS, novatedLease } from './novated-lease.mjs';
 
 const CAR = /** @type {Record<string, string>} */ ({ bev: 'battery electric car', fcev: 'hydrogen fuel cell car',
@@ -31,7 +32,7 @@ export function result(value, aud) {
   } catch (error) {
     throw leaseRefusal(error, value);
   }
-  const days = `${value('days')} ${Number(value('days')) === 1 ? 'day' : 'days'}`;
+  const days = count(value('days'), 'day');
   const rows = [[`Statutory formula value for ${days}`, aud(r.taxableValue)],
     [`Luxury car tax threshold for fuel-efficient cars, ${value('sale-year')}`, aud(r.threshold)],
     ['Electric car exemption', r.exempt ? 'applies' : `does not apply: ${r.reason}`],

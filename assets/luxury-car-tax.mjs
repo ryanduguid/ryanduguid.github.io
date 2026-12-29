@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { refuse } from './aa-command.mjs';
-import { fieldError, ratioCents } from './money.mjs';
+import { count, fieldError, ratioCents } from './money.mjs';
 
 // Luxury car tax on one tax period's lines, the `luxury-car-tax` command of
 // ryanduguid/australian-accounting (PR 748) ported line for line: its inputs, thresholds, rounding
@@ -320,7 +320,7 @@ export function lctInputsText(input, aud) {
     const carValue = l.luxury_car_tax_value ?? l.corrected_luxury_car_tax_value;
     if (carValue !== undefined) {
       parts.push(`${l.kind === 'price_adjustment' ? 'corrected value' : 'value'} ${money(carValue)}`,
-        l.fuel_consumption_litres_per_100km === null ? 'no fuel consumption rating' : `rated ${l.fuel_consumption_litres_per_100km} ${Number(l.fuel_consumption_litres_per_100km) === 1 ? 'litre' : 'litres'} per 100 km`);
+        l.fuel_consumption_litres_per_100km === null ? 'no fuel consumption rating' : `rated ${count(String(l.fuel_consumption_litres_per_100km), 'litre')} per 100 km`);
     }
     if (l.used_before_1_july_2025 !== undefined) {
       parts.push(`${l.used_before_1_july_2025 ? '' : 'not '}supplied or imported and used other than for a quotable purpose before 1 July 2025`);

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { ratioCents } from './money.mjs';
+import { count, ratioCents } from './money.mjs';
 
 // A low-value pool, a general small business pool and a capital works deduction for one income
 // year: the `depreciation-low-value-pool`, `depreciation-small-business-pool` and `capital-works`
@@ -297,12 +297,9 @@ export function poolInputsText(worksheet, x, aud) {
   }
   return `${x.year} capital works; construction expenditure ${money(x.construction_expenditure)}, begun `
     + `${longDate(x.construction_start)}, ${x.four_percent_manner ? 'used in the 4% manner' : 'not used in the 4% manner'}, `
-    + `${dayCount(x.days_used)} used, taxable use ${fractionPercent(x.taxable_use)}, undeducted construction expenditure `
+    + `${count(x.days_used, 'day')} used, taxable use ${fractionPercent(x.taxable_use)}, undeducted construction expenditure `
     + `${money(x.undeducted_construction_expenditure)}`;
 }
-
-/** `1 day`, `2 days`. @param {number} n */
-const dayCount = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
 
 /** Notes joined as the page writes them. @param {string[]} notes */
 const joined = (notes) => notes.map((note) => note.replace(/\.$/, '')).join('. ');
@@ -333,7 +330,7 @@ function smallBusinessRows(r, aud) {
 
 /** The capital works rows. @param {CapitalWorksResult} r @param {Record<string, any>} x @param {(value: number) => string} aud */
 function capitalWorksRows(r, x, aud) {
-  const rows = [[`Construction expenditure at ${r.rate}% for ${dayCount(x.days_used)} over 365`, aud(r.rateAmount)],
+  const rows = [[`Construction expenditure at ${r.rate}% for ${count(x.days_used, 'day')} over 365`, aud(r.rateAmount)],
     [`Reduced to the taxable use of ${fractionPercent(x.taxable_use)}`, aud(r.reducedAmount)], ['Capital works deduction', aud(r.deduction)]];
   const notes = [`Worked under section ${r.provision}`];
   if (r.limited) notes.push('Limited to the undeducted construction expenditure');
