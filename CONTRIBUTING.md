@@ -235,11 +235,13 @@ a later run. A page with a permanent redirect, or answers or rate rows to rechec
 longest ago, so its finding is raised every run unless left-over and new pages fill the run. `site-tools check_ato_sources --list` prints the URLs and citing files
 offline. Its tests run through the site check command.
 
-The same sweep reads 32 pages outside the ATO whose figures their publishers
+The same sweep reads 36 pages outside the ATO whose figures their publishers
 revise, listed in `scripts/src/watched_pages.txt`: the Coal LSL levy
 (2.7%), land tax, transfer duty and payroll tax rates by one figure from each
 scale, ASIC fees, the Services Australia rates and tests behind the Centrelink
-calculators, and WorkSafe Victoria's industry rates. South Australia's payroll
+calculators, WorkSafe Victoria's industry rates, the Fair Work 2027 public
+holidays, the ACT motor vehicle duty scale, the Victorian portable long service
+levy and the Help to Buy income thresholds. South Australia's payroll
 tax page is left out, because its text can differ between 2 reads of the same
 page. It reads them whether or not a file cites them. When one changes,
 the report also lists every file containing each watched value, because the

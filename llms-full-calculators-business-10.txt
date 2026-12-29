@@ -16,7 +16,7 @@ Source: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 
 The levy an employer or project owner pays to a state or territory portable long service leave scheme.
 
-Published 27 November 2026. Last checked 24 November 2026.
+Published 27 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -46,7 +46,7 @@ Each state and territory runs portable long service leave schemes for some indus
 
 ## What the portable LSL levy calculator does not cover
 
-The calculator does not decide which workers or work a scheme covers, what counts as ordinary pay or as the cost of work, or apprentice and trainee exemptions: you state the figures. It refuses partial or special project exemptions, NT projects over $5 billion and the years a scheme’s rate was not read for. It leaves out the ACT services discounts for food and beverage businesses from 1 January 2027, late payment interest, penalties, instalments, refunds and lodgment. Coal LSL has its own Coal LSL levy calculator. Check the levy against the board’s return portal before paying.
+The calculator does not decide which workers or work a scheme covers, what counts as ordinary pay or as the cost of work, or apprentice and trainee exemptions: you state the figures. It refuses partial or special project exemptions, NT projects over $5 billion and the years a scheme’s rate was not read for. It leaves out late payment interest, penalties, instalments, refunds and lodgment. From 1 January 2027 the ACT services scheme also covers hairdressing, beauty, short-term accommodation, food and beverage and hospitality employers at the same 1.07%, so those without a discount can choose Contract cleaning for wages from that date. Food and beverage businesses pay a quarter of that levy in 2027, and the calculator does not work out that discount. Coal LSL has its own Coal LSL levy calculator. Check the levy against the board’s return portal before paying.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -483,6 +483,7 @@ Yes. Section 995-1 of the ITAA 1997 determines the corporate tax rate for imputa
 - Division 7A loan calculator
 - Commercial debt forgiveness calculator for the losses and cost bases it reduces
 - Thin capitalisation calculator for debt deductions the rules disallow
+- R&D tax offset calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; franking credits round down to the cent, so a credit never exceeds the maximum.
 
@@ -498,6 +499,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Commercial debt forgiveness calculator for the losses and cost bases it reduces: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 - Thin capitalisation calculator for debt deductions the rules disallow: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
+- R&D tax offset calculator: https://duguid.com.au/tools/business-calculators/rd-tax-offset/
 
 ---
 
