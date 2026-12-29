@@ -94,7 +94,7 @@ export function checked(value, schema, name, budget) {
         || [...value].length < (schema.minLength ?? 0) || [...value].length > (schema.maxLength ?? 4096)
         || (pattern && !pattern.test(value)) || (schema.enum && !schema.enum.includes(value))) {
       const hint = schema.enum ? ` Use one of: ${schema.enum.join(', ')}.`
-        : pattern && MONEY.includes(pattern) ? ' Send the number alone, as text, with no dollar sign, commas or units, for example "1.50".' : '';
+        : pattern && MONEY.includes(pattern) ? ' Send the number alone, as text, with no dollar sign, commas or units, for example "1500".' : '';
       throw new Error(`${name} does not match its description: ${schema.description}${hint}`);
     }
   }

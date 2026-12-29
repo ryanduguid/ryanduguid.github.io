@@ -117,6 +117,7 @@ export function trustLossTool(kit, run) {
   return tool({
     name: 'check_trust_loss_tests',
     title: 'Trust loss tests checker',
+    names: [[/financial_year (\d+)/, 'incomeYear, which ends in $1']],
     description: 'Which ITAA 1936 Schedule 2F trust loss tests apply to a fixed or non-fixed trust deducting a prior-year tax loss in 2024-25 to '
       + '2026-27, and whether each is passed on the facts stated: the 50% stake test, the pattern of distributions test (worked from stated '
       + 'test year distributions when given), the control test and the income injection test, with excepted trusts such as a family trust. '

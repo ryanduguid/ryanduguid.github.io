@@ -69,6 +69,7 @@ const BONUS = record({
 }, ['amount', 'frequency']);
 
 const LEVY_MONEY = 'in AUD with at most 2 decimal places; "0" when omitted.';
+const LEVY_MAIN_PAY = 'in AUD with at most 2 decimal places; the branch needs it, "0" where none was paid.';
 
 const LOADING_OMITTED = 'false when omitted. Unless both this and the other loading answer are true, ordinaryPay is the figure used from January 2024.';
 
@@ -76,10 +77,10 @@ const LOADING_OMITTED = 'false when omitted. Unless both this and the other load
 const LEVY_INPUTS = record({
   reportingMonth: text('month', 'Month the wages were paid, as YYYY-MM, from 2023-07.'),
   branch: choice(['baseRate', 'annual', 'casual'], 'How the employee is paid: baseRate (section 3B(1)), annual (an annual salary, section 3B(2)) or casual (section 3B(3)).'),
-  baseRate: text('amount', `Base rate of pay for the month (baseRate branch), ${LEVY_MONEY}`),
+  baseRate: text('amount', `Base rate of pay for the month (baseRate branch), ${LEVY_MAIN_PAY}`),
   overtime: text('amount', `Overtime and penalty rates for the month (baseRate branch), ${LEVY_MONEY}`),
   allowances: text('amount', `Allowances for the month (baseRate branch), ${LEVY_MONEY}`),
-  annualSalary: text('amount', `Annual salary paid for the month (annual branch), ${LEVY_MONEY}`),
+  annualSalary: text('amount', `Annual salary paid for the month (annual branch), ${LEVY_MAIN_PAY}`),
   casualBasePay: text('amount', `Casual base rate pay for the month (casual branch), ${LEVY_MONEY}`),
   casualLoading: text('amount', `Casual loading for the month (casual branch), ${LEVY_MONEY}`),
   ordinaryPay: text('amount', `All-in ordinary rate pay for the month (casual branch), ${LEVY_MONEY}`),
@@ -99,7 +100,7 @@ const LEVY_COUNTS = new Map([['s 3B(1)', 'baseRate'], ['s 3B(2)', 'annualSalary'
   ['s 3B(3)(b)', 'ordinaryPay, or set instrumentSpecifiesLoading and loadingQuantifiable to true where both are so']]);
 
 /** The pay inputs above zero that the levy does not count, refused where it counts none of them, unless the branch's own
- * pay is given as nil and a salary sacrifice or bonus makes the wages.
+ * pay is given as nil and a salary sacrifice or bonus makes the wages. The baseRate and annual branches need their own pay stated.
  * @param {Record<string, any>} fields @param {{branch: string, eligibleWagesCents: number, ignored?: string[]}} result */
 function uncountedPay(fields, { branch, eligibleWagesCents, ignored = [] }) {
   const read = LEVY_PAY.get(fields.branch) ?? [];
@@ -111,6 +112,9 @@ function uncountedPay(fields, { branch, eligibleWagesCents, ignored = [] }) {
   if (entered.length && uncounted.length === entered.length && !otherWages) {
     throw new Error(`The levy under ${branch === 'pre-2024' ? 'the casual method before 2024' : branch} counts none of the pay given in ${entered.join(' and ')}: `
       + `give ${LEVY_COUNTS.get(branch)}, or choose the branch that matches the pay.`);
+  }
+  if (fields.branch !== 'casual' && !supplied.has(read[0])) {
+    throw new Error(`The ${fields.branch} branch needs ${read[0]}: give the pay for the month, "0" where none was paid.`);
   }
   return uncounted;
 }

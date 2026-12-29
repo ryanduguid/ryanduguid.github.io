@@ -31,7 +31,8 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
       + '$18,200 of dividends, the study loan income), then the working holiday maker, listed payment and seniors and pensioners '
       + 'exceptions of s 7, and the 31 October due date. Amounts are AUD decimal strings. Residency and the conditions needing a judgement are stated answers. Excludes '
       + 'trustees, partners, agents, companies and other full self-assessment taxpayers, substituted accounting periods, 2026-27 '
-      + '(no instrument made) and the separate instrument for parents liable for or entitled to child support.',
+      + '(no instrument made) and the separate instrument for parents liable for or entitled to child support. '
+      + 'Where lodgmentRequired is false, notStated lists what was left out that can change the answer: ask about each before relying on it.',
     inputSchema: record({
       incomeYear: choice(LODGMENT_YEARS, `Income year, ${LODGMENT_YEARS[0]} to ${LODGMENT_YEARS.at(-1)}.`),
       residency: choice(['whole_year', 'part_year', 'none'], 'Australian resident for the whole year, part of it or none of it.'),
@@ -57,7 +58,7 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
     }, ['incomeYear', 'residency', 'taxableIncome', 'dividendsAndFrankingCredits', 'conditions']),
     run({ incomeYear, residency, monthsResident, taxableAustralianIncome, taxableIncome, dividendsAndFrankingCredits, conditions,
       under18IncomeExcludingWork, studyLoanIncome, workingHolidayMaker, listedPaymentOtherAssessableIncome, sapto,
-      childSupportParent = false, scopeConfirmed = true }) {
+      childSupportParent, scopeConfirmed = true }) {
       const r = lodgmentRequired({
         residency: residency === 'part_year' ? { status: residency, months: monthsResident }
           : residency === 'none' ? { status: residency, taxable_australian_income: taxableAustralianIncome } : { status: residency },
@@ -70,13 +71,19 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
           taxable_income_excluding_remainders: workingHolidayMaker.taxableIncomeExcludingRemainders },
         listed_payment: listedPaymentOtherAssessableIncome === undefined ? null : { other_assessable_income: listedPaymentOtherAssessableIncome },
         sapto: sapto === undefined ? null : { rebate_income: sapto.rebateIncome, category: sapto.category },
-        child_support_parent: childSupportParent,
+        child_support_parent: childSupportParent ?? false,
         year: incomeYear,
         scope_confirmed: scopeConfirmed,
       });
+      const notStated = [
+        ...(under18IncomeExcludingWork === undefined ? ['under18IncomeExcludingWork, if the person was under 18 at all times in the year'] : []),
+        ...(studyLoanIncome === undefined && residency !== 'whole_year' ? ['studyLoanIncome, if the person had a study or training loan debt on 1 June before the year'] : []),
+        ...(childSupportParent === undefined ? ['childSupportParent, whether the person is a parent liable for or entitled to child support'] : []),
+      ];
       return {
         incomeYear: r.year, lodgmentRequired: r.lodgment_required, requiredBy: r.required_by, exceptionsApplied: r.exceptions_applied,
         dueDate: r.due_date, instrument: r.instrument, steps: r.steps, currency: 'AUD', source: `${INDIVIDUAL}lodgment-required/`,
+        ...(r.lodgment_required ? {} : { notStated }),
       };
     },
   });

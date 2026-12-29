@@ -236,9 +236,11 @@ const SURCHARGE_TRUST_FACTS = new Map([['AU-NSW', ['capitalPercent', 'amendable'
   ['AU-WA', ['control', 'defaultsPercent']], ['AU-SA', ['control', 'named', 'defaultsPercent']], ['AU-TAS', ['capitalPercent']],
   ['AU-ACT', ['named', 'capitalPercent']]]);
 
-/** The facts an individual's tests turn on, but for New South Wales's days. A true answer that settles a test ends it.
+/** The facts an individual's tests turn on. New South Wales decides a permanent visa holder or New Zealand citizen by
+ * days in Australia. A true answer that settles a test ends it.
  * @param {Record<string, any>} input @param {boolean} duty @param {boolean} land */
 function individualFacts({ place, status, resides, absent, home }, duty, land) {
+  if (place === 'AU-NSW') return ['permanent', 'nz'].includes(status) ? [...(duty ? ['daysBefore'] : []), ...(land ? ['daysToDecember'] : [])] : [];
   if (place === 'AU-ACT') return land && status === 'other' && !resides && !home ? ['resides', 'home'] : [];
   const absentee = land && ['AU-VIC', 'AU-QLD'].includes(place) && ['nz', 'other'].includes(status) && !resides && absent !== false;
   return [...(duty && place === 'AU-VIC' && status === 'nz' ? ['nzResident'] : []), ...(absentee ? ['resides', 'absent'] : [])];
@@ -308,11 +310,6 @@ const foreignSurchargeTool = ({ foreignSurcharge, firbApplicationFee }) => tool(
     ...Object.fromEntries(Object.entries(SURCHARGE_FLAGS).map(([key, description]) => [key, { type: 'boolean', description: `${description} ${SURCHARGE_FLAG_RULE}` }])),
   }, ['place', 'buyer', 'status', 'use', 'value', 'share', 'landValue']),
   run(input) {
-    // New South Wales decides these 2 statuses by days in Australia, so a missing count is not taken as none.
-    if (input.place === 'AU-NSW' && input.buyer === 'individual' && ['permanent', 'nz'].includes(input.status)
-      && (input.daysBefore === undefined || input.daysToDecember === undefined)) {
-      throw new Error('New South Wales tests a permanent visa holder or New Zealand citizen by days in Australia: give daysBefore and daysToDecember.');
-    }
     const supplied = new Map(Object.entries(input));
     const missing = surchargeFacts(input).filter((name) => !supplied.has(name));
     if (missing.length) throw new Error(`The answer turns on facts not given, and none is taken as no or nil: give ${missing.join(' and ')}.`);

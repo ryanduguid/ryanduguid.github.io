@@ -344,7 +344,12 @@ test('Coal LSL levy tool refuses pay that the levy would not count at all', asyn
     [{ reportingMonth: '2023-12', branch: 'casual', casualLoading: '1250' }, /before 2024 counts none of the pay given in casualLoading: give casualBasePay or ordinaryPay/],
     [{ reportingMonth: '2026-09', branch: 'baseRate', annualSalary: '100000' }, /in annualSalary: give baseRate/],
     [{ reportingMonth: '2026-09', branch: 'annual', overtime: '100' }, /in overtime: give annualSalary/],
+    // The branch's own pay left out is asked for, never taken as nil.
+    [{ reportingMonth: '2026-09', branch: 'baseRate', overtime: '1000' }, /^Error: The baseRate branch needs baseRate: give the pay for the month, "0" where none was paid\.$/],
+    [{ reportingMonth: '2026-09', branch: 'baseRate' }, /baseRate branch needs baseRate/],
+    [{ reportingMonth: '2026-09', branch: 'annual', sacrificed: '9000' }, /annual branch needs annualSalary/],
   ]) await assert.rejects(levy.execute(input), message);
+  assert.equal((await levy.execute({ reportingMonth: '2026-09', branch: 'baseRate', baseRate: '0', overtime: '1000' })).levy, '20.25');
   // A salary wholly sacrificed is given as nil and still counts, so pay for another branch is only named.
   const wholly = { reportingMonth: '2026-09', branch: 'annual', sacrificed: '9000', allowances: '300' };
   const sacrificed = await levy.execute({ ...wholly, annualSalary: '0' });
@@ -442,11 +447,21 @@ test('foreign surcharge tool returns the page worked example and refuses what th
     landValue: 0, exemption: true }), /exemption is not an input of this tool/);
   await assert.rejects(tool.execute({ place: 'AU-NSW', buyer: 'individual', status: 'other', use: 'residential', value: 1, share: 2,
     landValue: 0 }), /The buyer’s share cannot be worth more than the whole property\./);
-  // New South Wales needs the days in Australia for a permanent visa holder; it never assumes none.
+  // New South Wales needs the days in Australia for a permanent visa holder, for each surcharge it charges; it never assumes none.
   const permanent = { place: 'AU-NSW', buyer: 'individual', status: 'permanent', use: 'residential', value: 1, share: 1, landValue: 0 };
-  await assert.rejects(tool.execute({ ...permanent, daysBefore: 365 }), /give daysBefore and daysToDecember/);
-  const counted = await tool.execute({ ...permanent, daysBefore: 365, daysToDecember: 0 });
-  assert.match(counted.dutyTest, /^Not foreign: /);
+  for (const status of ['permanent', 'nz']) {
+    await assert.rejects(tool.execute({ ...permanent, status }), /: give daysBefore\.$/);
+    await assert.rejects(tool.execute({ ...permanent, status, landValue: 1 }), /: give daysBefore and daysToDecember\.$/);
+    await assert.rejects(tool.execute({ ...permanent, status, landValue: 1, daysBefore: 365 }), /: give daysToDecember\.$/);
+    const counted = await tool.execute({ ...permanent, status, daysBefore: 365 });
+    assert.match(counted.dutyTest, /^Not foreign: /);
+    assert.equal(counted.landTaxTest, 'Not tested: no taxable land value entered');
+    for (const use of ['primary', 'other']) {
+      const free = await tool.execute({ ...permanent, status, use, landValue: 1 });
+      assert.deepEqual([free.dutySurcharge, free.landTaxSurcharge], ['0.00', '0.00']);
+      assert.match(`${free.dutyTest} ${free.landTaxTest}`, /^No surcharge.* No surcharge/);
+    }
+  }
 });
 
 test('foreign surcharge tool asks for each fact the answer turns on', async () => {
@@ -2901,7 +2916,7 @@ test('HELP indexation tool returns the page example, the 2025 reduction and the 
 
 test('a refusal says what to send and names the tool’s own inputs', async () => {
   await assert.rejects(tools['asic-fees'].execute({ fee: 'Annual review fee' }), /^Error: fee does not match its description: .* Use one of: [\w-]+(?:, [\w-]+){10}\.$/);
-  const amount = / Send the number alone, as text, with no dollar sign, commas or units, for example "1\.50"\.$/;
+  const amount = / Send the number alone, as text, with no dollar sign, commas or units, for example "1500"\.$/;
   await assert.rejects(tool.execute({ amount: '$23,640' }), amount);
   await assert.rejects(tool.execute({ amount: 1100 }), amount);
   await assert.rejects(tools['company-tax'].execute({ turnover: '1', assessableIncome: '1', passiveIncome: '0', taxableIncome: '1', existedLastYear: false,
@@ -2933,6 +2948,9 @@ test('a refusal says what to send and names the tool’s own inputs', async () =
       /needs another fact stated: contractPrice, or facts\.contract true where that price is at least the grant\.$/, ['contractPrice', 'facts', 'contract']],
     [tools['first-home-owner-grant'], { ...home, place: 'AU-VIC', value: 900000, facts: { ...home.facts, contract: true } },
       /not the land and building total entered: give contractPrice\.$/, ['contractPrice']],
+    [tools['first-home-owner-grant'], { ...home, place: 'AU-VIC', value: 900000 }, /not the land and building total entered: give contractPrice\.$/, ['contractPrice']],
+    [tools['trust-loss-tests'], { incomeYear: '2025-26', lossYear: 2026, trustKind: 'fixed' },
+      'lossYear 2026 must be earlier than incomeYear, which ends in 2026', ['lossYear', 'incomeYear']],
     [penalties, { question: 'gic', incomeYear: '2025-26', amount: '100', dueDate: '2025-08-01' }, 'question gic: toDate is required.', ['toDate']],
     ...[[tools['borrowing-expenses'], { year: '2025-26', loans: [{ ...loan, contractEnd: '2025-07-01' }] }],
       [tools['rental-property'], { incomeYear: '2025-26', ownershipShare: '1', acquiredDate: '2025-07-20', daysAvailable: 346,
@@ -3120,7 +3138,7 @@ test('S8 tools return their page examples and refuse what their pages refuse', a
   assert.deepEqual([t.deductible, t.patternOfDistributionsWorking.income.total], [true, '55']);
   await assert.rejects(trust.execute({ incomeYear: '2025-26', lossYear: 2023, trustKind: 'non_fixed',
     testYearDistributions: { income: [[{ individual: 'A', percent: '30' }, { individual: 'A', percent: '40' }]] } }), /A appears more than once in one distribution/);
-  await assert.rejects(trust.execute({ incomeYear: '2025-26', lossYear: 2026, trustKind: 'fixed' }), /must be earlier than financial_year/);
+  await assert.rejects(trust.execute({ incomeYear: '2025-26', lossYear: 2026, trustKind: 'fixed' }), /must be earlier than incomeYear, which ends in 2026/);
 });
 
 test('motor vehicle duty, insurance duty and Victorian property taxes tools return their pages’ examples and refuse bad input', async () => {
@@ -3434,6 +3452,18 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
   assert.deepEqual([over.lodgmentRequired, over.requiredBy, over.dueDate, over.instrument.id],
     [true, ['subparagraph 6(3)(a)(i)'], '2026-10-31', 'F2026L00618']);
   assert.doesNotThrow(() => JSON.stringify(over));
+  // A 'no' names each fact left out that can change it; a 'yes' names none.
+  const [young, loan, parent] = [/^under18IncomeExcludingWork, if .* under 18 /, /^studyLoanIncome, if .* debt /, /^childSupportParent, whether /];
+  const away = { residency: 'none', taxableAustralianIncome: false };
+  for (const [facts, left] of /** @type {[Record<string, unknown>, RegExp[]][]} */ ([
+    [{}, [young, parent]], [{ childSupportParent: false }, [young]], [{ under18IncomeExcludingWork: '0', childSupportParent: false }, []],
+    [away, [young, loan, parent]], [{ residency: 'part_year', monthsResident: 5 }, [young, loan, parent]], [{ ...away, studyLoanIncome: '1' }, [young, parent]],
+  ])) {
+    const { lodgmentRequired: required, notStated } = await tool.execute({ ...base, taxableIncome: '10000', ...facts });
+    assert.deepEqual([required, notStated.length], [false, left.length], JSON.stringify(facts));
+    left.forEach((pattern, i) => assert.match(notStated[i], pattern));
+  }
+  assert.equal('notStated' in over, false);
   // 2021-22 Notice: a listed payment with taxable income under $21,885 relieves Table B.
   const listed = await tool.execute({ ...base, incomeYear: '2021-22', taxableIncome: '21884.99', listedPaymentOtherAssessableIncome: true });
   assert.deepEqual([listed.lodgmentRequired, listed.exceptionsApplied], [false, ['Table K item (1)']]);
