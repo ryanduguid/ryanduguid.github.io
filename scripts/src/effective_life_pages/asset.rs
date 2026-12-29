@@ -330,7 +330,7 @@ pub fn description_candidates(
         ": effective life {years}, prime cost {rates}. Updated {updated} ({table}, {}).",
         source.year(),
     );
-    let compact = format!(": life {years}, prime cost {rates}. Updated {updated}.");
+    let compact = format!(": effective life {years}, prime cost {rates}. Updated {updated}.");
     let labels = h1_candidates(group, entry);
     let row_first = row_first(group, entry);
     let preferred = table_a_labels(

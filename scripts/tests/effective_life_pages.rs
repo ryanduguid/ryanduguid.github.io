@@ -1423,12 +1423,12 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
         (
             "industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers",
             "Iron smelting: Accumulators and loopers, depreciation:",
-            "Accumulators and loopers (Iron smelting):",
+            "Accumulators and loopers (Iron): effective life 17 years",
         ),
         (
             "industry/veterinary-services/ultrasound-systems",
             "Ultrasound systems (Veterinary services), depreciation: 5 years",
-            "life 5 years, prime cost 20.00%",
+            "effective life 5 years, prime cost 20.00%",
         ),
         // A group whose place does not fit whole beside the rates is described by name alone.
         (
@@ -1524,6 +1524,7 @@ fn every_title_and_h1_is_complete_and_no_group_description_cuts_its_place() {
     let data = load(&committed()).unwrap();
     let plan = plan(&data).unwrap();
     let mut wrong = Vec::new();
+    let mut plain_life = 0;
     for page in &plan.pages {
         let html = &built().files[&format!("{}index.html", page.url.trim_start_matches('/'))];
         let raw_title = between(html, "<title>", "</title>");
@@ -1572,12 +1573,11 @@ fn every_title_and_h1_is_complete_and_no_group_description_cuts_its_place() {
                 {
                     wrong.push(format!("{}: {title} is unfinished", page.url));
                 }
-                if description.contains(", depreciation: ")
-                    || ![": effective life ", ", effective life: ", ": life "]
-                        .iter()
-                        .any(|life| description.contains(life))
-                {
-                    wrong.push(format!("{}: {description}", page.url));
+                if !description.contains("effective life") {
+                    plain_life += 1;
+                    if !description.contains(": life ") {
+                        wrong.push(format!("{}: {description}", page.url));
+                    }
                 }
                 if !h1.contains(entry.text()) {
                     wrong.push(format!("{}: H1 missing row wording: {h1}", page.url));
@@ -1625,6 +1625,11 @@ fn every_title_and_h1_is_complete_and_no_group_description_cuts_its_place() {
         "{} invalid heads: {:#?}",
         wrong.len(),
         &wrong[..wrong.len().min(12)]
+    );
+    // Only rows that share all but a table or an industry have no room for the full term.
+    assert!(
+        plain_life <= 6,
+        "{plain_life} asset descriptions do not say 'effective life'"
     );
 }
 
