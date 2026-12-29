@@ -69,10 +69,10 @@
       "d50c5d7a55c3c95ee87088a629698b8ace6a3aac70868a031da046895e3cacac"
     ],
     "rates/general-interest-charge/index.html": [
-      "cd92314d6546fdcb7e213611750f2ee68e33ba76e56923772a85b2cd1662e5af"
+      "b91a24438577b4f7e5ab92ffc28d611c08ee521ae7cf73eb0bb0624028268840"
     ],
     "rates/index.html": [
-      "7af830cc8bafa56123ec40bcd0011dc7d768376d6de0f028e9555a9c90bb327d"
+      "459613b64444f73470adb287e147f00da2f3fc1d8824ca8d6c727c90cd0c353a"
     ],
     "rates/individual-income-tax/index.html": [
       "0939fc1e2441004a6f83a4e3d509b31dcc51ec15cab9bde8b5f0e71e45e3d305"
@@ -186,7 +186,7 @@
       "dc731f0a4b92a1a6fc0863c00e53b4b4a7e4197673fb5fd4bbc801647bbad399"
     ],
     "tools/business-calculators/cgt/index.html": [
-      "8a7f30b762c0a1734a78ac1f21b39c3355f2d6f8884f74d278e7e847ee56358e"
+      "6b2389eb5d1ccc81c9190dafd5b428af61ce506148f2f153a2b6cba2cf6e67d8"
     ],
     "tools/business-calculators/company-tax/index.html": [
       "62276b4f16262f7962a4fccbbce79a8a9871799a04540477a769f6c85a9aff5b"
@@ -219,7 +219,7 @@
       "f826d6292bc25393f896163baa535bc798682d30cd8ed69f20839e931c57557d"
     ],
     "tools/business-calculators/division-296/index.html": [
-      "b72bc2ca5a0c26f9fa59f0561bb5292b3e1cd8f89598bb02fb39cbd0c9584f55"
+      "6abba5cdedf854a1b2dd2599ec99c5cb4f60a8080b4f38916850aeb3f3cb92ae"
     ],
     "tools/business-calculators/endorsement-review/index.html": [
       "b0d1c9364acbf5906ff42925d457d0d5b700f63334b856b970620921e4cf4b9c"
@@ -315,7 +315,7 @@
       "a61fbefc37003adb97fe8d7d0854fb4e7926d932bc2d1af727401f5282b549b8"
     ],
     "tools/business-calculators/index.html": [
-      "5e4af3946271dde1a92ef5a7d5caeb0a260a0dfe6d10edc0f31405c2b22584d7"
+      "2fd2ec4ed428add36a121aa390f495a272f00ca729b4b45709125180cca9cdda"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "7760b956a7a04ae1a9b180d02d914aca9c5c49ce76af51da4601d629a46e5630"
@@ -375,7 +375,7 @@
       "26bf675c253a56bc98a817fae517048702dbafc113e46303856a58cd5d1f062d"
     ],
     "tools/business-calculators/payroll-tax/index.html": [
-      "95ce361fca23b66968090683226ffe62f3e362be410554f169ef2638ac8be8ce"
+      "cad313fd307654140eede2b0ae80e6f44d2233a384b635a489db9383f572f854"
     ],
     "tools/business-calculators/pcg-2021-4-allocation/index.html": [
       "81d725e630a03eef1ccf7bf578d56a999170075ab50d7510e105c92f491174ba"
@@ -408,7 +408,7 @@
       "04f1700525b054aca693b3427db36160dd5927591f176cb5aa59262787aa5e77"
     ],
     "tools/business-calculators/sgc-payday/index.html": [
-      "b0c52836f811c284ce4e3760bab4f3193c40bedd7376c845eb20c96ca8de1d57"
+      "f6e0ccbc2f10d9b094ed35b89c04d4c9bb3824a00aa3a74cff3d0db30e15036e"
     ],
     "tools/business-calculators/smsf-member-allocation/index.html": [
       "5298838488477f5a1d22a7af90c530f235b46f6d693e985ba55eba21204f43d6"
@@ -447,7 +447,7 @@
       "dd41bc80c00cdaf33e46227f4484baad6cca357f58432fe3adba01c1359f5e1c"
     ],
     "tools/business-calculators/transfer-duty/index.html": [
-      "5beef6a86b1dfeba5196888cb5c36b83be9423299d89b8108c8a9958e7954420"
+      "3f9f990c904a7cba9ad7980b84fd4241af0b9ac602ece22e63c8620a4beba610"
     ],
     "tools/business-calculators/trust-loss-tests/index.html": [
       "e766e23d3313a3e9ca5e3c68d57a18495fa11a0cf347eff660bd9825f99df2a8"
@@ -477,7 +477,7 @@
       "1b0eff23365ccdbac74cf09676fc5043480e884f2d2f6b6322b4847841eb47f0"
     ],
     "tools/company-tax-franking/index.html": [
-      "219201451c2bd080f8a9fdd69f8893745a96cf38decc971f09298ab23417d5ed"
+      "6bc621c1debeaf6bca27f11f8f0aa9efdf0604a90d5e8d72924a1f7d4f6cc195"
     ],
     "tools/depreciation-rates/index.html": [
       "672f8d17da4c7b7ac007c712510f1a6ba20e198be79f623c36a0bfef702bab98"
@@ -591,7 +591,7 @@
       "571ca0952b4be83ea729bf05bf716efc78baba8175affc7393bd7deb69458894"
     ],
     "tools/payday-super/business-days/index.html": [
-      "10769e8575aea92b2849a7df9c1168f5d9e463e6f59ea5fbbd3a674cf69f25fc"
+      "51c47b7f7a3f6401abab9c19ea10e05fb4971429659bd1d58cdc127c06c72063"
     ],
     "tools/payday-super/index.html": [
       "e38fe7058611dc4b2b485d271d5e5463574cdb8e7eb7e989bbb88941e1f32531"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "583f8543b8755aef89bc27fc9e5bdebfeed3f7eaf3a3c7f81e2c5924a255b42c"
+    "sitemap.xml": "73807494344eb3d3ec5d6761ddef41ca3b75f1d59a60dc3a679279f134104e9c"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -699,7 +699,7 @@
   "protected_main_text": {
     "rates/cents-per-kilometre/index.html": "0a8dfaded00e6d71dc10c2c9f9146906938357957125bad2d8866634ea9ec30e",
     "rates/div7a-benchmark-rate/index.html": "bbb78173ff372361ac3b350bab95c3bd9f3f6e3e9260b89b1ff331168aa155de",
-    "rates/super-guarantee/index.html": "7f956e2e5fc37145115e5353ee0c175ca1952c54669a65ffc572c1f955317733"
+    "rates/super-guarantee/index.html": "f2141bf538a52b1866e4bb353b85560683ae9055ddd9308b7b9290367a8d3a22"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 8307,
