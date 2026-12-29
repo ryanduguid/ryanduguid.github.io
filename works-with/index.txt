@@ -8,7 +8,7 @@ Source: https://duguid.com.au/works-with/
 
 Find a tool for the software you already use. Start with a read-only Xero export, local MYOB Payday Super CSV checks or accounting tools and workflows for Claude.
 
-Published 25 October 2026. Last reviewed 25 December 2026.
+Published 25 October 2026. Last reviewed 28 December 2026.
 
 ## Xero
 
@@ -68,7 +68,7 @@ See Claude setup and access
 
 The Works with guides list existing tools and their supported routes.
 
-Read the data and privacy boundary and the AI governance guide for Australian accounting firms (2026-27) before supplying information. Installation may download packages, and an AI host may send supplied figures and tool results to its model provider. Posting, payment, lodgement, approval and period lock require human review.
+Read the data and privacy boundary and the AI governance guide for Australian accounting firms (2026-27) before supplying information. Installation may download packages, and an AI host may send supplied figures and tool results to its model provider. See when you may use client figures. Posting, payment, lodgement, approval and period lock require human review.
 
 For other delivery forms, browse the full tool register. For fixed inputs and expected results, open the reproducible evaluations.
 
@@ -83,5 +83,6 @@ For other delivery forms, browse the full tool register. For fixed inputs and ex
 - See Claude setup and access: https://duguid.com.au/works-with/claude/
 - data and privacy boundary: https://duguid.com.au/evidence/#data-and-privacy-boundary
 - AI governance guide for Australian accounting firms (2026-27): https://duguid.com.au/tools/ai-governance-accounting-firms/
+- when you may use client figures: https://duguid.com.au/privacy/#client-figures
 - full tool register: https://duguid.com.au/tools/
 - reproducible evaluations: https://duguid.com.au/evaluate/

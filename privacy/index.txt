@@ -24,13 +24,13 @@ The Excel workbook, file review commands and local accounting server can run on 
 
 If you connect a local tool to a cloud AI app, the app may send your prompt, tool inputs, results and excerpts from files to its model provider. Check the app’s sharing and retention settings before connecting it. See the data and privacy boundary for details.
 
-You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either. The permission rule follows TPB(GS) 55/2026, paragraphs 20 to 26, for registered tax practitioners.
+You may use de-identified client figures in the local tools. If you connect one to a cloud AI app, its provider receives the inputs and results, so get the client’s permission first. Use only public or fictional data with the hosted connector. Never send tax file numbers to either. The permission rule follows TPB(GS) 55/2026, paragraphs 20 to 24, for registered tax practitioners.
 
 ## Hosted accounting connector
 
-When you use the hosted connector at https://duguid.com.au/mcp, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The Worker does not save or log those arguments. The x-connector-release header on each reply names the release and commit in use. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. Never send client records or identifying numbers.
+When you use the hosted connector at https://duguid.com.au/mcp, your app sends the tool name and arguments to a Cloudflare Worker. It processes them to return a result. The Worker does not save or log those arguments. The x-connector-release header on each reply names the release and commit in use. Cloudflare processes network information including your IP address for rate limits. Your app or model provider may keep its own records. Use only public or fictional data. ABNs and ACNs are public, so you can check one. Never send client records, tax file numbers or other private identifiers.
 
-Releases up to aus-accounting-connector/v0.4.3 keep no usage counts. Later releases will count tool calls so I can see which tools people use and which ones fail. For each call they will record the tool name, whether it succeeded, the time taken and the size of the reply. For a request the rate limit refuses, they will record only the refusal and whether the address falls in the ranges Anthropic publishes for Claude. They will not record arguments, results, IP addresses, user agents or anything else that identifies you. Cloudflare Workers Analytics Engine will keep each record for 3 months, with the time it was made.
+Since aus-accounting-connector/v0.5.0, the connector has counted tool calls so I can see which tools people use and which ones fail. For each call it records the tool name, whether it succeeded, the time taken and the size of the reply. For a request the rate limit refuses, it records only the refusal and whether the address falls in the ranges Anthropic publishes for Claude. It does not record arguments, results, IP addresses, user agents or anything else that identifies you. Cloudflare Workers Analytics Engine keeps each record for 3 months, with the time it was made.
 
 ## Cookies and analytics
 
@@ -90,7 +90,7 @@ Automated checks find only some barriers. I have not tested the site with screen
 - hosted connector: https://duguid.com.au/works-with/claude/
 - Worker: https://github.com/ryanduguid/australian-accounting/tree/main/tools/aus-accounting-connector
 - ranges Anthropic publishes for Claude: https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses
-- keep each record for 3 months: https://developers.cloudflare.com/analytics/analytics-engine/limits/#data-retention
+- keeps each record for 3 months: https://developers.cloudflare.com/analytics/analytics-engine/limits/#data-retention
 - contact page: https://duguid.com.au/contact/
 - security cookie: https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/
 - GitHub Privacy Statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement

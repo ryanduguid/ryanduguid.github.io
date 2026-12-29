@@ -14,6 +14,7 @@ What changed and when, across this site and the tagged tool releases. Dates are 
 
 Date | Change
 29 December 2026 | Updated the Reformed Agent page and llms.txt from v0.25.9 to v0.25.10, which asks before it runs a skill’s setup commands, copies databases safely in backups and shows Telegram formatting.
+28 December 2026 | The live hosted connector is now aus-accounting-connector/v0.5.0, with 14 tools. The 6 new tools look up lodgment dates, reviewed rates and ATO benchmarks, and check the digits of an ABN or ACN. The GST, depreciation, capital gains and Medicare levy (single person) worksheets now cover 2026-27, and the FBT worksheet covers the year ended 31 March 2027. The connector now counts tool calls, as Privacy describes. Updated Works with Claude, llms.txt and the server card. Works with Claude, Works with and Aus Accounting MCP now link to when you may use client figures, and Privacy cites paragraphs 20 to 24 of TPB(GS) 55/2026 for the client’s permission.
 28 December 2026 | The accounting review pipeline is now MonthEndgame. Every link, clone command and worked example here uses the new repository name, and links to the old one redirect. Its components, commands and versions keep their names.
 28 December 2026 | Privacy and llms.txt now say when you may use de-identified client figures in the local tools, and when to get the client’s permission first. Evidence links to the rule.
 28 December 2026 | The FBT car calculator now shows the statutory formula and operating cost methods side by side, with the FBT on each and the one that applies. The ATO payment plan calculator, called the GIC payment plan calculator until now, opens on a $20,000 debt paid in 6 monthly instalments. The ETP and redundancy tax calculator has a plainer name. No rate or formula changed.
@@ -288,6 +289,7 @@ Selected tool releases: each row names a tool’s current tagged release at the 
 
 Date | Tool | Release
 29 December 2026 | Reformed Agent | v0.25.10
+28 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.5.0
 27 December 2026 | PaulGoodman | v0.18.0
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.3
 27 December 2026 | Aus Accounting Hosted Connector | aus-accounting-connector/v0.4.2
@@ -444,6 +446,11 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - Reformed Agent page: https://duguid.com.au/reformed-agent/
 - llms.txt: https://duguid.com.au/llms.txt
 - v0.25.10: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.10
+- aus-accounting-connector/v0.5.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.5.0
+- Privacy: https://duguid.com.au/privacy/#connector-usage
+- Works with Claude: https://duguid.com.au/works-with/claude/
+- Works with: https://duguid.com.au/works-with/
+- Aus Accounting MCP: https://duguid.com.au/tools/australian-tax-ai-agents/
 - MonthEndgame: https://github.com/ryanduguid/MonthEndgame
 - Privacy: https://duguid.com.au/privacy/#client-figures
 - Evidence: https://duguid.com.au/evidence/#data-and-privacy-boundary
@@ -452,15 +459,12 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - ETP and redundancy tax calculator: https://duguid.com.au/tools/business-calculators/termination-payment/
 - Claude’s directory: https://claude.ai/directory/connectors/aus-accounting
 - Works with Claude: https://duguid.com.au/works-with/claude/#quickstart
-- Privacy: https://duguid.com.au/privacy/#connector-usage
 - Works with Claude: https://duguid.com.au/works-with/claude/#connector-dates
 - aus-accounting-connector/v0.4.3: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.3
 - Privacy: https://duguid.com.au/privacy/
-- Works with Claude: https://duguid.com.au/works-with/claude/
 - MCP Server Card: https://duguid.com.au/.well-known/mcp/server-card.json
 - PaulGoodman v0.18.0: https://github.com/ryanduguid/PaulGoodman/releases/tag/v0.18.0
 - aus-accounting-connector/v0.4.1: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.1
-- Aus Accounting MCP guide: https://duguid.com.au/tools/australian-tax-ai-agents/
 - evidence page: https://duguid.com.au/evidence/
 - aus-accounting-mcp/v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-mcp/v1.0.2
 - business calculators: https://duguid.com.au/tools/business-calculators/
@@ -468,7 +472,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - government super calculator: https://duguid.com.au/tools/individual-tax/government-super/
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - aus-accounting-connector/v0.4.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.4.0
-- Works with: https://duguid.com.au/works-with/
 - Release Policy v0.20.0: https://github.com/ryanduguid/release-policy/releases/tag/v0.20.0
 - Works with MYOB: https://duguid.com.au/works-with/myob/
 - Monthly Close Controls: https://duguid.com.au/tools/monthly-close-controls/
