@@ -311,7 +311,7 @@ export function workersCompensationResult(value, aud) {
     'vicEmployer', 'days', 'buyout', 'qldStart', 'firstYear', 'claims'].map((name) => [name, value(fields[/** @type {keyof typeof fields} */ (name)] ?? name)])));
   const r = workersCompensation(x);
   const shown = (/** @type {bigint} */ cents) => aud(Math.abs(Number(cents)) / 100);
-  const rows = r.lines.map(([label, cents]) => [label, shown(cents)]);
+  const rows = r.lines.map(([label, cents]) => [label.replace(' × 1 days ÷', ' × 1 day ÷'), shown(cents)]);
   rows.push(['Premium payable on the estimated wages', aud(r.total)]);
   const principal = rows.length - 1;
   if (r.adjustment !== null && r.actualTotal !== null) {
@@ -326,7 +326,7 @@ export function workersCompensationResult(value, aud) {
   /** @type {Partial<Record<WcPlace, string>>} */
   const schemeFacts = {
     'AU-NSW': `${apprentices}, dust diseases rate ${x.dust}%, Safe Employer Reward ${x.reward}%`,
-    'AU-VIC': `, ${x.vicEmployer === 'new' ? 'a new' : 'a small'} employer registered ${x.days} days${x.buyout === 'yes' ? ', excess bought out' : ''}`,
+    'AU-VIC': `, ${x.vicEmployer === 'new' ? 'a new' : 'a small'} employer registered ${x.days} ${Number(x.days) === 1 ? 'day' : 'days'}${x.buyout === 'yes' ? ', excess bought out' : ''}`,
     'AU-QLD': `, policy commencing ${QLD_STARTS[/** @type {keyof typeof QLD_MINIMUM} */ (x.qldStart)]}${apprentices}`,
     'AU-SA': `${x.firstYear === 'yes' ? ', first full financial year registered' : `, claims costs ${aud(r.claims)}`}${apprentices}`,
   };

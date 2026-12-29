@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { longDay } from '../assets/aa-command.mjs';
 import { dbIncomeCapFormInput, definedBenefitIncomeCap } from '../assets/defined-benefit-income-cap.mjs';
 import { foreignPensionFormInput, foreignPensionUpp } from '../assets/foreign-pension-upp.mjs';
 import { scholarshipExemption, scholarshipFormInput } from '../assets/scholarship-exemption.mjs';
@@ -30,7 +31,7 @@ export const ENGINES = {
 /** @type {Record<string, (...call: any[]) => string>} */
 export const INPUTS = {
   dbIncomeCapCases: (c) => `${c.year}, tax free and taxed ${dollars(c.tax_free_and_taxed)}, untaxed ${dollars(c.untaxed)}, `
-    + `other ${dollars(c.other_defined_benefit_income)}${c.first_day ? `, first day ${c.first_day}` : ''}`,
+    + `other ${dollars(c.other_defined_benefit_income)}${c.first_day ? `, first day ${longDay(c.first_day)}` : ''}`,
   foreignPensionCases: (c) => `${c.year}, ${c.method.replaceAll('_', ' ')}, received ${dollars(c.annuity_derived)}`
     + (c.method === 'formula' ? `, price ${dollars(c.undeducted_purchase_price)}, residual ${dollars(c.residual_capital_value)}, `
       + `relevant number ${c.relevant_number.years}${c.total_annuity_derived ? `, whole annuity ${dollars(c.total_annuity_derived)}` : ''}` : '')
@@ -38,7 +39,7 @@ export const INPUTS = {
   scholarshipCases: (c) => `${c.year}, ${c.payment_type.replaceAll('_', ' ')}${c.full_time_student ? '' : ', not full-time'}`
     + `${c.employment_condition ? ', employment condition' : ''}${c.labour_contract_condition ? ', labour contract condition' : ''}`
     + `${c.principally_educational ? '' : ', not principally educational'}`,
-  crystallisationCases: (c) => `service from ${c.eligible_service_start}, value ${dollars(c.interest_value)}, undeducted ${dollars(c.undeducted_contributions)}`
+  crystallisationCases: (c) => `service from ${longDay(c.eligible_service_start)}, value ${dollars(c.interest_value)}, undeducted ${dollars(c.undeducted_contributions)}`
     + `${c.concessional_component === '0' ? '' : `, concessional ${dollars(c.concessional_component)}`}`
     + `${c.cgt_exempt_component === '0' ? '' : `, CGT exempt ${dollars(c.cgt_exempt_component)}`}`,
 };

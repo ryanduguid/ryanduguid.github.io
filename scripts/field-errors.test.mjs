@@ -8,6 +8,7 @@ import * as c from '../assets/business-calculators.mjs';
 import { typedValue } from '../assets/calculator-state.mjs';
 import { cgtParcelsResult } from '../assets/cgt-parcels-page.mjs';
 import { dbIncomeCapFormInput, dbIncomeCapResult } from '../assets/defined-benefit-income-cap.mjs';
+import { essDiscountResult } from '../assets/ess-discount.mjs';
 import { fbtBenefitResult } from '../assets/fbt-benefit-forms.mjs';
 import { fhssResult } from '../assets/fhss-result.mjs';
 import { fieldErrorMessage, pastedNumber, showKeypads } from '../assets/field-errors.mjs';
@@ -282,6 +283,7 @@ const OWN_CALLS = new Map(Object.entries({
   cash: ({ v }) => c.cashForecast(v('opening'), Array.from({ length: 13 }, (_, i) => ({ receipts: v(`receipts-${i + 1}`), payments: v(`payments-${i + 1}`) })),
     v('buffer'), { week: v('week'), amount: v('amount'), delay: v('delay') }),
   cgt: ({ v, checked }) => c.cgtResult(v, checked, aud),
+  'ess-discount': ({ v }) => essDiscountResult(v, aud),
   fhss: ({ v }) => fhssResult(v, aud),
   'gst-margin-scheme': ({ v, yes }) => c.gstMarginSchemeResult({ interest: v('interest'), taxable: yes('taxable'), agreed: yes('agreed'),
     acquired: v('acquired'), associate: yes('associate'), method: v('method'), price: v('price'), basis: v('basis'), cost: v('cost'),

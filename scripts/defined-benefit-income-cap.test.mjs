@@ -17,7 +17,7 @@ test('the page shows a reduced, pro-rated cap and the general cap', () => {
   assert.deepEqual(reduced.rows, [['Defined benefit income cap', '$63,494.00'], ['Tax free and taxed amounts over the cap', '$76,506.00'],
     ['Assessable income: 50% of the excess', '$38,253.00'], ['Untaxed element offset after the reduction', '$0.00']]);
   assert.equal(reduced.note, 'Cap: pro-rated from the first day; the cap of $93,494.00 less your other defined benefit income; offset of $2,000.00 reduced by $9,650.60');
-  assert.equal(reduced.inputs, '2025-26; tax free and taxed $140,000.00; untaxed $20,000.00; other defined benefit income $30,000.00; first day 2025-10-01');
+  assert.equal(reduced.inputs, '2025-26; tax free and taxed $140,000.00; untaxed $20,000.00; other defined benefit income $30,000.00; first day 1 October 2025');
   const general = dbIncomeCapResult(form({ ...db, other: '0', 'first-day': ' ' }));
   assert.deepEqual(general.rows[0], ['Defined benefit income cap', '$125,000.00']);
   assert.equal(general.note, 'Cap: the general transfer balance cap of $2,000,000.00 / 16; offset of $2,000.00 reduced by $3,500.00');

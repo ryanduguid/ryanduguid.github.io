@@ -9,7 +9,7 @@
 // codes in the order the command checks them. The rates for all 3 years were read on 24 December 2026; the 2027 scale is
 // the 2026 one, as authorised version 086 of the Land Tax Act 2005 has no later change to ss 34A to 35, 37A or 88EB.
 
-import { addMonths, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { addMonths, field, flag, formatDay, longDay, money, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, fromInput, lit, mul, sub, text, whole } from './aa-decimal.mjs';
 import { fieldError, need } from './money.mjs';
 
@@ -212,7 +212,7 @@ export function vicPropertyInputsText(x, aud) {
       : `liable in the preceding tax year: ${x.liable_previous_tax_year ? 'yes' : 'no'}; the one before: ${x.liable_tax_year_before ? 'yes' : 'no'}`;
     return `${x.year} ${name}; capital improved value ${aud(Number(x.capital_improved_value))}; ${String(x.residential_land).replaceAll('_', ' ')}; ${history}`;
   }
-  if (x.tax === 'commercial_industrial') return `${x.year} ${name}; entry date ${x.entry_date}`;
+  if (x.tax === 'commercial_industrial') return `${x.year} ${name}; entry date ${longDay(String(x.entry_date))}`;
   const parcels = /** @type {{civ_before: string, civ_after: string}[]} */ (x.parcels);
   return `${x.year} ${name}; ${parcels.map((p) => `${aud(Number(p.civ_before))} to ${aud(Number(p.civ_after))}`).join(', ')}`;
 }
@@ -234,7 +234,7 @@ export function vicPropertyResult(value, aud) {
   const rows = [];
   if (r.tax === 'vacant_residential_land') rows.push(['Rate', `${Number(r.rates.vrlt_rate) * 100}% of the capital improved value`]);
   if (r.tax === 'commercial_industrial') {
-    rows.push(['Transition period ends', r.rates.transition_period_ends], ['Earliest tax year the land can be liable', r.rates.earliest_possible_tax_year]);
+    rows.push(['Transition period ends', longDay(r.rates.transition_period_ends)], ['Earliest tax year the land can be liable', r.rates.earliest_possible_tax_year]);
   }
   if (r.tax === 'windfall_gains') {
     const titles = titlesGiven(value);

@@ -31,7 +31,8 @@ export function result(value, aud) {
   } catch (error) {
     throw leaseRefusal(error, value);
   }
-  const rows = [[`Statutory formula value for ${value('days')} days`, aud(r.taxableValue)],
+  const days = `${value('days')} ${Number(value('days')) === 1 ? 'day' : 'days'}`;
+  const rows = [[`Statutory formula value for ${days}`, aud(r.taxableValue)],
     [`Luxury car tax threshold for fuel-efficient cars, ${value('sale-year')}`, aud(r.threshold)],
     ['Electric car exemption', r.exempt ? 'applies' : `does not apply: ${r.reason}`],
     ['Yearly car costs', aud(r.costs)], ['The same less the GST credits your employer claims', aud(r.netCosts)],
@@ -60,7 +61,7 @@ export function result(value, aud) {
     + `${value('kind') === 'phev' ? `, ${flag('commitment') ? 'with' : 'without'} a commitment from before 1 April 2025` : ''}, `
     + `first sold in ${value('sale-year')} for ${aud(Number(value('price')))}, `
     + `${flag('other-supply') ? 'luxury car tax payable at another supply or importation, ' : ''}${flag('reduced') ? 'held over 4 years, ' : ''}`
-    + `available ${value('days')} days, costs with GST ${aud(Number(value('gst-costs')))} and without ${aud(Number(value('other-costs')))}, `
+    + `available ${days}, costs with GST ${aud(Number(value('gst-costs')))} and without ${aud(Number(value('other-costs')))}, `
     + `${flag('study-loan') ? 'with' : 'no'} study loan, ${flag('cover') ? 'with' : 'without'} private hospital cover`, rows, principal, note };
 }
 

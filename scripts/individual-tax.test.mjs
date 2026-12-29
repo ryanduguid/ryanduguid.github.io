@@ -56,6 +56,7 @@ import './scholarship-exemption.test.mjs';
 import './super-crystallisation.test.mjs';
 import { helpIndexation, helpIndexationFormInput, helpIndexationResult } from '../assets/help-indexation.mjs';
 import './help-indexation.test.mjs';
+import { longDay } from '../assets/aa-command.mjs';
 import { essDiscount, essDiscountFormInput, essDiscountResult } from '../assets/ess-discount.mjs';
 import './ess-discount.test.mjs';
 import { foreignIncomeFixture, foreignIncomeFormTests } from './foreign-income.test.mjs';
@@ -152,7 +153,7 @@ const INPUTS = {
     ? `${f.events.map((e) => `${e.date} ${e.kind.replaceAll('_', ' ')} ${dollars(e.amount)}`).join(', ')}; to ${f.to}${f.previously_liable ? ', previously liable' : ''}`
     : f.question === 'concessional_charge' ? `${f.year} charge on ${dollars(f.additional_tax)}, tax due ${f.tax_due_date}`
       : `${f.year} release of ${dollars(f.excess)}, determination ${f.determination_date}`),
-  essDiscountAmounts: (f) => `${f.year}, ${f.interests.map((i) => `${i.kind} acquired ${i.acquired} worth `
+  essDiscountAmounts: (f) => `${f.year}, ${f.interests.map((i) => `${i.kind} acquired ${longDay(i.acquired)} worth `
     + `${dollars(i.market_value ?? i.share_market_value)}`).join(', ')}`,
   pensionMinimumAmounts: (f) => `${f.year}, balance ${dollars(f.account_balance)}, age ${f.age}, ${f.days} days`,
   helpIndexationAmounts: (f) => `${f.year}, debt ${dollars(f.previous_accumulated_debt)}`
@@ -175,7 +176,7 @@ const INPUTS = {
     + ('spouse_contributions' in f ? `, spouse income ${dollars(f.spouse_assessable_income)}, spouse contributions `
       + `${dollars(f.spouse_contributions)}` : ''),
   fhssAmounts: (f) => `ATO determination: concessional ${dollars(f.concessional)}, non-concessional ${dollars(f.nonConcessional)}, earnings ${dollars(f.associatedEarnings)}`
-    + (f.actualRelease ? `, requested ${dollars(f.requestedAmount)} on ${f.releaseRequestDate}, gross released ${dollars(f.actualRelease)}` : ''),
+    + (f.actualRelease ? `, requested ${dollars(f.requestedAmount)} on ${longDay(f.releaseRequestDate)}, gross released ${dollars(f.actualRelease)}` : ''),
   taxEstimate: (r) => `${r.year}, ${RESIDENCY[r.residency]}, ${parts(r)}${r.netLabour === undefined ? '' : `, net labour income ${signed(r.netLabour)}`}`
     + `${r.studyLoan ? ', study loan' : ''}`
     + `${r.uncoveredDays === '0' ? '' : `, ${r.uncoveredDays} days without hospital cover`}`

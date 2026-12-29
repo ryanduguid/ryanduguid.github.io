@@ -6,6 +6,7 @@
 // income years 2017-18 to 2026-27: a port of the `defined-benefit-income-cap` command of
 // ryanduguid/australian-accounting, checked against it on every case of its differential fixture.
 
+import { longDay } from './aa-command.mjs';
 import {
   add, amountsOf, callFields, cmp, dateOf, div, dollars, exact, max, money, mul, refuse, sub, yearOf,
 } from './command-args.mjs';
@@ -114,7 +115,7 @@ export function dbIncomeCapResult(value) {
   const note = `Cap: ${text}`;
   return {
     inputs: `${r.period}; tax free and taxed ${formMoney(input.tax_free_and_taxed)}; untaxed ${formMoney(input.untaxed)}; other defined benefit income ${formMoney(input.other_defined_benefit_income)}`
-      + `${'first_day' in input ? `; first day ${input.first_day}` : ''}`,
+      + `${input.first_day ? `; first day ${longDay(input.first_day)}` : ''}`,
     rows, principal: 2, note,
   };
 }

@@ -290,7 +290,7 @@ export function esicResult(value, aud) {
     throw words ? new Error(words) : error;
   }
   const a = r.amounts;
-  const failed = r.tests.filter((t) => t.met === false).map((t) => t.finding);
+  const failed = r.tests.filter((t) => t.met === false).map((t) => t.finding.replace(/\$(\d{4,}(?:\.\d+)?)/, (_, n) => aud(Number(n)).replace(/\.00$/, '')));
   const rows = [['Early stage innovation company', r.esic ? 'Yes' : 'No'], ['Innovation points', String(r.innovation_points)],
     ['Amount for the issue of the shares', aud(Number(a.offset_base))], ['20% of that amount', aud(Number(a.gross_offset))],
     ['Room under the $200,000 cap', aud(Number(a.cap_room))]];

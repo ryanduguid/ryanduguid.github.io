@@ -221,6 +221,9 @@ const listed = (items) => (items.length < 2 ? items.join('') : `${items.slice(0,
 /** @param {boolean} met */
 const verdict = (met) => (met ? 'met' : 'not met');
 
+/** `1 day`, `2,736 days`. @param {number} n */
+const dayCount = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'day' : 'days'}`;
+
 /** What the form was given, as the result restates it. @param {ConcessionAnswers} x @param {(cents: number) => string} money */
 function inputsOf(x, money) {
   const turnover = (/** @type {string} */ business, /** @type {string} */ amount) => (business === 'yes' ? money(cents(amount)) : 'no business');
@@ -228,7 +231,7 @@ function inputsOf(x, money) {
     + `sold ${longDate(x.event)}`, `${BUSINESS[x.business]}; turnover ${turnover(x.previousBusiness, x.previous)} the previous year, `
     + `${turnover(x.earlierBusiness, x.earlier)} the year before, ${money(cents(x.likely))} likely and ${money(cents(x.actual))} actual this year`,
   `net value of CGT assets ${money(cents(x.netAssets))}, ${PASSIVE[x.passive]}`,
-  `active for ${Number(x.active).toLocaleString('en-AU')} days${x.ceased ? `, business ceased ${longDate(x.ceased)}`
+  `active for ${dayCount(Number(x.active))}${x.ceased ? `, business ceased ${longDate(x.ceased)}`
     + `${x.extension === 'yes' ? ' with a longer period allowed' : ''}` : ''}`,
   `born ${longDate(x.born)}${x.retiring === 'yes' ? ', retiring' : ''}${x.incapacitated === 'yes' ? ', permanently incapacitated' : ''}`];
   if (x.entity !== 'individual') {
@@ -318,7 +321,6 @@ export function cgtConcessionsResult(value, aud) {
   const money = (/** @type {number} */ amount) => aud(amount / 100);
   const open = [[r.fifteenYear, '15-year exemption'], [r.reduction, '50% active asset reduction'], [r.retirement, 'retirement exemption'],
     [r.rollover, 'roll-over']].filter(([on]) => on).map(([, name]) => /** @type {string} */ (name));
-  const days = (/** @type {number} */ n) => n.toLocaleString('en-AU');
   const rows = [
     ['Concessions open', open.length ? `${listed(open)} (Division 152)` : 'None: the basic conditions in subsection 152-10(1) are not met'],
     ['Basic conditions (subsection 152-10(1))', r.basic ? 'Met' : `Not met: ${listed([
@@ -328,7 +330,7 @@ export function cgtConcessionsResult(value, aud) {
     ['Maximum net asset value test (section 152-15)', `${money(r.netValue)}, ${r.netAssets ? 'not more than' : 'more than'} `
       + `$6,000,000: ${verdict(r.netAssets)}`],
     ['Passively held asset (subsection 152-10(1A) or (1B))', `${r.passive ? 'Yes' : 'No'}, as you answered`],
-    ['Active asset test (section 152-35)', `Active for ${days(r.activeDays)} of the ${days(r.testDays)} days from `
+    ['Active asset test (section 152-35)', `Active for ${r.activeDays.toLocaleString('en-AU')} of the ${dayCount(r.testDays)} from `
       + `${longDate(r.testFrom)} to ${longDate(r.testTo)}, ${r.over15 ? 'against the 7.5 years needed for an asset owned more than 15 years'
         : 'against the half needed for an asset owned 15 years or less'}: ${verdict(r.activeAsset)}`],
     ...concessionRows(r, x),

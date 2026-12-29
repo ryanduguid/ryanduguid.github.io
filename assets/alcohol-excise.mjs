@@ -308,7 +308,7 @@ export function alcoholFormInput(value) {
 /** How the page writes the command's input. @param {Record<string, unknown>} x @param {(value: number) => string} aud */
 export function alcoholInputsText(x, aud) {
   const lines = /** @type {Record<string, string>[]} */ (x.lines);
-  const each = lines.map((l) => `${l.volume_litres} litres of ${PRODUCT_WORDS.get(l.product) ?? l.product} at ${l.strength_percent}% on ${l.date}`
+  const each = lines.map((l) => `${l.volume_litres} ${Number(l.volume_litres) === 1 ? 'litre' : 'litres'} of ${PRODUCT_WORDS.get(l.product) ?? l.product} at ${l.strength_percent}% on ${longDay(l.date)}`
     + `${l.container_litres ? ` in ${l.container_litres} litre containers` : ''}${l.remission ? ', remission claimed' : ''}`);
   return `${x.year}; ${each.join('; ')}${x.remission_used_this_year === undefined ? ''
     : `; remission already used this year ${aud(Number(x.remission_used_this_year))}`}`;
@@ -325,7 +325,7 @@ function exciseRefusal(error, value) {
   const n = [1, 2, 3].filter((line) => value(`volume-${line}`).trim() !== '')[Number(at) - 1];
   if (!why.startsWith('pressurised_system is')) {
     const field = why.startsWith('date is') ? `date-${n}` : why.includes('must contain more than') ? `strength-${n}` : undefined;
-    return Object.assign(/** @type {Error} */ (error), { message: `line ${n}: ${why}`, field });
+    return Object.assign(/** @type {Error} */ (error), { message: `line ${n}: ${why.replace(/\d{4}-\d{2}-\d{2}/g, (day) => longDay(day))}`, field });
   }
   return fieldError(why.startsWith('pressurised_system is required') ? `Choose Yes or No for whether the containers on line ${n} are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.`
     : `Choose ‘Not applicable’ for the pressurised gas or pump system on line ${n}: only containers of 8 to 48 litres take it.`, `pressurised-${n}`);

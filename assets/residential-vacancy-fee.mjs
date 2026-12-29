@@ -9,6 +9,7 @@
 // doubling for vacancy years from 9 April 2024, the tripled established dwelling fees and the cap floor. The command
 // read the compilations and the ATO and Treasury pages its source names on 24 November 2026.
 
+import { longDay } from './aa-command.mjs';
 import { requireFields } from './money.mjs';
 import { addMonths, cmp, decText, flag, formatDay, int, money, monthsEnd, mul, parseDay, parseDec, quantize, readCall, refuse,
   rendered, scopeYear, yearFirst } from './aa-port.mjs';
@@ -297,14 +298,14 @@ const BASIS_WORDS = { notifiable_action: 'notified', developer_exemption_certifi
 
 /** How a call reads on the page. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function rvfInputsText(x, aud) {
-  const parts = [`${x.year}; vacancy year from ${x.vacancy_year_start}; ${x.residentially_occupied_days} days occupied`];
+  const parts = [`${x.year}; vacancy year from ${longDay(x.vacancy_year_start)}; ${x.residentially_occupied_days} ${x.residentially_occupied_days === 1 ? 'day' : 'days'} occupied`];
   if (!x.held_full_vacancy_year) parts.push('not held all year');
   if (!x.return_lodged_on_time) parts.push('return late');
   if (x.exemption) parts.push(String(x.exemption).replace(/_/g, ' '));
   parts.push(`${BASIS_WORDS[/** @type {keyof typeof BASIS_WORDS} */ (x.acquisition_basis)]}, ${String(x.ownership).replace(/_/g, ' ')}`);
   if (x.application_fee_payable !== undefined) parts.push(`application fee ${aud(Number(x.application_fee_payable))}`);
   else parts.push(x.application_fee_waiver === 'full' ? 'application fee waived' : `consideration ${aud(Number(x.consideration))}`);
-  if (x.dwelling_kind) parts.push(`${x.dwelling_kind === 'established' ? 'established' : 'new or near-new'} dwelling notified ${x.application_date}`);
+  if (x.dwelling_kind) parts.push(`${x.dwelling_kind === 'established' ? 'established' : 'new or near-new'} dwelling notified ${longDay(x.application_date)}`);
   if (x.ownership_share !== undefined) parts.push(`share ${x.ownership_share}`);
   return parts.join('; ');
 }
@@ -354,11 +355,11 @@ export function rvfResult(value, aud) {
     throw Object.assign(new Error(words), field ? { field } : {});
   }
   const a = r.amounts;
-  const rows = [['Vacancy year', `${r.vacancy_year_start} to ${r.vacancy_year_end}`],
+  const rows = [['Vacancy year', `${longDay(r.vacancy_year_start)} to ${longDay(r.vacancy_year_end)}`],
     ['Liability', STATUS_WORDS[/** @type {keyof typeof STATUS_WORDS} */ (r.liability_status)]],
     ['Application fee basis', aud(Number(a.application_fee_base))], ['Vacancy fee multiplier', r.rates.vacancy_fee_multiplier]];
   const principal = rows.push(['Vacancy fee payable', aud(Number(a.vacancy_fee_payable))]) - 1;
-  if (r.return_due_date) rows.push(['Return due', r.return_due_date], ['Keep records until', /** @type {string} */ (r.record_retention_until)]);
+  if (r.return_due_date) rows.push(['Return due', longDay(r.return_due_date)], ['Keep records until', longDay(/** @type {string} */ (r.record_retention_until))]);
   return { inputs: rvfInputsText(input, aud), rows, principal,
     note: 'The fee is the application fee for the dwelling, doubled for a vacancy year from 9 April 2024; it is payable on the date in the notice of liability' };
 }

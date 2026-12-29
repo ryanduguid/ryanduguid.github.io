@@ -221,5 +221,5 @@ export function instantAssetWriteOffResult(value, aud) {
   const rows = [['Taxable purpose proportion of the cost', aud(r.taxablePurposeCost)],
     [r.written ? 'Instant asset write-off deduction' : 'Instant asset write-off deduction: not written off', aud(r.deduction)],
     ['Cost limit', limit]];
-  return { inputs: iawoInputsText(input, aud), rows, principal: 1, note: pageWords([r.rule, ...r.warnings].join('. ').replace(/\.\./g, '.')) };
+  return { inputs: iawoInputsText(input, aud), rows, principal: 1, note: pageWords([r.rule, ...r.warnings].join('. ').replace(/\.\./g, '.').replace(/\.$/, '')) };
 }

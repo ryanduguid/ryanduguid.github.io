@@ -624,7 +624,7 @@ export function borrowingResult(value, aud) {
     rows.push([`Accounting borrowing costs for ${year}`, asked?.[2] ?? aud(0)], [`Section 25-25 amount less accounting costs, ${year}`, asked?.[3] ?? aud(0)]);
     notes.push(...accounts.flatMap((a) => a.notes.map((note) => `Loan ${a.loan}: ${note[0].toLowerCase()}${note.slice(1)}`)));
   }
-  const note = notes.length ? notes.join(' ').replace(/\.$/, '') : undefined;
+  const note = notes.length ? notes.join(' ').replace(/\d{4}-\d{2}-\d{2}/g, longDate).replace(/\.$/, '') : undefined;
   return { inputs: borrowingInputsText(input, aud), rows, principal: 3, note, tables };
 }
 

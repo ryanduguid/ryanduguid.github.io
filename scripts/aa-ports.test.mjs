@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import * as calculations from '../assets/business-calculators.mjs';
-import { field, parseDate, parseDecimal, readFields } from '../assets/aa-command.mjs';
+import { field, longDay, parseDate, parseDecimal, readFields } from '../assets/aa-command.mjs';
 import { dec, div, lit, text } from '../assets/aa-decimal.mjs';
 import * as exact from '../assets/exact-decimal.mjs';
 import { decText, parseDec } from '../assets/non-resident-withholding.mjs';
@@ -146,7 +146,7 @@ test('the motor vehicle duty page shows the command’s duty for every recorded 
     year: '2026-27', scope_confirmed: true, emissions_category: 5, new_vehicle: true })), 'motor_vehicle_duty.emissions_category_invalid');
   const act = calculations.motorVehicleDutyInputsText({ jurisdiction: 'act', dutiable_value: '30000', duty_date: '2026-09-01', emissions_category: 'non_rated',
     new_vehicle: false }, aud);
-  assert.equal(act, 'ACT; passenger vehicle; dutiable value $30,000.00; duty date 2026-09-01; category NON-RATED, used');
+  assert.equal(act, 'ACT; passenger vehicle; dutiable value $30,000.00; duty date 1 September 2026; category NON-RATED, used');
   assert.match(calculations.motorVehicleDutyInputsText({ jurisdiction: 'qld', dutiable_value: '1', duty_date: 'd', engine: 'up_to_4_cylinders' }, aud),
     /; engine up to 4 cylinders$/);
 });
@@ -166,7 +166,7 @@ test('the insurance duty page shows the command’s duty for every recorded case
     const r = calculations.insuranceDutyResult(form(values), aud);
     assert.deepEqual(r.rows[r.principal], ['Insurance duty', aud(Number(c.amounts.duty))], c.source);
     assert.equal(r.rows.length === 3, Boolean(c.rates.rate_percent), c.source);
-    if (c.rates.abolished_from) assert.ok(r.note.endsWith(`; abolished from ${c.rates.abolished_from}`), c.source);
+    if (c.rates.abolished_from) assert.ok(r.note.endsWith(`; abolished from ${command.longDay(c.rates.abolished_from)}`), c.source);
   }
   assert.ok(shown >= 100, `${shown}`);
   assert.match(calculations.insuranceDutyInputsText({ jurisdiction: 'vic', class: 'unknown', premium: '1', effected_date: 'd' }, aud), /^VIC unknown; /);
@@ -193,7 +193,7 @@ test('the Victorian property taxes page shows the command’s total for every re
       assert.deepEqual(page.rows.at(-2), ['Taxable value uplift', aud(Number(c.amounts.taxable_value_uplift))], c.source);
       assert.equal(page.rows.filter(([label]) => label.startsWith('Value uplift, title ')).length, Object.keys(r.amounts).filter((k) => k.startsWith('value_uplift_')).length);
     }
-    if (x.tax === 'commercial_industrial') assert.deepEqual(page.rows[0], ['Transition period ends', c.rates.transition_period_ends], c.source);
+    if (x.tax === 'commercial_industrial') assert.deepEqual(page.rows[0], ['Transition period ends', longDay(c.rates.transition_period_ends)], c.source);
     if (x.tax === 'vacant_residential_land') assert.deepEqual(page.rows[0], ['Rate', `${Number(c.rates.vrlt_rate) * 100}% of the capital improved value`], c.source);
   }
   assert.deepEqual([...seen].sort(), ['commercial_industrial', 'vacant_residential_land', 'windfall_gains']);
@@ -201,7 +201,7 @@ test('the Victorian property taxes page shows the command’s total for every re
     residential_land: 'undeveloped', new_residential_concession: false })), 'input.field_unknown');
   assert.equal(calculations.vicPropertyInputsText({ tax: 'other', year: '2026', parcels: [] }, aud), '2026 other; ');
   assert.equal(calculations.vicPropertyInputsText({ tax: 'commercial_industrial', year: '2026', entry_date: '2026-01-01' }, aud),
-    '2026 commercial and industrial property tax; entry date 2026-01-01');
+    '2026 commercial and industrial property tax; entry date 1 January 2026');
 });
 
 test('the non-resident withholding page shows the command’s amounts for every recorded case its form can send', () => {
@@ -277,8 +277,8 @@ test('the foreign resident capital gains withholding page words the year, the do
   assert.match(nil.note, /^Nothing to withhold: /);
   assert.deepEqual(nil.rows[nil.principal], ['Amount to pay the ATO at settlement', '$0.00']);
   assert.throws(() => calculations.frcgwResult(form({ ...sale, asset: 'shares' }), aud), (error) => error.code !== undefined);
-  assert.match(calculations.frcgwInputsText({ acquisition_date: 'd', asset: 'other', market_value: '1', cost_base_first_element: '1', option_payments: '0',
-    vendors: [{ interest: '1', document: 'other' }] }, aud), /^Contract d; other, market value \$1\.00, purchase price \$1\.00; vendor 1: interest 1, other$/);
+  assert.match(calculations.frcgwInputsText({ acquisition_date: '2026-01-01', asset: 'other', market_value: '1', cost_base_first_element: '1', option_payments: '0',
+    vendors: [{ interest: '1', document: 'other' }] }, aud), /^Contract 1 January 2026; other, market value \$1\.00, purchase price \$1\.00; vendor 1: interest 1, other$/);
 });
 
 test('the partnership page shows net income, the shares of exempt and non-assessable non-exempt income, and its own refusals', () => {

@@ -465,11 +465,14 @@ const RATIO_WORDS = /** @type {const} */ ([
   ['worldwide_group_capital_ratio', 'Worldwide group capital ratio'],
 ]);
 
-/** A ratio as the command writes it, cut (never rounded) after 12 decimal places so a share just above 0.5 never reads as 0.5.
+/** A ratio as the command writes it, without its E notation, cut (never rounded) after 12 decimal places so a share just above 0.5 never reads as 0.5.
  * @param {string} text */
 const ratioShown = (text) => {
-  const [whole, fraction = ''] = text.split('.');
-  return fraction.length > 12 ? `${whole}.${fraction.slice(0, 12)}…` : text;
+  if (/E\+|^0E/.test(text)) return String(Number(text));
+  const [digits, power] = text.split('E-');
+  const plain = power ? `0.${'0'.repeat(Number(power) - 1)}${digits.replace('.', '')}` : text;
+  const [whole, fraction = ''] = plain.split('.');
+  return fraction.length > 12 ? `${whole}.${fraction.slice(0, 12)}…` : plain;
 };
 
 /** The ADI fields of the page's call.
@@ -594,8 +597,6 @@ export function thinCapitalisationFinancialAdiResult(value, aud) {
     inputs: thinCapitalisationFinancialAdiInputsText(input, aud),
     principal: 0,
     rows,
-    tables: {
-      deductions: r.debt_deductions.map((d) => [d.label, money(d.amount), money(d.disallowed), money(d.allowed)]),
-    },
+    tables: { deductions: r.debt_deductions.map((d) => [d.label, money(d.amount), money(d.disallowed), money(d.allowed)]) },
   };
 }

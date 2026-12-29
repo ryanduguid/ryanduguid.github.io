@@ -9,7 +9,7 @@
 // line, with its inputs, 120-digit arithmetic, rounding and refusal codes in the order the command checks them. The
 // command read ITAA 1997 compilation 268 (1 October 2026) on 26 November 2026.
 
-import { dateArg, field, flag, formatDay, money, monthsEnd, parseDecimal, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { dateArg, field, flag, formatDay, longDay, money, monthsEnd, parseDecimal, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 import { requireFields } from './money.mjs';
 import { cmp, context, dec, halfUp, int, pyDecimal, q } from './withholding-decimal.mjs';
 
@@ -382,8 +382,8 @@ const WHO = new Map([['individual', 'an individual'], ['super_or_scheme', 'a sup
 export function tofaInputsText(x, aud) {
   const figures = x.entity_type === 'individual' ? '' : ` with aggregated turnover of ${aud(Number(x.aggregated_turnover))}, assets of `
     + `${aud(Number(x.assets))} and financial assets of ${aud(Number(x.financial_assets))}`;
-  return `${x.year}; ${WHO.get(x.entity_type) ?? x.entity_type}${figures}; ${x.financial_benefits.length} financial benefits from ${x.start} `
-    + `to ${x.end} in ${x.interval_months}-month intervals${x.qualifying_security ? ', a qualifying security' : ''}; ${x.method.replace('_', ' ')}`;
+  return `${x.year}; ${WHO.get(x.entity_type) ?? x.entity_type}${figures}; ${x.financial_benefits.length} financial benefits from ${longDay(x.start)} `
+    + `to ${longDay(x.end)} in ${x.interval_months}-month intervals${x.qualifying_security ? ', a qualifying security' : ''}; ${x.method.replace('_', ' ')}`;
 }
 
 /** The figures a worked example states: the command's amounts and rate, and the benefits provided and received in total.
@@ -432,7 +432,7 @@ export function tofaResult(value, aud) {
   const key = r.method === 'straight_line' ? 'straight_line' : 'compounding';
   /** @type {[string, string][]} */
   const rows = [['Overall gain or loss', money(/** @type {string} */ (r.amounts.overall_gain_or_loss))],
-    ['Rate of return per interval', `${(Number(r.rates.rate_of_return_per_interval) * 100).toFixed(10)}%`],
+    ['Rate of return per interval', `${(Number(r.rates.rate_of_return_per_interval) * 100).toFixed(10).replace(/\.?0+$/, '')}%`],
     ...years.map((y) => /** @type {[string, string]} */ ([`Gain or loss for ${y.income_year}`, money(/** @type {string} */ (y[key]))]))];
   return { inputs, rows, principal: 2,
     tables: { intervals: /** @type {NonNullable<TofaResult['intervals']>} */ (r.intervals).map((i) => [String(i.interval), `${i.start} to ${i.end}`, money(i.opening_balance), money(i.accrual),

@@ -17,16 +17,19 @@ const parkingInputs = (value) => ({ method: value('method'), fee: value('fee'), 
   employeesStart: value('employees-start'), employeesEnd: value('employees-end'), spacesStart: value('spaces-start'),
   spacesEnd: value('spaces-end'), contribution: value('contribution') });
 
+// `1 day`, `2 days`.
+const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
+
 // The inputs the chosen method reads, as the result's first line names them.
 function parkingSummary(p, money) {
   const fee = `first business day fee ${money('fee')}`;
   const paid = `employee contributions ${money('contribution')}`;
   const method = {
-    station: `${p.benefits} benefits at ${money('each')}, ${paid}`,
-    market: `${p.benefits} benefits at a market value of ${money('each')}, ${paid}`,
-    average: `${p.benefits} benefits, lowest fees ${money('first-fee')} on the first day and ${money('last-fee')} on the last, ${paid}`,
-    register: `register value ${money('register-value')} over ${p.days} days, register first valid for the year ending 31 March ${p.firstYear}`,
-    spaces: `${p.spaces} spaces at a daily rate amount of ${money('rate')} for ${p.spaceDays} days, employees ${p.employeesStart} `
+    station: `${count(p.benefits, 'benefit')} at ${money('each')}, ${paid}`,
+    market: `${count(p.benefits, 'benefit')} at a market value of ${money('each')}, ${paid}`,
+    average: `${count(p.benefits, 'benefit')}, lowest fees ${money('first-fee')} on the first day and ${money('last-fee')} on the last, ${paid}`,
+    register: `register value ${money('register-value')} over ${count(p.days, 'day')}, register first valid for the year ending 31 March ${p.firstYear}`,
+    spaces: `${count(p.spaces, 'space')} at a daily rate amount of ${money('rate')} for ${count(p.spaceDays, 'day')}, employees ${p.employeesStart} `
       + `and ${p.employeesEnd}, eligible spaces ${p.spacesStart} and ${p.spacesEnd}, ${paid}`,
   }[p.method];
   return `${PARKING_METHODS[p.method]}, ${fee}, ${method}`;
@@ -349,10 +352,10 @@ function housingInputsSummary(method, value, money, type) {
     return `accommodation business, ${share}, market rent ${money('market-value')}, ${rent}, Type ${type} gross-up`;
   }
   if (method === 'base-year') {
-    return `Australia (non-remote) base year, market rent ${money('market-value')} over ${value('tenancy-days')} days, ${rent}, Type ${type} gross-up`;
+    return `Australia (non-remote) base year, market rent ${money('market-value')} over ${count(value('tenancy-days'), 'day')}, ${rent}, Type ${type} gross-up`;
   }
   return `Australia (non-remote) indexed year, prior statutory annual value ${money('prior-annual')}, ${value('state')}, `
-    + `last base year ending 31 March ${value('base-year-ended')}, ${value('tenancy-days')} days, ${rent}, Type ${type} gross-up`;
+    + `last base year ending 31 March ${value('base-year-ended')}, ${count(value('tenancy-days'), 'day')}, ${rent}, Type ${type} gross-up`;
 }
 
 function housingNote(method, r, type) {

@@ -3,6 +3,7 @@
 
 // The CGT page's share parcels form: reading its lines into the `cgt-parcels` input, and the rows
 // its result shows. cgt-parcels.mjs works the result out.
+import { longDay } from './aa-command.mjs';
 import { cgtParcels, PARCEL_YEARS } from './cgt-parcels.mjs';
 import { formAmount } from './form-amount.mjs';
 
@@ -87,7 +88,8 @@ export function cgtParcelsResult(value, aud) {
       if (error.message.startsWith('other_discount_capital_gains must')) {
         refused('Enter 0 as the other discount capital gains this year: a company makes no discount capital gain (ITAA 1997 s 115-10).', 'other-discount-gains');
       }
-      const words = inPageWords(error.message).replace('a YYYY-MM-DD date from 1900 to 2100', 'a day from 1900 to 2100, such as 2026-02-02');
+      const words = inPageWords(error.message).replace('a YYYY-MM-DD date from 1900 to 2100', 'a day from 1900 to 2100, such as 2026-02-02')
+        .replace(/(?<=was acquired on )[\d-]+/, (day) => longDay(day));
       refused(words, [['Parcel line', 'parcel-lines'], ['Sale line', 'sale-lines']].find(([start]) => words.startsWith(start))?.[1]);
     }
     throw error;
@@ -97,7 +99,7 @@ export function cgtParcelsResult(value, aud) {
   const got = (key) => /** @type {string} */ (a.get(key));
   const money = (/** @type {string} */ key) => aud(Number(got(key)));
   /** @type {[string, string][]} */
-  const rows = r.matches.map((m) => [`Sale ${m.disposal} of ${m.units} ${m.security} from parcel ${m.parcel} (bought ${m.acquired})`,
+  const rows = r.matches.map((m) => [`Sale ${m.disposal} of ${m.units} ${m.security} from parcel ${m.parcel} (bought ${longDay(m.acquired)})`,
     `${m.counted ? '' : `Sold in ${m.income_year}, outside the year: `}proceeds ${aud(Number(m.capital_proceeds))}, cost base `
     + `${aud(Number(m.cost_base))}, ${m.capital_loss === '0.00' ? `gain ${aud(Number(m.capital_gain))}` : `loss ${aud(Number(m.capital_loss))}`}`
     + `${m.discount && m.counted ? (m.discount.startsWith('discount') ? ', a discount capital gain' : ', no discount') : ''}`]);

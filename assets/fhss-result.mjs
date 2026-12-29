@@ -1,6 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { longDay } from './aa-command.mjs';
 import { fhss, FHSS_ESTIMATE_NOTE, FHSS_TRANSITION_NOTE } from './fhss.mjs';
 export { fhss };
 
@@ -98,8 +99,8 @@ export function fhssResult(value, aud) {
     const earnings = shownEarnings.has(row.row) ? '' : aud(Number(row.earnings));
     shownEarnings.add(row.row);
     const kind = row.type === 'employer_voluntary' ? 'Salary sacrifice' : 'Personal';
-    return [`${row.date} · ${kind}`, row.concessional ? 'Concessional' : 'Non-concessional', aud(Number(row.amount) / 100),
-      aud(Number(row.counted) / 100), row.counted === 0n ? '' : row.earningsFrom, earnings];
+    return [`${longDay(row.date)} · ${kind}`, row.concessional ? 'Concessional' : 'Non-concessional', aud(Number(row.amount) / 100),
+      aud(Number(row.counted) / 100), row.counted === 0n ? '' : longDay(row.earningsFrom), earnings];
   });
   const notes = [
     estimate ? FHSS_ESTIMATE_NOTE : '',
@@ -110,8 +111,8 @@ export function fhssResult(value, aud) {
     r.transition === 'item30' ? 'Item 30 release: the purchase, recontribution and FHSS tax rules do not apply to this release.' : '',
   ].filter(Boolean).join(' ');
   return {
-    inputs: `${basis}, determination ${facts.determinationDate} (${r.determinationYear}), `
-      + `${facts.releaseRequestDate ? `release request ${facts.releaseRequestDate}, ` : ''}${WITHHOLDING[r.withholdingBasis]}`
+    inputs: `${basis}, determination ${longDay(facts.determinationDate)} (${r.determinationYear}), `
+      + `${facts.releaseRequestDate ? `release request ${longDay(facts.releaseRequestDate)}, ` : ''}${WITHHOLDING[r.withholdingBasis]}`
       + (r.withholdingBasis === 'marginal' ? ` (marginal rate ${facts.marginalPercent}%)` : ''),
     rows, principal: 3, note: notes.replace(/\.$/, ''),
     tables: contributions.length ? { 'fhss-contributions': contributions } : {},

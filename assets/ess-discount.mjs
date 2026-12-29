@@ -10,6 +10,7 @@
 // Assessment (1997 Act) Regulations 2021, compilation 16 (27 June 2026). Values, conditions and dates are the user's
 // established facts: the calculator never values a share.
 
+import { longDay } from './aa-command.mjs';
 import { add, cmp, dateText, incomeYear, int, lit, mul, refuse, shown, sub } from './ess-core.mjs';
 import { amountOf, interests as readInterests } from './ess-input.mjs';
 import { deferred } from './ess-deferral.mjs';
@@ -338,6 +339,10 @@ export function essDiscountResult(value, aud) {
     if (error instanceof Error && error.message.endsWith(': restrictions_lifted is required')) {
       throw Object.assign(new Error('The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.'), { field: 'restrictions-lifted' });
     }
+    const [, point] = /: the deferred taxing point is (\S+) in this year; give taxing_point_value/.exec(/** @type {Error} */ (error).message) ?? [];
+    if (point) {
+      throw Object.assign(new Error(`The deferred taxing point is ${longDay(point)}, in this income year. Enter that date and the market value then (section 83A-110(1)).`), { field: 'tp-value' });
+    }
     if (!(error instanceof Error && error.message.includes('is not an input of an interest whose treatment is'))) throw error;
     throw Object.assign(new Error('Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.'),
       { field: FORM_DEFERRAL.find((name) => value(name).trim() !== '') });
@@ -346,13 +351,13 @@ export function essDiscountResult(value, aud) {
   const money = (/** @type {string} */ key) => aud(Number(new Map(Object.entries(r.amounts)).get(key)));
   const rows = [['Discount on the interest', aud(Number(row.discount))],
     ['Treatment', TREATMENTS.get(row.treatment) ?? `Deferred (${row.rule})`]];
-  if (row.deferred_taxing_point) rows.push(['Deferred taxing point', `${row.deferred_taxing_point} (${row.taxing_point_rule})`]);
+  if (row.deferred_taxing_point) rows.push(['Deferred taxing point', `${longDay(row.deferred_taxing_point)} (${row.taxing_point_rule})`]);
   if (row.treatment === 'start_up') rows.push(['Start-up discount not included', money('start_up_discounts')]);
   rows.push(['Upfront discounts eligible for the reduction (label D)', money('upfront_eligible_discounts')],
     ['Other upfront discounts (label E)', money('upfront_other_discounts')], ['Deferred discounts (label F)', money('deferred_amounts')],
     ['Less the reduction (s 83A-35)', money('reduction')], [`Assessable discount for ${r.year} (label B)`, money('assessable_discount')]);
   const elsewhere = row.income_year !== null && row.income_year !== r.year;
   const note = elsewhere ? `The interest’s amount is included in ${row.income_year}, not ${r.year}` : 'Amounts are rounded to the cent';
-  return { inputs: `${r.year}; ${row.kind} acquired ${row.acquired} for ${aud(Number(row.consideration))}, worth `
+  return { inputs: `${r.year}; ${row.kind} acquired ${longDay(row.acquired)} for ${aud(Number(row.consideration))}, worth `
     + `${aud(Number(row.value_at_acquisition))}`, rows, principal: rows.length - 1, note };
 }

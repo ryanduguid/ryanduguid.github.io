@@ -100,6 +100,6 @@ export function scheduleResult(value, aud) {
     const rates = Object.entries(r.rates).map(([k, v]) => `${k} ${v}`).join(', ');
     return { rows, inputs, note: `${chosen.name} (${chosen.command}): ${r.withholding_basis ?? rates}` };
   } catch (error) {
-    return { rows: [], inputs, note: `${chosen.name} is not worked: ${/** @type {Error} */ (error).message}` };
+    return { rows: [], inputs, note: `${chosen.name} is not worked: ${/** @type {Error} */ (error).message.replace(/\.$/, '')}` };
   }
 }

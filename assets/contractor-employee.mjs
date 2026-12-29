@@ -208,6 +208,9 @@ function pageRefusal(error, input) {
   return field ? fieldError(words, field) : error;
 }
 
+/** `1 day`, `2 days`. @param {unknown} n @param {string} unit */
+const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function contractorEmployeeResult(value, aud) {
   const input = contractorFormInput(value);
@@ -222,7 +225,7 @@ export function contractorEmployeeResult(value, aud) {
   const gstLabel = { none: 'Contractor: GST, none as not registered', cost: 'Contractor: GST, not claimable',
     credit: 'Contractor: GST, claimed back as a credit' }[input.gst ? (r.gstCost ? 'cost' : 'credit') : 'none'];
   const rows = [
-    [`Hours worked in the year, ${r.weeksWorked.toLocaleString('en-AU')} weeks`, hours],
+    [`Hours worked in the year, ${count(r.weeksWorked.toLocaleString('en-AU'), 'week')}`, hours],
     ['Employee: salary, including paid leave', aud(r.salary)],
     ['Employee: leave loading', aud(r.loading)],
     [`Employee: super guarantee at ${r.sgRate}%`, aud(r.employeeSuperGuarantee)],
@@ -256,8 +259,8 @@ export function contractorEmployeeResult(value, aud) {
 export function contractorInputsText(x, aud) {
   const pick = (/** @type {boolean} */ flag, /** @type {string} */ yes, /** @type {string} */ no) => (flag ? yes : no);
   const gst = x.gst ? pick(x.credits, 'GST registered, credit claimed', 'GST registered, no credit') : 'not GST registered';
-  return `${x.year}; ${x.hours} hours a week; salary ${aud(Number(x.salary))}, ${x.annualLeave} weeks annual leave, `
-    + `${x.loading}% loading${pick(x.loadingQualifying, '', ' (not ordinary time earnings)')}, ${x.otherLeave} weeks other leave; `
+  return `${x.year}; ${count(x.hours, 'hour')} a week; salary ${aud(Number(x.salary))}, ${count(x.annualLeave, 'week')} annual leave, `
+    + `${x.loading}% loading${pick(x.loadingQualifying, '', ' (not ordinary time earnings)')}, ${count(x.otherLeave, 'week')} other leave; `
     + `payroll tax ${x.payrollRate}% ${pick(x.payrollSuper, 'with', 'without')} super, workers compensation ${x.wcRate}% `
     + `${pick(x.wcSuper, 'with', 'without')} super; contractor ${aud(Number(x.rate))} an hour, non-labour ${aud(Number(x.nonLabour))}, `
     + `expenses ${aud(Number(x.expenses))}, own super ${aud(Number(x.ownSuper))}, ${gst}; `

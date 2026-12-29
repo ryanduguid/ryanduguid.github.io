@@ -120,7 +120,7 @@ test('FHSS switches to the ledger, keeps the discrepancy on printed working and 
   const working = form.locator('table[data-results]');
   await expect(working.locator('tbody tr')).toHaveCount(3);
   await expect(working.getByRole('row').filter({
-    has: page.getByRole('rowheader', { name: '2024-01-01 · Salary sacrifice', exact: true }),
+    has: page.getByRole('rowheader', { name: '1 January 2024 · Salary sacrifice', exact: true }),
   })).toContainText('$6,000.00');
   await page.emulateMedia({ media: 'print' });
   await expect(form.locator('output')).toContainText(/\$7,859.*\$5,190.*difference remains unresolved/);
