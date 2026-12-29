@@ -59,8 +59,8 @@ annotation) instead, as is a `web.archive.org` snapshot that fails with any
 transport error (such as a refused connection), because the archive refuses
 bursts of automated requests.
 HTTP 4xx other than the refusals below, including a 404 from the
-archive, and DNS and other transport failures on other hosts still fail pull
-requests, and an own-repository link that warns still gets its identity and
+archive, and unknown hosts and other transport failures on other hosts still
+fail pull requests, and an own-repository link that warns still gets its identity and
 archive lookup. The weekly scheduled and manual runs keep
 every failure strict, so a host that stays down fails within a week.
 
