@@ -165,18 +165,23 @@ fn check_measure_statuses(status_by_measure: &std::collections::HashMap<&str, &s
             .values()
             .filter(|s| **s == "legislated")
             .count(),
-        18
+        19
     );
     assert_eq!(
         status_by_measure
             .values()
             .filter(|s| **s == "announced")
             .count(),
-        20
+        19
     );
     // Act No. 86 of 2026 (C2026A00086) is enacted law despite the ATO summary showing TBD.
     assert_eq!(
         status_by_measure.get("Foreign resident CGT regime: transitional arrangements"),
+        Some(&"legislated")
+    );
+    // Schedule 6 to the same Act covers the 4 recipients MYEFO 2025-26 names.
+    assert_eq!(
+        status_by_measure.get("Supporting philanthropy"),
         Some(&"legislated")
     );
     // MYEFO 2026-27 adds to that regime; part of the addition is not yet law.
