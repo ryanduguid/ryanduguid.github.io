@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/payday-super/
 
 The checker keeps each super contribution at risk until evidence proves the fund received it on time. For a due date, use the Payday Super due date and SGC calculator.
 
-Current release payday-super-checker v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
+Current release payday-super-checker v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 30 December 2026.
 
 ## Fictional worked example
 

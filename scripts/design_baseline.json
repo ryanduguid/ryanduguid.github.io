@@ -594,7 +594,7 @@
       "51c47b7f7a3f6401abab9c19ea10e05fb4971429659bd1d58cdc127c06c72063"
     ],
     "tools/payday-super/index.html": [
-      "8c2a70ab9a4beeb965e0da61bf494210de028b67cd53b7269c3d28144104bb37"
+      "a1ddf39a14d7486d1d8bc698631f1fd74c08144c0d72fb18631aa073ea04fe4d"
     ],
     "tools/refusals/index.html": [
       "ec62f76727d0ab31006db8342fd85c73606b03c066e188e328977903c44b32cd"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "b8f381ec9ea0746e40d530149b0407a7e64b24a42c5b85e467a37e1d0485ea35"
+    "sitemap.xml": "56469c472598ac834d51cc64107e8d0c235a2d1fea80d4d1e1c43ba8ced18a03"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [

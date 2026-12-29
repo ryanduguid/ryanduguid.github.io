@@ -5421,7 +5421,7 @@ Source: https://duguid.com.au/tools/payday-super/
 
 The checker keeps each super contribution at risk until evidence proves the fund received it on time. For a due date, use the Payday Super due date and SGC calculator.
 
-Current release payday-super-checker v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
+Current release payday-super-checker v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 30 December 2026.
 
 ## Fictional worked example
 
@@ -17220,7 +17220,9 @@ Financial year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 Subsidiary Parent’s share of the subsidiary, as a fraction such as 0.8 Parent’s investment account for the subsidiary Consideration paid (AUD) Non-controlling interest at acquisition (AUD) Tax rate on eliminated unrealised profit, as a fraction
 
-One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side. A seller with no tax needs that line at 0.00.
+One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side.
+
+For unrealised profit, a seller with no tax needs its tax line at 0.00.
 
 Parent’s trial balance: account | class | amountCash | asset | 46000.00 Investment in S Ltd | asset | 80000.00 Receivable from S Ltd | asset | 10000.00 Inventory | asset | 30000.00 Share capital | equity | 100000.00 Retained earnings | equity | 50000.00 Sales | income | 160000.00 Cost of sales | expense | 120000.00 Income tax expense | expense | 24000.00 Subsidiary’s trial balance: account | class | amountCash | asset | 33000.00 Inventory | asset | 15000.00 Plant | asset | 80000.00 Payable to P Ltd | liability | 10000.00 Share capital | equity | 60000.00 Retained earnings | equity | 30000.00 Sales | income | 100000.00 Cost of sales | expense | 60000.00 Income tax expense | expense | 12000.00 Subsidiary’s equity at acquisition: account | amountShare capital | 60000.00 Retained earnings | 20000.00 Intra-group balances: receivable entity | account | payable entity | account | amountP Ltd | Receivable from S Ltd | S Ltd | Payable to P Ltd | 10000.00 Intra-group income and expenses: income entity | account | expense entity | account | amountS Ltd | Sales | P Ltd | Cost of sales | 40000.00 Unrealised profit in closing inventory: seller | buyer | inventory account | cost of sales account | profit | income tax expense or income account | deferred tax accountS Ltd | P Ltd | Inventory | Cost of sales | 5000.00 | Income tax expense | Deferred tax asset
 
@@ -22546,7 +22548,7 @@ Day acquired Income year2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 InterestShares Rights (options) to acquire shares Amount you paid for them Market value when acquired
 
-Enter totals for the parcel. For rights valued by the regulations’ tables, leave the market value blank.
+Enter parcel totals. For rights valued by the regulations’ tables, leave the market value blank.
 
 Rights only
 
@@ -22564,13 +22566,13 @@ Deferred taxing point (Subdivision 83A-C)
 
 Day the restrictions and forfeiture risk ended Rights: day exercised Rights: day the resulting shares’ restrictions ended Acquired before 1 July 2022: day employment ended Day disposed of Cost base Deferred taxing point Market value at that point
 
-For a deferred interest, leave blank any day that has not happened, including the day employment ended if you are still employed. The calculator asks for the value at the taxing point when it falls in the year.
+For a deferred interest, leave blank any day that has not happened, including the day employment ended if still employed. The calculator asks for the taxing point’s value if it falls in the year.
 
 Income test for the $1,000 reduction (s 83A-35)
 
 Taxable income Reportable fringe benefits Reportable super contributions Total net investment loss
 
-Enter taxable income with the whole discount included, before the $1,000 reduction, and without any assessable first home super saver released amount (s 83A-35(2)(b)).
+Taxable income: before the $1,000 reduction, without first home super saver amounts.
 
 Calculate
 

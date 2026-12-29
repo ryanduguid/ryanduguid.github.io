@@ -28,7 +28,9 @@ Financial year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
 Subsidiary Parent’s share of the subsidiary, as a fraction such as 0.8 Parent’s investment account for the subsidiary Consideration paid (AUD) Non-controlling interest at acquisition (AUD) Tax rate on eliminated unrealised profit, as a fraction
 
-One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side. A seller with no tax needs that line at 0.00.
+One entry a line, cells split by |. Classes: asset, liability, equity, income, expense. Amounts in digits, such as 46000.00, each on its natural side.
+
+For unrealised profit, a seller with no tax needs its tax line at 0.00.
 
 Parent’s trial balance: account | class | amountCash | asset | 46000.00 Investment in S Ltd | asset | 80000.00 Receivable from S Ltd | asset | 10000.00 Inventory | asset | 30000.00 Share capital | equity | 100000.00 Retained earnings | equity | 50000.00 Sales | income | 160000.00 Cost of sales | expense | 120000.00 Income tax expense | expense | 24000.00 Subsidiary’s trial balance: account | class | amountCash | asset | 33000.00 Inventory | asset | 15000.00 Plant | asset | 80000.00 Payable to P Ltd | liability | 10000.00 Share capital | equity | 60000.00 Retained earnings | equity | 30000.00 Sales | income | 100000.00 Cost of sales | expense | 60000.00 Income tax expense | expense | 12000.00 Subsidiary’s equity at acquisition: account | amountShare capital | 60000.00 Retained earnings | 20000.00 Intra-group balances: receivable entity | account | payable entity | account | amountP Ltd | Receivable from S Ltd | S Ltd | Payable to P Ltd | 10000.00 Intra-group income and expenses: income entity | account | expense entity | account | amountS Ltd | Sales | P Ltd | Cost of sales | 40000.00 Unrealised profit in closing inventory: seller | buyer | inventory account | cost of sales account | profit | income tax expense or income account | deferred tax accountS Ltd | P Ltd | Inventory | Cost of sales | 5000.00 | Income tax expense | Deferred tax asset
 
