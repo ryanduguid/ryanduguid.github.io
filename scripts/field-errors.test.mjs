@@ -290,6 +290,13 @@ const OWN_CALLS = new Map(Object.entries({
     registrationApplicationDay: v('registration-application-day') }, aud),
 }));
 
+test('a number field reads in digits however it is typed', () => {
+  const read = (value, type = 'number') => typedValue({ type, inputMode: '', pattern: '', value });
+  assert.deepEqual(['1e5', '1.5E+3', '-2e2', '5e-3', '.5', '-.5', '1250.50', ''].map((value) => read(value)),
+    ['100000', '1500', '-200', '0.005', '0.5', '-0.5', '1250.50', '']);
+  assert.equal(read('1e5', 'text'), '1e5');
+});
+
 test('each refusal in refusal-fields.json marks its field', () => {
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
   const page = read('assets/accounting-pages.mjs');

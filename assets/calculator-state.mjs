@@ -507,11 +507,13 @@ function isValidValue(spec, value) {
 }
 
 /**
- * A control's value, with the 0 that a typed '.5' leaves out and the calculators need.
+ * A control's value, with the 0 that a typed '.5' leaves out and the calculators need, and 1e5 in digits.
  * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} control
  */
 export function typedValue(control) {
   const { inputMode, type, value } = control;
+  // A number field accepts 1e5, and only some calculators read it.
+  if (type === 'number' && /e/i.test(value)) return String(Number(value));
   return type === 'number' || inputMode === 'decimal' || control.pattern ? value.replace(/^-?(?=\.)/, '$&0') : value;
 }
 

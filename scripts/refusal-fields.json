@@ -116,7 +116,7 @@
   {"calc": "fbt-expense-payment", "change": {"expenditure": "0"}, "field": "paid", "message": "The payment or reimbursement cannot be more than the employee’s expenditure (section 20)."},
   {"calc": "fbt-expense-payment", "change": {"portion-deduction": "5000"}, "field": "portion-deduction", "message": "The deduction for the recipient’s portion cannot be more than that portion, the expenditure less the payment net of the contribution."},
   {"calc": "fbt-housing", "change": {"tenancy-days": "0"}, "field": "tenancy-days", "message": "Tenancy days must be a whole number from 1 to 365 under the base year rule."},
-  {"calc": "fbt-instalment", "change": {"estimate": "1e5"}, "field": null, "message": "estimated_tax must be a non-negative amount in dollars with at most 2 decimal places."},
+  {"calc": "fbt-instalment", "change": {"estimate": "0.001"}, "field": null, "message": "estimated_tax must be a non-negative amount in dollars with at most 2 decimal places."},
   {"calc": "fbt-instalment", "change": {"credits": "250000"}, "field": "credits", "message": "Enter credits claimed at 6B of no more than the instalments for the year that fell due before this one: a section 112A credit is at most the instalments paid before it, less earlier credits (FBTAA ss 111(1) and 112(1))."},
   {"calc": "fbt-lafha", "change": {"allowance": "0"}, "field": null, "message": "The accommodation and food components together cannot exceed the allowance."},
   {"calc": "fbt-lafha", "change": {"adult-days": "0"}, "field": "adult-days", "message": "Enter eligible adult or child days to claim a food reduction."},

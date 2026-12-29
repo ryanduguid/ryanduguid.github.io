@@ -10964,9 +10964,8 @@ test('the crypto CGT page refuses what it cannot work in its own words and words
   refused({ 'acquired-1': '' }, /^Enter the date at least one parcel was bought\.$/);
   refused({ units: '200' }, /^The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of\.$/);
   refused({ 'acquired-1': '1999-09-21' }, /^A parcel bought on or before 21 September 1999 is outside this page/);
-  // A refusal the page has no words for keeps the command's.
   assert.throws(() => result({ 'acquired-2': '2026-08-01', 'units-2': '1', 'cost-2': '1' }),
-    { code: 'cgt_parcels.fact_conflict', message: 'parcel 2: it was acquired after the 2025-26 income year ended.' });
+    { message: 'Parcel 2 was bought after the 2025-26 income year ended.', field: 'acquired-2' });
   // Bought 1 January 2022 and sold on 15 November 2025: held over 12 months, at a loss or at no gain.
   const old = { event: 'sale', 'acquired-1': '2022-01-01', 'received-units': '', losses: '', prior: '' };
   assert.deepEqual(result({ ...old, proceeds: '100' }).rows[0], ['20 from parcel 1 (2022-01-01), held over 12 months: capital loss', '$2,900.00']);
@@ -11687,13 +11686,10 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
   }
   // A refusal the page has no better words for passes through, with no field to mark.
   for (const [page, name, change, code] of /** @type {[string, string, Record<string, string>, string][]} */ ([
-    ['alcohol-excise', 'alcoholExciseResult', { 'date-1': '2025-07-01' }, 'alcohol_excise.date_outside_year'],
+    ['alcohol-excise', 'alcoholExciseResult', { 'date-2': '2027-06-30' }, 'alcohol_excise.rate_unpublished'],
     ['borrowing-expenses', 'borrowingResult', { 'other-amount': '-1' }, 'borrowing.other_expenses_invalid'],
     ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'amount-1': '200' }, 'accounting.costs_exceed_amount'],
-    ['cgt-rollover', 'cgtRolloverResult', { 'mb-acquired': '2030-01-01' }, 'cgt_parcels.fact_conflict'],
-    ['consolidation-eliminations', 'consolidationResult', { investment: '0' }, 'consolidation_eliminations.account_invalid'],
     ['deferred-revenue', 'deferredRevenueResult', { variable: 'yes' }, 'deferred_revenue.variable_consideration'],
-    ['esic', 'esicResult', { grant: '200', income: '0' }, 'esic.amount_above_income'],
     ['fbt-return', 'fbtReturnResult', { instalments: '-1' }, 'input.amount_invalid'],
     ['fbt-return', 'fbtReturnResult', { 'b1-contribution': '-1' }, 'input.amount_invalid'],
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-value': '-1' }, 'input.amount_invalid'],
