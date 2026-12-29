@@ -171,7 +171,7 @@ export function atoPenaltiesInterestTool(kit, atoPenaltiesInterest, atoPenaltyYe
       + '(GIC accepts assumedAnnualRate for later days). Refuses fields belonging to another question, discretionary remission '
       + 'estimates and Subdivision 284-C scheme penalties.',
     inputSchema: atoPenaltiesSchema(kit, atoPenaltyYears),
-    names: [[/: size\b/, ': entitySize'], [/(payment \d+): paid_on\b/, '$1: date']],
+    names: [[/: size\b/, ': entitySize'], [/: to\b/, ': toDate'], [/(payment \d+): paid_on\b/, '$1: date']],
     run(input) {
       const r = /** @type {Record<string, any>} */ (atoPenaltiesInterest(atoPenaltiesInput(input)));
       // atoPenaltiesInterest refuses any question but the 6 ATO_FORMATTERS keys, and returns the one it worked.

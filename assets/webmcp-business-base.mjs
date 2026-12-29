@@ -244,8 +244,14 @@ function individualFacts({ place, status, resides, absent, home }, duty, land) {
   return [...(duty && place === 'AU-VIC' && status === 'nz' ? ['nzResident'] : []), ...(absentee ? ['resides', 'absent'] : [])];
 }
 
+/** Whether the facts given for a discretionary trust settle its test, whatever the others are. Western Australia's
+ * result states the takers in default's share, so it is always asked for. @param {Record<string, any>} input */
+const trustSettled = ({ place, amendable, capitalPercent, control, named, defaultsPercent }) => (place === 'AU-NSW' ? amendable || Number(capitalPercent) > 0
+  : place === 'AU-SA' ? control || named || Number(defaultsPercent) > 0 : place === 'AU-ACT' && named === false);
+
 /** The inputs that decide who is foreign in assets/foreign-surcharge.mjs for this place, buyer and property. None is
- * asked for where the place charges nothing, or for land tax on no land. @param {Record<string, any>} input */
+ * asked for where the place charges nothing, for land tax on no land or where a fact given settles the test.
+ * @param {Record<string, any>} input @returns {string[]} */
 function surchargeFacts(input) {
   const { place, buyer, use, overseas } = input;
   const victoria = place === 'AU-VIC';
@@ -253,8 +259,10 @@ function surchargeFacts(input) {
   const land = input.landValue > 0 && (victoria || place === 'AU-QLD' || (use === 'residential' && ['AU-NSW', 'AU-TAS', 'AU-ACT'].includes(place)));
   if (!duty && !land) return [];
   if (buyer === 'individual') return individualFacts(input, duty, land);
+  if (buyer === 'discretionary' && trustSettled(input)) return [];
   if (buyer === 'discretionary') return SURCHARGE_TRUST_FACTS.get(place) ?? [...(duty ? ['capitalPercent'] : []), ...(land ? ['named'] : [])];
-  if (place === 'AU-NSW') return ['largestForeignPercent', 'foreignPercent'];
+  // The largest interest is part of all of them, so it is nil where they are.
+  if (place === 'AU-NSW') return Number(input.foreignPercent ?? 1) === 0 ? [] : ['largestForeignPercent', 'foreignPercent'];
   const company = buyer === 'company';
   if (company && overseas) return [];
   return [...(company ? ['overseas'] : []), ...(duty || !victoria ? ['foreignPercent'] : []),
@@ -315,9 +323,10 @@ const foreignSurchargeTool = ({ foreignSurcharge, firbApplicationFee }) => tool(
       home: input.home ?? false, overseas: input.overseas ?? false, amendable: input.amendable ?? false,
       control: input.control ?? false, named: input.named ?? false },
     { place: input.place, use: input.use, value: String(input.value), share: String(input.share), land: String(input.landValue) });
+    const untested = !input.landValue && surchargeFacts({ ...input, landValue: 1 }).some((name) => !supplied.has(name));
     const result = {
       dutySurchargeRatePercent: r.dutyRate, dutySurcharge: dollars(r.duty), dutyTest: r.dutyTest,
-      landTaxSurcharge: dollars(r.land), landTaxTest: r.landTest, currency: 'AUD',
+      landTaxSurcharge: dollars(r.land), landTaxTest: untested ? 'Not tested: no taxable land value entered' : r.landTest, currency: 'AUD',
       basis: 'Each jurisdiction\'s rate and test of a foreign buyer as its revenue office states them, read 18 November 2026; the revenue office decides.',
       source: `${CALCULATORS}foreign-surcharge/`,
     };
@@ -378,6 +387,7 @@ const longServiceLeaveTool = (longServiceLeave) => tool({
 const borrowingTool = (borrowingSchedule, years) => tool({
   name: 'calculate_borrowing_expenses',
   title: 'Borrowing expenses section 25-25 schedule',
+  names: [[/\bloan_start\b/, 'firstBorrowed'], [/\bloan_term_end\b/, 'contractEnd']],
   description: 'Borrowing expenses deductions under ITAA 1997 s 25-25 for up to 20 loans and every income year of each: each year’s '
     + 'remaining expenditure, days, maximum deduction and deduction at the income use, the year asked about’s totals in AUD, and the $100 '
     + 'rule of s 25-25(6) across loans first drawn in the same year. A refinancing is the earlier loan repaid on the new loan’s first '

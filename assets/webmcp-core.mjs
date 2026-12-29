@@ -98,15 +98,17 @@ const LEVY_COUNTS = new Map([['s 3B(1)', 'baseRate'], ['s 3B(2)', 'annualSalary'
   ['s 3B(3)(a)', 'casualBasePay and casualLoading'],
   ['s 3B(3)(b)', 'ordinaryPay, or set instrumentSpecifiesLoading and loadingQuantifiable to true where both are so']]);
 
-/** The pay inputs above zero that the levy does not count, refused where it counts none of them.
- * @param {Record<string, any>} fields @param {{branch: string, ignored?: string[]}} result */
-function uncountedPay(fields, { branch, ignored = [] }) {
+/** The pay inputs above zero that the levy does not count, refused where it counts none of them, unless the branch's own
+ * pay is given as nil and a salary sacrifice or bonus makes the wages.
+ * @param {Record<string, any>} fields @param {{branch: string, eligibleWagesCents: number, ignored?: string[]}} result */
+function uncountedPay(fields, { branch, eligibleWagesCents, ignored = [] }) {
   const read = LEVY_PAY.get(fields.branch) ?? [];
   const left = ignored.map((name) => CASUAL_PAY.get(name) ?? name);
   const supplied = new Map(Object.entries(fields));
   const entered = [...LEVY_PAY.values()].flat().filter((name) => Number(supplied.get(name) ?? '0') > 0);
   const uncounted = entered.filter((name) => !read.includes(name) || left.includes(name));
-  if (entered.length && uncounted.length === entered.length) {
+  const otherWages = fields.branch !== 'casual' && supplied.has(read[0]) && eligibleWagesCents > 0;
+  if (entered.length && uncounted.length === entered.length && !otherWages) {
     throw new Error(`The levy under ${branch === 'pre-2024' ? 'the casual method before 2024' : branch} counts none of the pay given in ${entered.join(' and ')}: `
       + `give ${LEVY_COUNTS.get(branch)}, or choose the branch that matches the pay.`);
   }

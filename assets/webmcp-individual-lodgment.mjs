@@ -24,6 +24,7 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
   return tool({
     name: 'check_lodgment_required',
     title: 'Do I need to lodge a tax return',
+    names: [[/^residency must be .*$/, 'part_year needs monthsResident, a whole number from 1 to 12.']],
     description: `Whether one individual must lodge their own income tax return for ${LODGMENT_YEARS[0]} to ${LODGMENT_YEARS.at(-1)} `
       + 'under that year\'s lodgment instrument made under ITAA 1936 s 161 (the Notices to 2022-23, the Taxation Laws instruments from '
       + '2023-24): the conditions of ss 6(2), 6(3) and 6(10) (the $18,200 threshold, $13,464 plus $395 a month part-year, $416 under 18, '

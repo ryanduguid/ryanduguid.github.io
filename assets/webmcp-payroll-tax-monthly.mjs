@@ -32,6 +32,8 @@ export function payrollTaxMonthlyTool(kit, calculate) {
   return tool({
     name: 'calculate_payroll_tax_monthly',
     title: 'Payroll tax monthly return calculator',
+    names: [[/Use payroll-tax with periodic_tax and other_refunds/, 'Use calculate_payroll_tax_reconcile with periodicTax and otherRefunds'],
+      [/Use payroll-tax with periodic_tax and periodic_levy/, 'Use calculate_payroll_tax_reconcile with periodicTax and periodicLevy']],
     description: DESCRIPTION,
     inputSchema: record({
       year: choice([...calculate.PAYROLL_MONTHLY_YEARS], 'Financial year: 2026-27.'),

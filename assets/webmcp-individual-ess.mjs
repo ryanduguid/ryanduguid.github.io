@@ -100,6 +100,7 @@ export function essDiscountTool(kit, { ESS_YEARS, MAX_INTERESTS, CAUSES, essDisc
   return tool({
     name: 'calculate_ess_discount',
     title: 'Employee share scheme discount calculator',
+    names: [[/\bmarket_value is required/, 'marketValue is required']],
     description: `Works out, in AUD, what ITAA 1997 Division 83A includes in an Australian resident's assessable income for ${ESS_YEARS.at(-1)} `
       + `to ${ESS_YEARS[0]} for employee share scheme shares and rights acquired from 1 July 2015: each discount taxed upfront `
       + '(s 83A-25) or at the deferred taxing point (ss 83A-105 to 83A-120, with the 30-day rule), the start-up concession '
