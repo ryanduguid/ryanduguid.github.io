@@ -736,6 +736,7 @@
   }
 
   body.print-working .site-footer__inner {
+    break-inside: avoid;
     padding-block: var(--space-2) 0;
     font-size: 8pt;
   }

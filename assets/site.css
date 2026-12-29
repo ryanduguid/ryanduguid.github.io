@@ -3724,10 +3724,10 @@ button.bonus-remove {
 
   /* Printed calculator working ends with a blank sign-off for its reviewer. */
   body:has(form[data-calculator], #calc-form) .site-footer__inner::after {
-    content: "Reviewer: ____________________\A Review date: ____________________";
+    content: "Reviewer: ____________________   Review date: ____________________";
     display: block;
-    margin-top: var(--space-5);
-    white-space: pre-line;
+    margin-top: var(--space-2);
+    white-space: pre-wrap;
   }
 
   .byline a[href^="https://"]::after,

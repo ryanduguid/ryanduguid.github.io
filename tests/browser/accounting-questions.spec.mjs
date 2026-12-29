@@ -425,7 +425,7 @@ test('Copy result gives the name, year, inputs, rows, sources and share link of 
   expect(copied).toContain('\nTaxable value: $2,895.00\n');
   expect(copied).toContain('FBT at 47%: $2,830.45');
   expect(copied).toMatch(/\n\nSources:\nFringe Benefits Tax Assessment Act 1986: https:\/\/www\.legislation\.gov\.au\//);
-  expect(copied.split('\n\n').at(-1)).toMatch(/\/tools\/business-calculators\/fbt-car\/#v=1&calc=fbt-car&/);
+  expect(copied.split('\n\n').at(-1)).toMatch(/^Copied \d{1,2} [A-Z][a-z]+ \d{4} from http\S+\/tools\/business-calculators\/fbt-car\/#v=1&calc=fbt-car&/);
   await form.getByLabel('Days used or available for private use').fill('100');
   await expect(copy).toBeHidden();
   await expect(form.getByText('Result copied')).toHaveCount(0);
@@ -496,6 +496,57 @@ test('a label the visitor typed goes in the copied result and not in its link', 
   expect(decodeURIComponent(blocks.at(-1))).not.toContain('quokka');
 });
 
+test('Copy result gives a table amounts below zero that a spreadsheet can add up', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__copied = text; } } });
+  });
+  await page.goto('/tools/business-calculators/franking-account/');
+  const form = page.locator('form[data-calculator]').first();
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('table td').filter({ hasText: /^\u2212\$/ }).first()).toBeVisible();
+  await form.getByRole('button', { name: 'Copy result', exact: true }).click();
+  const cells = (await page.evaluate(() => window.__copied)).split('\n').filter(line => line.includes('\t')).join('\t').split('\t');
+  expect(cells.some(cell => /^-\$\d/.test(cell))).toBe(true);
+  expect(cells.filter(cell => cell.startsWith('\u2212'))).toEqual([]);
+});
+
+test('Print working lists the answers behind the result, then takes them away', async ({ page }) => {
+  await page.addInitScript(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await page.goto('/tools/individual-tax/residency-days/');
+  const form = page.locator('form[data-calculator]').first();
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await form.getByRole('button', { name: 'Print working', exact: true }).click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(form.getByText('Entered on the form, apart from blanks and zeros')).toBeVisible();
+  await expect(form.getByText('Period 1 arrival day: 2025-07-01', { exact: true })).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(form.getByText('Entered on the form')).toHaveCount(0);
+});
+
+test('a refused amount shows its label, clear of the header', async ({ page }) => {
+  for (const [path, field] of [['business-calculators/gst-corrections', 0], ['business-calculators/lease', 0], ['business-calculators/company-tax', 1]]) {
+    await page.goto(`/tools/${path}/`);
+    const form = page.locator('form[data-calculator]').first();
+    await waitForCalculator(form);
+    const input = form.locator('input[required][type="number"]:visible').nth(field);
+    await input.fill('');
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await expect(input).toBeFocused();
+    const [label, header] = await Promise.all([input.evaluate(node => node.labels[0].getBoundingClientRect().top), page.locator('.site-header').boundingBox()]);
+    expect(label, path).toBeGreaterThanOrEqual(Math.max(0, header.y + header.height));
+    expect(label, path).toBeLessThan(page.viewportSize().height);
+  }
+});
+
+test('repeated sets of fields are named groups', async ({ page }) => {
+  await page.goto('/tools/business-calculators/fbt-return/');
+  await waitForCalculator(page.locator('form[data-calculator]').first());
+  await expect(page.getByRole('group', { name: 'Benefit 1', exact: true }).getByLabel('Employee', { exact: true })).toHaveCount(1);
+  await expect(page.getByRole('group', { name: 'Benefit 2 (optional)', exact: true }).getByLabel('Employee', { exact: true })).toHaveCount(1);
+});
+
 for (const [path, name, hidden, kept, sentence] of [
   ['/tools/business-calculators/fbt-car/', 'FBT car calculator', 'How the FBT car calculator works', 'What the FBT car calculator does not cover'],
   ['/tools/individual-tax/income-tax/', 'Income tax calculator', 'How the income tax calculator works', 'What the income tax calculator does not compute'],
@@ -511,7 +562,7 @@ for (const [path, name, hidden, kept, sentence] of [
     await form.getByRole('button', { name: 'Print working', exact: true }).click();
     await page.emulateMedia({ media: 'print' });
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
-    await expect(page.getByText(/^Printed \d{1,2} [A-Z][a-z]+ \d{4}\.$/)).toBeVisible();
+    await expect(page.getByText(/^Printed \d{1,2} [A-Z][a-z]+ \d{4} from \S+\/tools\/\S+\/$/)).toBeVisible();
     await expect(form.locator('output .result-inputs')).toBeVisible();
     await expect(form.locator('.sources-applied li').first()).toBeVisible();
     // What the calculator leaves out qualifies the result, so it prints with it.

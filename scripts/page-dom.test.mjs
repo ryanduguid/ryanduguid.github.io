@@ -20,6 +20,7 @@ class Element {
       textContent: '', listeners: new Map(), offsetHeight: 44, offsetTop: NaN });
   }
   replaceChildren() { this.children = []; }
+  scrollIntoView() {}
   get tagName() { return this.tag.toUpperCase(); }
   get parentElement() { return this.parent; }
   get previousElementSibling() { return this.parent.children[this.parent.children.indexOf(this) - 1] ?? null; }

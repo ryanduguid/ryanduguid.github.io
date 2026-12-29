@@ -94,17 +94,41 @@ window.addEventListener('afterprint', () => {
   for (const fold of unfolded) fold.open = false;
 });
 
-/** Prints one calculator's result alone, under the day it printed. The browser's own Print still prints the whole page.
+const today = () => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long' }).format();
+
+/** The answers a result rests on, one a line, without the fields left blank or at 0. @param {HTMLFormElement} form */
+function answersGiven(form) {
+  const text = node => node?.firstChild?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+  return [...form.elements].filter(control => control.name && control.matches('input:not([type="file"]), select, textarea')
+    && !control.matches(':disabled') && !control.closest('[hidden]')
+    && (/^(?:radio|checkbox)$/.test(control.type) ? control.checked : !/^0*(?:\.0*)?$/.test(control.value.trim())))
+    .map(control => {
+      const choice = /^(?:radio|checkbox)$/.test(control.type);
+      const group = text(control.closest(choice ? 'fieldset' : 'fieldset fieldset')?.querySelector('legend'));
+      if (choice) return [group, plain(control.labels[0])].filter(Boolean).join(': ');
+      const label = [...control.labels ?? []].map(text).find(Boolean) || control.getAttribute('aria-label') || control.name;
+      const name = group && group !== label ? `${group}: ${label}` : label;
+      return `${name}: ${control.localName === 'select' ? control.selectedOptions[0].text : control.value.trim()}`;
+    });
+}
+
+/** Prints one calculator's result and the answers behind it, under the day it printed and the page's address. The browser's own Print still prints the whole page.
  * @param {HTMLFormElement} form */
 function printWorking(form) {
   const day = document.createElement('p');
   day.className = 'print-date';
-  day.textContent = `Printed ${new Intl.DateTimeFormat('en-AU', { dateStyle: 'long' }).format()}.`;
+  day.textContent = `Printed ${today()} from ${location.host}${location.pathname}`;
   document.querySelector('.article-header h1').after(day);
+  const given = document.createElement('ul');
+  given.style.whiteSpace = 'pre-line';
+  given.append(...answersGiven(form).map(line => Object.assign(document.createElement('li'), { textContent: line })));
+  form.querySelector('.sources-applied').prepend('Entered on the form, apart from blanks and zeros', given);
   document.body.classList.add('print-working');
   form.classList.add('is-printing');
   window.addEventListener('afterprint', () => {
     day.remove();
+    given.previousSibling.remove();
+    given.remove();
     document.body.classList.remove('print-working');
     form.classList.remove('is-printing');
   }, { once: true });
@@ -137,9 +161,10 @@ function workingText(form, { result, examples, address }) {
   const links = form.querySelectorAll('.sources-applied li:not([hidden], .not-applied) a[href]');
   const sources = new Map();
   for (const link of links) if (!sources.has(link.href)) sources.set(link.href, `${plain(link)}: ${link.href}`);
-  return resultText({ result, examples, address,
+  return resultText({ result, examples, address: `Copied ${today()} from ${address}`,
     name: plain(heading ?? document.querySelector('h1')),
-    tables: tables.map(table => [...table.rows].map(row => [...row.cells].map(plain))),
+    // A spreadsheet reads an amount with the page's minus sign, U+2212, as text and leaves it out of a sum.
+    tables: tables.map(table => [...table.rows].map(row => [...row.cells].map(cell => plain(cell).replace(/^\u2212(?=\$?\d)/, '-')))),
     sources: [...sources.values()] });
 }
 
@@ -438,7 +463,8 @@ function initialiseCalculators({
         fieldErrors.showFieldError(control, inputMessage(error), false);
         const drawer = control.closest('details');
         if (drawer) drawer.open = true;
-        control.focus();
+        control.focus({ preventScroll: true });
+        (control.labels?.[0] ?? control).scrollIntoView({ behavior: 'instant', block: 'center' });
       } else {
         fallback?.();
       }
@@ -558,6 +584,15 @@ function initialiseCalculators({
     });
 
     const schema = extractFormSchema(form);
+    // Name each headed set of fields, so a screen reader can tell benefit 1 from benefit 2.
+    for (const heading of form.querySelectorAll('h2')) {
+      let group = heading.nextElementSibling;
+      while (group?.matches('p')) group = group.nextElementSibling;
+      if (group?.matches('.form-grid')) {
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', heading.textContent);
+      }
+    }
     const shareAddress = () => {
       const address = new URL(window.location.href);
       address.search = '';
