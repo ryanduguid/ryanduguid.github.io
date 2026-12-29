@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/accounting-questions/gst-bas/
 
 Practical steps, records and official guidance on GST and BAS.
 
-10 of 10 answers checked between 27 September 2026 and 23 December 2026. Other guidance reviewed 11 September 2026. Page updated 23 December 2026.
+10 of 10 answers checked 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
 
 Search or build a checklist
 
@@ -37,7 +37,7 @@ The calculator does not classify GST-free, input-taxed or mixed supplies.
 
 GST calculator · ATO GST guidance · How GST works · Calculating sales using the calculation worksheet
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 31
 
@@ -54,7 +54,7 @@ Taxi and ride-sourcing rules and other exceptions mean a general turnover thresh
 
 ATO GST guidance · Registering for GST
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 32
 
@@ -62,16 +62,16 @@ Link to question 32
 
 ### What is the difference between GST-free and input-taxed sales?
 
-Neither includes GST in the price. You can claim GST credits for purchases you use to make GST-free sales, but not for purchases that relate to input-taxed sales, such as financial supplies and selling or renting out residential premises. Classify each sale before coding it, because the category decides whether GST credits on related purchases can be claimed.
+Neither includes GST in the price. You can claim GST credits for purchases you use to make GST-free sales, but generally not for purchases that relate to input-taxed sales, such as financial supplies, renting out residential premises and selling existing residential premises. You can still claim credits for purchases that relate to financial supplies if you do not exceed the financial acquisitions threshold. Selling new residential premises is generally taxable. Classify each sale before coding it, because the category decides whether GST credits on related purchases can be claimed.
 
 1. Classify each income stream using the ATO guidance and retain the basis for the classification.
 2. Review purchase credits and any apportionment separately for input-taxed activities.
 
 Do not give both categories the same purchase-credit treatment just because no GST appears on the sale.
 
-ATO GST guidance · GST-free sales · Input-taxed sales
+ATO GST guidance · GST-free sales · Input-taxed sales · Exceptions for claiming a GST credit on financial supplies · GST Act 1999 s 40-65
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 33
 
@@ -79,7 +79,7 @@ Link to question 33
 
 ### Do I charge GST when selling to overseas customers?
 
-Exported goods are GST-free if they are exported within 60 days of the earlier of receiving any payment or issuing an invoice for them. Some other supplies for consumption outside Australia, such as certain services, can also be GST-free. An overseas customer does not automatically make a sale GST-free.
+Exported goods are GST-free if they are exported within 60 days of the earlier of receiving any payment or issuing an invoice for them. If the contract requires the goods to be exported and they are paid for by instalments, the 60 days run from the earlier of receiving any of the final instalment or issuing the invoice for it. You can ask the ATO to extend the 60 days. Some other supplies for consumption outside Australia, such as certain services, can also be GST-free. An overseas customer does not automatically make a sale GST-free.
 
 1. Record what you sold, where it is supplied or used, customer circumstances and any export evidence.
 2. Check the relevant goods or services rule before choosing the GST code.
@@ -88,7 +88,7 @@ Export conditions and evidence requirements differ between goods and services.
 
 ATO GST guidance · GST-free sales
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 34
 
@@ -105,7 +105,7 @@ Requirements depend on the amount and nature of the sale; a heading alone does n
 
 Tax invoice maker · ATO GST guidance · When and how to issue tax invoices · What your tax invoice needs to include
 
-The bold answer was checked on 23 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 35
 
@@ -126,7 +126,7 @@ The linked readiness gate checks a prepared pack. It does not prepare the BAS, d
 
 BAS pack readiness checks · ATO business activity statements · GST reporting methods · Simpler BAS GST bookkeeping guide
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 36
 
@@ -143,7 +143,7 @@ General quarterly dates can differ from the dates that apply to your account.
 
 BAS due dates · ATO GST guidance · Due dates for lodging and paying your BAS
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 37
 
@@ -160,7 +160,7 @@ Changing a report setting in Xero does not by itself change the ATO accounting m
 
 ATO GST guidance · Choosing an accounting method for GST
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 38
 
@@ -177,7 +177,7 @@ A control account balance is not automatically the GST payable for one BAS perio
 
 BAS pack readiness checks · ATO GST guidance · Choosing an accounting method for GST
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 39
 
@@ -190,11 +190,11 @@ You can generally correct a GST error on a later BAS lodged within the period of
 1. Record the original period, error type, amount, discovery date and supporting transactions.
 2. Apply the ATO’s correction conditions and retain the approved amendment or later-period adjustment.
 
-Do not choose a later-period correction without checking the period of review, the 4-year credit time limit and, if you underpaid, the time and value limits for debit errors.
+Do not choose a later-period correction without checking the period of review, the 4-year credit time limit and, if you underpaid, the time and value limits for debit errors. If the ATO has told you that the error or its period is under review, audit or another check, you cannot correct it on a later BAS unless the ATO tells you in writing that you can.
 
 GST corrections calculator · ATO GST guidance · How to correct GST errors · GST errors that can’t be corrected on a later BAS
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 40
 
@@ -225,6 +225,8 @@ The linked repositories have different scopes and supported periods. A preparati
 - Link to question 32: https://duguid.com.au/tools/accounting-questions/gst-bas/#q32
 - GST-free sales: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/when-to-charge-gst-and-when-not-to/gst-free-sales
 - Input-taxed sales: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/when-to-charge-gst-and-when-not-to/input-taxed-sales
+- Exceptions for claiming a GST credit on financial supplies: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/financial-services-and-insurance/gst-and-financial-supplies/four-exceptions-for-claiming-a-gst-credit
+- GST Act 1999 s 40-65: https://www.ato.gov.au/law/view/document?docid=PAC/19990055/40-65
 - Link to question 33: https://duguid.com.au/tools/accounting-questions/gst-bas/#q33
 - Link to question 34: https://duguid.com.au/tools/accounting-questions/gst-bas/#q34
 - Tax invoice maker: https://duguid.com.au/tools/business-calculators/tax-invoice/

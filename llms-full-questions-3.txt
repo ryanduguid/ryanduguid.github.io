@@ -16,7 +16,7 @@ Source: https://duguid.com.au/tools/accounting-questions/company-compliance/
 
 Practical steps, records and official guidance on companies and trusts.
 
-15 of 15 answers checked between 27 September 2026 and 24 December 2026. Other guidance reviewed 11 September 2026. Page updated 24 December 2026.
+15 of 15 answers checked 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
 
 Search or build a checklist
 
@@ -45,7 +45,7 @@ The calculator applies the base rate entity test to the figures you enter; accou
 
 Company tax and franking calculator · Corporate tax measures and assurance · Changes to company tax rates
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 81
 
@@ -62,7 +62,7 @@ Changing the ledger label does not change the underlying transaction. The calcul
 
 Salary or dividend calculator · Corporate tax measures and assurance · Using business money and assets · Types of payments to employees · Loans by private companies
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 82
 
@@ -79,7 +79,7 @@ The calculator gives a minimum yearly repayment; it does not decide whether a lo
 
 Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Loans by private companies · Question 101: unpaid trust distributions to a company
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 83
 
@@ -87,7 +87,7 @@ Link to question 83
 
 ### How do I calculate the minimum yearly repayment on a complying Division 7A loan?
 
-The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27 and 8.37% for 2025-26 for a 30 June year end), the unpaid balance and the remaining term. The maximum term is 7 years, or 25 years for a loan fully secured by a registered mortgage over real property. Use the minimum yearly repayment calculation for an established complying loan and the correct year.
+The minimum yearly repayment uses the benchmark interest rate (8.77% for 2026-27 and 8.37% for 2025-26 for a 30 June year end), the unpaid balance and the remaining term. The maximum term is 7 years, or 25 years for a loan fully secured by a registered mortgage over real property worth at least 110% of the loan, after debts secured ahead of it, when the loan is first made. Use the minimum yearly repayment calculation for an established complying loan and the correct year.
 
 1. Gather the relevant opening balance, benchmark rate, remaining term and qualifying repayments.
 2. Work out the minimum repayment with the calculator, keep the inputs and compare the amount with the actual qualifying repayments.
@@ -98,9 +98,9 @@ Result: $19,715.97 minimum yearly repayment. In a fictional 2026-27 example, a c
 
 Eligibility, amalgamation and repayment classification must already have been reviewed.
 
-Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Division 7A benchmark interest rate on this site
+Division 7A minimum repayment calculator · Private company benefits - Division 7A dividends · Division 7A benchmark interest rate on this site · Loans by private companies
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 84
 
@@ -117,7 +117,7 @@ A credit to a director loan account is not automatically a qualifying Division 7
 
 Division 7A loan schedule · Private company benefits - Division 7A dividends · Division 7A myths debunked
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 85
 
@@ -134,7 +134,7 @@ The tool cannot validate a deed or cure a late or ineffective trustee decision.
 
 Trust distributions example · Trusts · Trustee resolutions · Question 101: unpaid trust distributions to a company
 
-The bold answer was checked on 16 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 86
 
@@ -151,7 +151,7 @@ A stated franking credit does not automatically establish entitlement to use the
 
 Company tax and franking calculator · Investments and assets · Refund of franking credits for individuals
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 87
 
@@ -168,7 +168,7 @@ The calculator values one car. Other benefits, such as a private expense you pay
 
 Car fringe benefit calculator · Fringe benefits tax (FBT) · FBT rate and gross-up rates on this site · How FBT applies to cars · Expense payment fringe benefits
 
-The bold answer was checked on 23 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 88
 
@@ -185,7 +185,7 @@ A forecast does not establish acceptance, interest relief or removal of other ob
 
 ATO payment plan calculator · Paying the ATO · Payment plans
 
-The bold answer was checked on 16 November 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 89
 
@@ -202,7 +202,7 @@ Separate company names or accounts do not by themselves prevent payroll tax grou
 
 Payroll tax grouping calculator · Revenue NSW payroll tax · What is payroll tax grouping?, Revenue NSW
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 90
 
@@ -219,7 +219,7 @@ The law may change. The government has consulted on bringing unpaid entitlements
 
 Division 7A loan schedule · Decision impact statement on Bendel · Taxation Determination TD 2022/11 · Consultation on unpaid entitlements, 8 July 2026
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 101
 
@@ -236,7 +236,7 @@ For an employee’s income statement, use the type 2 rate for reportable fringe 
 
 FBT rate and gross-up rates by year · Fringe benefits tax rates and thresholds · FBT rate and gross-up rates on this site
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 115
 
@@ -253,7 +253,7 @@ The franking rate can differ from the rate the company pays this year, because i
 
 Company tax and franking calculator · Changes to company tax rates · Allocating franking credits
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 116
 
@@ -270,7 +270,7 @@ A plug-in hybrid has not qualified since 1 April 2025, except in certain conditi
 
 Novated lease calculator · Electric cars exemption · Electric car discount: proposed changes · Car thresholds from 1 July
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 117
 
@@ -287,7 +287,7 @@ Shares in a company and interests in a trust must meet extra conditions, and dep
 
 Small business CGT concessions checker · Small business CGT concessions eligibility overview · Maximum net asset value test · Small business 15-year exemption · Small business retirement exemption
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 118
 
@@ -389,7 +389,7 @@ Source: https://duguid.com.au/tools/accounting-questions/investments-local/
 
 Practical steps, records and official guidance on investments, buying or selling a home and NSW matters.
 
-17 of 17 answers checked between 27 September 2026 and 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
+17 of 17 answers checked 29 December 2026. Other guidance reviewed 11 September 2026. Page updated 1 January 2027.
 
 Search or build a checklist
 
@@ -418,7 +418,7 @@ The treatment depends on the expense and property use; a rental label alone does
 
 Rental property deductions calculator · Property and land · How to claim rental expenses · Income Tax Assessment Act 1997, section 40-80 · Income Tax Assessment Act 1997, section 40-27 · Negative gearing changes for rental properties
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 91
 
@@ -435,7 +435,7 @@ Cost alone does not distinguish a repair from an improvement or initial repair.
 
 Property and land · Repair and maintenance expenses · Income Tax Assessment Act 1997, section 110-45
 
-The bold answer was checked on 4 November 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 92
 
@@ -456,7 +456,7 @@ A sale price minus purchase price calculation can omit material tax adjustments.
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 93
 
@@ -473,7 +473,7 @@ The main form works out one sale. The share parcels form below it nets several s
 
 Capital gains tax calculator · Capital gains tax · How to calculate your CGT · Capital gains tax reform
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 94
 
@@ -490,7 +490,7 @@ The tax treatment depends on the activity and event; this site does not import w
 
 Crypto capital gains calculator · Crypto asset investments · Crypto asset transactions
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 95
 
@@ -507,7 +507,7 @@ Cash received alone can differ from the amount and components that belong in the
 
 Investments and assets · Exchange traded funds · Managed investment trusts
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 96
 
@@ -524,7 +524,7 @@ This checklist does not perform an SMSF audit or certify compliance.
 
 SMSF member allocation calculator for sharing earnings by balance · ATO self-managed super funds · Your SMSF auditor
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 97
 
@@ -558,7 +558,7 @@ The calculator does not decide whether an employee is eligible; it calculates th
 
 Coal LSL levy calculator · Coal LSL levy returns and payments · Coal LSL employee eligibility
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 99
 
@@ -575,7 +575,7 @@ Location or software certification alone does not demonstrate the quality of adv
 
 TPB register of tax and BAS agents
 
-The bold answer was checked on 27 September 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 100
 
@@ -592,7 +592,7 @@ The scheme is for people, not companies or trusts, and at least one buyer must b
 
 Transfer duty calculator · First Home Buyers Assistance Scheme, Revenue NSW
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 119
 
@@ -609,7 +609,7 @@ The grant is for new homes and, in the mainland states, some substantially renov
 
 First home owner grant calculator · First Home Owner (New Homes) Grant, Revenue NSW · First Home Owner Grant current rates, SRO Victoria · First home owner grant eligibility, Queensland Revenue Office · First home owner grant fact sheet, WA Government · First home owner grant details, RevenueSA · First Home Owner Grant, SRO Tasmania · HomeGrown Territory Grant, NT Government · First Home Owner Grant, ACT Revenue Office
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 120
 
@@ -626,7 +626,7 @@ The scheme is for Australian citizens aged 18 or over who own no property here o
 
 Help to Buy calculator · Help to Buy scheme, Australian Government
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 121
 
@@ -643,7 +643,7 @@ You must be an Australian citizen or permanent resident aged 18 or over, and liv
 
 5% deposit and Home Guarantee calculator · 5% Deposit Scheme, Australian Government · 5% Deposit Scheme property price caps · 5% Deposit Scheme information guide
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 122
 
@@ -660,7 +660,7 @@ You must be at least 18 when you request the determination and generally never h
 
 First home super saver calculator · About FHSS release amounts · Eligibility for the FHSS scheme · Receiving your FHSS amount
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 123
 
@@ -677,7 +677,7 @@ The rates above are the general ones. Trusts generally pay from $25,000, absente
 
 Land tax calculator · Land tax current rates, SRO Victoria · Land tax exemptions and concessions, SRO Victoria · Understanding land tax, SRO Victoria
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 124
 
@@ -694,7 +694,7 @@ A foreign resident cannot use a clearance certificate but can ask the ATO to var
 
 Foreign resident capital gains withholding calculator · Australian residents and clearance certificates · Foreign resident capital gains withholding overview
 
-The bold answer was checked on 24 December 2026.
+The bold answer was checked on 29 December 2026.
 
 Link to question 125
 

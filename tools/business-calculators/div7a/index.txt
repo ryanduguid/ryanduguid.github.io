@@ -26,6 +26,12 @@ The years and rates are those in the Division 7A benchmark rate table, for a com
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 income year at the 8.77% benchmark rate, $1,000.00 not repaid at 30 June 2026, 1 year remaining. Minimum yearly repayment $1,087.70 Interest for the year, if repaid on 30 June $87.70 Principal, if repaid on 30 June $1,000.00
 
+## Sources applied
+
+- Formula: minimum yearly repayment = loan not repaid at the end of the previous income year × benchmark rate ÷ (1 − (1 ÷ (1 + benchmark rate)) raised to the remaining term), from subsection 109E(6) of the Income Tax Assessment Act 1936, as the 5 steps on ATO: Loans by private companies state it, read 13 November 2026. Each amount rounds half up to the cent; the Act prescribes no rounding.
+- Rate: the benchmark interest rate for the income year you chose, from this site’s Division 7A benchmark rate table.
+- Supplied by you: the amalgamated loan’s balance not repaid at the end of the previous income year and its remaining term. Whether the loan meets the written agreement, interest and term requirements is not checked here.
+
 ## How the Division 7A minimum yearly repayment calculator works
 
 The Division 7A minimum yearly repayment calculator works out the least a borrower must repay on one amalgamated loan in one income year after the year the loan was made. It applies the formula in subsection 109E(6) of the Income Tax Assessment Act 1936: the loan not repaid at the end of the previous income year, times the year’s benchmark interest rate, divided by 1 minus (1 ÷ (1 + the rate)) raised to the remaining term in years.
@@ -83,7 +89,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Division 7A loan schedule calculator: https://duguid.com.au/tools/business-calculators/div7a-schedule/
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
-- Loans by private companies: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends/in-detail/division-7a-loans
+- Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
+- ATO: Loans by private companies: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends/in-detail/division-7a-loans
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/div7a/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

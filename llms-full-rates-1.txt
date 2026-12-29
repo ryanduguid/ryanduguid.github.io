@@ -170,7 +170,7 @@ Primary source Download CSV
 
 11.93%
 
-11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax. For October to December 2026 it was 11.51%.
+11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax. The shortfall interest charge (SIC) is 4 points lower, at 7.93%. For October to December 2026 GIC was 11.51%.
 
 Source checked
 
@@ -1156,11 +1156,11 @@ Download the table as CSV. Each row of the CSV gives the Reserve Bank F5 data it
 
 ## How to work it out yourself
 
-Take the Reserve Bank’s F5 Indicator Lending Rates table and read the bank variable housing loans series for owner-occupiers. The rate for an income year is the last figure published before that year began. The Reserve Bank publishes F5 in the first week after the month it covers, so the last figure published before 1 July is the one for May. For the year that started on 1 July 2026, that is May 2026, which was 8.77%. If the company uses a substituted accounting period, apply the same rule to that period’s start date instead of 1 July.
+Take the Reserve Bank’s F5 Indicator Lending Rates table and read the bank variable housing loans series for owner-occupiers. The rate for an income year is the last figure published before that year began. The Reserve Bank publishes F5 in the first week after the month it covers, so the last figure published before 1 July is the one for May. For the year that started on 1 July 2026, that is May 2026, which was 8.77%. If the company uses a substituted accounting period, apply the same rule to that period’s start date instead of 1 July. For an income year starting on 1 January 2027, that is the November 2026 figure, published on 7 December 2026: 9.27%.
 
 Reading the June figure instead is the usual mistake, and it changes the answer in a normal year. June 2025 sat at 8.27% while May 2025 sat at 8.37%, and 8.37 is the benchmark rate for 2025-26. Section 109N(2) also leaves room for regulations to set the rate a different way, and none currently do.
 
-The data is at the Reserve Bank’s statistical tables, table F5.
+The data is at the Reserve Bank’s statistical tables, table F5. The November 2026 figure was read there on 29 December 2026.
 
 ## What the rate is for
 

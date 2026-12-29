@@ -36,6 +36,12 @@ Choose the tax and fill in its own questions; the others are not used. For windf
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no. Rate 1% of the capital improved value 2026 vacant residential land tax $8,000.00 Land Tax Act 2005 (Vic) ss 19(1A), 34A, 37A and 35(3)(b)(i): 1% of the capital improved value, the land not liable in the preceding tax year.
 
+## Sources applied
+
+- Vacant residential land tax: Part 2 Division 6 and sections 35(3) and 88EB of the Land Tax Act 2005 (Vic), authorised version 086, and Part 11 of the Building Legislation and Treasury Legislation (Tax Relief) Amendment Act 2026 (Vic), which amends it from 1 January 2027; and the State Revenue Office’s current rates, exemptions, notification and bushfire relief pages, read 24 December 2026. The State Taxation Acts and Other Acts Amendment Act 2023 (Vic) was read 24 November 2026.
+- Commercial and industrial property tax: sections 2, 3 and 17 of the Commercial and Industrial Property Tax Reform Act 2024 (Vic), read 24 December 2026, and section 44 of the Interpretation of Legislation Act 1984 (Vic), read 24 November 2026.
+- Windfall gains tax: sections 9, 10, 11 and 16 of the Windfall Gains Tax Act 2021 (Vic), read 24 December 2026.
+
 ## How the Victorian property taxes calculator works
 
 The calculator works out one of 3 Victorian taxes on land for the 2025, 2026 or 2027 tax year. Vacant residential land tax is 1% of the capital improved value in the first year the land is liable, 2% in the second and 3% from the third (section 35(3)), and 1% for undeveloped residential land from 2026 or land under the section 88EB concession. The commercial and industrial property tax is nil in each year: land is liable only once its 10-year transition period from its entry date has ended, and no land entered the scheme before 1 July 2024, so the calculator shows when the period ends and the earliest tax year the land can be liable. Windfall gains tax takes the value uplift on each rezoned title, ignores negative uplifts, and charges nothing to $100,000, 62.5% of the part over $100,000 below $500,000, and 50% of the whole uplift from $500,000. It is a port of the vic-property-taxes command in the australian-accounting repository, checked against that command case by case.
@@ -103,6 +109,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Land Tax Act 2005 (Vic): https://www.legislation.vic.gov.au/in-force/acts/land-tax-act-2005
+- current rates: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/vacant-residential-land-tax-current-rates
+- exemptions: https://www.sro.vic.gov.au/owning-property/vacant-residential-land-tax/exemptions-vacant-residential-land-tax
+- notification: https://www.sro.vic.gov.au/owning-property/vacant-residential-land-tax/make-vacant-residential-land-tax-notification
+- bushfire relief: https://www.sro.vic.gov.au/owning-property/land-tax/exemptions-and-concessions-land-tax/bushfire-relief-measures
+- Commercial and Industrial Property Tax Reform Act 2024 (Vic): https://www.legislation.vic.gov.au/in-force/acts/commercial-and-industrial-property-tax-reform-act-2024
+- Windfall Gains Tax Act 2021 (Vic): https://www.legislation.vic.gov.au/in-force/acts/windfall-gains-tax-act-2021
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/vic-property-taxes/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

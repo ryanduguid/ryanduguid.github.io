@@ -30,6 +30,15 @@ Firm income is what the recipient is entitled to from the whole of firm group, i
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2020-21 rates, gateways 1 and 2 passed, IPP: firm income $330,000.00; associate 1, company (base rate entity): firm income $270,000.00; factors 1 and 2. IPP: tax counted, paragraph 85(a) $119,167.00 Associate 1: tax counted, paragraph 85(a) $70,200.00 Firm income of the IPP and associates $600,000.00 Tax counted on that firm income $189,367.00 Factor 1: profit entitlement returned by the IPP 55.00%, score 4 Factor 2: total effective tax rate 31.56%, score 3 Aggregate score 7 Risk zone Green: low risk
 
+## Sources applied
+
+- Factor 1: the profit entitlement included in the IPP’s assessable income, over the total income the IPP and associated entities are collectively entitled to from the whole of firm group (paragraphs 82 and 83 of Practical Compliance Guideline PCG 2021/4, Allocation of professional firm profits, as updated 19 June 2024, read 17 November 2026).
+- Factor 2: total tax paid by the IPP and associated entities on professional firm income, divided by total firm income collectively received, times 100 (paragraph 85). Each recipient’s tax is the larger of (a) the tax on its firm income less firm-related deductions alone and (b) its tax on all income less the tax with the firm amounts left out (paragraph 85, examples 4 and 5). No levy on taxable income is counted (footnote 6), and, as in the guideline’s examples, no tax offset.
+- Factor 3: the IPP’s firm income, the assessable income from the firm in their own hands (paragraph 101), divided by your benchmark, times 100 (paragraph 100).
+- Individual tax: the resident scale for the year from this site’s individual income tax table. Company tax: 26% for a base rate entity in 2020-21 and 25% from 2022-23, otherwise 30%, from the ATO’s company tax rates pages for 2020-21 to 2025-26 and subsection 23(2) of the Income Tax Rates Act 1986 (Compilation No. 66, 1 July 2026) for 2026-27, read 17 November 2026. Each tax rounds half up to the cent.
+- Scores and zones: Tables 1 and 2 at paragraphs 76 and 78, as the PCG 2021/4 risk scorer applies them.
+- Supplied by you: the gateway answers, the income year, who each associate is, whether a company is a base rate entity, each amount and the benchmark.
+
 ## How the PCG 2021/4 allocation calculator works
 
 The PCG 2021/4 allocation calculator works out the tax each recipient of a professional firm’s profit pays on it, then scores the 3 risk assessment factors from those figures. It takes the IPP and up to 5 associated entities, each with its firm income, firm-related deductions and other income.
@@ -93,10 +102,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Practical Compliance Guideline PCG 2021/4, Allocation of professional firm profits: https://www.ato.gov.au/law/view/document?docid=COG/PCG20214/NAT/ATO/00001
+- individual income tax table: https://duguid.com.au/rates/individual-income-tax/
+- company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates
+- Income Tax Rates Act 1986: https://www.legislation.gov.au/C2004A03348/latest/text
+- PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/pcg-2021-4-allocation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- PCG 2021/4 risk scorer: https://duguid.com.au/tools/business-calculators/pcg-2021-4/
-- Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Salary against dividends calculator: https://duguid.com.au/tools/business-calculators/salary-dividend/

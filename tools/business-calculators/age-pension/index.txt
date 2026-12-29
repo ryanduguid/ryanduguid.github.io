@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/age-pension/
 
 One fortnight’s age pension under the income and assets tests, at the rates in force on the day.
 
-Published 30 November 2026. Last checked 22 December 2026.
+Published 30 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -20,7 +20,11 @@ Single or a couple Single A couple who both receive age pension
 
 Homeowner Yes No
 
-Ordinary income a fortnight after any work bonus, a couple’s combined (AUD) Financial assets, deemed, a couple’s combined (AUD) All assessable assets, the financial assets included, a couple’s combined (AUD)
+Ordinary income a fortnight after any work bonus, a couple’s combined (AUD)
+
+For wages or self-employment, first take off the work bonus: $300 a fortnight for each working pensioner, then any work bonus balance they have built up (at most $11,800), but not below nil. Then add other income such as rent.
+
+Financial assets, deemed, a couple’s combined (AUD) All assessable assets, the financial assets included, a couple’s combined (AUD)
 
 Facts you have established
 
@@ -57,6 +61,14 @@ Calculate
 Enter each fact as established. A ‘Yes’ the calculator does not work, such as an advance deduction, stops it with the provision that changes the rate.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Single, homeowner, 1 October 2026; ordinary income $300.00 a fortnight, financial assets $100,000.00, assets $400,000.00. Age pension a fortnight $1,036.70 Maximum rate a fortnight $1,237.70 Deemed income a fortnight $92.85 Income test reduction $83.42 Assets test reduction $201.00 Rates applied indexed 20 September 2026, limits and thresholds for 2026-27 Services Australia works the rate from its own records; the calculator works only the stated figures.
+
+## Sources applied
+
+- The rate: section 1064 of the Social Security Act 1991 (compilation 234, in force from 20 September 2026), Pension Rate Calculator A: step method A1, Modules B, BA, C, E, G and H, and the limits of section 1064(4) to (7); deeming under sections 1076 (a single person), 1077 (a couple), 1081 and 1082; indexation under section 1191. An election under section 1061VA(1) also makes the energy supplement quarterly: section 915 (compilation 236, in force from 18 December 2026; the same on 20 September 2025), read 22 December 2026.
+- The minimum rate: section 43(5AA) and (5AB) of the Social Security (Administration) Act 1999 (compilation 164, in force from 19 September 2026; section 43 is the same from 20 September 2025), read 22 December 2026, with the minimum pension supplement amount from 20 September 2025, 20 March 2026 and 20 September 2026 in DSS Social Security Guide 5.2.8.10, read 22 December 2026.
+- Rates from 20 September 2026 to 19 March 2027 ($1,237.70 single and $933.00 each for a couple, a fortnight at most): DSS Social Security Guide 5.1.8.10 and the maximum basic rate from 20 September 2025, 20 March 2026 and 20 September 2026 in 5.2.2.10 and the pension supplement from each of those days in 5.2.8.10, with the minimum pension supplement amount from 20 September 2026 in 5.1.9.10; deeming rates and thresholds, 4.4.1.10; assets value limits, 4.10.3; read 30 November 2026.
+- Services Australia, How much Age Pension you can get, the income test and the assets test, read 30 November 2026, and How a Work Bonus works, read 29 December 2026.
+- Supplied by you: the day, single or couple, home ownership, ordinary income, financial and other assets, and each fact and circumstance as established.
 
 ## Age pension limits to 19 March 2027
 
@@ -139,6 +151,19 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- work bonus: https://www.servicesaustralia.gov.au/how-work-bonus-works?context=22561
+- Social Security Act 1991: https://www.legislation.gov.au/C2004A04121/2026-09-20/text
+- compilation 236: https://www.legislation.gov.au/C2004A04121/2026-12-18/text
+- Social Security (Administration) Act 1999: https://www.legislation.gov.au/C2004A00580/2026-09-19/text
+- 5.2.8.10: https://guides.dss.gov.au/social-security-guide/5/2/8/10
+- 5.1.8.10: https://guides.dss.gov.au/social-security-guide/5/1/8/10
+- 5.2.2.10: https://guides.dss.gov.au/social-security-guide/5/2/2/10
+- 5.1.9.10: https://guides.dss.gov.au/social-security-guide/5/1/9/10
+- 4.4.1.10: https://guides.dss.gov.au/social-security-guide/4/4/1/10
+- 4.10.3: https://guides.dss.gov.au/social-security-guide/4/10/3
+- How much Age Pension you can get: https://www.servicesaustralia.gov.au/how-much-age-pension-you-can-get
+- income test: https://www.servicesaustralia.gov.au/income-test-for-age-pension
+- assets test: https://www.servicesaustralia.gov.au/assets-test-for-age-pension
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/age-pension/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

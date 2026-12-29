@@ -34,6 +34,17 @@ Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; resident all year; taxable income $15,000; 1 condition ticked. Paragraph 6(2)(a): an amount withheld under PAYG withholding, other than from the payments the paragraph excludes Yes, as you answered: met Paragraph 6(2)(o): assessable income from dividends or distributions and franking credits over $18,200 $0: not met Subparagraph 6(3)(a)(i): a resident for the whole year with taxable income over $18,200 Taxable income $15,000: not met Return required Yes You must lodge for 2025-26 under paragraph 6(2)(a) of the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026, by 31 October 2026 if you lodge yourself.
 
+## Sources applied
+
+- 2025-26: the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument, ss 6(2), 6(3), 6(10), 7(1)(f), 7(2), 7(3) and 8(1), read 26 November 2026.
+- 2024-25: the Taxation Laws (Requirement to Lodge a Return for the 2025 Year) Instrument, ss 6(2), 6(3), 6(10), 7(1)(f), 7(2), 7(3) and 8(1), read 26 November 2026.
+- 2023-24: the Taxation Laws (Requirement to Lodge a Return for the 2024 Year) Instrument, ss 6(2), 6(3), 6(10), 7(1)(f), 7(2), 7(3) and 8(1), read 26 November 2026.
+- 2022-23: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2023, Tables A, B, J, K and P and section 4, read 26 November 2026.
+- 2021-22: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2022, Tables A, B, J, K and P and section 4, read 26 November 2026.
+- 2020-21: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2021, Tables A, B, J, K and P and section 4, read 26 November 2026.
+- The calculator agrees with the australian-accounting lodgment-required command on every case in scripts/lodgment-required-engine-differential.json, refusals included.
+- Supplied by you: the year, your residency, your income and each condition and exception you answer.
+
 ## How the lodgment test works
 
 Each year the Commissioner makes an instrument under s 161 of the Income Tax Assessment Act 1936 that says who must lodge a tax return. The calculator applies the year’s instrument to one person: it lists each condition you ticked, works out the ones that turn on an amount, and then checks the exceptions you answered. You must lodge if any condition is met and no exception that names it applies. Tax withheld counts unless it was withheld only from a payment the instrument excludes, such as dividends, interest or royalties paid to a non-resident.
@@ -95,6 +106,12 @@ Planning estimate. Confirm whether you must lodge and the due date separately.
 ## Links
 
 - 183-day residency day count: https://duguid.com.au/tools/individual-tax/residency-days/
+- Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument: https://www.legislation.gov.au/F2026L00618/asmade/text
+- Taxation Laws (Requirement to Lodge a Return for the 2025 Year) Instrument: https://www.legislation.gov.au/F2025L00570/asmade/text
+- Taxation Laws (Requirement to Lodge a Return for the 2024 Year) Instrument: https://www.legislation.gov.au/F2024L00550/asmade/text
+- Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2023: https://www.legislation.gov.au/F2023L00533/asmade/text
+- Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2022: https://www.legislation.gov.au/F2022L00508/asmade/text
+- Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2021: https://www.legislation.gov.au/F2021L00577/asmade/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

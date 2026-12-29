@@ -12,7 +12,7 @@ The quarterly BAS for October to December 2026 is due on 28 February 2027, wheth
 
 The dates for tax returns through a tax agent follow.
 
-Published 15 November 2026. Last reviewed 29 December 2026. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
+Published 15 November 2026. Last reviewed 1 January 2027. BAS sources checked 6 December 2026; tax agent sources checked 24 December 2026; sources for returns you lodge yourself checked 29 December 2026.
 
 ## Monthly BAS due dates for 2026-27
 
@@ -124,6 +124,10 @@ The table leaves out companies and super funds the ATO requires to lodge early, 
 
 For 2025-26, an SMSF that lodges its own annual return must lodge by 28 February 2027, unless the ATO set another date. A small company that lodges its own return generally must lodge and pay by the same day. That day is a Sunday, so by this page’s reading of the ATO rule both have until Tuesday 2 March 2027. The return of a new SMSF, or of a fund or company with an earlier return outstanding, was due by 31 October 2026.
 
+An employer that lodges its own FBT return for the year ending 31 March 2027 must lodge and pay by Friday 21 May 2027.
+
+A quarterly PAYG instalment notice is due on the same day as the quarterly BAS, without the later online date. The notice for October to December 2026 is due on 28 February 2027, so by the same reading you have until Tuesday 2 March 2027. If you pay the amount shown, you do not need to lodge the notice.
+
 ## What the BAS tables cover
 
 The BAS tables cover the BAS periods from 1 July 2026 to 30 June 2027 for businesses that report GST monthly or quarterly. The ATO shows the due date for lodging and paying on each activity statement, so check it there before relying on a date here.
@@ -140,7 +144,7 @@ They do not cover:
 Each BAS source below was read on 6 December 2026.
 
 - ATO, Due dates for lodging and paying your BAS, last updated 17 September 2026: the monthly and quarterly due dates, quarter 2 and the weekend and public holiday rule.
-- ATO, Activity statements (due dates by topic), last updated 11 December 2017: the online due dates of 11 November, 12 May and 11 August.
+- ATO, Activity statements (due dates by topic), last updated 11 December 2026, read 29 December 2026: the online due dates of 11 November, 12 May and 11 August.
 - ATO, Two week lodgment concession: terms and conditions, last updated 18 August 2025: who gets the online dates.
 - ATO, BAS agent lodgment program 2026-27, last updated 1 July 2026: the agent dates and their conditions.
 - ATO, Lodgment and payment dates on weekends or public holidays, last updated 1 July 2026: the business day rule, the meaning of a public holiday for it and the ATO’s tables of public holidays and first business days from 3 August 2026 to 14 June 2027.
@@ -170,6 +174,8 @@ Each ATO page below was read on 29 December 2026.
 
 - ATO, Your SMSF annual return is due on 28 February 2027, last updated 24 November 2026: the 28 February and 31 October dates for a fund that prepares its own return.
 - ATO, Income tax return, last updated 27 May 2026: the lodgment and payment date for small companies.
+- ATO, Lodging your FBT return and paying, last updated 10 September 2026: the 21 May date.
+- ATO, When are PAYG instalments due?, last updated 3 March 2026: the quarterly dates and when a notice need not be lodged.
 
 ## Links
 
@@ -185,6 +191,8 @@ Each ATO page below was read on 29 December 2026.
 - FBT return: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/due-dates-by-obligation-type/fbt-return
 - lodge by 28 February 2027: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/smsf-newsroom/your-smsf-annual-return-is-due-on-28-february-2027
 - generally must lodge and pay by the same day: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/income-tax-return
+- lodge and pay by Friday 21 May 2027: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/fbt-registration-lodgment-payment-and-reporting/lodging-your-fbt-return-and-paying
+- quarterly PAYG instalment notice: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/payg-instalments/when-are-payg-instalments-due
 - a due date for each payday: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Due dates for lodging and paying your BAS: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/due-dates-for-lodging-and-paying-your-bas
 - Activity statements: https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/reports-and-returns/due-dates-for-lodging-and-paying/due-dates-by-topic/activity-statements
