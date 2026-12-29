@@ -351,6 +351,7 @@ export function depreciationPoolsResult(value, aud) {
   } catch (error) {
     const refused = /** @type {Error & { code?: string, field?: string }} */ (error);
     if (refused.code === 'capital_works.four_percent_before_27_february_1992') refused.field = 'manner';
+    if (refused.code === 'capital_works.undeducted_above_expenditure') refused.field = 'undeducted';
     throw refused;
   }
   return { inputs, ...capitalWorksRows(works, given, aud) };

@@ -209,10 +209,24 @@ export function homeGuaranteeInputsText(x, aud) {
     + `${x.borrowers} ${x.borrowers === 1 ? 'borrower' : 'borrowers'}, issued ${day(x.issue_date)}`;
 }
 
+/** The refusals the form can reach, in the page's words with the field to mark. @param {{year: string, area: string}} input */
+const pageRefusals = ({ year, area }) => new Map([
+  ['home_guarantee.date_invalid', { field: 'date',
+    message: `Enter a day Housing Australia approved the guarantee in the ${year} financial year, or choose the financial year it is in.` }],
+  ['home_guarantee.area_invalid', { field: 'area', message: `${area === 'nt' ? 'Choose the Northern Territory’s capital city or other area for a guarantee approved from'
+    : 'Choose ‘Northern Territory (before 1 July 2026)’ for a guarantee approved before'} 1 July 2026 (s 29F(1) items 14 and 14A).` }],
+]);
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function homeGuaranteeResult(value, aud) {
   const input = homeGuaranteeFormInput(value);
-  const r = homeGuarantee(input);
+  let r;
+  try {
+    r = homeGuarantee(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw Object.assign(refused, pageRefusals(input).get(refused.code));
+  }
   /** @type {[string, string][]} */
   const rows = [
     ['Loan-to-value ratio', `${r.loan_to_value_ratio}%`],

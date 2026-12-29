@@ -468,7 +468,6 @@ const ENTITY_WORDS = new Map([['individual', 'a resident individual'], ['trust',
 /** The command's refusals the form's own checks leave reachable, in the page's words. */
 const PAGE_REFUSALS = new Map([
   ['cgt_parcels.units_not_held', { message: 'The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of.', field: 'units' }],
-  ['cgt_parcels.indexation_or_pre_cgt', { message: 'A parcel bought on or before 21 September 1999 is outside this page: its cost base can be indexed, or it is a pre-CGT asset.' }],
 ]);
 
 /** The form's inputs checked in the page's words before the command's call: the date in the chosen income year, units to at most
@@ -561,6 +560,8 @@ export function cryptoCgtResult(value, aud) {
       const { parcel } = input.parcels[Number(late) - 1];
       throw fieldError(`${parcel} was bought after the ${input.year} income year ended.`, `acquired-${parcel.slice(-1)}`);
     }
+    const [, early] = /^parcel Parcel (\d) was acquired on /.exec(message) ?? [];
+    if (early) throw fieldError(`Parcel ${early} was bought on or before 21 September 1999, so it is outside this page: its cost base can be indexed, or it is a pre-CGT asset.`, `acquired-${early}`);
     throw Object.assign(/** @type {Error} */ (error), PAGE_REFUSALS.get(code), { code: undefined });
   }
   const a = (/** @type {string} */ text) => aud(Number(text));
