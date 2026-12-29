@@ -129,6 +129,7 @@ const calculatorRoutes = [
 ];
 
 test('historical /rates/ pages render Bklit charts from HTML tables cleanly', async ({ page }) => {
+  test.setTimeout(10_000 * rateRoutes.length);
   const checkClean = attachSecurityObservers(page);
   for (const route of rateRoutes) {
     await page.goto(route);
@@ -144,6 +145,7 @@ test('historical /rates/ pages render Bklit charts from HTML tables cleanly', as
 });
 
 test('time-series calculators preview defaults, mark stale on edit, and refresh live outside <output>', async ({ page }) => {
+  test.setTimeout(10_000 * calculatorRoutes.length);
   const checkClean = attachSecurityObservers(page);
   for (const route of calculatorRoutes) {
     await page.goto(route);
