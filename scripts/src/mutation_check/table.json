@@ -637,7 +637,7 @@
     {"name":"part-year tax rounds down","file":"assets/income-tax.mjs","test":"scripts/individual-tax.test.mjs","find":"Math.floor((twelfths + 60) / 120)","replace":"Math.floor(twelfths / 120)"},
     {"name":"the part-year threshold moves every band","file":"assets/income-tax.mjs","test":"scripts/individual-tax.test.mjs","find":"(index === 0 ? threshold : 12 * over)","replace":"(threshold + 12 * over - 218400)"},
     {"name":"non-resident days count twice","file":"assets/income-tax.mjs","test":"scripts/individual-tax.test.mjs","find":"2 * levy * (days - nonResident)","replace":"2 * levy * (days - 2 * nonResident)"},
-    {"name":"non-resident days may fill the resident months","file":"assets/income-tax.mjs","test":"scripts/individual-tax.test.mjs","find":"const most = daysInYear(year) - p.months;","replace":"const most = daysInYear(year) - 1;"},
+    {"name":"non-resident days may fill the resident months","file":"assets/income-tax.mjs","test":"scripts/part-year-resident.test.mjs","find":"days - p.months];","replace":"days - 1];"},
     {"name":"a part-year resident gets a study loan repayment","file":"assets/tax-estimate.mjs","test":"scripts/individual-tax.test.mjs","find":"r.residency === 'part-year' && r.studyLoan","replace":"false && r.studyLoan"},
     {"name":"the upper marginal rate is 16%","file":"assets/study-loan.mjs","test":"scripts/individual-tax.test.mjs","find":"Math.max(0, income - top) * 17","replace":"Math.max(0, income - top) * 16"},
     {"name":"the repayment takes the greater amount","file":"assets/study-loan.mjs","test":"scripts/individual-tax.test.mjs","find":"tenth < marginal ?","replace":"tenth > marginal ?"},

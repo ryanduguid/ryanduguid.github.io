@@ -44,6 +44,8 @@ test('the non-resident days are at least the year outside the months of residenc
   for (const [months, days] of LEAST) {
     assert.doesNotThrow(() => run(months, days), `${months} months`);
     assert.throws(() => run(months, days - 1), new RegExp(`from ${days} to ${365 - months}: `), `${months} months`);
+    assert.doesNotThrow(() => run(months, 365 - months), `${months} months`);
+    assert.throws(() => run(months, 366 - months), /at least 1 day of residence/, `${months} months`);
   }
   assert.throws(() => run(1, 0), { message: 'Enter the days you were not a resident as a whole number from 334 to 364: '
     + 'at most 31 days fall in 1 month, and each month had at least 1 day of residence.' });
