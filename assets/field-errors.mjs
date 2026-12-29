@@ -32,14 +32,14 @@ export function isMoneyField(control) {
 export function pastedNumber(text, label = '') {
   if (text.length > 200) return null;
   const unit = /(?:%|[a-z]{2,})$/i.exec(text.trim())?.[0].toLowerCase() ?? '';
-  if (unit && unit !== 'aud' && !label.toLowerCase().split(/[^a-z%]+/).includes(unit)) return null;
+  if (unit && unit !== 'aud' && !label.toLowerCase().replace(/per ?cent(age)?/g, '%').split(/[^a-z%]+/).includes(unit)) return null;
   const value = text.trim().slice(0, -unit.length || undefined).trim()
     .replace(/^AUD\s*|^A(?=\$)/i, '')
     .replace(/([-+\u2212\u2013$(])\s+|\s+(?=\))/g, '$1')
     .replace(/^\$\(/, '($')
     .replace(/^\((.+)\)$/, '-$1')
     .replace(/^(\$?)[-\u2212\u2013]/, '-$1')
-    .replace(/^\+/, '');
+    .replace(/^\+(?=[$\d.])/, '');
   const parts = value.replace(/^-?\$?/, '').replace(/^\./, '0.').split('.', 3);
   if (parts.length > 2 || (parts.length === 2 && !/^\d+$/.test(parts[1]))) return null;
   const [first, ...groups] = parts[0].split(',');

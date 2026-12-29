@@ -90,6 +90,15 @@ test('a figure typed as .5 calculates and is shared as 0.5', async ({ page }) =>
   expect(await copiedText()).toContain('f.rate=0.5');
 });
 
+test('the depreciation form reads .5 as a cost and as an effective life', async ({ page }) => {
+  await page.goto('/tools/depreciation-rates/');
+  await page.getByLabel('Effective life (years)').fill('.5');
+  await page.getByLabel('Cost (AUD)').fill('.5');
+  await page.getByLabel('First used or installed ready for use').fill('2025-07-01');
+  await page.getByRole('button', { name: 'Work out the deduction' }).click();
+  await expect(page.locator('#deduction-output .result-row').first()).toHaveText('Decline in value for 2025-26$0.50');
+});
+
 for (const [path, kind] of [
   ['/tools/individual-tax/scholarship-exemption/', 'scholarship-exemption'],
   ['/tools/business-calculators/endorsement-review/', 'endorsement-review'],
