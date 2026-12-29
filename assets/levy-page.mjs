@@ -14,7 +14,7 @@ import {
 import { centsText, explainLevyResult, money } from '/assets/levy-explanation.mjs';
 import { compute, computeEntry } from '/assets/levy-form.mjs';
 import {
-  clearFieldError, describedByTokens, ensureControlId, reportFirstInvalid, watchPastedNumbers,
+  clearFieldError, describedByTokens, ensureControlId, reportFirstInvalid,
 } from '/assets/field-errors.mjs';
 
 // Visible label of each casual pay component casualWages() can report as
@@ -135,7 +135,6 @@ function markResultStale() {
   }
 }
 
-watchPastedNumbers(calcForm);
 calcForm.addEventListener('input', (event) => {
   if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) {
     clearFieldError(event.target);

@@ -66,12 +66,7 @@ test('a text field still takes a pasted fraction', async ({ page }) => {
   await expect(form.locator('.field-error')).toHaveCount(0);
 });
 
-test('the Coal LSL and depreciation forms read a pasted amount', async ({ page }) => {
-  await page.goto('/tools/coal-lsl-levy/');
-  const base = page.locator('#baseRate');
-  await expect(base).toBeEnabled();
-  await paste(base, '1/2');
-  await expect(page.locator('#baseRate-error')).toHaveText('Not pasted. Enter a number using digits only.');
+test('the depreciation form reads a pasted amount', async ({ page }) => {
   await page.goto('/tools/depreciation-rates/');
   const cost = page.locator('#dep-cost');
   await expect(cost).toBeEnabled();
