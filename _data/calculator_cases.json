@@ -1279,7 +1279,7 @@
     ]
   },
   "leave-provisions": {
-    "checked": "2026-11-26",
+    "checked": "2026-12-29",
     "function": "leaveProvisions",
     "example": "For {call.0.year}, {call.0.lines.0.hours|n} hours of annual leave at {call.0.lines.0.hourly_rate} an hour, {call.0.lines.0.settled_within_12_months=true:all expected to be taken within a year}, with vested and unvested long service leave, make a {result.total} leave provision: {result.current} current and {result.nonCurrent} non-current. The vested long service leave is {call.0.lines.1.hours|n} hours at {call.0.lines.1.hourly_rate} an hour, {call.0.lines.1.can_defer_settlement=false:which the employee can take at any time}, expected to be paid in {call.0.lines.1.years_to_settlement|n} years with {call.0.lines.1.salary_growth|%} a year salary growth and a {call.0.lines.1.discount_rate|%} discount rate; the unvested leave is {call.0.lines.2.hours|n} hours at {call.0.lines.2.hourly_rate} an hour, {call.0.lines.2.probability|%} likely to vest, {call.0.lines.2.can_defer_settlement=true:with settlement the employer can defer}, expected in {call.0.lines.2.years_to_settlement|n} years with {call.0.lines.2.salary_growth|%} growth and a {call.0.lines.2.discount_rate|%} discount rate{call.0.plan_assets=false:, with no plan assets held against either}.",
     "rows": [
