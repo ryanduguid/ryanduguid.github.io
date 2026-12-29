@@ -171,6 +171,8 @@ test('initBklitLoader cleans up automatically after interaction mount and skips 
   // Unmatched target ignored
   env.listeners.get('pointerdown')({ target: null });
   env.listeners.get('pointerdown')({ target: { closest: () => null } });
+  // A calculator's fields do not load its chart
+  env.listeners.get('pointerdown')({ target: { closest: (selector) => (selector.includes('form') ? {} : null) } });
   // Non-intersecting entry does not mount yet
   env.triggerObserve(false);
   assert.equal(mounts, 0);

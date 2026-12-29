@@ -3,7 +3,15 @@
 
 // The question pages' search, selection and checklist download.
 
-import { download } from './accounting-pages.mjs';
+/** Saves text as a file. @param {string} text @param {string} name @param {string} type */
+function download(text, name, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 const questions = [...document.querySelectorAll('details.question')];
 if (questions.length) {

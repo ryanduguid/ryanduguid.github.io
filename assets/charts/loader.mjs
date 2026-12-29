@@ -119,7 +119,7 @@ export function initBklitLoader(options = {}) {
     if (!el) {
       return;
     }
-    if (el.closest('[data-bklit-chart], form[data-calculator]')) {
+    if (el.closest('[data-bklit-chart]')) {
       void triggerMount();
     }
   }
