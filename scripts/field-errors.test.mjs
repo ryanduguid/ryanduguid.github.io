@@ -3,7 +3,14 @@
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { fieldErrorMessage, pastedNumber } from '../assets/field-errors.mjs';
+import { readFileSync } from 'node:fs';
+import { cgtParcelsResult } from '../assets/cgt-parcels-page.mjs';
+import { dbIncomeCapFormInput } from '../assets/defined-benefit-income-cap.mjs';
+import { fieldErrorMessage, pastedNumber, showKeypads } from '../assets/field-errors.mjs';
+import { foreignPensionFormInput } from '../assets/foreign-pension-upp.mjs';
+import { frcgwFormInput } from '../assets/foreign-resident-withholding.mjs';
+import { crystallisationFormInput } from '../assets/super-crystallisation.mjs';
+import { formReader } from './form-fields.mjs';
 
 // A minimal stand-in for an <input>: the message logic reads only type, the
 // inputmode attribute, min, max, step and the validity flags. `attribute` is the type
@@ -77,6 +84,53 @@ test('money and plain number limits keep their formats', () => {
   const weeks = control({ min: '0', max: '12', rangeOverflow: true });
   assert.equal(fieldErrorMessage(weeks), 'Enter 12 or less.');
   assert.equal(fieldErrorMessage(control({ inputmode: 'decimal', max: '100', rangeOverflow: true })), 'Enter 100 or less.');
+});
+
+test('a year limit reads as a year, not an amount', () => {
+  const year = { min: '2018', max: '2026' };
+  assert.equal(fieldErrorMessage(control({ ...year, rangeUnderflow: true })), 'Enter 2018 or later.');
+  assert.equal(fieldErrorMessage(control({ ...year, rangeOverflow: true })), 'Enter 2026 or earlier.');
+  // A limit on payments, or one with no upper end, is still a quantity.
+  assert.equal(fieldErrorMessage(control({ min: '1', max: '2600', rangeOverflow: true })), 'Enter 2,600 or less.');
+  assert.equal(fieldErrorMessage(control({ min: '2000', max: '', rangeUnderflow: true })), 'Enter 2,000 or more.');
+});
+
+test('a number field that takes no minus sign opens a number pad, with a decimal point where cents fit', () => {
+  const pad = (field) => {
+    const input = { type: 'number', inputMode: '', min: '0', step: '', ...field };
+    showKeypads({ elements: [input] });
+    return input.inputMode;
+  };
+  assert.equal(pad({ step: '1' }), 'numeric');
+  assert.equal(pad({}), 'numeric');
+  assert.equal(pad({ min: '0.01', step: '.01' }), 'decimal');
+  assert.equal(pad({ step: 'any' }), 'decimal');
+  // A minus sign may be needed, the page has chosen already, or the field is not a number.
+  for (const field of [{ min: '-100' }, { min: '' }, { type: 'text' }]) assert.equal(pad(field), '');
+  assert.equal(pad({ inputMode: 'decimal', step: '1' }), 'decimal');
+});
+
+test('an amount a page cannot read marks its own field', () => {
+  for (const [path, read, change, names] of [
+    ['cgt-parcels', (value) => cgtParcelsResult(value, String), {}, ['other-discount-gains', 'other-gains', 'other-losses', 'prior-losses']],
+    ['calculators/defined-benefit-income-cap', dbIncomeCapFormInput, {}, ['tax-free-and-taxed', 'untaxed', 'other']],
+    ['calculators/foreign-pension-upp', foreignPensionFormInput, { method: 'formula' }, ['annuity', 'price', 'residual', 'total']],
+    ['calculators/foreign-resident-withholding', frcgwFormInput, {}, ['market-value', 'price', 'option', 'sale-price']],
+    ['calculators/super-crystallisation', crystallisationFormInput, {}, ['interest', 'concessional', 'invalidity', 'cgt', 'undeducted']],
+  ]) {
+    const html = readFileSync(new URL(`../_includes/${path}.html`, import.meta.url), 'utf8');
+    for (const name of names) {
+      assert.throws(() => read(formReader(html, { ...change, [name]: 'zzz' })), { field: name, message: /^For .*: Enter a number using digits only\.$/ }, `${path} ${name}`);
+    }
+  }
+});
+
+test('each living-away-from-home figure is required, so a blank one is marked', () => {
+  // The fieldset that section 31B does not use is disabled, so its blanks do not count.
+  const html = readFileSync(new URL('../_includes/calculators/fbt-lafha.html', import.meta.url), 'utf8');
+  const figures = [...html.matchAll(/<input[^>]*type="number"[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(figures.length, 8);
+  for (const tag of figures) assert.match(tag, / required \/>$/);
 });
 
 test('pasted amounts preserve precision and refuse malformed digit grouping', () => {

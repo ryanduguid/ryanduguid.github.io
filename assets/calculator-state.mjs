@@ -6,6 +6,7 @@
 // remain on the device: share links encode state in location.hash only, never
 // in query strings, and only after explicit user action.
 
+import { pastedNumber } from './field-errors.mjs';
 import {
   ALLOWED_PATTERN_VALIDATORS,
   FORBIDDEN_KEYS,
@@ -511,7 +512,7 @@ function isValidValue(spec, value) {
  */
 export function typedValue(control) {
   const { inputMode, type, value } = control;
-  return type === 'number' || inputMode === 'decimal' ? value.replace(/^-?(?=\.)/, '$&0') : value;
+  return type === 'number' || inputMode === 'decimal' || control.pattern ? value.replace(/^-?(?=\.)/, '$&0') : value;
 }
 
 /**
@@ -539,7 +540,9 @@ export function readFormValues(form, schema) {
       const el = form.elements.namedItem(name);
       if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) continue;
       if (el.closest(':disabled, [hidden]') && (el instanceof HTMLTextAreaElement || !isValidValue(spec, el.value))) continue;
-      values.set(name, typedValue(el));
+      const typed = typedValue(el);
+      // '$140,000' works in a calculation, so a link or file takes it as 140000.
+      values.set(name, spec.kind === 'number' ? pastedNumber(typed) ?? typed : typed);
     }
   }
   return values;

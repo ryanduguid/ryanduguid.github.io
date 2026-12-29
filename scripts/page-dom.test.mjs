@@ -146,6 +146,9 @@ test('a pasted figure is read as written, and one a number field cannot hold is 
   assert.equal(paste('$85,000'), '85000');
   numeric = false;
   assert.equal(paste('$85,000'), 'browser');
+  // An amount field with its own pattern has no keypad to be known by.
+  control.matches = (selector) => selector.includes('input[data-decimal]');
+  assert.equal(paste('AUD 20,000'), '20000');
   delete globalThis.document;
 });
 

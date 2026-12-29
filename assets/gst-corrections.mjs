@@ -10,6 +10,7 @@
 // s 155-35, all on 24 November 2026 and reread on 29 November 2026.
 
 import { dateArg, field, flag, formatDay, longDay as day, money, monthsEnd, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const GST_CORRECTION_YEARS = ['2024-25', '2025-26', '2026-27'];
 
@@ -221,6 +222,25 @@ export function gstCorrectionsInputsText(worksheet, x, aud) {
     + `${x.unrefundable_under_section_105_65 ? 'an' : 'not an'} amount kept under section 105-65`;
 }
 
+/** The page's words for the refusals of a date that name the command's own inputs, with the field to mark. */
+const DATE_REFUSALS = new Map([
+  ['gst_error_correction.lodged_outside_year', ['Enter a day in {year} for the later return, or choose the financial year it is lodged in.', 'ec-lodged']],
+  ['gst_error_correction.dates_invalid', ['Enter 3 days in order: the first day of the tax period with the error, the due date of that period’s return and the day the later return is lodged.', 'ec-due']],
+  ['gst_credit_time_limit.return_given_outside_year', ['Enter a day in {year} for the return claiming the credit, or choose the financial year it is given in.', 'ctl-given']],
+  ['gst_credit_time_limit.dates_invalid', ['Enter an assessment day on or after the day the return claiming the credit is given.', 'ctl-assessed']],
+]);
+
+/** A worksheet worked, with a date refused in the page's words.
+ * @template T @param {(input: Record<string, unknown>) => T} work @param {Record<string, any>} input @returns {T} */
+function worked(work, input) {
+  try {
+    return work(input);
+  } catch (error) {
+    const found = DATE_REFUSALS.get(/** @type {{ code: string }} */ (error).code);
+    throw found ? fieldError(found[0].replace('{year}', input.year), found[1]) : error;
+  }
+}
+
 /** The page's result for the chosen worksheet. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function gstCorrectionsResult(value, aud) {
   const { worksheet, input } = gstCorrectionsFormInput(value);
@@ -231,13 +251,13 @@ export function gstCorrectionsResult(value, aud) {
   /** @type {Condition[]} */
   let conditions = [];
   if (worksheet === 'credit-time-limit') {
-    const r = gstCreditTimeLimit(input);
+    const r = worked(gstCreditTimeLimit, input);
     rows.push(['Entitlement ends (4 years after the due date)', day(r.entitlement_ends)], ['Claim the credit in this return', r.claimable ? 'Yes' : 'No'],
       ['Tax invoice needed', r.tax_invoice_needed ? 'Yes, the supply is over $75' : 'No, the supply is $75 or less'], ['Conditions not met', unmet(r.failing_conditions)]);
     principal = 1;
     ({ note, conditions } = r);
   } else {
-    const r = gstErrorCorrection(input);
+    const r = worked(gstErrorCorrection, input);
     const answer = /** @type {[string, string]} */ (['Correct in the later GST return', r.may_correct ? 'Yes' : 'No']);
     if (r.debit_error_time_limit && r.debit_error_value_limit) {
       rows.push(['Debit error time limit', day(r.debit_error_time_limit)], answer, ['Debit error value limit (less than)', aud(Number(r.debit_error_value_limit))]);

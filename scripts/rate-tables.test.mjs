@@ -31,6 +31,14 @@ test('a stated exchange rate translates a foreign amount and each malformed item
   const form = new Map(Object.entries({ 'fx-kind': 'gift', 'fx-year': '2023-24', 'fx-currency': 'nzd', 'fx-amount': '1000', 'fx-rate': '1.1',
     'fx-source': 'RBA', 'fx-basis': 'specific', 'fx-rate-date': '2024-03-01' }));
   assert.equal(refusal(() => foreignIncomeConversionResult((name) => form.get(name) ?? '', String)), 'foreign_income_conversion.kind_invalid');
+  // A refusal of the rate's dates drops the command's names and marks the field.
+  const page = (change) => () => foreignIncomeConversionResult((name) => ({ ...Object.fromEntries(form), 'fx-kind': 'ordinary_income', 'fx-derived': '2024-03-01', ...change })[name] ?? '', String);
+  const period = ' (an average is of the rates during a period not exceeding 12 months, used for amounts relating to that period).';
+  assert.throws(page({ 'fx-basis': 'average', 'fx-from': '2024-03-02', 'fx-to': '2024-03-01' }),
+    { message: `The last day of the averaging period is before its first day${period}`, field: 'fx-to' });
+  assert.throws(page({ 'fx-basis': 'average', 'fx-from': '2023-01-01', 'fx-to': '2024-03-01' }),
+    { message: `The averaging period is longer than 12 months${period}`, field: 'fx-to' });
+  assert.throws(page({ 'fx-rate-date': '2024-03-02' }), { message: /^The rate is for 2024-03-02, but /, field: 'fx-rate-date' });
 });
 
 test('row headers map to the dates they cover', () => {

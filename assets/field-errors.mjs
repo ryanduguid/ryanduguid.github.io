@@ -52,7 +52,7 @@ export function pastedNumber(text, label = '') {
 export function watchPastedNumbers(form) {
   form.addEventListener('paste', event => {
     const control = event.target;
-    if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-money]')) return;
+    if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-decimal], input[data-money]')) return;
     const text = event.clipboardData?.getData('text/plain').trim();
     if (!text || (/^[+-]?[\d.]+$/.test(text) && text.indexOf('.') === text.lastIndexOf('.'))) return;
     // A text field may take a fraction or a term in other units, so it keeps any unit for its form to refuse.
@@ -68,6 +68,14 @@ export function watchPastedNumbers(form) {
   });
 }
 
+/** Opens a phone's number pad for each number field that takes no minus sign, which the pad may lack. */
+export function showKeypads(form) {
+  for (const control of form.elements) {
+    if (control.type !== 'number' || control.inputMode || !(Number.parseFloat(control.min) >= 0)) continue;
+    control.inputMode = Number.isInteger(Number(control.step)) ? 'numeric' : 'decimal';
+  }
+}
+
 // A browser without date or month inputs reports type 'text' for them, so the
 // attribute decides, and the ISO value is then range-checked below.
 const CALENDAR_VALUES = { date: /^\d{4}-\d{2}-\d{2}$/, month: /^\d{4}-\d{2}$/ };
@@ -78,6 +86,9 @@ function calendarType(control) {
   );
 }
 
+// A year is written without a thousands comma.
+const isYear = ({ min, max }) => Number(min) >= 1900 && max !== '' && Number(max) <= 2100;
+
 function formatBound(control, bound) {
   const calendar = calendarType(control);
   if (calendar) {
@@ -87,6 +98,7 @@ function formatBound(control, bound) {
       ...parts, month: 'long', year: 'numeric',
     });
   }
+  if (isYear(control)) return bound;
   const value = Number(bound);
   if (isMoneyField(control)) {
     return value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
@@ -94,11 +106,11 @@ function formatBound(control, bound) {
   return value.toLocaleString('en-AU', { maximumFractionDigits: 15 });
 }
 
-// Dates and months read "or later" and "or earlier"; amounts read "or more" and "or less".
+// Dates, months and years read "or later" and "or earlier"; amounts read "or more" and "or less".
 function rangeMessage(control, bound, direction) {
   const dateWords = { min: 'later', max: 'earlier' };
   const numberWords = { min: 'more', max: 'less' };
-  const word = (calendarType(control) ? dateWords : numberWords)[direction];
+  const word = (calendarType(control) || isYear(control) ? dateWords : numberWords)[direction];
   return `Enter ${formatBound(control, bound)} or ${word}.`;
 }
 

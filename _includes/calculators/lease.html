@@ -54,7 +54,7 @@
 <label><input type="radio" name="gst" value="no-credit" /> Charged, and you claim none</label>
 <label><input type="radio" name="gst" value="none" /> Not charged</label></fieldset>
 <label class="field" for="lease-hp-rate">Hire purchase interest rate (% a year)<input enterkeyhint="next" id="lease-hp-rate" name="hp-rate" type="number" min="0" max="100" step=".0001" value="7.5" required /></label>
-<label class="field" for="lease-effective-life">Effective life for tax (years, such as 8 or 6 2/3)<input enterkeyhint="next" id="lease-effective-life" name="effective-life" type="text" inputmode="decimal" value="8" required /></label>
+<label class="field" for="lease-effective-life">Effective life for tax (years, such as 8 or 6 2/3)<input enterkeyhint="next" id="lease-effective-life" name="effective-life" type="text" data-decimal pattern="[0-9.\/\s½⅓⅔]*" title="Enter years, such as 8 or 6 2/3." value="8" required /></label>
 <fieldset class="field"><legend>Decline in value method</legend>
 <label><input type="radio" name="method" value="diminishing-value" checked /> Diminishing value</label>
 <label><input type="radio" name="method" value="prime-cost" /> Prime cost</label></fieldset>

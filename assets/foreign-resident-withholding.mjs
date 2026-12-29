@@ -11,7 +11,7 @@
 
 import { add, cents, cmp, d, div, isFiniteDec, isPlainDecimal, isZero, mul, parse, quantize, str, sub } from './exact-decimal.mjs';
 import { formAmount } from './form-amount.mjs';
-import { requireFields } from './money.mjs';
+import { fieldError, requireFields } from './money.mjs';
 
 export const FRCGW_YEARS = ['2017-18', '2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 export const FRCGW_PAGE_VENDORS = 3;
@@ -288,9 +288,9 @@ export function frcgwFormInput(value) {
     vendors.push(row);
   }
   const exclusion = value('exclusion');
-  return { payment: 'capital_gains', acquisition_date: date, asset: value('asset'), market_value: formAmount(value('market-value'), 'the market value'),
-    cost_base_first_element: formAmount(value('price'), 'the purchase price'), option_payments: formAmount(value('option'), 'the option fee'),
-    sale_price: formAmount(value('sale-price'), 'the sale price'),
+  return { payment: 'capital_gains', acquisition_date: date, asset: value('asset'), market_value: formAmount(value('market-value'), 'the market value', 'market-value'),
+    cost_base_first_element: formAmount(value('price'), 'the purchase price', 'price'), option_payments: formAmount(value('option'), 'the option fee', 'option'),
+    sale_price: formAmount(value('sale-price'), 'the sale price', 'sale-price'),
     vendors, exclusion: exclusion === 'none' ? null : exclusion, class_variation_to_nil: value('class-nil') === 'yes',
     year: /^\d{4}-\d{2}-\d{2}$/.test(date) ? frcgwYearOf(date) : '', scope_confirmed: true };
 }
@@ -326,6 +326,12 @@ export function frcgwResult(value, aud) {
   try {
     r = foreignResidentWithholding(input);
   } catch (error) {
+    const refused = /^vendor (\d): rate must be/.exec(/** @type {Error} */ (error).message);
+    if (refused) {
+      // The command numbers the vendors it is given, which leave out a row with no interest.
+      const n = [1, 2, 3].filter((row) => value(`vendor-${row}-interest`).trim() !== '')[Number(refused[1]) - 1];
+      throw fieldError(`Enter the varied rate for vendor ${n} from 0 to 1, such as 0.05 for 5%.`, `vendor-${n}-rate`);
+    }
     const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
     throw words ? new Error(words) : error;
   }

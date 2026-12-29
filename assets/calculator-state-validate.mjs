@@ -56,6 +56,8 @@ export const ALLOWED_PATTERN_VALIDATORS = new Map([
   ['[A-Za-z]{3}', (str) => /^[A-Za-z]{3}$/.test(str)],
   ['[0-9]{4}-[0-9]{2}', (str) => /^[0-9]{4}-[0-9]{2}$/.test(str)],
   ['\\d*\\.?\\d+', isUnsignedDecimal],
+  ['[0-9.,;$\\s]*', (str) => /^[0-9.,;$\s]*$/.test(str)],
+  ['[0-9.\\/\\s½⅓⅔]*', (str) => /^[0-9./\s½⅓⅔]*$/.test(str)],
 ]);
 
 /** @param {string} text */
@@ -288,7 +290,7 @@ function checkValue(spec, raw) {
     }
     return str;
   }
-  if (spec.kind === 'number') return validateNumberField(spec, str);
+  if (spec.kind === 'number' && !spec.pattern) return validateNumberField(spec, str);
   if (spec.kind === 'date') return validateDateField(spec, str);
 
   if (spec.maxLength !== undefined && str.length > spec.maxLength) {

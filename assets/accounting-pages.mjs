@@ -227,6 +227,7 @@ function initialiseCalculators({
       }
     });
     fieldErrors.watchPastedNumbers(form);
+    fieldErrors.showKeypads(form);
     const output = form.querySelector('output');
     // Announce a new result as a whole, in the order the sentence reads.
     output.setAttribute('aria-atomic', 'true');

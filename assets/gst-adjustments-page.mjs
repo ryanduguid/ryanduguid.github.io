@@ -4,7 +4,7 @@
 // The GST adjustments calculator page: the form's fields read as one of the 6 commands' input, and the result shown.
 import { gstAnnualApportionment, gstBadDebt, gstCreditablePurposeChange, gstFinancialAcquisitionsThreshold, gstGoingConcern,
   gstSecondHandGoods, parseDay, refuse } from './gst-adjustments.mjs';
-import { requireFields } from './money.mjs';
+import { fieldError, requireFields } from './money.mjs';
 /** @typedef {import('./gst-adjustments.mjs').Condition} Condition */
 
 // The page: one worksheet a calculation, its fields read as the command's input.
@@ -182,6 +182,7 @@ function workedAdjustment(value, worksheet, input) {
     if (message.startsWith('resupply_gst: enter')) requireFields(value, [['shg-resupply-gst', 'the GST on your taxable supply of the goods']]);
     const nil = NIL.find(([key]) => message.startsWith(`${key} of nil`));
     if (nil) throw Object.assign(new Error(`Enter ${/^e/.test(nil[2]) ? 'an' : 'a'} ${nil[2]} above 0%, or leave it blank if it is 100%.`), { field: nil[1] });
+    if (message.startsWith('attributed_period_end must be')) throw fieldError('Enter the last day of the tax period, which must be the last day of a month.', 'cp-attributed');
     if (message.startsWith('ended_on falls')) throw Object.assign(new Error(message.replace('ended_on', 'The day the application ended')), { field: 'cp-ended' });
     throw error;
   }
