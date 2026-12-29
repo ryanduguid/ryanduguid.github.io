@@ -6,6 +6,7 @@
 // the property's use; and the FIRB answers it refuses before the result names them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { firbApplicationFee, foreignSurcharge, foreignSurchargeResult } from '../assets/foreign-surcharge.mjs';
 import { aud } from './form-fields.mjs';
 
@@ -30,6 +31,19 @@ test('a company incorporated overseas pays Victoria’s duty and absentee surcha
   const overseas = 'Foreign: a corporation incorporated outside Australia';
   assert.deepEqual(surcharge({ type: 'company', overseas: true }, { place: 'AU-VIC' }),
     { dutyRate: 8, dutyTest: overseas, duty: 80000, landTest: overseas, land: 40000 });
+});
+
+// Land Tax Act 2005 (Vic) s 3(1): 'at least 6 months'; Land Tax Act 2010 (Qld) s 31(2): 'more than half of the 12 month period'.
+test('an individual away 6 months is an absentee in Victoria, and in Queensland only past half the year', () => {
+  const away = (place, absent) => surcharge({ absent }, { place });
+  assert.deepEqual([away('AU-VIC', true).landTest, away('AU-VIC', true).land], ['Absentee: does not ordinarily reside in Australia and was '
+    + 'away on 31 December or for 6 months or more of the year before the tax year', 40000]);
+  assert.match(away('AU-QLD', true).landTest, /away on 30 June or for over 6 months of the financial year$/);
+  const html = readFileSync(new URL('../_includes/calculators/foreign-surcharge.html', import.meta.url), 'utf8');
+  assert.match(html, /<legend>[^<]*for 6 months or more of that calendar year \(Victoria\) or for more than half of that financial year \(Queensland\)\?<\/legend>/);
+  // 3% x ($400,000 - $349,999) under the Act's scale; the office's own example takes off $350,000.
+  assert.equal(surcharge({ absent: true }, { place: 'AU-QLD', land: '400000' }).land, 1500.03);
+  assert.match(html, /\$1,500\.03 under the Act’s scale; the Queensland Revenue Office’s example works from \$350,000 and shows \$1,500\./);
 });
 
 test('the ACT tests a company by its foreign interests and spares an individual who ordinarily resides here', () => {

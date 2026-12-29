@@ -1711,6 +1711,11 @@ test('the FBT car form passes the electric car facts and says what an exempt car
   assert.deepEqual(result().rows.filter(([, met]) => met === 'not met').map(([label]) => label),
     ['Committed before 1 April 2025 for a period that began before then and includes the benefit, Schedule 2 item 5(2)(b)',
       'An exempt car benefit with the car before 1 April 2025, Schedule 2 item 5(2)(d) and (e)']);
+  // From 1 October 2026 to 31 March 2027 is 182 days, and no private use comes before the first (s 9(1)).
+  Object.assign(fields, { kind: 'battery', 'first-used': '2026-10-01', 'first-sale': '2026-10-01', days: '182' });
+  assert.equal(result().exempt, true);
+  fields.days = '183';
+  assert.throws(result, { field: 'days', message: 'Days available for private use cannot exceed 182 between first use and 31 March 2027.' });
   fields.kind = 'other';
   assert.equal(result(), null);
   assert.match(EV_EXEMPT_NOTE, /subsection 135P\(3\)\), reported when the employee’s total for the year is more than \$2,000, unless the car is a pooled or shared car/);
@@ -3324,6 +3329,11 @@ test('FBT property and expense payment forms show the rule’s figures and the n
   const contributed = run('fbt-expense-payment', { method: 'external', expenditure: '500', paid: '250', contribution: '50',
     'income-use': '80', 'portion-deduction': '240' });
   assert.equal(contributed.rows.at(-1)[1], '40');
+  // A price or notional value the rule reads, left at 0, is a missing entry and not a nil value.
+  assert.throws(() => run('fbt-property', { method: 'in-house-acquired', price: '500' }), { field: 'notional', message: 'Enter the notional value to use this rule.' });
+  assert.throws(() => run('fbt-expense-payment', { method: 'in-house-residual-other', expenditure: '1000', paid: '1000' }), { field: 'notional' });
+  assert.throws(() => run('fbt-expense-payment', { method: 'in-house-trade-price', expenditure: '1000', paid: '1000' }),
+    { field: 'price', message: 'Enter the lowest trade price to use this rule.' });
   assert.throws(() => run('fbt-property', { method: 'in-house-airline' }), { message: 'Choose a valuation rule.' });
   assert.throws(() => run('fbt-expense-payment', { method: 'external-cost-price' }), { message: 'Choose a valuation rule.' });
 });
@@ -3865,6 +3875,11 @@ test('FBT car parking results name the contribution and spaces conditions they d
   assert.equal(result().rows.at(-1)[1], '1061.31');
   Object.assign(fields, { 'employees-start': '4', 'employees-end': '4' });
   assert.equal(result().note, undefined);
+  // s 39FB(5): the parking period starts and ends on days a space gives a covered employee a benefit.
+  for (const name of ['spaces-end', 'spaces-start', 'employees-end', 'employees-start']) {
+    fields[name] = '0'; // eslint-disable-line security/detect-object-injection -- the name is fixed in this file
+    assert.throws(result, { field: name, message: /^Enter at least 1 (?:eligible space|employee the election covers) at the (?:start|end) of the parking period\.$/ });
+  }
 });
 
 // From 2^46 dollars (about $70.37 trillion) a Number cannot hold every cent: 71,000 benefits at
@@ -6439,6 +6454,16 @@ test('the franking account page dates tax from a refund after the year’s end u
     'distribution-1-credit': '6000' });
   assert.ok(inWindow.includes('Of it, from the refund received 18 July 2026, due 31 July 2026 if included in the outstanding return or 1 August 2026 if no return is outstanding or you choose a further return under s 214-45(2) (s 214-150(4))|$20,000.00'),
     inWindow.join('\n'));
+});
+
+// TAA 1953 s 8AAZMB: a payment due on a day that is not a business day is due on the next, a holiday throughout one Territory included.
+test('the franking account page moves tax due on Saturday 31 July 2027 to the next business day', () => {
+  const fields = { year: '2026-27', entity: 'public', rate: '30', opening: '0', 'rd-forward': '0', determination: 'no',
+    'event-1-date': '2027-04-15', 'event-1-type': 'income_tax_refund', 'event-1-amount': '5000' };
+  const { rows } = calculations.frankingAccountResult((name) => fields[name] ?? '', frankingAud);
+  assert.deepEqual(rows.find(([label]) => label.startsWith('Franking tax payable')),
+    ['Franking tax payable (label E), due 31 July 2027, a Saturday, so payable by Tuesday 3 August 2027 (TAA 1953 s 8AAZMB)', '$5,000.00']);
+  assert.match(frankingHtml, /Monday 2 August 2027 is Picnic Day in the Northern Territory/);
 });
 
 test('the franking account page passes exact decimals to its money formatter', () => {
@@ -9120,6 +9145,18 @@ test('both engines refuse and answer each edge call as the commands do', () => {
 });
 
 const blackholeHtml = readFileSync(new URL('../_includes/calculators/blackhole-expenditure.html', import.meta.url), 'utf8');
+
+// ITAA 1997 s 40-880(2A)(c)(ii): a connection with a small business entity, or one covered by subsection (2B), does not rule a person out.
+test('the blackhole expenditure page offers the full start-up deduction to a person connected with a small business entity', () => {
+  assert.equal(blackholeHtml.match(/<option value="not_in_business_and_unconnected">Not in business, and any business you are connected with or an affiliate of is a small business entity or covered by section 40-880\(2B\)<\/option>/g)?.length, 2);
+  assert.match(blackholeHtml, /not connected with, or an affiliate of, a business other than a small business entity or one covered by subsection \(2B\)/);
+});
+
+// F2015L00355's details page: the Excise Regulation 2015 is to be repealed on 1 April 2027 (F2025L00038 s 4).
+test('the alcohol excise page says when the remission regulation is due to end', () => {
+  const html = readFileSync(new URL('../_includes/calculators/alcohol-excise.html', import.meta.url), 'utf8');
+  assert.match(html, /id="alcohol-excise-note">[^<]*due to be repealed on 1 April 2027; for goods entered from that day, check that the remission has been remade\.<\/p>/);
+});
 const blackholeAud = aud;
 
 test('the blackhole expenditure page opens on its example and cites section 40-880 read on 26 November 2026', () => {
@@ -10692,6 +10729,19 @@ test('thin capitalisation: the fixed ratio test disallows net debt deductions ab
   assert.equal(r.exemption, null);
 });
 
+// ITAA 1997 ss 820-35 and 820-40(1)(b): the $2 million threshold counts debt deductions apart from Division 820, so before any
+// Subdivision 820-EAA disallowance. Section 820-50(3)(b)(ii): another entity's costs of its debt finance also reduce net debt deductions.
+test('the thin capitalisation pages ask for the threshold before Subdivision 820-EAA and for every amount that reduces net debt deductions', () => {
+  const include = (/** @type {string} */ name) => readFileSync(new URL(`../_includes/calculators/${name}.html`, import.meta.url), 'utf8');
+  const general = include('thin-capitalisation');
+  for (const html of [general, include('thin-capitalisation-financial-adi')]) {
+    assert.match(html, /associat[^<]*, before any disallowance under Subdivision 820-EAA \(s 820-35, AUD\)<input[^>]* name="associates"/);
+    assert.match(html, /numbered debt deductions [^.]*820-EAA \(s 820-31\)[^.]*; the \$2 million threshold counts them before it \(s 820-35\)\./);
+    assert.doesNotMatch(html, /debt deductions entered must/i);
+  }
+  assert.match(general, />Interest, amounts like interest and amounts another entity directly incurs in obtaining or maintaining its debt finance, in assessable income \(s 820-50\(3\)\(b\), AUD\)<input[^>]* name="interest"/);
+});
+
 test('thin capitalisation: debt deductions with associates of $2 million or less are exempt, a cent more are tested', () => {
   const at = calculations.thinCapitalisation(tcBase('fixed_ratio', [tcLine('Interest', '2000000.00')], { associate_inclusive_debt_deductions: '2000000.00',
     interest_and_equivalent_income: '0.00', taxable_income: '1000000.00', division_40_43_deductions: '0.00' }));
@@ -11454,6 +11504,22 @@ test('the AASB page forms leave out blank rows, take milestones only with that p
   assert.deepEqual(gap('1000').rows[2], ['Value in use', '$917.36']);
   assert.throws(() => calculations.impairmentTestResult((name) => ({ ...impairmentForm, rate: '' })[name] ?? '', audText),
     { code: 'input.decimal_unreadable' });
+});
+
+test('the notes say to leave out creditable GST, and which kind a TRIS in the retirement phase takes', () => {
+  // ITAA 1997 ss 27-5, 27-80(1) and 27-100(2B); s 307-80(3) for the TRIS. Read 29 December 2026.
+  for (const [page, id, words] of [['instant-asset-write-off', 'instant-asset-write-off-cost-note', 'Leave out any GST you can claim as a credit; include GST you cannot claim.'],
+    ['prepayments', 'prepayments-note', 'Leave out any GST you can claim as a credit.'],
+    ['depreciation-pools', 'depreciation-pools-input-help', 'Enter each pool amount after applying the taxable use percentage or taxable purpose proportion, leaving out any GST you can claim as a credit.'],
+    ['smsf-member-allocation', 'smsf-alloc-accounts-note', 'Enter a TRIS as <code>account_based_pension</code> if it was in the retirement phase by 1 July']]) {
+    const html = calculatorInclude(page);
+    assert.ok(html.slice(html.indexOf(`id="${id}"`)).split('</p>')[0].includes(words), page);
+  }
+  // A member of 62 who had retired: the 10% maximum does not apply and the accumulation account bears all the earnings tax.
+  const fields = { ...formDefaults(calculatorInclude('smsf-member-allocation')), 'net-earnings': '10000', 'income-tax': '1000',
+    accounts: 'T | account_based_pension | 100000 | 62\nB | accumulation | 100000', transactions: 'T | 2025-12-31 | pension_payment | 15000' };
+  const { accounts } = calculations.smsfMemberAllocationResult((name) => fields[name] ?? '', audText).tables;
+  assert.deepEqual(accounts.map((row) => row[6]), ['Exempt ($0.00)', '$1,000.00']);
 });
 
 // The consolidation eliminations page's rows: AASB 10 paras B86 to B96 and AASB 3 paras 19 and 32, ported from the
@@ -13298,6 +13364,15 @@ test('the CGT roll-overs page opens on its worked example and handles every bran
   assert.deepEqual(luke.rows.slice(4).map((row) => row[1]),
     ['CGT event J5 on 15 September 2022 if nothing qualifies by then', '$80,000.00']);
   assert.match(sbEmpty.inputs, /earnout due 30 June 2028; 0 replacement assets/);
+  // From 29 February the page ends the 2 years on 28 February, as the CGT concessions page does; an earnout can still end them later.
+  const leapDay = (more) => cgtRoPage({ rollover: 'small_business', year: '2023-24', 'sb-last-event': '2024-02-29', ...more });
+  const shopOn = (date) => ({ 'sb-replacement-assets': `Shop | ${date} | 15000.00 | | | yes` });
+  assert.deepEqual(leapDay(shopOn('2026-02-28')).rows.slice(3, 5), [['Replacement asset period (s 104-190(1A))', '1 March 2023 to 28 February 2026'],
+    ['Period-end CGT event', 'CGT event J6 on 28 February 2026']]);
+  assert.equal(leapDay({ 'sb-replacement-assets': '' }).rows[4][1], 'CGT event J5 on 28 February 2026 if nothing qualifies by then');
+  assert.throws(() => leapDay(shopOn('2026-03-01')), { field: 'sb-replacement-assets', message: /1 March 2023 to 28 February 2026/ });
+  assert.equal(leapDay({ ...shopOn('2026-03-01'), 'sb-earnout-due': '2025-09-01' }).rows[3][1], '1 March 2023 to 1 March 2026');
+  assert.equal(leapDay({ ...shopOn('2026-02-28'), 'sb-earnout-due': '2025-01-31' }).rows[3][1], '1 March 2023 to 28 February 2026');
   const sbOne = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': 'Shop | 2026-03-01 | 20000 | | | yes' });
   assert.equal(sbOne.rows[4][1], 'No CGT event J5 or J6 (disregarded gain met)');
   assert.match(sbOne.inputs, /; 1 replacement asset$/);
@@ -14101,6 +14176,12 @@ test('the portable LSL levy page builds its call from the form and words its ref
   assert.equal(text({ jurisdiction: 'tas', scheme: 'construction' }), '2026-27; Tasmania construction; ordinary wages $500,000.00; paid on time');
   assert.equal(text({ jurisdiction: 'tas', scheme: 'construction', onTime: 'no' }), '2026-27; Tasmania construction; ordinary wages $500,000.00; not paid on time');
   assert.equal(text({ jurisdiction: 'nsw', scheme: 'construction', exemption: 'yes' }), '2026-27; New South Wales construction; project cost $500,000.00; partial exemption');
+  // Both South Australian schemes levy gross remuneration as each defines it, at 2% and 2.2% (read 29 December 2026).
+  for (const [scheme, levy] of [['construction', '$10,000.00'], ['community_services', '$11,000.00']]) {
+    const sa = page({ jurisdiction: 'sa', scheme });
+    assert.deepEqual([sa.rows[1], sa.rows[sa.principal]], [['Levied on', 'Gross remuneration, as the scheme defines it'], ['Levy payable', levy]]);
+    assert.match(sa.inputs, /; gross remuneration \$500,000\.00$/);
+  }
   assert.throws(() => page({ jurisdiction: 'nsw', scheme: 'security' }), /no portable long service leave scheme for that industry/);
   assert.throws(() => page({ amount: '1.005' }), /no more than 2 decimal places/);
   assert.throws(() => page({ amount: 'abc' }), /digits only/);

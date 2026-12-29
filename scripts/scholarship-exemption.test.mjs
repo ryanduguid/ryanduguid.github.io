@@ -15,5 +15,5 @@ test('the page shows a part-time student as not exempt', () => {
   const r = scholarshipResult(form({ year: '2025-26', 'payment-type': 'scholarship', commonwealth: 'none', 'full-time': 'no', employment: 'no',
     labour: 'no', educational: 'yes', 'friendly-society': 'no' }));
   assert.deepEqual(r.rows.map((row) => row[1]), ['Not met', 'Met', 'Met', 'Met', 'No']);
-  assert.equal(r.note, 'Not exempt: include it in your tax return as assessable income and tell the provider, who may need to withhold from periodic payments');
+  assert.equal(r.note, 'Not exempt under item 2.1A: unless it is a Fulbright grant or an Endeavour research fellowship or Executive Award, exempt under items 2.1 and 2.5, include it in your tax return as assessable income and tell the provider, who may need to withhold from periodic payments');
 });

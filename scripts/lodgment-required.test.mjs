@@ -124,7 +124,7 @@ test('the form opens on its worked example and refuses a blank amount in words',
   const r = lodgmentRequiredResult(...form(FORM, ['trigger-payg_withheld']));
   assert.equal(r.rows.at(-1).join('|'), 'Return required|Yes');
   assert.equal(r.principal, r.rows.length - 1);
-  assert.match(r.note, /by 31 October 2026 if you lodge yourself$/);
+  assert.match(r.note, /by Monday 2 November 2026 if you lodge yourself, as 31 October is a Saturday$/);
   assert.equal(code(() => lodgmentRequiredResult(...form({ ...FORM, 'taxable-income': '' }))), 'input.missing_field');
   assert.throws(() => lodgmentRequiredResult(...form({ ...FORM, year: '2026-27' })), /choose an earlier year/);
   assert.throws(() => lodgmentRequiredResult(...form({ ...FORM, residency: 'part_year', months: '13' })), /whole number from 1 to 12/);
@@ -132,4 +132,40 @@ test('the form opens on its worked example and refuses a blank amount in words',
   const relieved = lodgmentRequiredResult(...form({ ...FORM, 'taxable-income': '20000', listed: 'yes' }));
   assert.match(relieved.note, /the exception in subsection 7\(2\) applies$/);
   assert.equal(relieved.rows.at(-1)[1], 'No');
+});
+
+// The ATO's 'Preparing your tax return' page (read 29 December 2026): where 31 October falls on a weekend, the due date is the next business day.
+test('the page moves a due date that falls on a weekend to the Monday', () => {
+  const note = (/** @type {string} */ year) => lodgmentRequiredResult(...form({ ...FORM, year }, ['trigger-payg_withheld'])).note;
+  assert.match(note('2020-21'), /, by Monday 1 November 2021 if you lodge yourself, as 31 October is a Sunday$/);
+  assert.match(note('2024-25'), /, by 31 October 2025 if you lodge yourself$/);
+});
+
+// The ATO's 'Do you need to lodge a tax return? 2026' (read 29 December 2026): tax withheld is Reason 1, and any reason that applies means a return.
+test('the page still requires a return where an exception does not name a condition met', () => {
+  const instrument = 'the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026';
+  const answer = (/** @type {Record<string, string>} */ change, ticked = ['trigger-payg_withheld']) => {
+    const r = lodgmentRequiredResult(...form({ ...FORM, ...change }, ticked));
+    return [r.rows.at(-1)[1], r.note];
+  };
+  const due = 'by Monday 2 November 2026 if you lodge yourself, as 31 October is a Saturday';
+  const listed = ['Yes', `You must lodge for 2025-26 under paragraph 6(2)(a) of ${instrument}, ${due}. The exception in subsection 7(2) does not name it, and the ATO says to lodge if any of its reasons applies`];
+  assert.deepEqual(answer({ 'taxable-income': '20000', listed: 'yes' }), listed);
+  // A child support parent gets the same answer, not the refusal kept for a parent this instrument does not require to lodge.
+  assert.deepEqual(answer({ 'taxable-income': '20000', listed: 'yes', 'child-support': 'yes' }), listed);
+  const senior = answer({ 'taxable-income': '34000', sapto: 'yes', 'sapto-rebate': '34000' }, ['trigger-payg_withheld', 'trigger-reportable_amounts']);
+  assert.equal(senior[0], 'Yes');
+  assert.match(senior[1], /under paragraph 6\(2\)\(a\), paragraph 6\(2\)\(n\) of .+\. The exception in subsection 7\(3\) does not name them, /);
+  assert.equal(answer({ year: '2022-23', 'taxable-income': '20000', listed: 'yes' })[0], 'Yes');
+  assert.match(answer({ 'taxable-income': '20000', listed: 'yes', sapto: 'yes', 'sapto-rebate': '20000' })[1], /\. The exceptions in subsection 7\(2\) and subsection 7\(3\) do not name it, /);
+  // The ATO's reason for tax withheld covers residents only, and its $416 reason not a person who received a listed payment.
+  assert.equal(answer({ residency: 'none', listed: 'yes' })[0], 'No');
+  assert.equal(answer({ residency: 'none', listed: 'yes' }, ['trigger-payg_withheld', 'trigger-business'])[0], 'Yes');
+  assert.equal(answer({ residency: 'none' })[0], 'Yes');
+  const young = { year: '2022-23', 'under-18': 'yes', 'under-18-income': '1000', 'taxable-income': '19000', listed: 'yes' };
+  assert.equal(answer(young, [])[0], 'No');
+  assert.equal(answer({ ...young, dividends: '417' }, [])[0], 'Yes');
+  // Paragraph 7(1)(f) names every condition, and with nothing else met the exception still relieves the person.
+  assert.equal(answer({ 'taxable-income': '20000', whm: 'yes' })[0], 'No');
+  assert.throws(() => answer({ 'taxable-income': '20000', listed: 'yes', 'child-support': 'yes' }, []), /separate instrument for parents/);
 });

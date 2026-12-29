@@ -3,8 +3,9 @@
 
 // Form mapping, input text summary and result-table formatting for `/tools/business-calculators/cgt-rollover/`.
 
-import { longDay } from './aa-command.mjs';
+import { addMonths, formatDay, longDay, parseDate } from './aa-command.mjs';
 import { AGREEMENT_BASES, WARN_J5_J6, cgtRollover } from './cgt-rollover.mjs';
+import { fieldError } from './money.mjs';
 
 const MODE_WORDS = new Map([['marriage_breakdown', 'Subdivision 126-A marriage or relationship breakdown'],
   ['small_business', 'Subdivision 152-E small business roll-over'], ['wholly_owned_company', 'Subdivision 122-A wholly-owned company roll-over']]);
@@ -95,6 +96,32 @@ const disRows = (a, moneyStr) => ('disregarded_capital_gain' in a ? [
   ['Disregarded capital loss', moneyStr(a.disregarded_capital_loss)],
 ] : []);
 
+/** The last day of the replacement asset period. From 29 February the 2 years end on 28 February, the
+ * narrower reading of subsection 104-190(1A), as on the CGT concessions page; the command ends them on 1 March.
+ * @param {Record<string, any>} facts @param {string} to the command's last day */
+function periodEnd(facts, to) {
+  const last = facts.last_cgt_event;
+  if (!last.endsWith('-02-29')) return to;
+  const twoYears = `${Number(last.slice(0, 4)) + 2}-02-28`;
+  const due = parseDate(facts.earnout_latest_due);
+  const earnout = due === null ? '' : formatDay(addMonths(due, 6));
+  return earnout > twoYears ? earnout : twoYears;
+}
+
+/** @param {string | number} n @param {string} from @param {string} to */
+const outsidePeriod = (n, from, to) => `Check the date of replacement asset ${n}: it must be in the replacement asset period, `
+  + `${longDay(from)} to ${longDay(to)} (ITAA 1997 s 104-190(1A)).`;
+
+/** A small business result with that last day, refusing a replacement asset dated after it.
+ * @param {import('./cgt-rollover.mjs').CgtRolloverResult} r @param {Record<string, any>} facts */
+function endPeriod(r, facts) {
+  const p = /** @type {{from: string, to: string}} */ (r.replacement_asset_period);
+  const to = periodEnd(facts, p.to);
+  const late = (r.replacement_assets ?? []).findIndex(({ date }) => date > to);
+  if (late >= 0) throw fieldError(outsidePeriod(late + 1, p.from, to), 'sb-replacement-assets');
+  return { ...r, replacement_asset_period: { ...p, to }, ...(r.cgt_event_date ? { cgt_event_date: to } : {}) };
+}
+
 /** @param {import('./cgt-rollover.mjs').CgtRolloverResult} r @param {string} inputs @param {(v: string) => string} moneyStr */
 function smallBusinessResult(r, inputs, moneyStr) {
   const a = r.amounts;
@@ -168,6 +195,11 @@ function rolloverRefusal(error, value) {
   if (message.startsWith('transferor_acquired must')) return say('Enter a date the transferor acquired the asset on or before the CGT event date.', 'mb-acquired');
   if (message.startsWith('The liabilities the company undertakes')) return say(message, 'co-liabilities');
   if (message.startsWith('facts: assets')) return value('co-assets').trim() ? say('The disposal scope is 1 asset: list only that asset.', 'co-assets') : say('Enter the assets disposed of, one per line.', 'co-assets');
+  const [, late, from, to] = /^replacement asset (\d+): date must be in the replacement asset period, (\S+) to (\S+) /.exec(message) ?? [];
+  if (late) {
+    const facts = { last_cgt_event: value('sb-last-event'), earnout_latest_due: value('sb-earnout-due') };
+    return say(outsidePeriod(late, from, periodEnd(facts, to)), 'sb-replacement-assets');
+  }
   const [, list, n, cell] = /^(replacement asset|asset) (\d+): (\w+) must be (?:a |one )/.exec(message) ?? [];
   if (!list) return error;
   return say(`Check the ${CELL_WORDS.get(cell) ?? cell.replaceAll('_', ' ')} of ${list} ${n}: write each line in the order the label gives, with | between.`, list === 'asset' ? 'co-assets' : 'sb-replacement-assets');
@@ -185,7 +217,7 @@ export function cgtRolloverResult(value, aud) {
   }
   const moneyStr = (/** @type {string} */ v) => aud(Number(v) || 0);
   const inputs = cgtRolloverInputsText(input, aud);
-  if (r.rollover === 'small_business') return smallBusinessResult(r, inputs, moneyStr);
+  if (r.rollover === 'small_business') return smallBusinessResult(endPeriod(r, input.facts), inputs, moneyStr);
   if (r.rollover === 'wholly_owned_company') return companyResult(r, inputs, moneyStr);
   const a = r.amounts;
   /** @type {[string, string][]} */

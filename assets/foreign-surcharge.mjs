@@ -63,8 +63,8 @@ const visaTest = (b) => (b.status === 'other'
   : verdict(false, 'an Australian citizen, a permanent visa holder or a New Zealand citizen on a special category visa'));
 
 /** The absentee tests of Victoria and Queensland land tax: a non-citizen without a permanent visa
- * who does not ordinarily reside in Australia and was away on the day or for over 6 months of the year
- * before. @param {ForeignBuyer} b @param {string} when */
+ * who does not ordinarily reside in Australia and was away on the day, or for 6 months or more
+ * of the year before (Victoria) or over half of it (Queensland). @param {ForeignBuyer} b @param {string} when */
 const absenteeTest = (b, when) => {
   const absentee = (/** @type {boolean} */ is, /** @type {string} */ why) => ({ foreign: is, why: `${is ? 'Absentee' : 'Not an absentee'}: ${why}` });
   if (b.status === 'citizen' || b.status === 'permanent') return absentee(false, 'an Australian citizen or permanent visa holder');
@@ -120,7 +120,7 @@ function vicDutyTest(b) {
  * beneficiary (on the land held for them), and a discretionary trust with an absentee specified
  * (named) beneficiary; a complying super fund is an excluded trust. @param {ForeignBuyer} b */
 function vicLandTest(b) {
-  if (b.type === 'individual') return absenteeTest(b, 'on 31 December or for over 6 months of the year before the tax year');
+  if (b.type === 'individual') return absenteeTest(b, 'on 31 December or for 6 months or more of the year before the tax year');
   if (b.type === 'smsf') return verdict(false, 'a complying superannuation fund is an excluded trust');
   if (b.type === 'discretionary') {
     return verdict(b.named, `a specified (named) beneficiary ${b.named ? 'is' : 'is not'} an absentee`);

@@ -5,10 +5,10 @@
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {{LODGMENT_YEARS: string[], STATED: string[],
- *   lodgmentRequired: typeof import('./lodgment-required.mjs').lodgmentRequired}} LodgmentEngine */
+ *   lodgmentAnswer: typeof import('./lodgment-required.mjs').lodgmentAnswer}} LodgmentEngine */
 
 /** @param {ToolKit} kit @param {LodgmentEngine} engine */
-export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequired }) {
+export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentAnswer }) {
   const { text, choice, whole, record, tool, INDIVIDUAL } = kit;
   const amount = (/** @type {string} */ what) => text('trillionCost', `${what} in AUD, at most 2 decimal places.`);
   return tool({
@@ -18,7 +18,8 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
       + 'under that year\'s lodgment instrument made under ITAA 1936 s 161 (the Notices to 2022-23, the Taxation Laws instruments from '
       + '2023-24): the conditions of ss 6(2), 6(3) and 6(10) (the $18,200 threshold, $13,464 plus $395 a month part-year, $416 under 18, '
       + '$18,200 of dividends, the study loan income), then the working holiday maker, listed payment and seniors and pensioners '
-      + 'exceptions of s 7, and the 31 October due date. Amounts are AUD decimal strings. Residency and the conditions needing a judgement are stated answers. Excludes '
+      + 'exceptions of s 7, which lift only the conditions they name, as the ATO says to lodge if any of its reasons applies, and the due '
+      + 'date for a self-lodger, 31 October or the next business day after a weekend. Amounts are AUD decimal strings. Residency and the conditions needing a judgement are stated answers. Excludes '
       + 'trustees, partners, agents, companies and other full self-assessment taxpayers, substituted accounting periods, 2026-27 '
       + '(no instrument made) and the separate instrument for parents liable for or entitled to child support.',
     inputSchema: record({
@@ -47,7 +48,7 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
     run({ incomeYear, residency, monthsResident, taxableAustralianIncome, taxableIncome, dividendsAndFrankingCredits, conditions = [],
       under18IncomeExcludingWork, studyLoanIncome, workingHolidayMaker, listedPaymentOtherAssessableIncome, sapto,
       childSupportParent = false, scopeConfirmed = true }) {
-      const r = lodgmentRequired({
+      const r = lodgmentAnswer({
         residency: residency === 'part_year' ? { status: residency, months: monthsResident }
           : residency === 'none' ? { status: residency, taxable_australian_income: taxableAustralianIncome } : { status: residency },
         taxable_income: taxableIncome,
@@ -64,8 +65,8 @@ export function lodgmentRequiredTool(kit, { LODGMENT_YEARS, STATED, lodgmentRequ
         scope_confirmed: scopeConfirmed,
       });
       return {
-        incomeYear: r.year, lodgmentRequired: r.lodgment_required, requiredBy: r.required_by, exceptionsApplied: r.exceptions_applied,
-        dueDate: r.due_date, instrument: r.instrument, steps: r.steps, currency: 'AUD', source: `${INDIVIDUAL}lodgment-required/`,
+        incomeYear: r.year, lodgmentRequired: r.answer, requiredBy: r.unnamed, exceptionsApplied: r.exceptions_applied,
+        dueDate: r.due, instrument: r.instrument, steps: r.steps, currency: 'AUD', source: `${INDIVIDUAL}lodgment-required/`,
       };
     },
   });

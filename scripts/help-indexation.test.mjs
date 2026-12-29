@@ -53,6 +53,11 @@ test('each year indexes by the ATO rate plus one, and cents are dropped (s 140-3
   assert.equal(helpIndexation({ ...base, year: '2022-23', previous_accumulated_debt: '0' }).rates.superseded_factor, '1.071');
 });
 
+test('the page says a planned repayment waits for the 1 June 2027 rate until that rate is added', () => {
+  const note = page.slice(page.indexOf('id="help-indexation-proposed-note"')).split('</p>')[0];
+  assert.equal(note.includes('The rate for 1 June 2027 comes after the December 2026 CPI and WPI are released'), !HELP_INDEXATION_YEARS.includes('2026-27'));
+});
+
 test('2024-25 takes 20% off before indexation (s 140-26), and s 137-19A cuts debts of 1 January to 1 June 2025', () => {
   const r = debt('2024-25', '30000', { current_debts: [{ incurred: '2024-08-31', amount: '1000' }] });
   assert.deepEqual([r.reduction, r.former_accumulated_debt, r.current_debts, r.current_reduction, r.accumulated_debt],

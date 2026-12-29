@@ -934,6 +934,14 @@ test('the take-home and salary packaging results word a study loan, no cover and
   assert.deepEqual(packaged.rows.find(([label]) => label.startsWith('Type 1')), ['Type 1 benefits grossed up under s 5B(1F), to the dollar', '$2,080.00']);
 });
 
+test('a salary taxed at nil shows no minus sign on the salary packaging and novated lease pages', () => {
+  for (const [page, changes, lines] of [['salary-packaging', { salary: '18000', 'type-two': '0' }, 2], ['novated-lease', { salary: '16000' }, 3]]) {
+    const fields = { ...formDefaults(readInclude(page)), ...changes };
+    const shown = individualResult(page, (name) => fields[name] ?? '', aud).rows.filter(([label]) => /tax, levies and study loan/i.test(label)); // eslint-disable-line security/detect-object-injection -- the name is read from the page's own form
+    assert.deepEqual(shown.map(([, amount]) => amount), Array(lines).fill('$0.00'), page);
+  }
+});
+
 // Fringe Benefits Tax Assessment Act 1986 s 9(2)(a), 'held by the provider or an associate of the provider': the lessor's years do not count.
 test('the novated lease form asks how long the employer has held the car', () => {
   const html = readInclude('novated-lease');

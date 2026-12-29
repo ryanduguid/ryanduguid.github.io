@@ -513,6 +513,10 @@ export function frankingInput(field) {
     earlierLiability: value('earlier-liability'), events, distributions });
 }
 
+/** Due dates that are not business days: a payment moves to the next business day (TAA 1953 s 8AAZMB). Monday
+ * 2 August 2027 is a public holiday throughout the Northern Territory, Picnic Day. */
+const PAYABLE_LATER = new Map([['2027-07-31', ', a Saturday, so payable by Tuesday 3 August 2027 (TAA 1953 s 8AAZMB)']]);
+
 /** @param {FrankingRefund<string> & {taken: true}} refund */
 function refundLabel(refund) {
   const separate = plainDay(refund.dueOtherwise);
@@ -569,7 +573,7 @@ export function frankingAccountResult(value, audText) {
   if (nonzero(r.labelK)) rows.push(['Debits not subject to the reduction (label K)', audText(r.labelK)]);
   rows.push(['Over-franking tax (label D)', audText(r.oft)]);
   const principal = rows.length;
-  const due = r.due ? `, due ${plainDay(r.due)}${taken.length ? ' for any tax before the refunds below' : ''}` : '';
+  const due = r.due ? `, due ${plainDay(r.due)}${PAYABLE_LATER.get(r.due) ?? ''}${taken.length ? ' for any tax before the refunds below' : ''}` : '';
   rows.push([`Franking tax payable (label E)${due}`, audText(r.payable)]);
   for (const x of taken) rows.push([refundLabel(x), audText(x.fdtAdded)]);
   if (r.offsetUsed !== null && r.offsetCarried !== null) {
@@ -580,7 +584,7 @@ export function frankingAccountResult(value, audText) {
     rows.push(['Actual 30 June R&D deferral for next year (s 205-15(4))', audText(r.yearEndRdDeferral)]);
   }
   rows.push(['Significant variation in the benchmark (s 204-70)', r.variation ? 'Yes: disclose it' : 'No']);
-  const lodgment = taken.length ? '. Refund dates assume the ordinary annual deadline. Check what was outstanding when each refund arrived and any different deadline' : '';
+  const lodgment = taken.length ? '. Refund dates assume the ordinary annual deadline. Check what was outstanding when each refund arrived and any different deadline. A refund date on a weekend or public holiday moves to the next business day (TAA 1953 s 8AAZMB)' : '';
   const note = `${r.authority}. ${r.required ? 'A franking return is needed for the year' : 'No franking return is needed: no franking deficit tax, over-franking tax or significant variation'}${lodgment}`;
   const ledger = r.ledger.map((l) => [plainDay(l.date), l.item, l.credit === null ? '' : audText(l.credit), l.debit === null ? '' : audText(l.debit), audText(l.balance)]);
   const worked = r.distributions.map((x) => [plainDay(x.date), audText(x.amount), audText(x.credit), `${x.percentage}%`,

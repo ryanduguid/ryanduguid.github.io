@@ -446,6 +446,10 @@ function pageRefusal(error, input, aud) {
   if (code === 'smsf_member_allocation.account_invalid' && message.startsWith('account ')) {
     return Object.assign(error, { message: `Write ${message.slice(0, message.indexOf(':'))} as label | kind | opening | age on 1 July | minimum exception, with a kind this page lists and an opening balance of 0 or more, to the cent. Give a whole age from 0 to 150 for a pension only, with yes as the minimum exception where one applies.`, field: 'accounts' });
   }
+  const [, account, age] = /^account (\d+): a member aged (\d+) on 1 July reaches 65/.exec(message) ?? [];
+  if (Number(age) >= 65) {
+    return fieldError(`Account ${account}: a member aged ${age} on 1 July has reached 65, so the TRIS is in the retirement phase (ITAA 1997 s 307-80(3)). Enter it as account_based_pension.`, 'accounts');
+  }
   if (code === 'smsf_member_allocation.refund_with_retirement_phase') {
     return fieldError('The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.', 'income-tax');
   }
