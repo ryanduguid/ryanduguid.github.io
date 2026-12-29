@@ -93,7 +93,7 @@
       "ec375beb3a072b6c2bc515ab23d64ffcf0fe7108b604bcf807f1971edd63ea7f"
     ],
     "reformed-agent/index.html": [
-      "14265372b3b5858e38c3fc7e1e5cbd8a922a63f5996c1856d53ceb0f72fdfb9a"
+      "dd8a58eb54ddad282276c9ca3579bddc954725063c1b58f98a09e9598ed61135"
     ],
     "tools/accounting-questions/bookkeeping-close/index.html": [
       "a4b67b7b95ed88538540b8bdb6284269cbd56410ff57aae119e47f57f95bdf80"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "583f8543b8755aef89bc27fc9e5bdebfeed3f7eaf3a3c7f81e2c5924a255b42c"
+    "sitemap.xml": "f72058a3d3275033b6069e106a449892d11a4b5ede951d9fa5e382d3e03147da"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
