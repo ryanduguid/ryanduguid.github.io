@@ -4141,6 +4141,30 @@ test('land tax radios carry a scale for each of the 7 jurisdictions that levy la
   }
 });
 
+// The rates table is plain HTML, so each row is rebuilt here from the radios' data-scale: a band whose
+// `from` equals its `over` includes that value, and one that starts $1 above it does not.
+test('the land tax rates table shows every band of each general scale', () => {
+  const dollars = (value) => `$${Number(value).toLocaleString('en-AU', { minimumFractionDigits: value.includes('.') ? 2 : 0 })}`;
+  const expected = landTaxRadios.flatMap(({ data }) => data.scale.split(';').map((band) => band.split(',')).map(([from, base, rate, over, rule], index, bands) => {
+    const next = bands[index + 1];
+    const under = next && next[0] === next[3];
+    let value = next ? `${under ? 'Under' : 'Up to'} ${dollars(next[3])}` : '';
+    if (index) {
+      const end = next ? ` to ${under ? 'under ' : ''}${dollars(next[3])}` : '';
+      value = from === over ? `${dollars(over)}${end || ' or more'}` : `Over ${dollars(over)}${end}`;
+    }
+    const above = Number(over) ? ` over ${dollars(over)}` : '';
+    const charge = rule === 'excess' ? `${rate}% of the value${above}` : `$${Number(rate).toFixed(2)} for every $100, or part of $100,${above}`;
+    const parts = [data.fixed && `${dollars(data.fixed)} fixed charge`, Number(base) && dollars(base), Number(rate) && charge];
+    return [data.name, value, parts.filter(Boolean).join(' plus ') || 'Nil'];
+  }));
+  const table = landTaxHtml.match(/<caption>General land tax rates for a full year \(AUD\)<\/caption>[\s\S]*?<\/table>/)[0];
+  const shown = [...table.matchAll(/<tr><th scope="row">(.*?)<\/th><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map((row) => row.slice(1));
+  assert.deepEqual(shown, expected);
+  const [, , rate, over] = landTaxPlaces['AU-WA'].data.mrit.split(';')[1].split(',');
+  assert.ok(landTaxHtml.includes(`charges metropolitan region improvement tax of ${rate}% of the value over ${dollars(over)} on land`));
+});
+
 // Worked by hand from the rates read on 16 November 2026: each surcharge and MRIT starts at its
 // first value, and a refused choice is named rather than taxed at another scale.
 test('land tax applies trust rates, surcharges and MRIT from their first value and refuses what it cannot compute', () => {
