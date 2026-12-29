@@ -531,14 +531,19 @@
     margin-block: var(--space-4) var(--space-3);
   }
 
-  .accounting-page output[data-example] {
+  .accounting-page output:has(> [data-loading]) {
     position: relative;
   }
 
-  .site-header ~ .accounting-page form:not([data-calculator="cash"]) > output[data-example] > [data-loading] {
+  .site-header ~ .accounting-page form > output > [data-loading] {
     position: absolute;
     inset-block-start: calc(100% + var(--space-4));
     inset-inline-start: 0;
+  }
+
+  /* The cash forecast shows it in the space of its example buttons, above the result. */
+  .site-header ~ .accounting-page form[data-calculator="cash"] > output > [data-loading] {
+    inset-block: auto calc(100% + var(--space-5));
   }
 }
 

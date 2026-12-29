@@ -150,7 +150,8 @@ function showBranch(branch) {
 calcForm.querySelectorAll('input[name="branch"]').forEach((r) =>
   r.addEventListener('change', (e) => showBranch(e.target.value))
 );
-showBranch(calcForm.elements.branch.value);
+// The page opens with the base rate fields in place. A browser can restore another choice.
+if (calcForm.elements.branch.value !== 'baseRate') showBranch(calcForm.elements.branch.value);
 
 // Fills the form with the fictional figures and September 2026 reporting month of
 // the published Coal LSL proof (scripts/coal-lsl-proof-fixture.mjs), so a visitor

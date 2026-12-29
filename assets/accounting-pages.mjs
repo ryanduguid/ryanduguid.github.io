@@ -696,15 +696,9 @@ function initialiseCalculators({
         shareFallbackInput.select();
       };
 
+      const excluded = new Set([...schema.fields.values()].filter(spec => !spec.shareable).map(spec => spec.label || spec.name));
+      const note = excluded.size ? ` Links and files omit ${[...excluded].join(', ')}. Check these inputs before calculating.` : '';
       if (!cashDownload) {
-        const excluded = new Set([...schema.fields.values()].filter(spec => !spec.shareable).map(spec => spec.label || spec.name));
-        const note = excluded.size ? ` Links and files omit ${[...excluded].join(', ')}. Check these inputs before calculating.` : '';
-        if (note) {
-          const warning = document.createElement('p');
-          warning.className = 'field-note';
-          warning.textContent = note.trim();
-          utilityBar.append(warning);
-        }
         const showProblem = error => {
           statusEl.textContent = inputMessage(error);
           markProblem(error);
@@ -802,7 +796,7 @@ function initialiseCalculators({
                 form.dataset.scenarioYearLocked = 'true';
                 yearLoadedFromFragment = true;
               }
-              statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : 'Shared scenario loaded. Check the inputs and calculate.';
+              statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : `Shared scenario loaded. Check the inputs and calculate.${note}`;
             }
           } catch (error) {
             statusEl.textContent = inputMessage(error);
