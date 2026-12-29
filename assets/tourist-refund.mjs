@@ -9,6 +9,7 @@
 // 24 November 2026 and reread on 29 November 2026. The External Territory route (s 168-5(1A)) is not worked.
 
 import { dateArg, field, flag, longDay as day, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { requireFields } from './money.mjs';
 
 export const TOURIST_REFUND_YEARS = ['2025-26', '2026-27'];
 /** The GST Regulations compilation read starts on this day. */
@@ -247,7 +248,8 @@ export function touristRefundFormInput(value) {
   const minutes = value('minutes');
   const items = FORM_ITEMS.filter((n) => value(`goods-${n}`) !== '').map((n) => {
     const goods = value(`goods-${n}`);
-    if (value(`price-${n}`).trim() === '') throw Object.assign(new Error(`Enter the price of item ${n}.`), { field: `price-${n}` });
+    requireFields(value, [[`date-${n}`, `the day item ${n} was bought`], [`price-${n}`, `the price of item ${n}`],
+      [`gst-${n}`, `the GST on the tax invoice for item ${n}, or 0`]]);
     return { date: value(`date-${n}`), price: value(`price-${n}`), gst: value(`gst-${n}`), goods, taxable_supply: yes(`taxable-${n}`),
       tax_invoice: yes(`invoice-${n}`), partly_consumed: yes(`consumed-${n}`),
       ...(goods === 'wine' ? { wine_tax_borne: yes(`borne-${n}`), wine_tax_refunded_or_credited: yes(`reduced-${n}`) } : {}) };

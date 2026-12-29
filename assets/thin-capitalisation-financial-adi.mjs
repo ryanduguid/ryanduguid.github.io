@@ -11,7 +11,7 @@ import { field, flag, readFields, refuse, scope } from './aa-command.mjs';
 import {
   ZERO, lit, add, sub, mul, div, cents, cmp, max0, shown, total, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
   THIN_CAPITALISATION_YEARS, deductions, checkUnused, required, optionalAmount, exemption, shares, testAndClass,
-  decText, DEDUCTION_ROWS,
+  decText, DEDUCTION_ROWS, associatesRefusal,
 } from './thin-capitalisation.mjs';
 
 /** @typedef {import('./thin-capitalisation.mjs').D} D */
@@ -576,7 +576,14 @@ export function thinCapitalisationFinancialAdiInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function thinCapitalisationFinancialAdiResult(value, aud) {
   const input = thinCapitalisationFinancialAdiFormInput(value);
-  const r = thinCapitalisationFinancialAdi(input);
+  let r;
+  try {
+    r = thinCapitalisationFinancialAdi(input);
+  } catch (error) {
+    const [, part] = /^average_worldwide_(debt|equity) is needed/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (!part) return associatesRefusal(error);
+    throw Object.assign(new Error(`Enter the average worldwide ${part}: the worldwide gearing debt amount uses both the debt and the equity.`), { field: `ww-${part}` });
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   const a = new Map(Object.entries(r.amounts));
   /** @type {Array<[string, string]>} */

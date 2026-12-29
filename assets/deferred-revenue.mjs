@@ -187,15 +187,20 @@ const FORM_ROWS = { ends: [1, 2, 3, 4], milestones: [1, 2, 3], money: [1, 2] };
 /** The command's call from the page's form; a row with no date is left out.
  * @param {(name: string) => string} value */
 export function deferredRevenueFormInput(value) {
-  const dated = (/** @type {string} */ kind) => FORM_ROWS.money.filter((n) => value(`${kind}-date-${n}`) !== '')
-    .map((n) => ({ date: value(`${kind}-date-${n}`), amount: value(`${kind}-amount-${n}`) }));
+  // The command refuses a dated row whose amount is blank or nil.
+  const amount = (/** @type {string} */ name, /** @type {string} */ words) => {
+    if (Number(value(name)) === 0) throw Object.assign(new Error(`Enter ${words}, above 0.`), { field: name });
+    return value(name);
+  };
+  const dated = (/** @type {string} */ kind, /** @type {string} */ what) => FORM_ROWS.money.filter((n) => value(`${kind}-date-${n}`) !== '')
+    .map((n) => ({ date: value(`${kind}-date-${n}`), amount: amount(`${kind}-amount-${n}`, `the amount of ${what} ${n}`) }));
   const yes = (/** @type {string} */ name) => value(name) === 'yes';
   const pattern = value('pattern');
   return { contract_amount: value('amount'), start: value('start'), end: value('end'), pattern,
     ...(pattern === 'milestones' ? { milestones: FORM_ROWS.milestones.filter((n) => value(`milestone-date-${n}`) !== '')
-      .map((n) => ({ label: value(`milestone-label-${n}`), date: value(`milestone-date-${n}`), amount: value(`milestone-amount-${n}`) })) } : {}),
+      .map((n) => ({ label: value(`milestone-label-${n}`), date: value(`milestone-date-${n}`), amount: amount(`milestone-amount-${n}`, `the revenue for milestone ${n}`) })) } : {}),
     period_ends: FORM_ROWS.ends.map((n) => value(`period-end-${n}`)).filter((day) => day !== ''),
-    billed: dated('billed'), received: dated('received'), variable_consideration: yes('variable'),
+    billed: dated('billed', 'invoice'), received: dated('received', 'payment'), variable_consideration: yes('variable'),
     significant_financing_component: yes('financing'), estimate_changed: yes('changed'), year: value('year'), scope_confirmed: true };
 }
 

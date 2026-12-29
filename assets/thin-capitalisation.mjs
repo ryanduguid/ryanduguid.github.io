@@ -563,10 +563,21 @@ export function thinCapitalisationInputsText(x, aud) {
   return parts.join('; ');
 }
 
+/** The associates' debt deductions refused in the page's words; any other refusal as it stands. @param {unknown} error @returns {never} */
+export function associatesRefusal(error) {
+  if (!(error instanceof Error && error.message.startsWith('associate_inclusive_debt_deductions includes'))) throw error;
+  throw Object.assign(new Error('The debt deductions of the entity and its associate entities include the entity’s own, so they cannot be less than the total of its debt deductions.'), { field: 'associates' });
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function thinCapitalisationResult(value, aud) {
   const input = thinCapitalisationFormInput(value);
-  const r = thinCapitalisation(input);
+  let r;
+  try {
+    r = thinCapitalisation(input);
+  } catch (error) {
+    return associatesRefusal(error);
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   const a = new Map(Object.entries(r.amounts));
   /** @type {Array<[string, string]>} */
