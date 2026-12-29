@@ -14,7 +14,7 @@ import {
   readCalculation, scheduleColumns, scheduleCsv, years,
 } from './depreciation-working.mjs';
 import { copyButton } from './copy-result.mjs';
-import { clearFieldError, reportFirstInvalid } from './field-errors.mjs';
+import { clearFieldError, reportFirstInvalid, watchPastedNumbers } from './field-errors.mjs';
 
 /** @typedef {import('./depreciation-rates.mjs').Entry} Entry */
 /** @typedef {import('./depreciation-working.mjs').Run} Run */
@@ -177,7 +177,7 @@ function refuse(control, error) {
  * @template T @param {HTMLInputElement} control @param {(text: string) => T} parse @returns {T | null} */
 function read(control, parse) {
   try {
-    return parse(control.value);
+    return parse(control.value.trim().replace(/^\./, '0.'));
   } catch (error) {
     refuse(control, error);
     return null;
@@ -225,7 +225,7 @@ function drawSchedule() {
   if (cost === null || parsed === null || use === null) return;
   const runs = runsFor(cost, parsed, use);
   if (!runs) return;
-  const life = inputs.life.value.trim();
+  const life = inputs.life.value.trim().replace(/^\./, '0.');
   output.replaceChildren(...warnings(chosenRow()), ...resultRows(runs, use, life));
   scheduleBox.replaceChildren(scheduleTable(runs, use), actions({ runs, use, cost, life }));
 }
@@ -241,6 +241,7 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   drawSchedule();
 });
+watchPastedNumbers(form);
 for (const control of Object.values(inputs)) {
   control.addEventListener('input', () => {
     control.setCustomValidity('');
