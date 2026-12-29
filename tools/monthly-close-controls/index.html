@@ -137,14 +137,14 @@ tool: monthly-close-controls
           </section>
           <section id="changes-since-1-9-0">
             <h2>What changed since 1.9.0</h2>
-            <p>Monthly Close Controls has changed since 1.9.0 in ways that can alter a result or a saved file. The main changes are:</p>
+            <p>Monthly Close Controls has changed since 1.9.0 in ways that can alter a result or a saved file. The main changes, newest first, are:</p>
             <ul>
-              <li><code>health-check</code> and <code>schedule-tieout</code> also accept a trial balance in the <code>xero-tb-csv.v1</code> export layout (2.2.0).</li>
-              <li><code>health-check</code> compares contact names in any script, and a contacts, transactions or bank summary export with a header and no rows gives a <code>MISSING_EVIDENCE</code> finding (2.2.0).</li>
-              <li><code>bank-prep</code> gives <code>REVIEW</code> instead of <code>PASS</code> when only the opening statement and ledger balances differ (2.2.0).</li>
-              <li><code>inter-entity-tieout</code> screens each of a private company’s loan accounts for Division 7A exposure, not their sum, and refuses a field it does not read (2.2.0).</li>
-              <li><code>signoff</code> refuses <code>BLOCKED</code> packs or artefacts with a <code>BLOCKED</code> exception or finding, and <code>exceptions</code> approvals cover 5 more task fields, which <code>review-ready</code> 1.4.2 and earlier refuses (2.1.0).</li>
-              <li><code>payment-check</code> digests use keyed HMAC-SHA256 (<code>digest_key</code>), so 1.9.0 payment-check baselines must be regenerated (2.0.0).</li>
+              <li><code>health-check</code> and <code>schedule-tieout</code> also accept a trial balance in the <code>xero-tb-csv.v1</code> export layout.</li>
+              <li><code>health-check</code> compares contact names in any script, and a contacts, transactions or bank summary export with a header and no rows gives a <code>MISSING_EVIDENCE</code> finding.</li>
+              <li><code>bank-prep</code> gives <code>REVIEW</code> instead of <code>PASS</code> when only the opening statement and ledger balances differ.</li>
+              <li><code>inter-entity-tieout</code> screens each of a private company’s loan accounts for Division 7A exposure, not their sum, and refuses a field it does not read.</li>
+              <li><code>signoff</code> refuses <code>BLOCKED</code> packs or artefacts with a <code>BLOCKED</code> exception or finding, and <code>exceptions</code> approvals cover 5 more task fields, which <code>review-ready</code> 1.4.2 and earlier refuses.</li>
+              <li><code>payment-check</code> digests use keyed HMAC-SHA256 (<code>digest_key</code>), so 1.9.0 payment-check baselines must be regenerated.</li>
             </ul>
           </section>
           <section id="refusal-example">
