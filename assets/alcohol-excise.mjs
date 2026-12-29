@@ -321,7 +321,7 @@ export function alcoholExciseResult(value, aud) {
   try {
     r = alcoholExcise(input);
   } catch (error) {
-    const [, at, why] = /^line (\d): pressurised_system is (required|an input only)/.exec(error instanceof Error ? error.message : '') ?? [];
+    const [, at, why] = /^line (\d): pressurised_system is (required|an input only)/.exec(/** @type {Error} */ (error).message) ?? [];
     if (!at) throw error;
     // The command counts only the lines with a volume.
     const n = [1, 2, 3].filter((line) => value(`volume-${line}`).trim() !== '')[Number(at) - 1];

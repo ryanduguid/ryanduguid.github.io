@@ -449,7 +449,7 @@ export function fuelTaxCreditsResult(value, aud) {
   try {
     r = fuelTaxCredits(input);
   } catch (error) {
-    const message = error instanceof Error ? error.message : '';
+    const { message } = /** @type {Error} */ (error);
     if (message.includes('acquisition day as a date')) {
       for (let i = 1; i <= FORM_LINES; i += 1) if (value(`fuel-${i}`) !== '') requireFields(value, [[`acquired-${i}`, `the day line ${i} was acquired`]]);
       requireFields(value, [['basic-acquired', 'the day the heavy vehicle’s diesel was acquired']]);

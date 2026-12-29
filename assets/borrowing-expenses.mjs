@@ -578,7 +578,7 @@ export function borrowingResult(value, aud) {
   try {
     tax = borrowingSchedule(input);
   } catch (error) {
-    const [, n, fact] = /^loan (\d): (loan_start must not be after|refinances must be)/.exec(error instanceof Error ? error.message : '') ?? [];
+    const [, n, fact] = /^loan (\d): (loan_start must not be after|refinances must be)/.exec(/** @type {Error} */ (error).message) ?? [];
     if (!n) throw error;
     throw fact.startsWith('loan_start')
       ? Object.assign(new Error(`The money for loan ${n} was first borrowed after the ${input.year} income year ended. Enter an earlier day or choose a later income year.`), { field: `start-${n}` })

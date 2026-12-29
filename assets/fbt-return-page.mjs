@@ -71,7 +71,7 @@ export function fbtInputsText(x, aud) {
 /** A refusal of one benefit in the page's words, with the field to mark; any other refusal as it stands.
  * @param {unknown} error @param {(name: string) => string} value @returns {never} */
 function benefitRefusal(error, value) {
-  const [, at, why] = /^benefits\[(\d)\][:.] ?(.*)$/.exec(error instanceof Error ? error.message : '') ?? [];
+  const [, at, why] = /^benefits\[(\d)\][:.] ?(.*)$/.exec(/** @type {Error} */ (error).message) ?? [];
   if (!at) throw error;
   // The return holds only the benefits with an employee.
   const n = Array.from({ length: FBT_RETURN_ROWS }, (_, i) => i + 1).filter((row) => value(`b${row}-employee`).trim())[Number(at)];

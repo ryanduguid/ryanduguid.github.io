@@ -95,7 +95,7 @@ function foodRefusal(error, value) {
     const n = [1, 2].filter((line) => value(`line-${line}-cost`) !== '')[Number(nth) - 1];
     return say(`Enter the mark-up of line ${n} as a number, with at most 2 decimal places.`, `line-${n}-markup`);
   }
-  const [, first, last] = /^tax_period_start to .*\((\S+) to (\S+)\)/.exec(message) ?? [];
+  const [, first, last] = /^tax_period_start to tax_period_end must be a period within \S{7} \((\S{10}) to (\S{10})\)/.exec(message) ?? [];
   if (first) {
     return say(message.replace('tax_period_start to tax_period_end must be a period', 'Enter a tax period'),
       value('start') < first || value('start') > last ? 'start' : 'end');
@@ -103,7 +103,8 @@ function foodRefusal(error, value) {
   if (message.startsWith('stock_role must')) return say('Choose ‘Reseller’: the stock purchases methods are for resellers only (F2017L01274 s 6(1) and s 8).', 'stock-role');
   const [, unmet] = /^The method is not available: not met: (.*)$/.exec(message) ?? [];
   if (unmet) {
-    return say(`The method is not available, as it needs each of these: ${unmet.replace(/\w+ \((F\d{4}L.*?)\)(?=; \w+ \(F|\.$)/g, '$1').replace('its retailer_type', 'its kind of retailer')}`,
+    const needs = unmet.slice(0, -1).split(/; (?=\w+ \(F)/).map((need) => need.slice(need.indexOf('(') + 1, -1)).join('; ');
+    return say(`The method is not available, as it needs each of these: ${needs.replace('its retailer_type', 'its kind of retailer')}.`,
       unmet.split(' ')[0].replaceAll('_', '-'));
   }
   return /[a-z]_[a-z]/.test(message) ? Object.assign(new Error(words(message).replace(/^./, (c) => c.toUpperCase())), { code }) : error;

@@ -177,7 +177,7 @@ function workedAdjustment(value, worksheet, input) {
   try {
     return gstAdjustment(worksheet, input);
   } catch (error) {
-    const message = error instanceof Error ? error.message : '';
+    const { message } = /** @type {Error} */ (error);
     if (message.startsWith('gst_turnover: enter')) requireFields(value, [['aa-turnover', 'the GST turnover']]);
     if (message.startsWith('resupply_gst: enter')) requireFields(value, [['shg-resupply-gst', 'the GST on your taxable supply of the goods']]);
     const nil = NIL.find(([key]) => message.startsWith(`${key} of nil`));

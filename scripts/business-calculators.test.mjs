@@ -11586,6 +11586,8 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-purpose': '0' }, 'bd-purpose', 'Enter an extent of creditable purpose above 0%, or leave it blank if it is 100%.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-extent': '0' }, 'bd-extent', 'Enter an extent of consideration above 0%, or leave it blank if it is 100%.'],
     ['gst-food-retailer', 'gstFoodResult', { year: '2026-27' }, 'start', 'Enter a tax period within 2026-27 (2026-07-01 to 2027-06-30).'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-ended': '2022-05-01', 'cp-disposal': 'no' }, 'cp-ended', /^The day the application ended falls in a tax period that itself ends on 30 June; /],
+    ['payroll-tax-group', 'payrollGroupResult', { 'link-2': 'related', 'from-2': 'B', 'to-2': 'B' }, 'to-2', 'Link 2 joins person B to person B: choose 2 different persons.'],
     ['gst-food-retailer', 'gstFoodResult', { end: '2026-07-31' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
     ['gst-food-retailer', 'gstFoodResult', { end: '2025-06-30' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
     ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28' }, 'ps-free', 'Enter the GST-free trading stock purchases in the purchases sample.'],
@@ -11609,10 +11611,37 @@ test('a blank or nil field, or a choice it does not fit, is refused in the pageâ
     const result = /** @type {(value: (name: string) => string, aud: (value: number) => string) => unknown} */ (calculations[name]);
     assert.throws(() => result((key) => fields[key] ?? '', String), { message, field }, `${page} ${field}`);
   }
+  // A refusal the page has no better words for passes through, with no field to mark.
+  for (const [page, name, change, code] of /** @type {[string, string, Record<string, string>, string][]} */ ([
+    ['alcohol-excise', 'alcoholExciseResult', { 'date-1': '2025-07-01' }, 'alcohol_excise.date_outside_year'],
+    ['borrowing-expenses', 'borrowingResult', { 'other-amount': '-1' }, 'borrowing.other_expenses_invalid'],
+    ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'amount-1': '200' }, 'accounting.costs_exceed_amount'],
+    ['cgt-rollover', 'cgtRolloverResult', { 'mb-acquired': '2030-01-01' }, 'cgt_parcels.fact_conflict'],
+    ['consolidation-eliminations', 'consolidationResult', { investment: '0' }, 'consolidation_eliminations.account_invalid'],
+    ['deferred-revenue', 'deferredRevenueResult', { amount: '5' }, 'deferred_revenue.consideration_invalid'],
+    ['fbt-return', 'fbtReturnResult', { instalments: '-1' }, 'input.amount_invalid'],
+    ['fbt-return', 'fbtReturnResult', { 'b1-contribution': '-1' }, 'input.amount_invalid'],
+    ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-value': '-1' }, 'input.amount_invalid'],
+    ['gst-food-retailer', 'gstFoodResult', { purchases: '-1' }, 'input.amount_invalid'],
+    ['impairment-test', 'impairmentTestResult', { rate: '0' }, 'impairment_test.rate_invalid'],
+    ['insurance-duty', 'insuranceDutyResult', { effected: '2025-07-01' }, 'insurance_duty.date_outside_year'],
+    ['partnership-net-income', 'partnershipResult', { deductions: '-1' }, 'refused'],
+    ['payroll-tax-group', 'payrollGroupResult', { 'taxable-a': '-1' }, 'input.amount_invalid'],
+    ['portable-lsl-levy', 'plslResult', { scheme: '' }, 'portable_lsl_levy.scheme_invalid'],
+    ['residential-vacancy-fee', 'rvfResult', { applied: '2030-01-01' }, 'residential_vacancy_fee.application_date_unsupported'],
+    ['smsf-member-allocation', 'smsfMemberAllocationResult', { method: '' }, 'smsf_member_allocation.method_unsupported'],
+    ['thin-capitalisation', 'thinCapitalisationResult', { associates: '-1' }, 'input.amount_invalid'],
+    ['tofa-accruals', 'tofaResult', { turnover: '-1' }, 'input.amount_invalid'],
+  ])) {
+    const fields = { ...formDefaults(calculatorInclude(page)), ...change };
+    const result = /** @type {(value: (name: string) => string, aud: (value: number) => string) => unknown} */ (calculations[name]);
+    assert.throws(() => result((key) => fields[key] ?? '', String), (error) => error.code === code && error.field === undefined, `${page} ${code}`);
+  }
   // A refusal already in plain words passes through.
   const shown = (/** @type {string} */ page, /** @type {Record<string, string>} */ change) => (/** @type {string} */ key) => ({ ...formDefaults(calculatorInclude(page)), ...change })[key] ?? '';
   assert.throws(() => calculations.asicFeesResult(shown('asic-fees', { fee: 'late-review-payment', due: '2027-01-29', received: '2027-03-01' }), String), /^Error: The first month after the due date ends on a Saturday or Sunday/);
   assert.throws(() => calculations.fuelTaxCreditsResult(shown('fuel-tax-credits', { year: '2025-26' }), String), /^Error: Line 1 was acquired outside the income year 2025-26/);
+  assert.throws(() => calculations.plslResult(shown('portable-lsl-levy', { amount: '-1' }), String), { message: 'Enter the amount from $0 to $1,000,000,000,000, to the cent.' });
 });
 
 test('consolidation eliminations reads the pageâ€™s text areas and lists each journal line', () => {

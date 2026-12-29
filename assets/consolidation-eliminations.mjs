@@ -543,7 +543,7 @@ export function consolidationResult(value, aud) {
   try {
     r = consolidationEliminations(input);
   } catch (error) {
-    const words = error instanceof Error ? pageRefusal(error.message, input) : null;
+    const words = pageRefusal(/** @type {Error} */ (error).message, input);
     throw words ? Object.assign(new Error(words[0]), { field: words[1] }) : error;
   }
   const a = r.amounts;

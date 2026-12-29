@@ -407,7 +407,7 @@ export function tofaResult(value, aud) {
   try {
     r = tofaAccruals(input);
   } catch (error) {
-    const code = error instanceof Error && 'code' in error ? error.code : '';
+    const { code } = /** @type {Error & { code?: string }} */ (error);
     if (code === 'tofa_accruals.election_not_built') {
       throw Object.assign(new Error(`The elective method you chose, ${value('elective').replaceAll('_', ' ')}, displaces or changes the accruals method (sections 230-40(4) and (5) and 230-150 and Subdivisions 230-C to 230-F), and this calculator does not apply it.`), { field: 'elective' });
     }

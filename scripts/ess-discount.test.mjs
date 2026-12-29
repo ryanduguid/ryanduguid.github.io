@@ -191,6 +191,8 @@ test('the result shows each label, the taxing point when deferred and where anot
     { message: 'Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.', field: 'cost-base' });
   assert.throws(() => essDiscountResult(ask({ 'market-value': '2500', 'real-risk': 'yes' }), aud),
     { message: 'The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.', field: 'restrictions-lifted' });
+  assert.throws(() => essDiscountResult(ask({ 'market-value': '2500', 'taxable-income': '90000', acquired: '' }), aud),
+    (error) => error.code === 'ess_discount.interests_invalid' && error.field === undefined);
   const startUp = essDiscountResult(ask({ 'market-value': '100', consideration: '90', 'start-up': 'yes', unlisted: 'yes',
     'under-ten-years': 'yes', turnover: '1000', 'employer-resident': 'yes', 'taxable-income': '1' }), aud);
   assert.deepEqual(startUp.rows[2], ['Start-up discount not included', '$10.00']);

@@ -261,7 +261,7 @@ export function impairmentTestResult(value, aud) {
   try {
     r = impairmentTest(input);
   } catch (error) {
-    const [, at] = /^asset (\d): goodwill takes no floor/.exec(error instanceof Error ? error.message : '') ?? [];
+    const [, at] = /^asset (\d): goodwill takes no floor/.exec(/** @type {Error} */ (error).message) ?? [];
     if (!at) throw error;
     // The command counts only the assets with a name.
     const n = FORM_ASSETS.filter((row) => value(`label-${row}`) !== '')[Number(at) - 1];
