@@ -166,7 +166,7 @@ const INPUTS = {
   residencyDaysCases: (year, presence, outside, intends) => `${year}, ${presence.map((p) => `${longDay(p.from)} to ${longDay(p.to)}`).join(', ')}`
     + `${outside ? ', usual abode outside Australia' : ''}${intends ? ', intends to take up residence' : ''}`,
   lodgmentRequiredCases: (f) => `${f.year}, ${f.residency.status === 'part_year' ? `resident ${f.residency.months} months` : f.residency.status === 'none' ? 'not resident' : 'resident all year'}, `
-    + `taxable income ${dollars(f.taxable_income)}${f.triggers.length ? `, ${f.triggers.map((key) => TRIGGERS[key]).join(', ')}` : ''}`
+    + `taxable income ${dollars(f.taxable_income)}${f.triggers.length ? `, ${f.triggers.map((key) => TRIGGERS[key]).join(', ')}` : ''}` // eslint-disable-line security/detect-object-injection -- the keys come from the case file
     + `${f.under_18 ? `, under 18 with ${dollars(f.under_18.income_excluding_work)} not from work` : ''}`
     + `${f.listed_payment ? `, listed payment${f.listed_payment.other_assessable_income ? ' and other income' : ''}` : ''}`
     + `${f.sapto ? `, SAPTO ${f.sapto.category} rebate income ${dollars(f.sapto.rebate_income)}` : ''}`,
@@ -955,7 +955,7 @@ test('the novated lease result questions 4 years held for a car first used withi
   const fields = { year: '2026-27', residency: 'resident', salary: '120000', 'study-loan': 'no', cover: 'yes', kind: 'other', 'first-used': '2024-01-01',
     commitment: 'no', 'sale-year': '2023-24', price: '60000', 'other-supply': 'no', 'lct-timing': 'mixed-or-unknown', reduced: 'yes', days: '365',
     'gst-costs': '12000', 'other-costs': '0' };
-  const note = (/** @type {Record<string, string>} */ change) => result((/** @type {string} */ name) => ({ ...fields, ...change })[name] ?? '', String).note;
+  const note = (/** @type {Record<string, string>} */ change) => result((/** @type {string} */ name) => ({ ...fields, ...change })[name] ?? '', String).note; // eslint-disable-line security/detect-object-injection -- the form's own field names
   assert.equal(note({}), 'Your employer can have held a car first used on 1 January 2024 for more than 4 years before 1 April 2026 only if it held the car unused first, so check that answer');
   assert.match(note({ 'first-used': '2022-04-01' }), /first used on 1 April 2022 /);
   assert.equal(note({ 'first-used': '2022-03-31' }), undefined);

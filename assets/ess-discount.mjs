@@ -343,7 +343,7 @@ const ESS_REFUSALS = [
 /** A refusal in the page's words, with the field to mark. @param {Error} error @param {(name: string) => string} value */
 function essRefusal(error, value) {
   // The form gives 1 interest, so its number says nothing.
-  const message = error.message.replace(/^interest 1(?: \w+)?: /, '');
+  const message = error.message.replace(/^interest 1(?: \w+)?: /, ''); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
   if (message === 'restrictions_lifted is required') {
     return fieldError('The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.', 'restrictions-lifted');
   }

@@ -6,7 +6,7 @@
 // s 307-80(3) retirement-phase ECPI status: the `smsf-member-allocation` command of ryanduguid/australian-accounting
 // (main at fb4f1cf) ported line for line, with its inputs, 40-digit arithmetic, rounding and refusal codes.
 
-import { field, formatDay, longDay, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { field, longDay, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { fieldError } from './money.mjs';
 import { add, cents, cmp, dec, div, down, halfUp, int, mul, pyDecimal, sub } from './withholding-decimal.mjs';
 

@@ -382,7 +382,7 @@ export function wetInputsText(input, aud) {
 /** A dealing's refusal, numbered by its row on the page, with the price or quantity to mark.
  * @param {Error} error @param {(name: string) => string} value */
 function pageRefusal(error, value) {
-  const [, at, why] = /^Dealing (\d): (the quantity|enter the (?:retail |purchase )?price)?/.exec(error.message) ?? [];
+  const [, at, why] = /^Dealing (\d): (the quantity|enter the (?:retail |purchase )?price)?/.exec(error.message) ?? []; // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
   if (!at) return error;
   const n = Array.from({ length: WET_FORM_DEALINGS }, (_, i) => i + 1).filter((i) => value(`kind-${i}`) !== '')[Number(at) - 1];
   const refused = (/** @type {string | undefined} */ field, what = `Dealing ${n}`) => Object.assign(error, { message: error.message.replace(/^Dealing \d/, what), field });
