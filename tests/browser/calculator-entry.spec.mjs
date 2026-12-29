@@ -57,8 +57,12 @@ test('a text field still takes a pasted fraction', async ({ page }) => {
   const life = form.locator('[name="effective-life"]');
   await paste(life, '6 2/3');
   await expect(life).toHaveValue('6 2/3');
+  // Dropping either unit would change the figure.
   await paste(life, '96 months');
   await expect(life).toHaveValue('96 months');
+  const treaty = await open(page, '/tools/business-calculators/non-resident-withholding/', 'non-resident-withholding').then((other) => other.locator('[name="treaty"]'));
+  await paste(treaty, '0.5%');
+  await expect(treaty).toHaveValue('0.5%');
   await expect(form.locator('.field-error')).toHaveCount(0);
 });
 

@@ -309,19 +309,23 @@
 }
 
 /* A field in a table keeps a whole date, amount or choice in view, and the table
-   scrolls. Paper cannot scroll, so its columns are narrower. The cash forecast fits
-   its 2 amounts on a phone instead. */
+   scrolls. The cash forecast fits its 2 amounts on a phone instead. */
 .accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select, > input:not([type="checkbox"], [type="radio"])) {
-  min-width: 8rem;
+  min-width: 11rem;
 }
 
-@media screen {
-  .accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select, > input:not([type="checkbox"], [type="radio"])) {
-    min-width: 11rem;
+.accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select[name^="event-"][name$="-type"]) {
+  min-width: max-content;
+}
+
+/* Paper cannot scroll, so the widest table and column give way. */
+@media print {
+  #psi-determination .table-scroll td > .field:has(> select, > input:not([type="checkbox"], [type="radio"])) {
+    min-width: 7rem;
   }
 
   .accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select[name^="event-"][name$="-type"]) {
-    min-width: max-content;
+    min-width: 19rem;
   }
 }
 
