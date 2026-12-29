@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
 # Transfer duty calculator
 
-Calculate transfer duty on residential, farm or commercial land in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
+Free, no sign-up: stamp duty (transfer duty) on residential, farm or commercial land in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
 
 Published 15 November 2026. Last checked 23 December 2026.
 

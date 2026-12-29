@@ -56,7 +56,7 @@ Since 1 July 2026, the fund must receive the contribution within 7 business days
 
 The calculator works out one payday for one employee; it does not show that the fund received the money.
 
-Payday Super due date and charge calculator · Payday Super for employers · Payment deadlines for Payday Super
+Payday Super due date and SGC calculator · Payday Super for employers · Payment deadlines for Payday Super
 
 The bold answer was checked on 29 October 2026.
 
@@ -73,7 +73,7 @@ Since 1 July 2026, super that is unpaid, late, short or paid to the wrong fund m
 
 Sending a replacement does not automatically remove a late-payment consequence.
 
-Payday Super due date and charge calculator · Payday Super for employers · What to do if you miss a Payday Super contribution · Payment deadlines for Payday Super
+Payday Super due date and SGC calculator · Payday Super for employers · What to do if you miss a Payday Super contribution · Payment deadlines for Payday Super
 
 The bold answer was checked on 29 October 2026.
 
@@ -306,7 +306,7 @@ The linked repositories have different scopes and supported periods. A preparati
 - Super guarantee rate history on this site: https://duguid.com.au/rates/super-guarantee/
 - ATO maximum contribution base: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/what-payments-are-qualifying-earnings/maximum-contributions-base
 - Link to question 41: https://duguid.com.au/tools/accounting-questions/payroll-super/#q41
-- Payday Super due date and charge calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Payment deadlines for Payday Super: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/paying-super-on-payday/payment-deadlines-for-payday-super
 - Link to question 42: https://duguid.com.au/tools/accounting-questions/payroll-super/#q42
 - What to do if you miss a Payday Super contribution: https://www.ato.gov.au/businesses-and-organisations/super-for-employers/missed-or-late-payday-super-payments/what-to-do-if-you-miss-a-payday-super-contribution

@@ -231,6 +231,7 @@ Published 30 August 2026. Last reviewed 29 December 2026.
 ## Links
 
 - Follow this changelog as an Atom feed: https://duguid.com.au/feed.xml
+- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - Australian Accounting Skills v0.19.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.19.0
 - installation guide: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - agent skills manifest: https://duguid.com.au/.well-known/agent-skills/index.json
@@ -304,7 +305,6 @@ Published 30 August 2026. Last reviewed 29 December 2026.
 - Australian Accounting Skills v0.17.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.17.0
 - TOFA accruals: https://duguid.com.au/tools/business-calculators/tofa-accruals/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
-- payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - group: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - reconciliation: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/

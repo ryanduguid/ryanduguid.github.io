@@ -322,7 +322,7 @@ export function sgcPaydayTool(kit, calculate) {
   const { text, choice, record, tool, dollars, CALCULATORS } = kit;
   return tool({
     name: 'calculate_sgc_payday',
-    title: 'SGC and Payday Super due date calculator',
+    title: 'Payday Super due date and SGC calculator',
     description: 'Superannuation guarantee due date and charge in AUD for one employee under 2026-27 Payday Super '
       + '(SGAA 1992 ss 16B, 17A, 18C, 18D, 19A and 19B; 12% on qualifying earnings up to $270,830, notional earnings '
       + 'compounding at daily GIC and administrative uplift under regs 13C-13D) or under the 2022-23 to 2025-26 quarterly '

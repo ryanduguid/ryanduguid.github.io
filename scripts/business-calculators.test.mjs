@@ -2934,6 +2934,8 @@ test('the GIC engine uses the CSV rates, and the pages name the month its table 
   assert.ok(named.every((month) => month === end), named.join(', '));
   assert.match(html, new RegExp(`up to ${new Date(`${gicRows[0].quarter_end}T00:00:00Z`).toLocaleDateString('en-AU',
     { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} comes from`));
+  const page = readFileSync(new URL('../rates/general-interest-charge/index.html', import.meta.url), 'utf8');
+  assert.deepEqual([...page.matchAll(/July 1999 to (\w+ \d{4})/g)].map((m) => m[1]), [end, end]);
 });
 
 // The rate page's example: $10,000 unpaid for the 92 days of October to December 2026 at 11.51%.
@@ -4390,6 +4392,40 @@ test('payroll tax rows show the wages without cents, with the provision, only wh
   assert.match(rows('2000000.60', '4200000.10', 'AU-NSW')[0][0], /^Deduction /);
 });
 
+test('the payroll tax comparison puts the same wages through each place, and the page’s table and answer hold its figures', () => {
+  const compare = (...input) => calculations.payrollTaxResult(...input, dollars).tables.places;
+  const places = Object.entries(PLACES);
+  for (const input of [['1500000', ''], ['2000000.60', '4200000.10'], ['80000000', '150000000'], ['0', '']]) {
+    const rows = compare(...input, 'AU-VIC-REGIONAL');
+    assert.deepEqual(rows.map(([name]) => name), places.map(([, name]) => name));
+    for (const [index, [code]] of places.entries()) {
+      const result = calculations.payrollTaxResult(...input, code, dollars);
+      assert.deepEqual(result.tables.places, rows, `${input} ${code}`);
+      assert.equal(result.rows[result.principal][1], rows[index][4], `${input} ${code}`);
+    }
+  }
+  assert.deepEqual(compare('80000000', '150000000', 'AU-NSW')[1], ['Victoria', '$0.00', '$3,880,000.00', '$1,013,332.00', '$4,893,332.00']);
+  const [, table] = payrollTaxHtml.match(/<h2 id="compare-states">[^]*?<table>([^]*?)<\/table>/);
+  const cells = [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map(([, row]) => [...row.matchAll(/<t[hd][^>]*>([^<]*)</g)].map(([, text]) => text));
+  const [[, ...wages], ...shown] = cells;
+  const worked = wages.map((amount) => compare(amount.replace(/[$,]/g, ''), '', 'AU-NSW'));
+  assert.deepEqual(shown, places.map(([, name], index) => [name, ...worked.map((rows) => rows[index][4])]));
+  assert.ok(worked.flat().every((row) => row[3] === '$0.00'), 'the page says no surcharge or levy applies');
+  const page = readFileSync(new URL('../tools/business-calculators/payroll-tax/index.html', import.meta.url), 'utf8');
+  const total = (amount, name) => shown.find(([place]) => place === name)[1 + wages.indexOf(amount)];
+  const ranked = (amount) => shown.map(([name]) => [name, Number(total(amount, name).replace(/[$,]/g, ''))]).sort((a, b) => a[1] - b[1]);
+  assert.deepEqual(ranked('$1,500,000').filter(([, tax]) => !tax).map(([name]) => name),
+    ['South Australia', 'Australian Capital Territory', 'Northern Territory']);
+  assert.ok(page.includes('pays no payroll tax on $1,500,000 in South Australia, the ACT or the Northern Territory.'));
+  const plain = (text) => text.replace('.00', '');
+  for (const [amount, least, most] of [['$3,000,000', 'the Northern Territory', 'Western Australia'], ['$10,000,000', 'South Australia', 'the ACT']]) {
+    const full = (name) => (name === 'the ACT' ? 'Australian Capital Territory' : name.replace('the ', ''));
+    const order = ranked(amount);
+    assert.deepEqual([order[0][0], order.at(-1)[0]], [full(least), full(most)]);
+    assert.ok(page.includes(`On ${amount} ${least} charges least, ${plain(total(amount, full(least)))}, and ${most} most, ${plain(total(amount, full(most)))}.`));
+  }
+});
+
 // RevenueWA, payroll tax employer guide (updated 2 June 2026): annual wages of $1,104,000 give
 // '$6,600'. Its local example ($1,200,000: deduction '$969,231', tax '$12,692.30') and interstate
 // example ($1,000,000 in WA of $4,000,000: '$134,616', '$47,596.12') round the deduction to the
@@ -4873,7 +4909,7 @@ test('the company tax, foreign surcharge, business days, loan and hire purchase 
     example('hire-purchase'));
 });
 
-// The SGC and Payday Super page: how each call and result reads.
+// The Payday Super due date and SGC page: how each call and result reads.
 const sgcHtml = readFileSync(new URL('../_includes/calculators/sgc-payday.html', import.meta.url), 'utf8');
 const plainDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU',
   { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -5383,7 +5419,7 @@ test('the SGC page opens on the result its calculation gives for the form’s in
   assert.deepEqual(exampleFields(result), example.slice(1, 5));
   for (const cited of ['(Compilation No. 78, 1 July 2026), read 18 November 2026', '(Compilation No. 8, 1 July 2026), read 18 November 2026',
     '(last updated 29 September 2026), read 18 November 2026', '(last updated 17 April 2026), read 18 November 2026',
-    '(last updated 4 September 2026), read 18 November 2026', '(Compilation No. 77)', '(Compilation No. 7)']) {
+    'GIC rates to March 2027', '(last updated 7 December 2026), read 12 December 2026', '(Compilation No. 77)', '(Compilation No. 7)']) {
     assert.ok(sgcHtml.includes(cited), cited);
   }
   // The quarterly form opens on one of the Imogen example's 30 employees.

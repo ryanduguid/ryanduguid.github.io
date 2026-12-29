@@ -3,10 +3,10 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-{% include site-head.html title="Maintained Australian accounting rates" description="Australian income tax, HELP, PAYG withholding, super guarantee, Division 7A, GIC, car, FBT and transfer duty rates with source-checked dates and CSVs." og_type="website" card="rates" %}
+{% include site-head.html title="Australian tax rates 2026-27: download as CSV or JSON" description="Australian income tax, HELP, PAYG withholding, super, Division 7A, GIC, car, FBT and transfer duty rates, checked against source, as CSV files or one JSON file." og_type="website" card="rates" %}
   <link rel="stylesheet" href="/assets/tokens.css?v={{ site.asset_version }}" />
   <link rel="stylesheet" href="/assets/site.css?v={{ site.asset_version }}" />
-  <title>Maintained Australian accounting rates</title>
+  <title>Australian tax rates 2026-27: download as CSV or JSON</title>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,7 +21,8 @@
           </ol>
         </nav>
         <h1>Rates</h1>
-        <p class="short-answer">Australian rates across 11 enacted tables and one table of announced measures. Each entry links to its source and CSV.</p>
+        <p class="short-answer">Download Australian tax, super and duty rates for 2026-27: <a href="/rates/rates.json">all 12 tables as one JSON file</a>, or a CSV for each, such as the <a href="/rates/individual-income-tax/individual-income-tax-rates.csv">income tax rates CSV</a>.</p>
+        <p class="field-note">Eleven tables hold enacted rates and one lists announced measures, each linked to its source.</p>
         <nav class="rate-links" aria-label="Related rates and dates">
           <a href="/rates/changelog/">Rate changes</a>
           <a href="/rates/changelog/#year-pinned-csvs">Year-pinned CSVs</a>
@@ -143,9 +144,9 @@
           <section class="collection-entry rate-entry">
             <div class="rate-entry__head">
               <h2><a class="collection-entry__title" href="/rates/general-interest-charge/">General interest charge rate</a></h2>
-              <p class="rate-entry__value">11.51%</p>
+              <p class="rate-entry__value">11.93%</p>
             </div>
-            <p>11.51% a year for October to December 2026, 0.03153425% a day, compounding daily on unpaid tax. From 1 January 2027 it is 11.93%.</p>
+            <p>11.93% a year for January to March 2027, 0.03268493% a day, compounding daily on unpaid tax. For October to December 2026 it was 11.51%.</p>
             <dl>
               <div><dt>Source checked</dt><dd><time datetime="2026-12-12">12 December 2026</time></dd></div>
               <div><dt>Scope</dt><dd>Annual and daily GIC rates for every quarter from July 1999.</dd></div>
@@ -462,11 +463,11 @@ in
         "@type": "WebPage",
         "@id": "https://duguid.com.au/rates/#webpage",
         "url": "https://duguid.com.au/rates/",
-        "name": "Maintained Australian accounting rates",
-        "description": "Maintained Australian income tax, study loan, PAYG withholding, super guarantee, Division 7A, GIC, car and FBT rates with source-checked dates and primary sources.",
+        "name": "Australian tax rates 2026-27: download as CSV or JSON",
+        "description": "Australian income tax, HELP, PAYG withholding, super, Division 7A, GIC, car, FBT and transfer duty rates, checked against source, as CSV files or one JSON file.",
         "inLanguage": "en-AU",
         "datePublished": "2026-08-29",
-        "dateModified": "2026-12-24",
+        "dateModified": "2027-01-01",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": { "@id": "https://duguid.com.au/about/#person" },
@@ -485,7 +486,7 @@ in
       {
         "@type": "ItemList",
         "@id": "https://duguid.com.au/rates/#list",
-        "name": "Maintained Australian accounting rates",
+        "name": "Australian tax rates 2026-27",
         "numberOfItems": 12,
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Super guarantee rate history", "url": "https://duguid.com.au/rates/super-guarantee/" },
