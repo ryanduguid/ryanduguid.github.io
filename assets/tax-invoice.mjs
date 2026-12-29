@@ -67,10 +67,10 @@ function checkSettings(x) {
   if (!['inclusive', 'exclusive'].includes(x.prices)) throw new Error('Choose whether prices include GST.');
   if (!['invoice', 'supply'].includes(x.rounding)) throw new Error('Choose a rounding rule.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(x.issued ?? '') || Number.isNaN(Date.parse(`${x.issued}T00:00:00Z`))
-    || new Date(`${x.issued}T00:00:00Z`).toISOString().slice(0, 10) !== x.issued) throw new Error('Enter the date the invoice is issued.');
-  if (x.issued < '2000-07-01') throw new Error('GST started on 1 July 2000: enter an issue date from then.');
+    || new Date(`${x.issued}T00:00:00Z`).toISOString().slice(0, 10) !== x.issued) throw fieldError('Enter the date the invoice is issued.', 'issued');
+  if (x.issued < '2000-07-01') throw fieldError('GST started on 1 July 2000: enter an issue date from then.', 'issued');
   // The 2023 determination commenced the day after its registration on 14 June 2023 and replaced the earlier ones.
-  if (x.issuer === 'recipient' && x.issued < '2023-06-15') throw new Error('This calculator applies the Recipient Created Tax Invoice Determination 2023, in force from 15 June 2023: enter an issue date from then.');
+  if (x.issuer === 'recipient' && x.issued < '2023-06-15') throw fieldError('This calculator applies the Recipient Created Tax Invoice Determination 2023, in force from 15 June 2023: enter an issue date from then.', 'issued');
 }
 
 /**
@@ -115,31 +115,32 @@ function invoiceLines(x) {
  */
 function checkParties(x, supplier, recipient, hasTaxable, pricedTaxable, totalPrice) {
   const rcti = x.issuer === 'recipient';
+  /** @type {[string, string][]} what is missing, and the field that gives it */
   const problems = [];
   const supplierAbn = abnCheck(x.supplier_business_number ?? '');
-  if (!supplier.name) problems.push('the supplier’s name');
-  if (supplierAbn.result === 'MALFORMED') problems.push('the supplier’s ABN as 11 digits');
-  else if (supplierAbn.result === 'CHECK_DIGIT_INVALID') problems.push(`a supplier ABN that passes the check digit test (${supplierAbn.formatted} fails it)`);
+  if (!supplier.name) problems.push(['the supplier’s name', 'supplier-name']);
+  if (supplierAbn.result === 'MALFORMED') problems.push(['the supplier’s ABN as 11 digits', 'supplier-abn']);
+  else if (supplierAbn.result === 'CHECK_DIGIT_INVALID') problems.push([`a supplier ABN that passes the check digit test (${supplierAbn.formatted} fails it)`, 'supplier-abn']);
   if (x.recipient_business_number != null && typeof x.recipient_business_number !== 'string') {
     throw new Error('Enter the recipient’s ABN as 11 digits, or leave it blank.');
   }
   const recipientAbnText = (x.recipient_business_number ?? '').trim();
   const recipientAbn = recipientAbnText ? abnCheck(recipientAbnText) : null;
-  if (recipientAbn?.result === 'MALFORMED') problems.push('the recipient’s ABN as 11 digits, or leave it blank');
-  else if (recipientAbn?.result === 'CHECK_DIGIT_INVALID') problems.push(`a recipient ABN that passes the check digit test (${recipientAbn.formatted} fails it)`);
+  if (recipientAbn?.result === 'MALFORMED') problems.push(['the recipient’s ABN as 11 digits, or leave it blank', 'recipient-abn']);
+  else if (recipientAbn?.result === 'CHECK_DIGIT_INVALID') problems.push([`a recipient ABN that passes the check digit test (${recipientAbn.formatted} fails it)`, 'recipient-abn']);
   // Only a tax invoice needs the recipient: one with a taxable supply, whose supplies total $1,000 or more.
   const recipientRequired = rcti || (hasTaxable && totalPrice >= RECIPIENT_THRESHOLD);
   if (rcti) {
     // s 29-70(1)(c)(ii) asks for the recipient's identity or ABN; the ATO's page asks an RCTI for both parties' ABNs.
-    if (!recipient.name) problems.push('the recipient’s name, as the recipient issues an RCTI');
-    if (!recipientAbn) problems.push('the recipient’s ABN, which the ATO requires on an RCTI');
+    if (!recipient.name) problems.push(['the recipient’s name, as the recipient issues an RCTI', 'recipient-name']);
+    if (!recipientAbn) problems.push(['the recipient’s ABN, which the ATO requires on an RCTI', 'recipient-abn']);
     // This generator uses monetary line amounts. It cannot value unpriced supplies to associates under Division 72.
-    if (!pricedTaxable) problems.push('at least one taxable line worth one cent or more after rounding');
-    if (x.rcti_conditions_met !== true) problems.push('confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI');
+    if (!pricedTaxable) problems.push(['at least one taxable line worth one cent or more after rounding', 'line-1-treatment']);
+    if (x.rcti_conditions_met !== true) problems.push(['confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI', 'rcti']);
   } else if (recipientRequired && !recipient.name && !recipientAbn) {
-    problems.push('the recipient’s name or ABN, as the total price is $1,000 or more');
+    problems.push(['the recipient’s name or ABN, as the total price is $1,000 or more', 'recipient-name']);
   }
-  if (problems.length) throw new Error(`To be a ${rcti ? 'recipient created tax invoice' : 'tax invoice'}, enter ${problems.join('; ')}.`);
+  if (problems.length) throw fieldError(`To be a ${rcti ? 'recipient created tax invoice' : 'tax invoice'}, enter ${problems.map(([what]) => what).join('; ')}.`, problems[0][1]);
   return { supplierAbn, recipientAbn, recipientRequired };
 }
 

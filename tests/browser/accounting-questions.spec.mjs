@@ -520,9 +520,23 @@ test('Print working lists the answers behind the result, then takes them away', 
   await form.getByRole('button', { name: 'Print working', exact: true }).click();
   await page.emulateMedia({ media: 'print' });
   await expect(form.getByText('Entered on the form, apart from blanks and zeros')).toBeVisible();
-  await expect(form.getByText('Period 1 arrival day: 2025-07-01', { exact: true })).toBeVisible();
+  await expect(form.getByText('Periods in Australia: Period 1 arrival day: 2025-07-01', { exact: true })).toBeVisible();
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(form.getByText('Entered on the form')).toHaveCount(0);
+});
+
+test('Print working says which set an answer belongs to and leaves out optional sets not used', async ({ page }) => {
+  await page.addInitScript(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await page.goto('/tools/business-calculators/fbt-return/');
+  const form = page.locator('form[data-calculator]').first();
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await form.getByRole('button', { name: 'Print working', exact: true }).click();
+  const given = await form.locator('.sources-applied > ul').first().locator('li').allTextContents();
+  expect(given.filter(line => line.startsWith('Benefit 1: Employee: '))).toHaveLength(1);
+  expect(given.filter(line => /^Benefit 2 \(optional\): /.test(line)).length).toBeGreaterThan(0);
+  expect(given.filter(line => /^Benefit [56] /.test(line))).toEqual([]);
+  expect(new Set(given).size).toBe(given.length);
 });
 
 test('a refused amount shows its label, clear of the header', async ({ page }) => {

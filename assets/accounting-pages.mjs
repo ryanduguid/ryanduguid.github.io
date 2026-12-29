@@ -96,15 +96,27 @@ window.addEventListener('afterprint', () => {
 
 const today = () => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long' }).format();
 
+/** The sets of fields within a form, such as 1 of several loans. */
+const SETS = 'fieldset fieldset, [role="group"]';
+
 /** The answers a result rests on, one a line, without the fields left blank or at 0. @param {HTMLFormElement} form */
 function answersGiven(form) {
   const text = node => node?.firstChild?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+  const setName = set => set.getAttribute('aria-label') ?? text(set.querySelector('legend'));
+  const blank = control => /^0*(?:\.0*)?$/.test(control.value.trim());
+  // An optional set left empty still holds its lists' first choices, which nobody gave.
+  const unused = set => {
+    const typed = set && setName(set).endsWith('(optional)') ? [...set.querySelectorAll('input:not([type="radio"], [type="checkbox"], [type="file"]), textarea')] : [];
+    return typed.length > 0 && typed.every(blank);
+  };
   return [...form.elements].filter(control => control.name && control.matches('input:not([type="file"]), select, textarea')
-    && !control.matches(':disabled') && !control.closest('[hidden]')
-    && (/^(?:radio|checkbox)$/.test(control.type) ? control.checked : !/^0*(?:\.0*)?$/.test(control.value.trim())))
+    && !control.matches(':disabled') && !control.closest('[hidden]') && !unused(control.closest(SETS))
+    && (/^(?:radio|checkbox)$/.test(control.type) ? control.checked : !blank(control)))
     .map(control => {
       const choice = /^(?:radio|checkbox)$/.test(control.type);
-      const group = text(control.closest(choice ? 'fieldset' : 'fieldset fieldset')?.querySelector('legend'));
+      const names = [text(control.closest(choice ? 'fieldset' : 'fieldset fieldset')?.querySelector('legend'))];
+      for (let set = control.closest(SETS); set; set = set.parentElement.closest(SETS)) names.unshift(setName(set));
+      const group = [...new Set(names)].filter(Boolean).join(': ');
       if (choice) return [group, plain(control.labels[0])].filter(Boolean).join(': ');
       const label = [...control.labels ?? []].map(text).find(Boolean) || control.getAttribute('aria-label') || control.name;
       const name = group && group !== label ? `${group}: ${label}` : label;

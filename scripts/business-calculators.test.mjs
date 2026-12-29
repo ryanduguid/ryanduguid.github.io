@@ -9976,6 +9976,34 @@ test('a tax invoice line refusal names the figure and the row the visitor sees, 
   }
 });
 
+test('a tax invoice refusal of a date or a party marks the first field at fault', () => {
+  const fields = formDefaults(invoiceHtmlSource);
+  const rcti = { issuer: 'recipient', issued: '2026-10-01', rcti: 'yes', 'supplier-name': 'A', 'supplier-abn': '51 824 753 556',
+    'recipient-name': 'B', 'recipient-abn': '51 824 753 556' };
+  const untaxed = Object.fromEntries([1, 2, 3, 4, 5].map((row) => [`line-${row}-treatment`, 'gst-free']));
+  for (const [change, field] of [
+    [{ issued: '' }, 'issued'],
+    [{ issued: '2000-06-30' }, 'issued'],
+    [{ ...rcti, issued: '2023-06-14' }, 'issued'],
+    [{ 'supplier-name': '', 'supplier-abn': '123' }, 'supplier-name'],
+    [{ 'supplier-abn': '123' }, 'supplier-abn'],
+    [{ 'supplier-abn': '12 345 678 901' }, 'supplier-abn'],
+    [{ 'recipient-abn': '123' }, 'recipient-abn'],
+    [{ 'recipient-abn': '12 345 678 901' }, 'recipient-abn'],
+    [{ 'recipient-name': '', 'recipient-abn': '', 'line-1-quantity': '1', 'line-1-price': '5000', 'line-1-treatment': 'taxable' }, 'recipient-name'],
+    [{ ...rcti, 'recipient-name': '' }, 'recipient-name'],
+    [{ ...rcti, 'recipient-abn': '' }, 'recipient-abn'],
+    [{ ...rcti, ...untaxed }, 'line-1-treatment'],
+    [{ ...rcti, rcti: 'no' }, 'rcti'],
+  ]) {
+    assert.ok(invoiceHtmlSource.includes(` name="${field}"`), field);
+    const changed = { ...fields, ...change };
+    assert.throws(() => calculations.taxInvoiceResult((key) => changed[key] ?? '', invoiceAud), { field }, JSON.stringify(change));
+  }
+  const accepted = { ...fields, ...rcti };
+  assert.doesNotThrow(() => calculations.taxInvoiceResult((key) => accepted[key] ?? '', invoiceAud));
+});
+
 test('the downloaded invoice escapes every entered text and loads nothing', () => {
   const r = invoice({ supplier_name: '<script>alert(1)</script> & Co', invoice_number: '"7"',
     lines: [{ ...invoiceLine('11.00'), description: '<img src=x onerror=alert(1)>' }, invoiceLine('7.00', 'gst-free')] });
@@ -12254,6 +12282,12 @@ test('the JobSeeker maximum rates table shows the module’s rates for every fam
       return [name, r.rates.maximum_basic_rate, r.rate];
     }), date);
   }
+  const allowance = (date) => {
+    const [without, withIt] = [false, true].map((pharmaceutical_allowance) => Number(calculations.jobseekerPayment({ ...jsBase(), date,
+      situation: options[0][1], partner: 'none', pharmaceutical_allowance, ordinary_income: '0.00', partner_income: '0.00' }).rate));
+    return (withIt - without).toFixed(2);
+  };
+  assert.ok(section.includes(`pharmaceutical allowance as well: $${allowance('2026-12-31')} a fortnight to 31 December 2026, then $${allowance('2027-01-01')}.`));
 });
 
 test('the JobSeeker payment agrees with the australian-accounting command on every differential case', () => {
