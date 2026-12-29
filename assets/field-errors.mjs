@@ -47,15 +47,6 @@ export function pastedNumber(text, label = '') {
   return value.replace(/[$,]/g, '').replace(/^-?(?=\.)/, '$&0');
 }
 
-/**
- * A control's value, with the 0 that a typed '.5' leaves out and the calculators need.
- * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} control
- */
-export function typedValue(control) {
-  const { inputMode, type, value } = control;
-  return type === 'number' || inputMode === 'decimal' ? value.replace(/^-?(?=\.)/, '$&0') : value;
-}
-
 /** Reads a pasted figure as written. A number field that cannot hold it says so; a text field takes the text. */
 export function watchPastedNumbers(form) {
   form.addEventListener('paste', event => {

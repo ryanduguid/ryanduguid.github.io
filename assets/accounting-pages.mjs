@@ -20,6 +20,7 @@ import {
   readStoredIncomeYear,
   resolveIncomeYear,
   showsFor,
+  typedValue,
   writeStoredIncomeYear,
 } from './calculator-state.mjs';
 import { copyButton, resultText } from './copy-result.mjs';
@@ -255,7 +256,7 @@ function initialiseCalculators({
     let csv = '';
     const cashDownload = form.querySelector('#download-cash');
     const csvDownload = form.querySelector('button[data-csv]');
-    const value = name => fieldErrors.typedValue(form.elements.namedItem(name));
+    const value = name => typedValue(form.elements.namedItem(name));
     const money = name => aud(Number(value(name)));
     const conditionalFields = form.querySelectorAll('fieldset[data-show-field]');
     const showFields = () => {

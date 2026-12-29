@@ -18,7 +18,6 @@ import {
   isValidIsoDate,
   validateFieldValue,
 } from './calculator-state-validate.mjs';
-import { typedValue } from './field-errors.mjs';
 
 export {
   MAX_JSON_BYTES,
@@ -504,6 +503,15 @@ function isValidValue(spec, value) {
   } catch {
     return false;
   }
+}
+
+/**
+ * A control's value, with the 0 that a typed '.5' leaves out and the calculators need.
+ * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} control
+ */
+export function typedValue(control) {
+  const { inputMode, type, value } = control;
+  return type === 'number' || inputMode === 'decimal' ? value.replace(/^-?(?=\.)/, '$&0') : value;
 }
 
 /**
