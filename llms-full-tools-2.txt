@@ -154,6 +154,8 @@ Source: https://duguid.com.au/tools/bas-due-dates/
 
 The ATO’s lodgment and payment due dates for monthly and quarterly BAS covering 2026-27, with the dates for lodging online yourself and through a registered BAS agent. Each BAS date was checked at its ATO page on 15 November 2026.
 
+The quarterly BAS for October to December 2026 is due on 28 February 2027, whether you lodge it yourself or through a registered agent. That is a Sunday and Monday 1 March is a public holiday throughout Western Australia, so by this page’s reading of the ATO rule you have until Tuesday 2 March 2027.
+
 The dates for tax returns through a tax agent follow.
 
 Published 15 November 2026. Last reviewed 24 December 2026. BAS sources checked 6 December 2026; tax return sources checked 24 December 2026.
@@ -305,6 +307,7 @@ Each ATO page below was read on 24 December 2026.
 
 ## Links
 
+- Tuesday 2 March 2027: https://duguid.com.au/tools/bas-due-dates/#weekends
 - tax returns through a tax agent: https://duguid.com.au/tools/bas-due-dates/#tax-agent-returns
 - Download both tables as CSV: https://duguid.com.au/tools/bas-due-dates/bas-due-dates-2026-27.csv
 - Payday Super business days: https://duguid.com.au/tools/payday-super/business-days/
@@ -1003,9 +1006,9 @@ Software issue using fictional data? Open an issue or email with the tool named 
 
 ## Common questions
 
-### What is a contract asset versus a contract liability?
+### How do I calculate over-billings and under-billings (contract liabilities and contract assets)?
 
-Revenue to date less certified billings, per contract. A positive amount is a contract asset and a negative amount a contract liability. The engine never offsets one job against another.
+Divide costs to date by total estimated costs, leaving out costs that do not reflect progress, and multiply by the transaction price to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another.
 
 ### Does wasted cost accelerate percentage complete?
 

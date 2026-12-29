@@ -40,7 +40,15 @@ On this page: find an asset, browse the tables, work out a year’s deduction, w
 
 ## Browse the tables
 
-Open an industry in Table A or a letter in Table B to read its rows in the determination’s order. A row with no life is a heading for the rows indented under it, or points to another row.
+Open a table, then an industry in Table A or a letter in Table B, to read its rows in the determination’s order. A row with no life is a heading for the rows indented under it, or points to another row.
+
+Table A: industry categories
+
+These rows load with the page’s script.
+
+Table B: asset categories
+
+These rows load with the page’s script.
 
 ## A page for every life
 

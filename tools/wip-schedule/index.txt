@@ -105,9 +105,9 @@ Software issue using fictional data? Open an issue or email with the tool named 
 
 ## Common questions
 
-### What is a contract asset versus a contract liability?
+### How do I calculate over-billings and under-billings (contract liabilities and contract assets)?
 
-Revenue to date less certified billings, per contract. A positive amount is a contract asset and a negative amount a contract liability. The engine never offsets one job against another.
+Divide costs to date by total estimated costs, leaving out costs that do not reflect progress, and multiply by the transaction price to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another.
 
 ### Does wasted cost accelerate percentage complete?
 

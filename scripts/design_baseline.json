@@ -138,7 +138,7 @@
       "88fded5ec8a12f730ba0dd69d7fdd153e9730ce9c753ee6603ffab7190f99f2e"
     ],
     "tools/bas-due-dates/index.html": [
-      "59762c9d905fbed518f89f1b29646fffb48071c11051f641bb7c3a7589448193"
+      "85690a956dc1e2bd57b7da43ba6e346513bd9719cd5b6ce4cdb5e333bfaf39f9"
     ],
     "tools/business-calculators/abn-acn-check/index.html": [
       "32c7ff770b13e8efd230df3194a8e45b0182ac6c956d25f54d01db552af00ae2"
@@ -327,7 +327,7 @@
       "663f3c928a3e89173b479109486560e5eba32051a939362d2352d08d964a6d69"
     ],
     "tools/business-calculators/land-tax/index.html": [
-      "8bb23290f22206d7e9ef9b569cea7738171b16b800970684a26e1acb80c45b51"
+      "33b22392d8f396ea1c2576d57e19665044890fa3d43f4301bfb36b08ffc0b7f6"
     ],
     "tools/business-calculators/lease/index.html": [
       "e53457d35741431a1da2af7c71fc72b0394f261382f1ad9749dfd248d5c9ab66"
@@ -354,7 +354,7 @@
       "58225c233b163e62e51b4b2439b1efba9d376c4167bcaf6350dfe4211029827d"
     ],
     "tools/business-calculators/objection-deadline/index.html": [
-      "57dd3e544b2e1b26549879183f0b9a41e042fc23e351be09ca051a6125c024d6"
+      "939dd92de83aa9b1b7a214c6f1ccf714d383bb2f43efc6cc1f87f2fc7fa981f5"
     ],
     "tools/business-calculators/partnership-net-income/index.html": [
       "33c9713c4b6c6288bcd65df76da0479b1d1b806f20b884d2586a5ffe951f917e"
@@ -480,7 +480,7 @@
       "219201451c2bd080f8a9fdd69f8893745a96cf38decc971f09298ab23417d5ed"
     ],
     "tools/depreciation-rates/index.html": [
-      "8c4a8a678ac4863fa32e360222d46c8669c4f6172273a0d3d6af7e06ff828949"
+      "672f8d17da4c7b7ac007c712510f1a6ba20e198be79f623c36a0bfef702bab98"
     ],
     "tools/index.html": [
       "badd4a3257e276c20a90552abc1d2023b7a09163e1b931a55a0ebd526a698ba5"
@@ -606,7 +606,7 @@
       "00419ae2aae19a41c62339b27de8f0583110986657f3918757512d2e9a354fbe"
     ],
     "tools/wip-schedule/index.html": [
-      "426ac0222fa4fa318d3e53d8fb7783deb05a5fffd0f2f9ce6a96320bc07a2069"
+      "3b45613fdb5b74f0af8c30fd1de4fa35f7c25081af30bac0ca53626d7b2cafa9"
     ],
     "tools/workpaper-review-gate/index.html": [
       "714efd21df653535f9664e2f9fcf230fb74a99b7dc09ea0b9b18f09e901fa752"
@@ -615,7 +615,7 @@
       "62ae88f7f77b0f528de9935ab45c9751a736544a7c5511000c6c47f711334f16"
     ],
     "works-with/claude/index.html": [
-      "f22319e3533e2ad3ec37af67e6f6a0a1990c1f1b1ee55332c28161dace31e69d"
+      "5ba66d1559ae1556c8cbb5a8800ac990e2e1469b8f9625a5a2c4826eeb18c4d7"
     ],
     "works-with/index.html": [
       "0053b731359e1375ba73e9a1088130fa0446487b989411ebc08a7776837016be"
@@ -624,12 +624,12 @@
       "67d3c64f4657d300f275f261f57ceb97ba318dcdedaf521966a31d6bf7777841"
     ],
     "works-with/xero/index.html": [
-      "d11b1b1c14e938d3777af3fc90a41b83ff8f790fcd82a70f4c23394f7b8b0fa7"
+      "56db2299d8aea2b0ecf1e80beabbaa6feccfd9f52e231048fe66800d476a7f31"
     ]
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "7c00455b71b8ab2e49db956b381852848e9d52aa5b6382b464000de4eee76fc4"
+    "sitemap.xml": "ed078e9c7b636f9e00cbff240cc9cd243b6d5eccdc84775656cb579b7ce59f49"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
