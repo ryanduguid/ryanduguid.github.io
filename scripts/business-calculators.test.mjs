@@ -5268,18 +5268,28 @@ test('the Payday Super form identifies the statutory facts needed for its inputs
   assert.match(html, /Approved voluntary disclosure before the assessment day/);
 });
 
-test('the SGC form shows only the fields of the chosen law, and a disclosure date only for a disclosure', () => {
+test('the SGC form shows only the fields of the chosen law, and each date only for the choice that uses it', () => {
   const html = calculatorInclude('sgc-payday');
-  const show = (name) => html.slice(0, html.indexOf(` name="${name}"`)).split('<fieldset data-show-field=').at(-1).split('>')[0];
-  for (const name of ['payday', 'timing', 'next-payday', 'determination', 'earnings', 'earlier', 'on-time', 'late', 'received', 'assessment', 'assessed', 'disclosure']) {
+  // The nearest conditional fieldset still open where the field starts.
+  const show = (name) => {
+    const open = [];
+    for (const [tag] of html.slice(0, html.indexOf(` name="${name}"`)).matchAll(/<fieldset\b[^>]*>|<\/fieldset>/g)) {
+      if (tag === '</fieldset>') open.pop(); else open.push(tag);
+    }
+    return open.findLast((tag) => tag.includes('data-show-field=')).slice('<fieldset data-show-field='.length, -1);
+  };
+  for (const name of ['payday', 'timing', 'earnings', 'earlier', 'on-time', 'late', 'received', 'assessment', 'assessed', 'disclosure', 'assumed-rate']) {
     assert.equal(show(name), '"regime" data-show-values="payday"', name);
+  }
+  assert.equal(show('next-payday'), '"timing" data-show-values="out-of-cycle first-out-of-cycle out-of-cycle-exceptional" hidden disabled');
+  assert.equal(show('determination'), '"timing" data-show-values="exceptional out-of-cycle-exceptional" hidden disabled');
+  for (const name of ['earlier', 'on-time', 'late', 'received', 'assessment']) {
+    assert.doesNotMatch(html.split(` name="${name}"`)[1].split('>')[0], / required/, name);
   }
   assert.equal(show('disclosed'), '"disclosure" data-show-values="lodged" hidden disabled');
   for (const name of ['year', 'quarter', 'wages', 'ote', 'contributions', 'statement']) {
     assert.equal(show(name), '"regime" data-show-values="quarter" hidden disabled', name);
   }
-  // The assumed rate follows the closed disclosure fieldset, still inside the Payday Super one.
-  assert.ok(html.indexOf('name="assumed-rate"') < html.indexOf('data-show-values="quarter"'));
   assert.equal(html.match(/<fieldset\b/g).length, html.match(/<\/fieldset>/g).length);
 });
 

@@ -665,7 +665,10 @@ function initialiseCalculators({
           if (control.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(control);
           if (!clear || !schema.fields.has(control.name)) continue;
           if (control.type === 'checkbox') control.checked = false;
-          else if (control.type !== 'radio' && control.type !== 'select-one') control.value = '';
+          else if (control.type !== 'radio' && control.type !== 'select-one') {
+            // A rate the page sets itself is not the visitor's to look up again.
+            if (control.dataset.clearKeeps === undefined) control.value = '';
+          }
           else if (form.dataset.clearKeeps && !form.dataset.clearKeeps.split(' ').includes(control.name)) {
             // These answers are facts, so the example's must not decide the result.
             control.required = true;
