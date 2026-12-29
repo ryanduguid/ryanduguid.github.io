@@ -34,6 +34,11 @@ test('the first home owner grant keeps the land out of a home built’s consider
   assert.equal(built('AU-ACT', 405000, false).grant, 0);
 });
 
+test('a home built over the cap needs no contract fact for a nil grant, and Victoria asks for the contract price alone', () => {
+  for (const place of ['AU-NSW', 'AU-QLD', 'AU-WA']) assert.deepEqual(built(place, 900000, false), { ...built(place, 900000, true), grant: 0 });
+  assert.throws(() => built('AU-VIC', 900000, false), /the Victorian cap applies to the consideration for the building work/);
+});
+
 test('the first home owner grant refuses a contract date that is not on the calendar', () => {
   const bought = (date) => firstHomeOwnerGrant({ place: 'AU-QLD', date, home: 'bought', value: '500000', north: false,
     facts: { ...facts, contract: true } });

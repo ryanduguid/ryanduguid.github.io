@@ -1422,8 +1422,58 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
         ),
         (
             "industry/iron-smelting-and-steel-manufacturing/accumulators-and-loopers",
-            "Iron smelting: Accumulators and loopers, effective life:",
-            "Accumulators and loopers (Iron smelting):",
+            "Iron smelting: Accumulators and loopers, depreciation:",
+            "Accumulators and loopers (Iron): effective life 17 years",
+        ),
+        (
+            "industry/veterinary-services/ultrasound-systems",
+            "Ultrasound systems (Veterinary services), depreciation: 5 years",
+            "Ultrasound systems (Veterinary services): life 5 years, prime cost 20.00%",
+        ),
+        // A row whose own words do not name the asset shows its heading.
+        (
+            "industry/other-warehousing-and-storage-services/other",
+            "Other (Other warehousing and storage), depreciation: 10 years",
+            "Battery chargers: Other (Other warehousing): life 10 years",
+        ),
+        (
+            "industry/electricity-supply/above-ground",
+            "Above ground (Electricity supply), depreciation: 45 years",
+            "Distribution lines: Above ground (Electricity): life 45 years",
+        ),
+        // 2 rows of 1 industry with the same name and different lives show their headings.
+        (
+            "industry/oil-and-fat-manufacturing/edible-oil-or-fat-blended-pipes-and-pipelines",
+            "Pipes and pipelines (Oil and fat), depreciation: 25 years",
+            "Support assets: Pipes and pipelines (Oil and fat): life 25 years",
+        ),
+        // A row with a name of its own shows it in both.
+        (
+            "industry/waste-treatment-and-disposal-services/forklifts-not-used-in-waste-handling",
+            "Forklifts not used in waste handling, depreciation: 11 years",
+            "Forklifts not used in waste handling, effective life: 11 years.",
+        ),
+        // A group whose place does not fit whole beside the rates is described by name alone.
+        (
+            "industry/accommodation",
+            "Accommodation: effective lives and depreciation rates",
+            "Accommodation: every row with its effective life, prime cost",
+        ),
+        (
+            "asset/computers-and-computer-equipment",
+            "Computers and computer equipment: effective lives, Table B",
+            "Computers and computer equipment: every row with its effective life, prime cost",
+        ),
+        (
+            "industry/leather-tanning-fur-dressing-and-leather",
+            "Leather tanning, fur dressing and leather: effective lives",
+            "Leather tanning, fur dressing and leather product manufacturing: every row",
+        ),
+        // A cut name stops before a joining word: 'Minibuses having a gross vehicle mass'.
+        (
+            "asset/motor-vehicles-and-trailers/minibuses-having-a-gross-vehicle-mass-of-3-5-tonnes-or-less",
+            "Motor vehicles: Minibuses, depreciation: 12 years",
+            "Motor vehicles: Minibuses, effective life: 12 years.",
         ),
         (
             "asset/accommodation-units-in-caravan-tourist/other-accommodation-units",
@@ -1493,10 +1543,11 @@ fn table_a_asset_pages_name_their_industry_in_title_and_description() {
 }
 
 #[test]
-fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
+fn every_title_and_h1_is_complete_and_no_group_description_cuts_its_place() {
     let data = load(&committed()).unwrap();
     let plan = plan(&data).unwrap();
     let mut wrong = Vec::new();
+    let mut life_alone = 0usize;
     for page in &plan.pages {
         let html = &built().files[&format!("{}index.html", page.url.trim_start_matches('/'))];
         let raw_title = between(html, "<title>", "</title>");
@@ -1514,6 +1565,11 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                 wrong.push(format!("{}: forbidden {token:?} in head", page.url));
             }
         }
+        let description = site_tools::html::unescape(between(
+            html,
+            "<meta name=\"description\" content=\"",
+            "\"",
+        ));
         let group = &data.groups[page.group];
         let name = group.heading.trim_end_matches(':').to_owned();
         match page.kind {
@@ -1522,8 +1578,33 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                     Some(at) => &group.entries[at],
                     None => group.top.as_ref().unwrap(),
                 };
-                if !title.contains(", effective life: ") || title.contains(" :") {
+                // The title says 'depreciation', as people search, and stops 2 characters
+                // below the family's limit. The description gives the effective life.
+                if !title.contains(", depreciation: ")
+                    || title.contains(" :")
+                    || title.chars().count() > site_tools::effective_life_pages::TITLE_MAX - 2
+                {
                     wrong.push(format!("{}: {title}", page.url));
+                }
+                // A joining word ends the name only where it ends the row's own wording.
+                let label = title.split(", depreciation: ").next().unwrap();
+                let label = label.rsplit_once(" (").map_or(label, |(name, _)| name);
+                let last = label.rsplit(' ').next().unwrap().to_lowercase();
+                let row_name = address::core(entry.text()).trim().to_lowercase();
+                if (site_tools::effective_life_pages::DANGLING_WORDS.contains(&last.as_str())
+                    && !row_name.ends_with(&last))
+                    || label.ends_with("having a gross")
+                    || label.ends_with("having a gross vehicle")
+                {
+                    wrong.push(format!("{}: {title} is unfinished", page.url));
+                }
+                let spelled = description.replace(": life ", ": effective life ");
+                let alone = !description.contains("effective life");
+                life_alone += usize::from(alone);
+                if description.contains('\u{2026}')
+                    || (alone && (spelled == description || spelled.chars().count() <= 160))
+                {
+                    wrong.push(format!("{}: {description}", page.url));
                 }
                 if !h1.contains(entry.text()) {
                     wrong.push(format!("{}: H1 missing row wording: {h1}", page.url));
@@ -1533,11 +1614,6 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                 if !title.contains("effective lives") || !h1.contains(&name) {
                     wrong.push(format!("{}: {title}", page.url));
                 }
-                let description = site_tools::html::unescape(between(
-                    html,
-                    "<meta name=\"description\" content=\"",
-                    "\"",
-                ));
                 let place = description.split(": every row").next().unwrap();
                 let ends = [
                     group
@@ -1548,12 +1624,12 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                     Some(format!("letter {}", group.parent)),
                     Some(name.clone()),
                 ];
-                if !place.ends_with('\u{2026}')
-                    && place != title
-                    && !ends
-                        .iter()
-                        .flatten()
-                        .any(|end| place.ends_with(end.as_str()))
+                if description.contains('\u{2026}')
+                    || (place != title
+                        && !ends
+                            .iter()
+                            .flatten()
+                            .any(|end| place.ends_with(end.as_str())))
                 {
                     wrong.push(format!("{}: {description}", page.url));
                 }
@@ -1576,6 +1652,12 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
         "{} invalid heads: {:#?}",
         wrong.len(),
         &wrong[..wrong.len().min(12)]
+    );
+    // 'life' alone is for a description that otherwise cuts its row or industry name, loses the
+    // heading that says which asset it is or cuts the name chosen for its title.
+    assert!(
+        life_alone <= 1850,
+        "{life_alone} row descriptions do not say 'effective life'"
     );
 }
 

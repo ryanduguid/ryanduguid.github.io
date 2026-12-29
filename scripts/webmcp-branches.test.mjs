@@ -171,7 +171,7 @@ test('the GST adjustments tool passes each worksheet’s optional facts to the e
   await assert.rejects(tool.execute({ worksheet: 'creditable-purpose', year: '2021-22', gstExclusiveValue: '3000', relatesToBusinessFinance: false,
     fullInputTaxCredit: '300', intendedOrFormerApplicationPercent: '90', actualApplicationPercent: '60', applicationBasis: 'Logbook of business use',
     attributedPeriodEnd: '2021-03-31', taxPeriodMonths: 3, endedOn: '2021-05-01', division132Disposal: false }),
-  { message: /^ended_on falls in a tax period that itself ends on 30 June; whether section 129-25/ });
+  { message: /^endedOn falls in a tax period that itself ends on 30 June; whether section 129-25/ });
   const aa = await tool.execute({ worksheet: 'annual-apportionment', year: '2025-26', smallBusinessEntity: false, carriesOnBusiness: false,
     gstTurnover: '50000', instalmentElection: false, annualTaxPeriodElection: false, electionMade: true, gstOnAcquisition: '50',
     creditablePurposePercent: '10', nonInputTaxedExtentPercent: '100', considerationExtentPercent: '100' });

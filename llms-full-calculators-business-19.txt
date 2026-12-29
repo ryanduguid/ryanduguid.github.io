@@ -156,11 +156,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/age-pension/
 
-> Work one fortnight’s age pension from income, deemed financial assets and assets, at the rates in force on the day, with each source.
+> Work one fortnight’s Centrelink age pension from income, deemed financial assets and assets, at the rates in force on the day, with each source.
 
 # Age pension calculator
 
-One fortnight’s age pension under the income and assets tests, at the rates in force on the day.
+One fortnight’s Centrelink age pension under the income and assets tests, at the rates in force on the day.
 
 Published 30 November 2026. Last checked 29 December 2026.
 
@@ -331,11 +331,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
-> Work one fortnight’s JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
+> Work one fortnight’s Centrelink JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
 
 # JobSeeker payment calculator
 
-One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
+One fortnight’s Centrelink JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
 Published 2 December 2026. Last checked 24 December 2026.
 
@@ -482,11 +482,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/rent-assistance/
 
-> Work one fortnight’s rent assistance for a single person, sharer or couple from 1 July 2026 to 19 March 2027, with each provision and rate source.
+> Work one fortnight’s Centrelink rent assistance for a single person, sharer or couple from 1 July 2026 to 19 March 2027, with each provision and rate source.
 
 # Rent assistance calculator
 
-One fortnight’s rent assistance without dependent children under Part 3.7 of the Social Security Act 1991, at the rates in force on the day.
+One fortnight’s Centrelink rent assistance without dependent children under Part 3.7 of the Social Security Act 1991, at the rates in force on the day.
 
 Published 2 December 2026. Last checked 2 December 2026.
 
@@ -602,11 +602,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 Source: https://duguid.com.au/tools/business-calculators/ftb-part-b/
 
-> Calculate annual Family Tax Benefit Part B for 2025-26 and 2026-27 from age, income limits, couple taper and supplements under Schedule 1 Part 4.
+> Calculate annual Centrelink Family Tax Benefit Part B for 2025-26 and 2026-27 from age, income limits, couple taper and supplements under Schedule 1 Part 4.
 
 # Family Tax Benefit Part B calculator
 
-Estimate an annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4, with each threshold, supplement and source cited.
+Estimate an annual Centrelink Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4, with each threshold, supplement and source cited.
 
 Published 2 December 2026. Last checked 2 December 2026.
 

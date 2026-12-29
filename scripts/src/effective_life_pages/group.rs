@@ -3,9 +3,8 @@
 
 //! The page for a Table A sub-industry or a top-level Table B row, and the 2 index pages
 //! that list them.
-use super::asset::DESCRIPTION_MAX;
 use super::figures::{count, date, diminishing_value, prime_cost, years};
-use super::head::{Meta, TITLE_MAX, close, crumbs, cut, esc, fit, open};
+use super::head::{Meta, TITLE_MAX, close, crumbs, esc, fit, open};
 use super::load::{Entry, Group, Source, Table};
 use super::site::{Site, group_name, index_name, index_url};
 use super::{BASE_URL, Trail, is_cross_reference, json_ld, notes, table};
@@ -199,7 +198,8 @@ fn group_lead(source: &Source, group: &Group) -> String {
     }
 }
 
-/// A group page's H1, title and description candidates, plainest first.
+/// A group page's H1, title and description candidates, plainest first. No description cuts
+/// the group's name or its place: `Site::new` leaves out each one that is too long.
 pub fn candidates(group: &Group) -> [Vec<String>; 3] {
     let name = group_name(group);
     let mut titles = match group.table {
@@ -222,11 +222,12 @@ pub fn candidates(group: &Group) -> [Vec<String>; 3] {
     titles.push(format!("{short}{tail}"));
     titles.retain(|title| title.chars().count() <= TITLE_MAX);
     let rest = ": every row with its effective life, prime cost and diminishing value rates and the date it was last updated.";
-    let room = DESCRIPTION_MAX - rest.chars().count();
     let place = notes::table_place(group);
     let mut descriptions = vec![
-        format!("{}{rest}", cut(&place, room)),
-        format!("{}{rest}", cut(&format!("{name}, {place}"), room)),
+        format!("{place}{rest}"),
+        format!("{name}, {place}{rest}"),
+        format!("{name}{rest}"),
+        format!("{name}: every row with its effective life and depreciation rates."),
     ];
     for description in descriptions.iter_mut().filter(|d| d.chars().count() < 120) {
         *description = format!(

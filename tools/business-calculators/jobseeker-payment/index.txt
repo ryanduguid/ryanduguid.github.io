@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
 
-> Work one fortnight’s JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
+> Work one fortnight’s Centrelink JobSeeker payment from own and partner ordinary income under section 1068 of the Social Security Act 1991, with each source.
 
 # JobSeeker payment calculator
 
-One fortnight’s JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
+One fortnight’s Centrelink JobSeeker payment under Benefit Rate Calculator B, at the rates in force on the day.
 
 Published 2 December 2026. Last checked 24 December 2026.
 

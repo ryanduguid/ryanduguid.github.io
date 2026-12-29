@@ -120,13 +120,13 @@ test('question search finds abbreviations and words in the guidance', async ({ p
   }
   await page.getByLabel('Search questions').fill('STP');
   await expect(page.locator('details.question:visible')).toHaveCount(1);
-  expect(requests.some(url => url.endsWith('/assets/business-core.mjs'))).toBe(false);
+  expect(requests.filter(url => /\/(business-core|accounting-pages)\.mjs/.test(url))).toEqual([]);
 });
 
 test('a cached older script still leaves Clear filters usable', async ({ page }) => {
   // Cloudflare can serve the previous module with new HTML; that module only
   // enabled the controls, so the markup must not disable the button itself.
-  await page.route('**/assets/accounting-pages.mjs*', (route) => route.fulfill({
+  await page.route('**/assets/accounting-questions.mjs*', (route) => route.fulfill({
     contentType: 'text/javascript',
     body: "document.querySelector('.question-controls fieldset').disabled = false;",
   }));

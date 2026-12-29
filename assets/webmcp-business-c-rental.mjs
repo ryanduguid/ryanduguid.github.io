@@ -290,6 +290,7 @@ export function rentalPropertyTool(kit, calculate) {
       + 'decline in value (with s 40-27 second-hand denial), net rent in AUD and, for 2024-25 to 2026-27, estimated resident '
       + 'tax scale effect for 2020-21 to 2026-27. Travel is shown and denied (s 26-31). Refuses holiday homes denied by '
       + 's 26-50, loans redrawn in the year, assets acquired on 9 May 2017, 2027-28 and unclear part-year availability.',
+    names: [[/\bloan_start\b/, 'firstBorrowed'], [/\bloan_term_end\b/, 'contractEnd']],
     inputSchema: record({
       incomeYear: choice(calculate.RENTAL_YEARS, `Income year from ${calculate.RENTAL_YEARS[0]} to ${calculate.RENTAL_YEARS.at(-1)}.`),
       ownershipShare: text('share', 'Owner\'s legal interest as a decimal above 0 and at most 1, for example "1" or "0.5".'),

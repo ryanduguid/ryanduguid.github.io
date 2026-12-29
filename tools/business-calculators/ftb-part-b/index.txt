@@ -2,11 +2,11 @@
 
 Source: https://duguid.com.au/tools/business-calculators/ftb-part-b/
 
-> Calculate annual Family Tax Benefit Part B for 2025-26 and 2026-27 from age, income limits, couple taper and supplements under Schedule 1 Part 4.
+> Calculate annual Centrelink Family Tax Benefit Part B for 2025-26 and 2026-27 from age, income limits, couple taper and supplements under Schedule 1 Part 4.
 
 # Family Tax Benefit Part B calculator
 
-Estimate an annual Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4, with each threshold, supplement and source cited.
+Estimate an annual Centrelink Family Tax Benefit Part B rate for 2025-26 or 2026-27 under Schedule 1 Part 4, with each threshold, supplement and source cited.
 
 Published 2 December 2026. Last checked 2 December 2026.
 

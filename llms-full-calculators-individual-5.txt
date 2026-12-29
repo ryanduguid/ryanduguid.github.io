@@ -30,7 +30,7 @@ Residency for tax purposes all year Australian resident Foreign resident
 
 Salary for the year before packaging, without super (whole dollars) Benefits your employer gets no GST credit for, such as mortgage, rent or loan payments and other bills (Type 2, dollars and cents) Benefits your employer claims a GST credit for (Type 1, dollars and cents) Salary packaged meal entertainment and venue hire (dollars and cents) Does your employer claim GST credits on the meal entertainment? Yes: Type 1 No: Type 2
 
-Do you have a study or training loan, such as HELP? No Yes
+Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Private patient hospital cover all year? Yes No
 
@@ -174,7 +174,7 @@ Has the lessor held the car for more than 4 years before this FBT year? No Yes: 
 
 ## Your tax, use and costs
 
-Do you have a study or training loan, such as HELP? No Yes
+Do you have a study or training loan, such as HELP (HECS)? No Yes
 
 Private patient hospital cover all year? Yes No
 

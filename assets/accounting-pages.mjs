@@ -26,7 +26,7 @@ import {
 import { copyButton, resultText } from './copy-result.mjs';
 import { exampleValues } from './example-values.mjs';
 
-/** Saves text as a file. @param {string} text @param {string} name @param {string} type */
+/** Saves text as a file. Exported for a cached copy of the question pages’ script. @param {string} text @param {string} name @param {string} type */
 export function download(text, name, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const link = document.createElement('a');
@@ -35,10 +35,6 @@ export function download(text, name, type) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
-// Only question pages load their script, so its failure cannot stop a calculator page's. If it
-// fails, the question controls stay disabled and the page reads as plain text.
-if (document.querySelector('details.question')) void import('./accounting-questions.mjs');
 
 const currencyFormat = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' });
 // Page copy writes negatives with the minus sign, U+2212; the CSV keeps ASCII.

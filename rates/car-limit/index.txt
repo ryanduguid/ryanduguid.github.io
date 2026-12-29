@@ -74,6 +74,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 ## Related
 
+- Depreciation rates and effective lives
+- Depreciation pools and capital works calculator
 - Cents per kilometre rate for car expenses
 - Rates changelog: how the car limit and other rates changed
 - Business use share calculator
@@ -93,6 +95,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - motor vehicle purchase guidance: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/your-industry/motor-vehicle-and-transport/gst-and-motor-vehicles/purchasing-a-motor-vehicle
 - vehicle classifier: https://duguid.com.au/tools/business-calculators/vehicle-class/
 - Source and contact: https://github.com/ryanduguid
+- Depreciation rates and effective lives: https://duguid.com.au/tools/depreciation-rates/
+- Depreciation pools and capital works calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Rates changelog: how the car limit and other rates changed: https://duguid.com.au/rates/changelog/
 - Business use share calculator: https://duguid.com.au/tools/business-calculators/business-use/
