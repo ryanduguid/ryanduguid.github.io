@@ -354,7 +354,7 @@ test('super projection prints the yearly balances its chart plots', async ({ pag
   await expect(form.locator('output')).toContainText(last[1]);
 });
 
-test('resilience: reduced motion, forced colors, 320px width and print keep the chart on the page', async ({ browser }) => {
+test('resilience: reduced motion, forced colors and 320px width keep the chart on the page, and paper prints its table instead', async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 320, height: 700 },
     reducedMotion: 'reduce',
@@ -368,7 +368,8 @@ test('resilience: reduced motion, forced colors, 320px width and print keep the 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   expect(overflow).toBe(false);
   await page.emulateMedia({ media: 'print' });
-  await expect(rateFig.locator('svg').first()).toBeVisible();
+  await expect(rateFig.locator('..')).toBeHidden();
+  await expect(page.locator('main table').first()).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
   await context.close();
 });

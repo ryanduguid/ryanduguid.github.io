@@ -20,6 +20,7 @@ import {
   readStoredIncomeYear,
   resolveIncomeYear,
   showsFor,
+  typedValue,
   writeStoredIncomeYear,
 } from './calculator-state.mjs';
 import { copyButton, resultText } from './copy-result.mjs';
@@ -225,17 +226,7 @@ function initialiseCalculators({
         }
       }
     });
-    form.addEventListener('paste', event => {
-      const control = event.target;
-      if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-money]')) return;
-      const text = event.clipboardData?.getData('text/plain');
-      if (!text || !/[$,]/.test(text)) return;
-      const digits = fieldErrors.pastedNumber(text, fieldErrors.isMoneyField(control));
-      if (digits === null) return;
-      event.preventDefault();
-      control.value = digits;
-      control.dispatchEvent(new Event('input', { bubbles: true }));
-    });
+    fieldErrors.watchPastedNumbers(form);
     const output = form.querySelector('output');
     // Announce a new result as a whole, in the order the sentence reads.
     output.setAttribute('aria-atomic', 'true');
@@ -265,7 +256,7 @@ function initialiseCalculators({
     let csv = '';
     const cashDownload = form.querySelector('#download-cash');
     const csvDownload = form.querySelector('button[data-csv]');
-    const value = name => form.elements.namedItem(name).value;
+    const value = name => typedValue(form.elements.namedItem(name));
     const money = name => aud(Number(value(name)));
     const conditionalFields = form.querySelectorAll('fieldset[data-show-field]');
     const showFields = () => {
@@ -617,6 +608,12 @@ function initialiseCalculators({
           if (!clear || !schema.fields.has(control.name)) continue;
           if (control.type === 'checkbox') control.checked = false;
           else if (control.type !== 'radio' && control.type !== 'select-one') control.value = '';
+          else if (form.dataset.clearKeeps && !form.dataset.clearKeeps.split(' ').includes(control.name)) {
+            // These answers are facts, so the example's must not decide the result.
+            control.required = true;
+            if (control.type === 'radio') control.checked = false;
+            else control.selectedIndex = -1;
+          }
         }
         showFields();
         markSolved();
