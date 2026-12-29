@@ -4980,6 +4980,14 @@ Object.assign(ENGINE_LABELS, {
     administration: (v) => `administration component ${dollars(v)}`, charge: (v) => `SG charge ${dollars(v)}` },
 });
 
+// Excel reads a CSV as UTF-8 only where the file starts with the marker EF BB BF.
+test('the Ozzit function index and the daily calendar open in Excel with every character right', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url)); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed files of this repository
+  const { tag } = JSON.parse(read('scripts/release_record.json')).components.ozzit.documented;
+  assert.match(read(`assets/ozzit-functions-${tag}.csv`).toString('utf8'), /^\uFEFFfunction,.*\noz\.\w+λ,/);
+  assert.ok(read('tools/payday-super/business-days/payday-super-business-days-v2.csv').every((byte) => byte < 128));
+});
+
 test('Payday Super due dates count business days from the site’s calendar, to its last verified day', () => {
   const csv = readFileSync(new URL('../tools/payday-super/business-days/payday-super-business-days-v2.csv', import.meta.url), 'utf8')
     .trim().split(/\r?\n/).slice(1).map((line) => line.split(',', 4));
