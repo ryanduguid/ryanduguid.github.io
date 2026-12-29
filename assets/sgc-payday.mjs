@@ -366,11 +366,13 @@ function refuseNorfolkIsland(answer) {
   if (answer !== 'no') throw new Error('Say whether any of the pay is Norfolk Island salary or wages.');
 }
 
-/** The page's inputs, rows and note for either regime.
+/** The page's inputs, rows and note for either regime. For a payday, a blank earlier, on-time or late amount is nil,
+ * and a blank assessment date reads as one too early, so the due date and SG amount show and the note asks for the date.
  * @param {(name: string) => string} value the form's value for a field
  * @param {(amount: number) => string} aud money as the page writes it */
 export function sgcPaydayResult(value, aud) {
-  const money = (/** @type {string} */ name) => aud(cents(value(name)) / 100);
+  const amount = (/** @type {string} */ name) => value(name) || '0';
+  const money = (/** @type {string} */ name) => aud(cents(amount(name)) / 100);
   refuseNorfolkIsland(value('norfolk-island'));
   if (value('regime') === 'quarter') {
     const inputs = /** @type {QuarterCharge} */ ({ year: value('year'), quarter: value('quarter'), wages: value('wages'),
@@ -391,8 +393,8 @@ export function sgcPaydayResult(value, aud) {
         : `Salary or wages of ${money('wages')} give no individual SG shortfall, so there is no SG charge` };
   }
   const inputs = /** @type {PaydayCharge} */ ({ payday: value('payday'), timing: value('timing'), nextPayday: value('next-payday'),
-    determination: value('determination'), earnings: value('earnings'), earlier: value('earlier'), onTime: value('on-time'),
-    late: value('late'), received: value('received'), assessment: value('assessment'), assessed: value('assessed'),
+    determination: value('determination'), earnings: value('earnings'), earlier: amount('earlier'), onTime: amount('on-time'),
+    late: amount('late'), received: value('received'), assessment: value('assessment') || START, assessed: value('assessed'),
     disclosure: value('disclosure'), lodged: value('disclosed'), assumedRate: value('assumed-rate') });
   const r = paydaySuperCharge(inputs);
   const timing = TIMING[inputs.timing];
@@ -401,7 +403,7 @@ export function sgcPaydayResult(value, aud) {
   const stated = `payday ${plainDay(dayOf(inputs.payday))}, ${timing}${extra}, qualifying earnings ${money('earnings')}`
     + `${cents(inputs.earlier) ? ` after ${money('earlier')} earlier in 2026-27` : ''}, on time ${money('on-time')}`;
   const lodged = inputs.disclosure === 'lodged' ? `approved voluntary disclosure lodged ${plainDay(dayOf(inputs.lodged))}` : 'no approved voluntary disclosure';
-  const all = `${stated}, late ${money('late')}, assessment ${plainDay(dayOf(inputs.assessment))}, `
+  const all = `${stated}, late ${money('late')}, ${value('assessment') ? `assessment ${plainDay(dayOf(inputs.assessment))}` : 'no assessment date'}, `
     + `${inputs.assessed === 'no' ? 'no' : 'a'} disqualifying ATO assessment or estimate, ${lodged}`;
   const later = r.possible.slice(1);
   const rows = later.length ? [[`Fund must receive it by, to be on time on every possible due date (${r.rule})`, longDay(dayOf(r.due))],

@@ -4,7 +4,7 @@
 // Everyday names for a page, by the last part of its address. A search for one of them puts that page first.
 const aliases = new Map(Object.entries({
   'abn-acn-check': ['ABN check', 'ACN check'],
-  'age-pension': ['pension', 'Centrelink'],
+  'age-pension': ['pension', 'Centrelink', 'work bonus'],
   'bas-due-dates': ['BAS', 'when is my BAS due', 'March June September December quarter BAS', 'quarterly BAS', 'lodgment dates', 'lodgement dates', 'tax return deadline', 'FBT due date', 'company tax return due date', 'SMSF annual return due date'],
   'break-even': ['breakeven'],
   'concessional-catch-up': ['carry forward super', 'carried forward super'],
@@ -54,10 +54,10 @@ const aliases = new Map(Object.entries({
   'smsf-tax': ['SMSF'],
   'sole-trader-company': ['company vs sole trader', 'sole trader vs company'],
   'staff': ['wages', 'staff cost'],
-  'study-loan': ['HECS', 'HELP debt', 'student loan'],
+  'study-loan': ['HECS', 'HELP debt', 'student loan', 'HECS second job', 'HELP debt two jobs'],
   'study-loan-repayment': ['HECS HELP debt'],
   'super-guarantee': ['super', 'superannuation', 'superanuation', 'super rate'],
-  'take-home-pay': ['net pay', 'pay calculator', 'salary after tax'],
+  'take-home-pay': ['net pay', 'pay calculator', 'salary after tax', 'second job', 'two jobs', '2 jobs'],
   'termination-payment': ['redundancy', 'redundency', 'ETP'],
   'transfer-duty': ['stamp duty', 'NSW', 'VIC', 'QLD', 'SA', 'WA', 'TAS', 'ACT', 'NT'],
   'trust-distributions': ['trust distribution'],

@@ -407,6 +407,7 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
   const { questions } = JSON.parse(readFileSync(new URL('../_data/accounting_questions.json', import.meta.url), 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed data file of this repository
   const calculators = '/tools/business-calculators/';
   const rows = [
+    [`${calculators}age-pension/`, 'Age pension calculator', 'Calculator', 'One fortnight’s age pension under both means tests.'],
     [`${calculators}ato-penalties-interest/`, 'ATO penalties and interest calculator', 'Calculator', 'GIC, SIC, penalties and credit interest.'],
     [`${calculators}break-even/`, 'Break-even sales calculator', 'Calculator', 'Whole units and sales required to cover fixed costs.'],
     [`${calculators}debt-forgiveness/`, 'Commercial debt forgiveness calculator', 'Calculator', 'The net forgiven amount.'],
@@ -418,6 +419,8 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
     [`${calculators}payroll-tax/`, 'Payroll tax calculator', 'Calculator', 'One employer’s annual payroll tax for 2026-27.'],
     [`${calculators}sgc-payday/`, 'SGC and Payday Super calculator', 'Calculator', 'Payday Super due dates in business days, and the super guarantee charge.'],
     [`${calculators}termination-payment/`, 'ETP and redundancy tax calculator', 'Calculator', 'The tax-free part of a genuine redundancy payment.'],
+    ['/tools/individual-tax/study-loan/', 'Study and training loan repayment calculator', 'Calculator', 'The compulsory repayment on a HELP debt.'],
+    ['/tools/individual-tax/take-home-pay/', 'Take-home pay calculator', 'Calculator', 'Pay after tax for a salary.'],
     ['/tools/individual-tax/income-tax/', 'Income tax calculator', 'Calculator', 'Income tax, Medicare levy and offsets.'],
     ['/rates/general-interest-charge/', 'General interest charge rate', 'Rate table', 'What is the GIC rate for January to March 2027? 11.93%'],
     ['/rates/individual-income-tax/', 'Individual income tax rates', 'Rate table', 'What is the tax-free threshold for 2026-27?'],
@@ -446,6 +449,11 @@ test('search finds a page by an everyday, misspelt or longer phrase, and nothing
       'company tax return due date': '/tools/bas-due-dates/',
       'smsf annual return due date': '/tools/bas-due-dates/',
       'when is super due': `${calculators}sgc-payday/`,
+      'work bonus': `${calculators}age-pension/`,
+      'second job': '/tools/individual-tax/take-home-pay/',
+      'two jobs': '/tools/individual-tax/take-home-pay/',
+      '2 jobs': '/tools/individual-tax/take-home-pay/',
+      'hecs second job': '/tools/individual-tax/study-loan/',
       'super 7 business days': `${calculators}sgc-payday/`,
       'diesel rebate': `${calculators}fuel-tax-credits/`,
       'trust resolution': '/tools/accounting-questions/company-compliance/#q86',
