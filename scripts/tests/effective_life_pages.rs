@@ -1430,6 +1430,22 @@ fn titles_and_descriptions_keep_the_row_or_mark_the_cut() {
             "Ultrasound systems (Veterinary services), depreciation: 5 years",
             "life 5 years, prime cost 20.00%",
         ),
+        // A group whose place does not fit whole beside the rates is described by name alone.
+        (
+            "industry/accommodation",
+            "Accommodation: effective lives and depreciation rates",
+            "Accommodation: every row with its effective life, prime cost",
+        ),
+        (
+            "asset/computers-and-computer-equipment",
+            "Computers and computer equipment: effective lives, Table B",
+            "Computers and computer equipment: every row with its effective life, prime cost",
+        ),
+        (
+            "industry/leather-tanning-fur-dressing-and-leather",
+            "Leather tanning, fur dressing and leather: effective lives",
+            "Leather tanning, fur dressing and leather product manufacturing: every row",
+        ),
         // A cut name stops before a joining word: 'Minibuses having a gross vehicle mass'.
         (
             "asset/motor-vehicles-and-trailers/minibuses-having-a-gross-vehicle-mass-of-3-5-tonnes-or-less",
@@ -1504,7 +1520,7 @@ fn table_a_asset_pages_name_their_industry_in_title_and_description() {
 }
 
 #[test]
-fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
+fn every_title_and_h1_is_complete_and_no_group_description_cuts_its_place() {
     let data = load(&committed()).unwrap();
     let plan = plan(&data).unwrap();
     let mut wrong = Vec::new();
@@ -1581,12 +1597,12 @@ fn every_title_and_h1_is_complete_and_group_descriptions_stay_bounded() {
                     Some(format!("letter {}", group.parent)),
                     Some(name.clone()),
                 ];
-                if !place.ends_with('\u{2026}')
-                    && place != title
-                    && !ends
-                        .iter()
-                        .flatten()
-                        .any(|end| place.ends_with(end.as_str()))
+                if description.contains('\u{2026}')
+                    || (place != title
+                        && !ends
+                            .iter()
+                            .flatten()
+                            .any(|end| place.ends_with(end.as_str())))
                 {
                     wrong.push(format!("{}: {description}", page.url));
                 }
