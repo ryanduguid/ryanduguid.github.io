@@ -114,7 +114,7 @@ Published 11 September 2026. Last checked 29 December 2026, the newest of the ca
 - Casual and overtime pay calculator Gross pay from the base rate, casual loading and penalty and overtime rates you enter, and the super guarantee on ordinary time earnings.
 - Contractor against employee calculator The cost to a business and the take-home pay of the same person engaged as an employee or as a contractor, and when section 12(3) still makes the super guarantee payable.
 - 13-week cash forecast Weekly closing cash from opening cash, receipts and payments, with one delayed receipt and a funding gap against a buffer. Save, load and export as CSV.
-- Check whether a Payday Super contribution was late SGC and Payday Super calculator: the due date, days late and one employee’s super guarantee charge, each step cited.
+- Payday Super due date and SGC calculator Check whether a Payday Super contribution was late: the due date, days late and one employee’s super guarantee charge, each step cited.
 - Plan the extra cash Payday Super needs Payday Super cashflow calculator: each payday’s super guarantee due date under Payday Super against the old quarterly date, and the peak extra working capital for a quarter of 2026-27.
 - Long service leave calculator One employee’s long service leave under each state and territory’s Act: the leave to take now, or the weeks payable when employment ends for a given reason and their value, each step cited.
 - Leave provisions calculator Annual and long service leave provisions under AASB 119, line by line, split current and non-current under AASB 101.
@@ -147,7 +147,7 @@ Published 11 September 2026. Last checked 29 December 2026, the newest of the ca
 
 ## Payroll tax, motor vehicle duty and insurance duty
 
-- Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, for an employer outside a group, with each step cited.
+- Payroll tax calculator One employer’s annual payroll tax for 2026-27 in any state or territory, compared across all 8, for an employer outside a group, with each step cited.
 - Payroll tax grouping calculator The payroll tax group an employer belongs to in any state or territory for 2026-27, and the single deduction its designated group employer claims.
 - Monthly payroll tax calculator Periodic and monthly 2026-27 payroll tax return payable in any state or territory, with apportioned deductions, surcharges and levies.
 - Annual payroll tax reconciliation calculator Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability, surcharges, Queensland’s levy and prior refunds.
@@ -260,7 +260,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Casual and overtime pay calculator: https://duguid.com.au/tools/business-calculators/casual-overtime/
 - Contractor against employee calculator: https://duguid.com.au/tools/business-calculators/contractor-employee/
 - 13-week cash forecast: https://duguid.com.au/tools/business-calculators/cash/
-- Check whether a Payday Super contribution was late: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Plan the extra cash Payday Super needs: https://duguid.com.au/tools/business-calculators/payday-cashflow/
 - Long service leave calculator: https://duguid.com.au/tools/business-calculators/long-service-leave/
 - Leave provisions calculator: https://duguid.com.au/tools/business-calculators/leave-provisions/

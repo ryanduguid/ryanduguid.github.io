@@ -1,12 +1,12 @@
-# Payroll tax calculator for every Australian state, 2026-27
+# Payroll tax calculator: compare all 8 states, 2026-27
 
 Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 
-> Annual payroll tax for 2026-27 for one employer outside a group, in all 8 states and territories, with each deduction, rate, surcharge and levy cited.
+> Compare annual payroll tax for 2026-27 across all 8 states and territories, for one employer outside a group, with each deduction, rate and surcharge cited.
 
 # Payroll tax calculator
 
-One employer’s annual payroll tax for 2026-27 in any Australian state or territory, step by step, each step cited to its Act or revenue office.
+Free, no sign-up: one employer’s annual payroll tax for 2026-27, compared across all 8 Australian states and territories, each step cited to its Act or revenue office.
 
 Published 17 November 2026. Last checked 24 December 2026.
 
@@ -22,15 +22,33 @@ Each revenue office decides which payments are taxable wages and where they are 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, taxable wages $1,500,000.00, total Australian wages $1,500,000.00. Deduction (Revenue NSW: threshold times NSW wages over Australian wages) $1,200,000.00 Taxable amount: wages less the deduction $300,000.00 Payroll tax at 5.45% on $300,000.00 (Revenue NSW: thresholds and rates) $16,350.00 Payroll tax $16,350.00 An estimate for 2026-27 for one employer that is not a member of a group and pays wages all year, before any exemption, rebate or discount.
 
+## How payroll tax compares by state and territory
+
+Which place charges least depends on the wages. The table covers an employer outside a group that pays wages all year, all in one place. It uses ordinary rates: regional employers in Victoria and Queensland can pay less. No surcharge or levy applies at these amounts, because Victoria’s and Queensland’s start above $10,000,000.
+
+Payroll tax for 2026-27 on wages all paid in one place, by annual wages (AUD)
+
+State or territory | $1,500,000 | $3,000,000 | $5,000,000 | $10,000,000
+New South Wales | $16,350.00 | $98,100.00 | $207,100.00 | $479,600.00
+Victoria | $24,250.00 | $97,000.00 | $242,500.00 | $485,000.00
+Queensland | $10,857.17 | $92,285.76 | $200,857.17 | $492,171.47
+Western Australia | $31,730.77 | $126,923.08 | $253,846.15 | $550,000.00
+South Australia | $0.00 | $118,800.00 | $217,800.00 | $465,300.00
+Tasmania | $10,000.00 | $91,000.00 | $213,000.00 | $518,000.00
+Australian Capital Territory | $0.00 | $84,375.00 | $219,375.00 | $556,875.00
+Northern Territory | $0.00 | $41,250.00 | $206,250.00 | $550,000.00
+
+When you calculate, a second table puts your own figures through each place’s rules, as if the same taxable wages were paid there and total Australian wages stayed the same. It uses Victoria’s ordinary rate, even if you choose the regional one. South Australia taxes nothing until Australian wages are more than $1,500,000, so its deduction can appear beside no tax. Each revenue office has its own rules on which payments are taxable wages, so the wages themselves could differ from place to place.
+
 ## How the payroll tax calculator works
 
-The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in one state or territory. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and the first 2 those of the deduction and each surcharge or levy; dropping is not rounding.
+The payroll tax calculator estimates one employer’s payroll tax for the whole of 2026-27 in the state or territory you choose. Each jurisdiction allows a deduction or tax-free threshold, which an employer that also pays wages elsewhere in Australia shares in proportion to its wages there. Victoria, Queensland, Western Australia and the Northern Territory reduce the deduction as Australian wages grow, until it reaches nil. The result shows the deduction, the amount taxed, the tax at each rate and, in Victoria and Queensland, each surcharge or levy on its own line, with the provision applied. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and the first 2 those of the deduction and each surcharge or levy; dropping is not rounding.
 
 Where a revenue office publishes worked figures, the tests hold them. Revenue NSW: $1,500,000 of NSW wages are taxed on $300,000, and $900,000 of $3,000,000 has a threshold of $360,000. The Victorian State Revenue Office: $80 million in Victoria and $70 million in New South Wales give surcharge thresholds of $5,333,333.33 and $53,333,333.33, so each surcharge is $506,666 with its cents dropped. The Queensland Revenue Office rounds the deduction on $1,356,789 of $1,789,776 up to $932,460; the Act drops the cents, so this calculator gives $932,459. RevenueWA: annual wages of $1,104,000 give $6,600; its other 2 examples round the deduction to the dollar and come out 1 and 3 cents lower than this calculator. RevenueSA: $800,000 of $1,600,000 has a deduction of $300,000 and $500,000 of $2,000,000 one of $150,000. The Tasmanian State Revenue Office: $2,400,000 gives $54,400, and $2,400,000 of $3,000,000 gives $72,800. The ACT Revenue Office and the Territory Revenue Office publish no worked figures that could be read, so the tests work examples from the Acts by hand: $84,375 on $3,000,000 in the Australian Capital Territory and $41,250 on $3,000,000 in the Northern Territory. This calculator opens on Revenue NSW’s first example.
 
 ## What the payroll tax calculator does not compute
 
-The payroll tax calculator gives one annual estimate and no advice. It does not decide which payments are taxable wages or where they are taxable, and does not cover:
+The payroll tax calculator gives annual estimates and no advice. It does not decide which payments are taxable wages or where they are taxable, and does not cover:
 
 - an employer that is a member of a group, whose threshold and rate depend on the group’s wages and which members share the deduction: the payroll tax grouping calculator works the group’s deduction;
 - an employer that paid wages for only part of 2026-27, whose threshold every jurisdiction reduces by the days it employed;
@@ -80,6 +98,10 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 ### Which jurisdictions and years does the payroll tax calculator cover?
 
 The payroll tax calculator works out annual 2026-27 payroll tax for one employer outside a group across all 8 Australian states and territories, showing each threshold, deduction, rate, surcharge and levy with its statutory citation.
+
+### Which state has the lowest payroll tax in 2026-27?
+
+The state with the lowest payroll tax depends on the wages. At ordinary rates, an employer outside a group with all its wages in one place pays no payroll tax on $1,500,000 in South Australia, the ACT or the Northern Territory. On $3,000,000 the Northern Territory charges least, $41,250, and Western Australia most, $126,923.08. On $10,000,000 South Australia charges least, $465,300, and the ACT most, $556,875. Regional employers in Victoria and Queensland can pay less.
 
 ### How are interstate Australian wages handled in the threshold deduction?
 
