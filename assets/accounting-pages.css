@@ -19,11 +19,11 @@
   max-width: 76rem;
 }
 
-:where(.accounting-page) .accounting-content section > :is(h2, h3) + :is(p, ul, ol, .table-scroll) {
+:where(.accounting-page) .accounting-content section > :is(h2, h3) + :is(p, ul, ol, .faq, .table-scroll) {
   margin-block-start: var(--space-4);
 }
 
-:where(.accounting-page) .accounting-content > :is(section, .report-link) + section {
+:where(.accounting-page) .accounting-content > :is(section, .report-link, p) + section {
   margin-block-start: clamp(var(--space-6), 4vw, var(--space-7));
 }
 
@@ -306,6 +306,31 @@
 /* Text boxes, dates and lists have one height, so their labels line up too. */
 .accounting-page form .field :is(input:not([type="radio"], [type="checkbox"], [type="file"]), select) {
   block-size: 3rem;
+}
+
+/* A field in a table keeps a whole date, amount or choice in view, and the table
+   scrolls. The cash forecast fits its 2 amounts on a phone instead. */
+.accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select, > input:not([type="checkbox"], [type="radio"])) {
+  min-width: 11rem;
+}
+
+.accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select[name^="event-"][name$="-type"]) {
+  min-width: max-content;
+}
+
+/* Paper cannot scroll, so the widest table and column give way. */
+@media print {
+  #psi-determination .table-scroll td > .field:has(> select, > input:not([type="checkbox"], [type="radio"])) {
+    min-width: 8rem;
+  }
+
+  #psi-determination .table-scroll :is(th, td) {
+    padding-inline-start: 0.25rem;
+  }
+
+  .accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select[name^="event-"][name$="-type"]) {
+    min-width: 19rem;
+  }
 }
 
 /* Choices take the bordered options of the Tools page's Delivery filter, each
