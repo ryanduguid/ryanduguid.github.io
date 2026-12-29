@@ -36,7 +36,7 @@
       "6a78072d3636169935318ccde794011b712d3d21503c0ecb2725510dd905197f"
     ],
     "evidence/index.html": [
-      "19cd28845e9f85439734da9a35f2ed43d4d6ff15b588f60dfc1c62c09c153b5a"
+      "186686a523bca653c70aa7cdd2728547676c821800b37b882ced81e6f2f0b571"
     ],
     "examples/profit-vs-cash-flow/index.html": [
       "20ac1d4e68d00fd912e9ad877c7a19f887d19682cb126fed5cd7c8f7c2a277b3"
@@ -69,10 +69,10 @@
       "d50c5d7a55c3c95ee87088a629698b8ace6a3aac70868a031da046895e3cacac"
     ],
     "rates/general-interest-charge/index.html": [
-      "b91a24438577b4f7e5ab92ffc28d611c08ee521ae7cf73eb0bb0624028268840"
+      "cd92314d6546fdcb7e213611750f2ee68e33ba76e56923772a85b2cd1662e5af"
     ],
     "rates/index.html": [
-      "459613b64444f73470adb287e147f00da2f3fc1d8824ca8d6c727c90cd0c353a"
+      "7af830cc8bafa56123ec40bcd0011dc7d768376d6de0f028e9555a9c90bb327d"
     ],
     "rates/individual-income-tax/index.html": [
       "0939fc1e2441004a6f83a4e3d509b31dcc51ec15cab9bde8b5f0e71e45e3d305"
@@ -129,13 +129,13 @@
       "4f9b64bef7a30292cb6507cc281a02b77569945a6f747d7c04e8b782033e0592"
     ],
     "tools/ai-governance-accounting-firms/index.html": [
-      "6aabf839a7c27a8213ac6b761a9f17e90bbd0ea554c0c076367e07a8fa4209ac"
+      "e0e4b5e4ff13229de81a0886cd501e5ffb8f8133e2fba202818d9e2629c1ec74"
     ],
     "tools/ato-benchmarks/index.html": [
       "8953757611d42a2bce7db1cea8aefc4224909b3853da7a41f972c0fc43145eac"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "88fded5ec8a12f730ba0dd69d7fdd153e9730ce9c753ee6603ffab7190f99f2e"
+      "981fc90f3112d746a154d00e53e3fd0cac0c5247d48246534033d77d56a84eb8"
     ],
     "tools/bas-due-dates/index.html": [
       "59762c9d905fbed518f89f1b29646fffb48071c11051f641bb7c3a7589448193"
@@ -150,7 +150,7 @@
       "8d47f26fdb18530453ed3c8121e81db7413b327158d274089602319e2e52e3ec"
     ],
     "tools/business-calculators/asic-fees/index.html": [
-      "9d20254f7739da6371a210470801968b00506ab025a73d942f1cd3a836a001af"
+      "13b3bc6a1a4d1e925e170ed0f848180d1748eb2d042eb118fca98e17d5295e1d"
     ],
     "tools/business-calculators/ato-penalties-interest/index.html": [
       "ac510d8069c161bc68605caf29cefe43b9b78a3689ee2ec6e7204377e0bf2ae3"
@@ -315,7 +315,7 @@
       "a61fbefc37003adb97fe8d7d0854fb4e7926d932bc2d1af727401f5282b549b8"
     ],
     "tools/business-calculators/index.html": [
-      "2fd2ec4ed428add36a121aa390f495a272f00ca729b4b45709125180cca9cdda"
+      "5e4af3946271dde1a92ef5a7d5caeb0a260a0dfe6d10edc0f31405c2b22584d7"
     ],
     "tools/business-calculators/instant-asset-write-off/index.html": [
       "7760b956a7a04ae1a9b180d02d914aca9c5c49ce76af51da4601d629a46e5630"
@@ -408,7 +408,7 @@
       "04f1700525b054aca693b3427db36160dd5927591f176cb5aa59262787aa5e77"
     ],
     "tools/business-calculators/sgc-payday/index.html": [
-      "387b766182ea2a4c604891e1c3c35aea8129f0d88ab8b1bdd99181a04a613a4d"
+      "d5e44f76201f25f74e779ad0e66bfa117d28b566c93955a9096007728c24b76f"
     ],
     "tools/business-calculators/smsf-member-allocation/index.html": [
       "5298838488477f5a1d22a7af90c530f235b46f6d693e985ba55eba21204f43d6"
@@ -597,10 +597,10 @@
       "e38fe7058611dc4b2b485d271d5e5463574cdb8e7eb7e989bbb88941e1f32531"
     ],
     "tools/refusals/index.html": [
-      "e89b5e47093339ea5d8a9caa342b99a6473de0e6ada1dc64ffa21e0cae70a3ea"
+      "ec62f76727d0ab31006db8342fd85c73606b03c066e188e328977903c44b32cd"
     ],
     "tools/subcontractor-ledgers/index.html": [
-      "05b1a12db373fd607d4f57bd1cae7300015ee274f3b2ba980ed1e15f2f1910fd"
+      "320bb0669acad94f483de7390a9348a9c3333a425bb61c0eaadcc8d2f08d6bd1"
     ],
     "tools/trust-distributions/index.html": [
       "00419ae2aae19a41c62339b27de8f0583110986657f3918757512d2e9a354fbe"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "ada9239bdf1bcce3e5e648c4a817f5a6eba1b8903d800e003cd9bac143ba4cb9"
+    "sitemap.xml": "56b0764ae43f4d4ec0d75ef358ca934ef9c56f3fa3dd790ad8bae9c2999bc5d9"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
@@ -699,7 +699,7 @@
   "protected_main_text": {
     "rates/cents-per-kilometre/index.html": "0a8dfaded00e6d71dc10c2c9f9146906938357957125bad2d8866634ea9ec30e",
     "rates/div7a-benchmark-rate/index.html": "bbb78173ff372361ac3b350bab95c3bd9f3f6e3e9260b89b1ff331168aa155de",
-    "rates/super-guarantee/index.html": "f2141bf538a52b1866e4bb353b85560683ae9055ddd9308b7b9290367a8d3a22"
+    "rates/super-guarantee/index.html": "7f956e2e5fc37145115e5353ee0c175ca1952c54669a65ffc572c1f955317733"
   },
   "protected_text": {
     "Ryan Duguid is not a registered tax or BAS agent. Nothing here is accounting, tax, legal or financial advice. Outputs are review aids for a qualified professional.": 8307,

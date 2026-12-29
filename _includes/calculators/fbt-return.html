@@ -90,7 +90,6 @@
 {% capture sources %}
 <li>The return: sections 5B, 5C, 5E, 66 and 135P of the <a href="https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text"><em>Fringe Benefits Tax Assessment Act 1986</em></a> (compilation 97, 1 July 2026), and the ATO’s <a href="https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/fbt-return-2026-calculation-details-for-taxable-employers">calculation details for taxable employers</a>, <a href="https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/item-23-fringe-benefit-categories-for-fbt-return-2026">item 23</a>, <a href="https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/completing-your-fbt-return-2026-all-employers">completing your FBT return 2026</a>, <a href="https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/fbt-registration-lodgment-payment-and-reporting/reportable-fringe-benefits">reportable fringe benefits</a>, read 16 November 2026, and <a href="https://www.ato.gov.au/tax-rates-and-codes/fringe-benefits-tax-rates-and-thresholds">FBT rates and thresholds</a> (47%, the 2.0802 and 1.8868 gross-up rates and the $2,000 reporting threshold), read 27 November 2026.</li>
 <li data-applies-field="kind" data-applies-except="taxable">Not-for-profit employers: sections 57A, 5B(1D) to (1M) and 65J of the same Act, and the ATO’s <a href="https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/completing-your-fbt-return-2026-not-for-profit-employers">completing your FBT return 2026, not-for-profit employers</a> (the 47% rebate, the $30,000 cap and the $5,000 entertainment cap), read 27 November 2026, and <a href="https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/worked-examples-for-nfp-employers-completing-fbt-return-2026">worked examples</a>, read 22 November 2026.</li>
-<li>Instalments: sections 101 to 112B of the same Act and the ATO’s <a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/fringe-benefits-tax-fbt-instalment">FBT instalment</a> page (labels F1 to F4, 6A and 6B), read 22 November 2026.</li>
 <li>Checked: the result agrees with the australian-accounting commands fbt-return and fbt-instalment on 775 cases, every successful return in their tests and 500 seeded cases, each benefit given as the amounts its own worksheet returned.</li>
 {% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
@@ -113,5 +112,8 @@
 </div>
 <button type="submit" class="button">Calculate</button></fieldset>
 <output aria-live="polite">Enter the inputs and calculate.</output>
+{% capture sources %}
+<li>Instalments: sections 101 to 112B of the <a href="https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text"><em>Fringe Benefits Tax Assessment Act 1986</em></a> (compilation 97, 1 July 2026) and the ATO’s <a href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas/fringe-benefits-tax-fbt-instalment">FBT instalment</a> page (labels F1 to F4, 6A and 6B), read 22 November 2026.</li>
+{% endcapture %}{% include sources-applied.html items=sources -%}
 </form>
 </section>

@@ -42,7 +42,7 @@ test('the borrowing accounting column sets each loan’s effective rate and the 
 test('a borrowing form with use by year leaves a schedule refusal to the calculation', () => {
   const value = formReader(borrowingForm, { 'start-1': '2030-01-01', 'use-by-year-1': '2024-25 50' });
   assert.deepEqual(borrowingFormInput(value).loans[0].loan_start, '2030-01-01');
-  assert.throws(() => borrowingResult(value, aud), { code: 'borrowing.loan_starts_after_year' });
+  assert.throws(() => borrowingResult(value, aud), { message: /^The money for loan 1 was first borrowed after the /, field: 'start-1' });
 });
 
 test('the fuel tax credit basic method shows the public road and other litres at their own rates', () => {

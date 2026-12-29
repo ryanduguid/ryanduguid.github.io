@@ -1394,7 +1394,7 @@ test('borrowing expenses page works its example, the accounting column and a ref
   await expect(form.locator('table[data-results="accounting"]')).toBeVisible();
   await form.locator('[name="start-1"]').fill('2025-08-01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toContainText(/loan 1: loan_start must not be after the 2024-25 income year ended/i);
+  await expect(form.locator('output')).toContainText(/loan 1 was first borrowed after the 2024-25 income year ended/);
 });
 
 test('borrowing expenses page nets same-lender fees paid and received offline', async ({ page, context }) => {
@@ -1828,11 +1828,18 @@ test('FBT return page works its example, the rebate, refuses inconsistent amount
   await expect(form.locator('output')).toContainText('$8,805.74');
   await form.locator('[name="b1-contribution"]').fill('20000');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output')).toContainText('exceed the gross taxable value');
+  await expect(form.locator('output')).toContainText('exceed its gross taxable value');
+  await form.locator('[name="b1-label"]').selectOption('23N');
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const excluded = form.locator('[name="b1-excluded"]');
+  await expect(excluded).toHaveAttribute('aria-invalid', 'true');
+  await expect(excluded).toBeFocused();
   const instalment = page.locator('#fbt-instalment form');
   await waitForCalculator(instalment);
   await instalment.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(instalment.locator('output .result-row--principal')).toHaveText('Label 6A, FBT instalment: $1,000.00.');
+  await expect(instalment.getByRole('button', { name: 'Copy result', exact: true })).toBeVisible();
+  await expect(instalment.getByRole('button', { name: 'Print working', exact: true })).toBeVisible();
 });
 
 // Veronica's fortnightly pension: $2 withheld with a tax file number and the threshold, $517 (47%) without one.
@@ -2606,7 +2613,7 @@ test('ASIC fees page counts the late fee month from the day after the due date a
   await form.locator('[name="received"]').fill('2027-03-01');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(output).toHaveText(/^The first month after the due date ends on a Saturday or Sunday/);
-  // A fixed fee needs no dates, and the browser's date checks must not stop the engine's own refusal.
+  // A fixed fee needs no dates, and the browser's date checks must not stop the page's own refusal.
   await form.locator('[name="due"]').fill('');
   await form.locator('[name="received"]').fill('');
   await form.locator('[name="fee"]').selectOption('review-public');
@@ -2614,7 +2621,7 @@ test('ASIC fees page counts the late fee month from the day after the due date a
   await expect(output.locator('.result-row--principal')).toHaveText('ASIC fee, no GST: $1,591.00.');
   await form.locator('[name="fee"]').selectOption('late-lodgement');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(output).toHaveText(/^Enter a real date as YYYY-MM-DD/);
+  await expect(output).toHaveText(/^Enter the due date\./);
 });
 
 test('objection deadline takes the later of an amended assessment’s 2 dates offline', async ({ page, context }) => {

@@ -4,6 +4,7 @@
 // The GST adjustments calculator page: the form's fields read as one of the 6 commands' input, and the result shown.
 import { gstAnnualApportionment, gstBadDebt, gstCreditablePurposeChange, gstFinancialAcquisitionsThreshold, gstGoingConcern,
   gstSecondHandGoods, parseDay, refuse } from './gst-adjustments.mjs';
+import { requireFields } from './money.mjs';
 /** @typedef {import('./gst-adjustments.mjs').Condition} Condition */
 
 // The page: one worksheet a calculation, its fields read as the command's input.
@@ -166,10 +167,30 @@ export function gstAdjustment(worksheet, input) {
   return { ...r, outcome: r.applies ? `${r.direction} adjustment` : 'no adjustment', amount: amount(`${r.direction}_adjustment`) };
 }
 
+/** The page's words for 3 inputs that a bad debt cannot take as nil. */
+const NIL = [['taxable_proportion', 'bd-proportion', 'taxable proportion'], ['creditable_purpose', 'bd-purpose', 'extent of creditable purpose'],
+  ['consideration_extent', 'bd-extent', 'extent of consideration']];
+
+/** The adjustment, refused in the page's words where the command names its own input.
+ * @param {(name: string) => string} value @param {string} worksheet @param {Record<string, unknown>} input */
+function workedAdjustment(value, worksheet, input) {
+  try {
+    return gstAdjustment(worksheet, input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (message.startsWith('gst_turnover: enter')) requireFields(value, [['aa-turnover', 'the GST turnover']]);
+    if (message.startsWith('resupply_gst: enter')) requireFields(value, [['shg-resupply-gst', 'the GST on your taxable supply of the goods']]);
+    const nil = NIL.find(([key]) => message.startsWith(`${key} of nil`));
+    if (nil) throw Object.assign(new Error(`Enter ${/^e/.test(nil[2]) ? 'an' : 'a'} ${nil[2]} above 0%, or leave it blank if it is 100%.`), { field: nil[1] });
+    if (message.startsWith('ended_on falls')) throw Object.assign(new Error(message.replace('ended_on', 'The day the application ended')), { field: 'cp-ended' });
+    throw error;
+  }
+}
+
 /** The page's result for the chosen worksheet. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function gstAdjustmentsResult(value, aud) {
   const { worksheet, input } = gstFormInput(value);
-  const r = /** @type {Record<string, any>} */ (gstAdjustment(worksheet, input));
+  const r = /** @type {Record<string, any>} */ (workedAdjustment(value, worksheet, input));
   const a = (/** @type {string} */ id) => aud(Number(r.amounts[id])); // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
   /** @type {[string, string][]} */
   const rows = [];

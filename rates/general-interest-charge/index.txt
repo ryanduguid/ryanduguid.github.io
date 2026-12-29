@@ -2,7 +2,7 @@
 
 Source: https://duguid.com.au/rates/general-interest-charge/
 
-> 11.93% a year, 0.03268493% a day, for January to March 2027, up from 11.51% for October to December 2026. GIC rate history by quarter since July 1999, from the ATO.
+> 11.93% a year, 0.03268493% a day, for January to March 2027, up from 11.51% for October to December 2026. Every quarter’s GIC rate since July 1999, from the ATO.
 
 11.93%
 
@@ -24,7 +24,7 @@ The interactive chart needs JavaScript. The published table below gives all valu
 
 Quarterly ATO general interest charge annual rate since July 1999, plotted from the table below.
 
-## GIC rate history, July 1999 to March 2027
+## The rate, by quarter
 
 Quarter | Annual rate | Daily rate
 January to March 2027 | 11.93% | 0.03268493%
