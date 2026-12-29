@@ -396,8 +396,9 @@ export function blackholeResult(value, aud) {
     r = businessCapitalExpenditure(input);
   } catch (error) {
     const { code, message } = /** @type {Error & { code?: string }} */ (error);
-    if (code !== 'business_capital.incurred_after_year') throw error;
-    throw Object.assign(new Error(message), { code, field: `item-${message.slice(5, 6)}-incurred` });
+    const words = message.replace(/^item/, 'Item');
+    if (code !== 'business_capital.incurred_after_year') throw Object.assign(/** @type {Error} */ (error), { message: words });
+    throw Object.assign(new Error(words), { code, field: `item-${message.slice(5, 6)}-incurred` });
   }
   const rows = r.items.flatMap((it) => {
     const how = it.method === null ? 'excluded, nothing to deduct' : it.method.includes('(2A)') ? `in full in ${it.incurred_in}, a start-up cost`

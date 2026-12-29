@@ -11,6 +11,7 @@ const PAYEE = /** @type {Record<string, string>} */ ({ resident: 'Australian res
 
 /** How a refusal that one entry answers starts, and the field to mark. */
 const FIELD_REFUSALS = [['Enter a whole number between 2 and ', 'spread'], ['Enter the additional payment.', 'additional'],
+  ['Enter a back payment for earlier pays', 'additional'],
   ['Enter normal earnings to date that include', 'year-to-date']];
 
 /** The engine's result, its refusal marking the field.

@@ -459,7 +459,7 @@ function housing(form, calculate, { aud, value, money }) {
 const FIELD_REFUSALS = [['The deduction for the interest accrued cannot', 'deduction'], ['The register’s meal entertainment must be', 'register-total'],
   ['The deduction for the employee’s contribution cannot', 'contribution-deduction'], ['The payment or reimbursement cannot', 'paid'],
   ['The deduction for the recipient’s portion cannot', 'portion-deduction'], ['Enter the period start date', 'period-start'],
-  ['Enter the period end date', 'period-end'], ['The period start date must', 'period-start'], ['Tenancy days must', 'tenancy-days'],
+  ['Enter the period end date', 'period-end'], ['This period crosses 31 March', 'period-end'], ['The period start date must', 'period-start'], ['Tenancy days must', 'tenancy-days'],
   ['Enter eligible adult or child days', 'adult-days']];
 
 /** The result of the FBT benefit form `form`, for renderResult in accounting-pages.mjs.

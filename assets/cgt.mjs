@@ -486,7 +486,7 @@ function notesOf(r, x) {
 }
 
 /** How a refusal that 1 entry answers starts, and that entry's form field. */
-const REFUSAL_FIELDS = [['Enter the settlement of the purchase', 'purchased'], ['Enter the settlement of the sale', 'sold'], ['Enter the day you moved in', 'moved-in'],
+const REFUSAL_FIELDS = [['An asset acquired before 20 September 1985', 'acquired'], ['Enter the settlement of the purchase', 'purchased'], ['Enter the settlement of the sale', 'sold'], ['Enter the day you moved in', 'moved-in'],
   ['Enter the date of the buying costs', 'buying-date'], ['The CPI index numbers start', 'buying-date'],
   ['Enter the date of the improvement or title cost 1', 'improvement-1-date'], ['Enter the date of the improvement or title cost 2', 'improvement-2-date'],
   ['The sale contract must come after', 'event'], ['Capital works deductions cannot exceed', 'works']];

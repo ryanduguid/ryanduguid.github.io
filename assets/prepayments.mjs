@@ -182,6 +182,7 @@ const TREATMENT_NOTES = new Map([['excluded_expenditure', 'Excluded expenditure:
 
 /** How a refusal that 1 entry answers starts, and that entry's form field. */
 const REFUSAL_FIELDS = [['The day incurred must', 'incurred'], ['The last service day must', 'end'], ['The agreement date must', 'agreement'],
+  ['An agreement entered into on or before', 'agreement'],
   ['Only a small business entity', 'chose'], ['A s 82KZMD choice applies only', 'chose']];
 
 /** @param {number} n */

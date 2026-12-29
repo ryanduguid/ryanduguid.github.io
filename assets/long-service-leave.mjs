@@ -298,7 +298,7 @@ export function longServiceLeave(input) {
   const outcome = input.mode === 'ends' ? onEnding(place, service, input.reason, until, start) : available(place, service);
   const [n, d] = outcome.weeks;
   if (taken * d > n * 10000n) {
-    throw new Error('Leave taken or paid is more than this entitlement: the Acts treat leave taken in advance differently, and this calculator does not cover it.');
+    throw fieldError('Leave taken or paid is more than this entitlement: the Acts treat leave taken in advance differently, and this calculator does not cover it.', 'taken');
   }
   const weeks = tenThousandths(outcome.weeks);
   const balance = weeks - taken;

@@ -580,7 +580,9 @@ function loanRefusal(error, year) {
     ['loan_term_end', [`Enter the last day of loan ${n}’s contract, on or after the day its money was first borrowed.`, 'term-end']],
     ['repaid_on', [`Enter the day loan ${n} was repaid or refinanced, on or after the day its money was first borrowed.`, 'repaid']],
   ]).get(fact) ?? [];
-  throw words ? fieldError(words, `${field}-${n}`) : error;
+  if (words) throw fieldError(words, `${field}-${n}`);
+  const refused = /** @type {Error} */ (error);
+  throw Object.assign(refused, { message: refused.message.replace(/^loan/, 'Loan') });
 }
 
 /** The page's result: the year asked about, each loan's rows, the totals by year and, when
