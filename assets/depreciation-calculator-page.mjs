@@ -225,7 +225,7 @@ function drawSchedule() {
   if (cost === null || parsed === null || use === null) return;
   const runs = runsFor(cost, parsed, use);
   if (!runs) return;
-  const life = inputs.life.value.trim();
+  const life = inputs.life.value.trim().replace(/^\./, '0.');
   output.replaceChildren(...warnings(chosenRow()), ...resultRows(runs, use, life));
   scheduleBox.replaceChildren(scheduleTable(runs, use), actions({ runs, use, cost, life }));
 }

@@ -97,6 +97,7 @@ test('the depreciation form reads .5 as a cost and as an effective life', async 
   await page.getByLabel('First used or installed ready for use').fill('2025-07-01');
   await page.getByRole('button', { name: 'Work out the deduction' }).click();
   await expect(page.locator('#deduction-output .result-row').first()).toHaveText('Decline in value for 2025-26$0.50');
+  await expect(page.locator('#deduction-output')).toContainText('200% ÷ 0.5 years');
 });
 
 for (const [path, kind] of [

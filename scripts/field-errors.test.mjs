@@ -100,9 +100,9 @@ test('pasted text loses a unit but never becomes a different figure', () => {
   assert.equal(pastedNumber('7.5%', 'Business use percentage'), '7.5');
   assert.equal(pastedNumber('7.5%', 'Investment return (per cent)'), '7.5');
   assert.equal(pastedNumber('38 hours', 'Hours a week'), '38');
-  for (const text of ['$1,250.50 AUD', 'AUD 1,250.50', 'A$1,250.50', '+1,250.50', '+ $1,250.50']) assert.equal(pastedNumber(text), '1250.50', text);
+  for (const text of ['$1,250.50 AUD', 'AUD 1,250.50', 'A$1,250.50', 'AU$1,250.50', '+1,250.50', '+ $1,250.50']) assert.equal(pastedNumber(text), '1250.50', text);
   assert.equal(pastedNumber('$.10'), '0.10');
-  for (const [text, label] of [['5 years', 'Number of payments'], ['96 months', 'Effective life (years)'], ['0.8%', 'Your interest as a decimal, such as 0.5'], ['years', 'Years']]) assert.equal(pastedNumber(text, label), null, text);
+  for (const [text, label] of [['5 years', 'Number of payments'], ['96 months', 'Effective life (years)'], ['0.8%', 'Your interest as a decimal, such as 0.5'], ['50 cents', 'Tax withheld (dollars and cents)'], ['years', 'Years']]) assert.equal(pastedNumber(text, label), null, text);
   for (const text of ['$1.2m', '5k', '+-5', '1/2', '100\t200', '100\n200', '100 200', '9'.repeat(201)]) assert.equal(pastedNumber(text), null, text);
 });
 

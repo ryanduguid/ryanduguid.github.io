@@ -421,7 +421,7 @@
 }
 
 /* A chart keeps its screen width on paper and covers the text below it. The
-   page's own table or chart values print the figures. */
+   page's own table or result prints the figures. */
 @media print {
   .bklit-chart-root,
   .site-shell:has(> .rate-chart),
