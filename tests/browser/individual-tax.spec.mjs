@@ -877,7 +877,7 @@ for (const [id, name, input, expected] of [
     personalContributions: '1040', returnLodged: true, under71: true, nonConcessionalWithinCap: 'yes',
     totalSuperBalanceBelowCap: 'yes' }, { amounts: { co_contribution_paid: '500.00' } }],
   ['lodgment-required', 'check_lodgment_required', { incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '18200.01',
-    dividendsAndFrankingCredits: '0' }, { lodgmentRequired: true, dueDate: '2026-10-31' }],
+    dividendsAndFrankingCredits: '0', conditions: [] }, { lodgmentRequired: true, dueDate: '2026-10-31' }],
   ['pension-minimum', 'calculate_pension_minimum', { incomeYear: '2026-27', accountBalance: '600000', age: 67, scopeConfirmed: true },
     { minimumPayment: '30000.00' }],
   ['transfer-balance', 'calculate_transfer_balance', { calculation: 'concessional_charge', incomeYear: '2020-21',

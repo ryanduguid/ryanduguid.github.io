@@ -322,7 +322,31 @@ test('Coal LSL levy tool gives the levy test cases', async () => {
   assert.deepEqual([quarterly.levy, monthly.levy], ['162.00', '189.00']);
   // A casual paid at an all-in rate: the base pay and loading entered beside it are named, not counted.
   const casual = await levy.execute({ reportingMonth: '2026-09', branch: 'casual', casualBasePay: '2000', casualLoading: '500', ordinaryPay: '2500' });
-  assert.deepEqual([casual.section, casual.levy, casual.ignored], ['s 3B(3)(b)', '67.50', ['baseRatePay', 'casualLoading']]);
+  assert.deepEqual([casual.section, casual.levy, casual.ignored], ['s 3B(3)(b)', '67.50', ['casualBasePay', 'casualLoading']]);
+  // Pay entered for another branch is named too.
+  const other = await levy.execute({ ...bonus, annualSalary: '100000' });
+  assert.deepEqual([other.levy, other.ignored], ['162.00', ['annualSalary']]);
+});
+
+test('Coal LSL levy tool refuses pay that the levy would not count at all', async () => {
+  const casual = { reportingMonth: '2026-09', branch: 'casual', casualBasePay: '5000', casualLoading: '1250' };
+  const uncounted = /none of the pay given in casualBasePay and casualLoading: give ordinaryPay, or set instrumentSpecifiesLoading and loadingQuantifiable to true/;
+  for (const extra of [{}, { instrumentSpecifiesLoading: true }, { loadingQuantifiable: true }, { ordinaryPay: '0' }, { sacrificed: '100' },
+    { bonuses: [{ amount: '1000', frequency: 'monthly' }] }]) {
+    await assert.rejects(levy.execute({ ...casual, ...extra }), uncounted, JSON.stringify(extra));
+  }
+  const separate = { instrumentSpecifiesLoading: true, loadingQuantifiable: true };
+  const counted = await levy.execute({ ...casual, ...separate });
+  assert.deepEqual([counted.eligibleWages, counted.levy, counted.ignored], ['6250.00', '168.75', undefined]);
+  assert.equal((await levy.execute({ reportingMonth: '2026-09', branch: 'casual', ordinaryPay: '6250' })).levy, '168.75');
+  for (const [input, message] of [
+    [{ reportingMonth: '2026-09', branch: 'casual', ordinaryPay: '6250', ...separate }, /in ordinaryPay: give casualBasePay and casualLoading/],
+    [{ reportingMonth: '2023-12', branch: 'casual', casualLoading: '1250' }, /before 2024 counts none of the pay given in casualLoading: give casualBasePay or ordinaryPay/],
+    [{ reportingMonth: '2026-09', branch: 'baseRate', annualSalary: '100000' }, /in annualSalary: give baseRate/],
+    [{ reportingMonth: '2026-09', branch: 'annual', overtime: '100' }, /in overtime: give annualSalary/],
+  ]) await assert.rejects(levy.execute(input), message);
+  // Before 2024 the base pay counts whatever the loading answers are.
+  assert.equal((await levy.execute({ ...casual, reportingMonth: '2023-12' })).levy, '135.00');
 });
 
 test('Coal LSL levy tool refuses an early month, an unknown branch and a malformed bonus', async () => {
@@ -398,7 +422,7 @@ test('foreign surcharge tool returns the page worked example and refuses what th
   const trust = await tool.execute({ place: 'AU-VIC', buyer: 'trust', status: 'citizen', use: 'residential', value: 1000000,
     share: 1000000, landValue: 1000000, largestForeignPercent: '50', foreignPercent: '50', absenteePercent: '50' });
   assert.deepEqual([trust.dutySurcharge, trust.landTaxSurcharge], ['0.00', '20000.00']);
-  // Each yes or no answer reaches the engine under its own name, and an omitted one is no.
+  // Each yes or no answer reaches the engine under its own name, and one the property does not turn on is no when omitted.
   const flags = ['nzResident', 'resides', 'absent', 'home', 'overseas', 'amendable', 'control', 'named'];
   const calls = [];
   const spied = calculatorTools({ ...calculate, foreignSurcharge: (buyer, purchase) => (calls.push(buyer), calculate.foreignSurcharge(buyer, purchase)) });
@@ -417,6 +441,38 @@ test('foreign surcharge tool returns the page worked example and refuses what th
   await assert.rejects(tool.execute({ ...permanent, daysBefore: 365 }), /give daysBefore and daysToDecember/);
   const counted = await tool.execute({ ...permanent, daysBefore: 365, daysToDecember: 0 });
   assert.match(counted.dutyTest, /^Not foreign: /);
+});
+
+test('foreign surcharge tool asks for each fact the answer turns on', async () => {
+  const tool = tools['foreign-surcharge'];
+  const call = { place: 'AU-VIC', buyer: 'company', status: 'other', use: 'residential', value: 1000000, share: 1000000, landValue: 500000 };
+  const run = (/** @type {Record<string, unknown>} */ change) => tool.execute({ ...call, ...change });
+  for (const [change, names] of [
+    [{}, 'overseas and foreignPercent and absenteePercent'], [{ overseas: false, foreignPercent: '0' }, 'absenteePercent'],
+    [{ landValue: 0 }, 'overseas and foreignPercent'], [{ use: 'other' }, 'overseas and absenteePercent'],
+    [{ place: 'AU-NSW', overseas: true }, 'largestForeignPercent and foreignPercent'], [{ place: 'AU-WA', foreignPercent: '0' }, 'overseas'],
+    [{ buyer: 'trust' }, 'foreignPercent and absenteePercent'], [{ buyer: 'smsf' }, 'foreignPercent'],
+    [{ buyer: 'discretionary' }, 'capitalPercent and named'], [{ buyer: 'discretionary', place: 'AU-NSW' }, 'capitalPercent and amendable'],
+    [{ buyer: 'discretionary', place: 'AU-QLD' }, 'defaultsPercent'], [{ buyer: 'discretionary', place: 'AU-WA' }, 'control and defaultsPercent'],
+    [{ buyer: 'discretionary', place: 'AU-SA' }, 'control and named and defaultsPercent'],
+    [{ buyer: 'discretionary', place: 'AU-TAS', use: 'primary' }, 'capitalPercent'], [{ buyer: 'discretionary', place: 'AU-ACT' }, 'named and capitalPercent'],
+    [{ buyer: 'individual' }, 'resides and absent'], [{ buyer: 'individual', absent: true }, 'resides'],
+    [{ buyer: 'individual', place: 'AU-QLD', resides: false }, 'absent'], [{ buyer: 'individual', status: 'nz', resides: true }, 'nzResident'],
+    [{ buyer: 'individual', place: 'AU-ACT', resides: false }, 'home'],
+  ]) {
+    await assert.rejects(run(change), { message: `The answer turns on facts not given, and none is taken as no or nil: give ${names}.` }, JSON.stringify(change));
+  }
+  // A stated fact that settles the answer ends the questions, and a place that charges nothing asks none.
+  for (const [change, amounts] of [
+    [{ overseas: true }, ['80000.00', '20000.00']], [{ overseas: false, foreignPercent: '0', absenteePercent: '0' }, ['0.00', '0.00']],
+    [{ buyer: 'individual', resides: false, absent: true }, ['80000.00', '20000.00']], [{ buyer: 'individual', resides: true }, ['80000.00', '0.00']],
+    [{ buyer: 'individual', absent: false }, ['80000.00', '0.00']], [{ buyer: 'individual', landValue: 0 }, ['80000.00', '0.00']],
+    [{ buyer: 'individual', status: 'citizen' }, ['0.00', '0.00']], [{ place: 'AU-NT' }, ['0.00', '0.00']],
+    [{ place: 'AU-ACT', use: 'other' }, ['0.00', '0.00']], [{ buyer: 'individual', place: 'AU-ACT', home: true }, ['0.00', '0.00']],
+  ]) {
+    const r = await run(change);
+    assert.deepEqual([r.dutySurcharge, r.landTaxSurcharge], amounts, JSON.stringify(change));
+  }
 });
 
 test('foreign surcharge tool uses separate federal consideration and the legal share for an FIRB fee', async () => {
@@ -3261,7 +3317,16 @@ test('portable LSL levy tool returns the page example, the Queensland parts and 
 
 test('lodgment tool applies the threshold, the exceptions and the due date, and refuses 2026-27', async () => {
   const tool = individual['lodgment-required'];
-  const base = { incomeYear: '2025-26', residency: 'whole_year', dividendsAndFrankingCredits: '0' };
+  const base = { incomeYear: '2025-26', residency: 'whole_year', dividendsAndFrankingCredits: '0', conditions: [] };
+  // The conditions must be answered, and each is described in the page's words.
+  await assert.rejects(tool.execute({ ...without(base, 'conditions'), taxableIncome: '15000' }), { message: 'conditions is required.' });
+  const withheld = await tool.execute({ ...base, taxableIncome: '15000', conditions: ['payg_withheld'] });
+  assert.deepEqual([withheld.lodgmentRequired, withheld.dueDate], [true, '2026-10-31']);
+  const labels = [...readInclude('lodgment-required').matchAll(/name="trigger-(\w+)"[^>]*> ([^<]+)</g)];
+  assert.deepEqual(labels.map(([, code]) => code), STATED);
+  for (const [, code, label] of labels) {
+    assert.ok(tool.inputSchema.properties.conditions.description.includes(`${code} (${label[0].toLowerCase()}${label.slice(1)})`), code);
+  }
   const under = await tool.execute({ ...base, taxableIncome: '18200' });
   assert.deepEqual([under.lodgmentRequired, under.requiredBy, under.dueDate, under.source],
     [false, [], null, 'https://duguid.com.au/tools/individual-tax/lodgment-required/']);

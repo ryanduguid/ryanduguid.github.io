@@ -70,6 +70,8 @@ const BONUS = record({
 
 const LEVY_MONEY = 'in AUD with at most 2 decimal places; "0" when omitted.';
 
+const LOADING_OMITTED = 'false when omitted. Unless both this and the other loading answer are true, ordinaryPay is the figure used from January 2024.';
+
 /** The levy tool's inputs: the page form's fields, by the same names. */
 const LEVY_INPUTS = record({
   reportingMonth: text('month', 'Month the wages were paid, as YYYY-MM, from 2023-07.'),
@@ -82,10 +84,34 @@ const LEVY_INPUTS = record({
   casualLoading: text('amount', `Casual loading for the month (casual branch), ${LEVY_MONEY}`),
   ordinaryPay: text('amount', `All-in ordinary rate pay for the month (casual branch), ${LEVY_MONEY}`),
   sacrificed: text('amount', `Salary sacrificed in the month, ${LEVY_MONEY}`),
-  instrumentSpecifiesLoading: { type: 'boolean', description: 'Casual branch: an industrial instrument specifies a casual loading.' },
-  loadingQuantifiable: { type: 'boolean', description: 'Casual branch: that loading can be quantified separately from the ordinary rate.' },
+  instrumentSpecifiesLoading: { type: 'boolean', description: 'Casual branch: an industrial instrument specifies a casual loading; ' + LOADING_OMITTED },
+  loadingQuantifiable: { type: 'boolean', description: 'Casual branch: that loading can be quantified separately from the ordinary rate; ' + LOADING_OMITTED },
   bonuses: { type: 'array', maxItems: 20, items: BONUS, description: 'Bonuses and incentive payments in the month, with how often each is paid.' },
 }, ['reportingMonth', 'branch']);
+
+/** The pay inputs each branch reads, and computeEntry's 2 names for a casual's pay that are not the tool's. */
+const LEVY_PAY = new Map([['baseRate', ['baseRate', 'overtime', 'allowances']], ['annual', ['annualSalary']],
+  ['casual', ['casualBasePay', 'casualLoading', 'ordinaryPay']]]);
+const CASUAL_PAY = new Map([['baseRatePay', 'casualBasePay'], ['ordinaryRatePay', 'ordinaryPay']]);
+/** What to give where a section counts none of the pay entered. */
+const LEVY_COUNTS = new Map([['s 3B(1)', 'baseRate'], ['s 3B(2)', 'annualSalary'], ['pre-2024', 'casualBasePay or ordinaryPay'],
+  ['s 3B(3)(a)', 'casualBasePay and casualLoading'],
+  ['s 3B(3)(b)', 'ordinaryPay, or set instrumentSpecifiesLoading and loadingQuantifiable to true where both are so']]);
+
+/** The pay inputs above zero that the levy does not count, refused where it counts none of them.
+ * @param {Record<string, any>} fields @param {{branch: string, ignored?: string[]}} result */
+function uncountedPay(fields, { branch, ignored = [] }) {
+  const read = LEVY_PAY.get(fields.branch) ?? [];
+  const left = ignored.map((name) => CASUAL_PAY.get(name) ?? name);
+  const supplied = new Map(Object.entries(fields));
+  const entered = [...LEVY_PAY.values()].flat().filter((name) => Number(supplied.get(name) ?? '0') > 0);
+  const uncounted = entered.filter((name) => !read.includes(name) || left.includes(name));
+  if (entered.length && uncounted.length === entered.length) {
+    throw new Error(`The levy under ${branch === 'pre-2024' ? 'the casual method before 2024' : branch} counts none of the pay given in ${entered.join(' and ')}: `
+      + `give ${LEVY_COUNTS.get(branch)}, or choose the branch that matches the pay.`);
+  }
+  return uncounted;
+}
 
 /**
  * WebMCP descriptor for the Coal LSL levy calculator.
@@ -109,6 +135,7 @@ export function levyTools({ computeEntry, levyCents }) {
           ...Object.fromEntries(['baseRate', 'overtime', 'allowances', 'annualSalary', 'casualBasePay', 'casualLoading',
             'ordinaryPay', 'sacrificed'].map((name) => [name, Number(fields[name] ?? '0')])), // eslint-disable-line security/detect-object-injection -- name is one of the fixed field names listed here
         });
+        const ignored = uncountedPay(fields, result);
         // Formula B keeps quarter cents for the levy; shown, a figure is rounded half up to the cent as on the page.
         const cent = (/** @type {number} */ cents) => dollars(Math.round(cents) / 100);
         return {
@@ -116,7 +143,7 @@ export function levyTools({ computeEntry, levyCents }) {
           eligibleWages: cent(result.eligibleWagesCents), levy: dollars(levyCents(result.eligibleWagesCents) / 100),
           // computeEntry sets formulaA, formulaB and winner together, so Number() never sees undefined here.
           ...(result.winner ? { formulaA: cent(Number(result.formulaA)), formulaB: cent(Number(result.formulaB)), greaterOf: result.winner } : {}),
-          ...(result.ignored?.length ? { ignored: result.ignored } : {}),
+          ...(ignored.length ? { ignored } : {}),
           rate: '2.7%', currency: 'AUD', source: 'https://duguid.com.au/tools/coal-lsl-levy/',
         };
       },
