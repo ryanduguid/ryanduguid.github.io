@@ -559,11 +559,11 @@
 
 @media screen and (scripting: enabled) and (max-width: 24.625rem) {
   .site-header ~ .accounting-page form[data-calculator]:not([data-calculator="cash"], :has(> .calc-utility-bar))::after {
-    block-size: 8.5rem;
+    block-size: 8.5625rem;
   }
 
   .accounting-page .calc-utility-bar {
-    min-block-size: 8.5rem;
+    min-block-size: 8.5625rem;
   }
 }
 
