@@ -499,7 +499,7 @@ Once you pool one low-cost asset, each later one goes in too, and an asset stays
 
 ### Small business pool and instant asset write-off
 
-A small business entity, with aggregated turnover under $10 million, that chooses simplified depreciation deducts the taxable purpose proportion of an asset costing less than $20,000 in the year it is first used or installed ready for use (sections 328-110 and 328-180). It must be a small business entity, and have chosen simplified depreciation, both for that year and for the year it started to hold the asset. The $20,000 threshold is permanent for assets first used or installed ready for use on or after 1 July 2026, under the Treasury Laws Amendment (Tax Reform No. 2) Act 2026.
+A small business entity, with aggregated turnover under $10 million, that chooses simplified depreciation deducts the taxable purpose proportion of an asset costing less than $20,000 in the year it is first used or installed ready for use (sections 328-110 and 328-180). It must be a small business entity, and have chosen simplified depreciation, both for that year and for the year it started to hold the asset. The $20,000 threshold is permanent for assets first used or installed ready for use on or after 1 July 2026, under the Treasury Laws Amendment (Tax Reform No. 2) Act 2026. The instant asset write-off calculator checks one asset for 2020-21 to 2026-27.
 
 A temporary rule gives the same $20,000 for assets first acquired at or after the 2015 budget time and first used or installed ready for use from 1 July 2023 to 30 June 2026 (section 328-180 of the Income Tax (Transitional Provisions) Act 1997). Other assets go to the general small business pool, deducted at 15% in their first year and 30% of the opening balance after that (section 328-190). Where the pool’s balance before that year’s deduction is under $20,000, the whole balance is deducted (section 328-210).
 
@@ -831,6 +831,7 @@ The calculator leaves out balancing adjustments, second elements of cost, a taxa
 - TR 2022/1W: https://www.ato.gov.au/law/view/document?docid=TXR/TR20221W/NAT/ATO/00001
 - LI 2025/20: https://www.ato.gov.au/law/view/document?docid=OPS/LI202520/00001
 - depreciation pools calculator: https://duguid.com.au/tools/business-calculators/depreciation-pools/
+- instant asset write-off calculator: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
 - Federal Register of Legislation: https://www.legislation.gov.au
 - Creative Commons Attribution 4.0 International licence: https://creativecommons.org/licenses/by/4.0/

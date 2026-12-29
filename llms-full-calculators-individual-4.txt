@@ -178,6 +178,8 @@ The FBT exemption for electric cars decides how the costs are split. If you are 
 
 Without the exemption, the usual approach is the employee contribution method: you pay the car’s taxable value from your after-tax pay, which leaves no FBT, and the rest of the cost from your pre-tax salary. The calculator works both ways for an exempt car, so you can see what the exemption is worth, and says which condition fails when it does not apply.
 
+The exemption may shrink for new leases. A Bill before the Senate would give an electric car costing more than $75,000, but below the luxury car tax threshold for fuel-efficient cars, a 25% discount on FBT instead of the full exemption for a lease entered into from 1 April 2027, and would do the same for every electric car below that threshold for a lease entered into from 1 April 2029. The ATO says existing leases won’t be affected and that the measure is not yet law (read 29 December 2026). Refinancing or changing employer may count as a new lease. This calculator works the current law to 31 March 2027.
+
 ## What the novated lease calculator does not compute
 
 The calculator covers the FBT years ending 31 March 2024 to 2027, for one car and one employer, with the salary as your only income. It does not compute:
@@ -246,6 +248,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- the measure is not yet law: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/electric-car-discount-more-sustainable-fbt-treatment-of-electric-cars
+- may count as a new lease: https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/bd/bd2627/27bd028
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/novated-lease/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
