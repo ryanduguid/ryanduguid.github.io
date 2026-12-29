@@ -181,8 +181,9 @@ function companyResult(r, inputs, moneyStr) {
 /** Cells of an asset's line that the page calls something else. */
 const CELL_WORDS = new Map([['acquired', 'acquisition date'], ['asset_class', 'kind'], ['precluded', 'yes or no for precluded'], ['qualifies', 'yes or no']]);
 
-/** A refusal in the page's words where the command names its own input. @param {unknown} error @param {(name: string) => string} value */
-function rolloverRefusal(error, value) {
+/** A refusal in the page's words where the command names its own input. @param {unknown} error @param {(name: string) => string} value
+ * @param {(n: number) => string} aud */
+function rolloverRefusal(error, value, aud) {
   const { code, message } = /** @type {Error & { code?: string }} */ (error);
   const say = (/** @type {string} */ words, /** @type {string} */ field) => Object.assign(new Error(words), { code, field });
   const [, day, period = ''] = /^(event_date|last_cgt_event) must be in (.*)$/.exec(message) ?? [];
@@ -193,7 +194,7 @@ function rolloverRefusal(error, value) {
   if (message.startsWith('disregarded must')) return say(message.replace('disregarded must be above nil and at most capital_gain', () => 'Enter a gain to disregard above $0 and at most the capital gain'), 'sb-disregarded');
   if (message.startsWith('earnout_latest_due')) return say('Enter a latest earnout due date on or after the last CGT event.', 'sb-earnout-due');
   if (message.startsWith('transferor_acquired must')) return say('Enter a date the transferor acquired the asset on or before the CGT event date.', 'mb-acquired');
-  if (message.startsWith('The liabilities the company undertakes')) return say(message, 'co-liabilities');
+  if (message.startsWith('The liabilities the company undertakes')) return say(message.replace(/[\d.]+(?=, (?:exceed|allows))/g, (n) => aud(Number(n))), 'co-liabilities');
   if (message.startsWith('facts: assets')) return value('co-assets').trim() ? say('The disposal scope is 1 asset: list only that asset.', 'co-assets') : say('Enter the assets disposed of, one per line.', 'co-assets');
   const [, late, from, to] = /^replacement asset (\d+): date must be in the replacement asset period, (\S+) to (\S+) /.exec(message) ?? [];
   if (late) {
@@ -213,7 +214,7 @@ export function cgtRolloverResult(value, aud) {
   try {
     r = cgtRollover(input);
   } catch (error) {
-    throw rolloverRefusal(error, value);
+    throw rolloverRefusal(error, value, aud);
   }
   const moneyStr = (/** @type {string} */ v) => aud(Number(v) || 0);
   const inputs = cgtRolloverInputsText(input, aud);

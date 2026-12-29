@@ -88,7 +88,7 @@ const REFUSALS = [
   ['total super balance below cap', 'balance', 'Choose Yes or No for ‘Total super balance at the previous 30 June below the transfer balance cap’: it decides the super co-contribution.'],
   ['spouse non concessional within cap', 'spouse-non-concessional', 'Choose Yes or No for ‘Spouse’s non-concessional contributions within the spouse’s cap’: it decides the spouse contribution tax offset.'],
   ['spouse total super balance below cap', 'spouse-balance', 'Choose Yes or No for ‘Spouse’s total super balance on 30 June before the year below the general transfer balance cap’: it decides the spouse contribution tax offset.'],
-  ['Eligible income exceeds', 'eligible', 'Income from employment or a business is more than total income before business deductions, of which it is a part (s 8(3)).'],
+  ['Taxable income cannot', 'taxable'], ['Eligible income exceeds', 'eligible', 'Income from employment or a business is more than total income before business deductions, of which it is a part (s 8(3)).'],
   ['The assessable FHSS released amount', 'fhss'], ['Excess concessional contributions', 'excess-concessional'],
   ['The spouse’s assessable FHSS', 'spouse-fhss'], ['The spouse’s excess', 'spouse-excess'],
 ];

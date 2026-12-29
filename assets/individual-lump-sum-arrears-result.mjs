@@ -10,6 +10,9 @@ const ARREARS_FACTS = /** @type {const} */ ([['taxable', 'taxable'], ['gain', 'g
   ['earlierRebateArrears', 'earlier-rebate']]);
 const percent = (/** @type {number} */ rate) => `${Number((rate * 100).toFixed(2))}%`;
 
+/** How a refusal of 1 accrual year's own entry reads, and the part of its slot to mark. @type {[RegExp, string][]} */
+const YEAR_REFUSALS = [[/^(\S+) is (?:not before the year of receipt|given more than once)/, 'year'], [/^Leave out (\S+)’s net capital gain/, 'gain']];
+
 /** Throws an accrual year's refusal with the field to mark. @param {Error} error @param {{year: string, arrears: string}[]} accrual
  * @param {string[]} slots the slot of each accrual year @returns {never} */
 function refuseYear(error, accrual, slots) {
@@ -17,6 +20,10 @@ function refuseYear(error, accrual, slots) {
   if (/^Enter the arrears that accrued in |: no arrears accrued in it\.$/.test(message)) {
     throw fieldError(message.replace(' in whole dollars, from 0 to 1000000000.', ', in whole dollars.'),
       `${slots.at(accrual.findIndex(({ arrears }) => Number(arrears) === 0))}-arrears`);
+  }
+  for (const [pattern, part] of YEAR_REFUSALS) {
+    const named = pattern.exec(message)?.[1];
+    if (named) throw fieldError(message, `${slots.at(accrual.map(({ year }) => year).lastIndexOf(named))}-${part}`);
   }
   const recent = /^Enter (\S+)’s taxable income: /.exec(message);
   if (recent) {

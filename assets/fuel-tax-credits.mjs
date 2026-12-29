@@ -458,6 +458,7 @@ export function fuelTaxCreditsResult(value, aud) {
       for (let i = 1; i <= FORM_LINES; i += 1) if (value(`fuel-${i}`) !== '') requireFields(value, [[`acquired-${i}`, `the day line ${i} was acquired`]]);
       requireFields(value, [['basic-acquired', 'the day the heavy vehicle’s diesel was acquired']]);
     }
+    if (/tax period.* day as a date/.test(message)) requireFields(value, [['period-start', 'the tax period’s first day'], ['period-end', 'the tax period’s last day']]);
     if (message.includes('exactly one of public_road_km')) throw Object.assign(new Error('Enter either the heavy vehicle’s kilometres on public roads or its total kilometres.'), { field: 'basic-public-km' });
     if (message.includes('exactly one of rigid_truck')) throw Object.assign(new Error('Enter either the rigid truck’s gross weight or its engine report’s litres a kilometre.'), { field: 'basic-weight' });
     if (message.includes('enter the litres of diesel')) requireFields(value, [['basic-litres', 'the heavy vehicle’s litres of eligible diesel']]);

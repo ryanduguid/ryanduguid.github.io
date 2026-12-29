@@ -25,6 +25,9 @@ function worked(value, bonus) {
     if (refused.message.startsWith('Enter an amount between 0 and ') && Number(value('earnings')) * pays > 1e9) {
       throw fieldError('Enter gross earnings this pay that come to no more than $1,000,000,000 over a year.', 'earnings');
     }
+    if (refused.message.startsWith('Enter an amount between 0 and ') && bonus.method === 'A') {
+      throw fieldError('Enter an additional payment that, spread over the pays and added to this pay’s earnings, comes to no more than $1,000,000,000 over a year.', 'additional');
+    }
     throw Object.assign(refused, { field: FIELD_REFUSALS.find(([start]) => refused.message.startsWith(start))?.[1] });
   }
 }

@@ -9826,6 +9826,7 @@ test('the ESIC page keeps the sign of a nil amount and words its refusals', () =
   const page = (change) => calculations.esicResult((name) => ({ ...form, ...change })[name] ?? '', dollars);
   assert.deepEqual(page({}).rows[page({}).principal], ['Tax offset', '$20,000.00']);
   assert.deepEqual(page({ expenses: '1000000.01' }).rows.at(-1), ['Test not met', 'total expenses of $1,000,000.01 in the previous income year, limit $1,000,000']);
+  assert.match(page({ expenses: '1000001' }).rows.at(-1)[1], /^total expenses of \$1,000,001 in /);
   const elsewhere = calculations.esicFormInput((name) => ({ ...form, disclosure: 'no', receivable: '500' })[name] ?? '');
   assert.deepEqual([elsewhere.other_companies_paid, elsewhere.other_companies_exempt, elsewhere.amount_receivable], ['0', false, '500']);
   assert.throws(() => page({ items: '1, x' }), /innovation test items as distinct numbers/);
@@ -11048,7 +11049,7 @@ test('the crypto CGT page refuses what it cannot work in its own words and words
   refused({ 'acquired-2': '2025-08-01', 'units-2': '' }, /^Enter parcel 2’s units/);
   refused({ 'acquired-1': '' }, /^Enter the date at least one parcel was bought\.$/);
   refused({ units: '200' }, /^The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of\.$/);
-  refused({ 'acquired-1': '1999-09-21' }, /^A parcel bought on or before 21 September 1999 is outside this page/);
+  refused({ 'acquired-1': '1999-09-21' }, /^Parcel 1 was bought on or before 21 September 1999, so it is outside this page/);
   assert.throws(() => result({ 'acquired-2': '2026-08-01', 'units-2': '1', 'cost-2': '1' }),
     { message: 'Parcel 2 was bought after the 2025-26 income year ended.', field: 'acquired-2' });
   // Bought 1 January 2022 and sold on 15 November 2025: held over 12 months, at a loss or at no gain.
@@ -13358,6 +13359,10 @@ test('CGT roll-overs checks warnings, authorities, signed nil, earnout bounds an
 const cgtRoAud = aud;
 const cgtRoForm = () => formDefaults(calculatorInclude('cgt-rollover'));
 const cgtRoPage = (more = {}) => calculations.cgtRolloverResult((name) => ({ ...cgtRoForm(), ...more })[name] ?? '', cgtRoAud);
+
+test('the CGT roll-overs note ends cleanly when the command gives no warning', () => {
+  assert.match(cgtRoPage({ 'mb-event': 'F1' }).note, /[^;.\s]$/);
+});
 
 test('the CGT roll-overs page opens on its worked example and handles every branch and table', () => {
   const html = calculatorInclude('cgt-rollover');
