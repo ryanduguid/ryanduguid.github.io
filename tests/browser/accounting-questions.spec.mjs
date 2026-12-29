@@ -945,6 +945,25 @@ test('ETP withholding takes the date of birth and works both caps offline', asyn
   await expect(form.locator('.field-error')).toHaveText('Enter 150 or less.');
 });
 
+test('a redundancy payment names the 67th birthday it must come before, or is refused at the date of birth', async ({ page, context }) => {
+  const form = await openOffline(page, context, 'termination-payment');
+  const born = form.getByLabel('Employee’s date of birth');
+  const calculate = form.getByRole('button', { name: 'Calculate', exact: true });
+  await born.fill('1960-06-30');
+  await calculate.click();
+  await expect(form.locator('.result-callout')).toHaveText('Tax-free only if the employee is dismissed, or retires under the scheme, before 30 June 2027, '
+    + 'the day they turn 67. Otherwise enter a redundancy payment as other code R, or an early retirement scheme payment as code O.');
+  await born.fill('1960-07-01');
+  await calculate.click();
+  await expect(form.locator('.result-row--principal')).toBeVisible();
+  await expect(form.locator('.result-callout')).toHaveCount(0);
+  await born.fill('1958-06-30');
+  await calculate.click();
+  await expect(form.locator('.field-error')).toContainText('already age pension age');
+  await expect(born).toHaveAttribute('aria-invalid', 'true');
+  await expect(born).toBeFocused();
+});
+
 test('FBT car compares both methods at the Type 2 gross-up offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'fbt-car');
   const compared = form.getByRole('region', { name: 'Methods compared' });

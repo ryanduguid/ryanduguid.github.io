@@ -2603,6 +2603,31 @@ test('ETP withholding refuses an impossible date of birth and years of service o
   assert.equal(etp({ redundancy: '1000000', years: '150' }).taxFreeLimit, 13598 + 150 * 6801);
 });
 
+// ITAA 1997 ss 83-175(2)(a)(i) and 83-180(2)(a)(i): the employee must leave 'before ... the day the employee
+// reached pension age'. ATO, 'Redundancy and early retirement', table 1: 'On or after 1 January 1957', 67, and
+// less before. The earliest payment in 2026-27 is on 1 July 2026, so an employee who left in the 12 months before
+// it left after 30 June 2025, the 67th birthday of someone born on 30 June 1958. Subsection 82-130(4) lets these
+// payments come later than that, so the page's scope says it leaves those out for the birth dates it refuses.
+test('a redundancy payment has no tax-free part from age pension age', () => {
+  const past = { message: 'Someone with this date of birth was already age pension age if they left in the 12 months before the payment, '
+    + 'so none of it is tax-free. Enter a redundancy payment as other code R, or an early retirement scheme payment as code O.', field: 'born' };
+  for (const born of ['1900-01-01', '1957-03-01', '1958-06-29', '1958-06-30']) {
+    assert.throws(() => etp({ redundancy: '0.01', born }), past, born);
+    // With no redundancy payment the date of birth sets only the rate.
+    assert.deepEqual([etp({ born }).rate, etp({ born }).turns67], [17, null], born);
+  }
+  for (const [born, turns67] of [['1958-07-01', '2025-07-01'], ['1960-02-28', '2027-02-28'], ['1960-02-29', '2027-03-01'],
+    ['1960-06-29', '2027-06-29'], ['1960-06-30', '2027-06-30'], ['1960-07-01', null], ['1996-08-01', null]]) {
+    const result = etp({ redundancy: '60000', years: '10', born });
+    assert.deepEqual([result.turns67, result.taxFree], [turns67, 60000], born);
+    assert.equal(etp({ nonExcluded: '60000', born }).turns67, null, born);
+  }
+  // Subsection 82-10(6): the same payment as code R keeps the ETP cap alone, 17% of $60,000, whatever else was paid.
+  assert.equal(etp({ excluded: '60000', other: '180000', born: '1957-03-01' }).withholding, 10200);
+  assert.match(etpHtml, /someone who leaves before age pension age \(67\) and before any earlier fixed retirement age/);
+  assert.match(etpHtml, /more than 12 months after the employment ended to someone born on or before 30 June 1958\./);
+});
+
 // PCG 2021/4, read 15 November 2026 (updated guideline of 19 June 2024):
 // https://www.ato.gov.au/law/view/document?docid=COG/PCG20214/NAT/ATO/00001
 // Each case study in the appendix: entitlement, amount the IPP returns, the tax of every recipient
