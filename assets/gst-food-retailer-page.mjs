@@ -81,9 +81,13 @@ export function gstFoodInputsText(x, aud) {
 function foodRefusal(error, value) {
   const { code, message } = /** @type {Error & { code?: string }} */ (error);
   const say = (/** @type {string} */ words, /** @type {string} */ field) => Object.assign(new Error(words), { code, field });
-  const [, part, edge] = /^(\w+)_sample\.(start|end) must be /.exec(message) ?? [];
-  const [of, prefix] = part === 'sales' ? ['sales', 'ss'] : ['purchases', 'ps'];
-  if (part) requireFields(value, [[`${prefix}-${edge}`, `the ${edge === 'end' ? 'last' : 'first'} day of the ${of} sample`]]);
+  const [, part, item] = /^(\w+)_sample(?:\.|: )(start|end|gst_free|total) must be /.exec(message) ?? [];
+  if (part) {
+    const [of, prefix, goods] = part === 'sales' ? ['sales', 'ss', 'trading sales'] : ['purchases', 'ps', 'trading stock purchases'];
+    requireFields(value, [[`${prefix}-start`, `the first day of the ${of} sample`], [`${prefix}-end`, `the last day of the ${of} sample`],
+      [`${prefix}-free`, `the GST-free ${goods} in the ${of} sample`], [`${prefix}-total`, `all ${goods} in the ${of} sample`]]);
+    if (item === 'total') return say(`Enter all ${goods} in the ${of} sample, above $0 and at least the GST-free amount.`, `${prefix}-total`);
+  }
   if (message.startsWith('Enter gst free purchases')) requireFields(value, [['free-purchases', 'the GST-free trading stock purchases in the tax period']]);
   if (message.startsWith('product_lines must')) requireFields(value, [['line-1-cost', 'the GST-free purchases of at least 1 product line']]);
   const [, nth] = /^product line (\d): markup_percent must/.exec(message) ?? [];
@@ -91,7 +95,11 @@ function foodRefusal(error, value) {
     const n = [1, 2].filter((line) => value(`line-${line}-cost`) !== '')[Number(nth) - 1];
     return say(`Enter the mark-up of line ${n} as a number, with at most 2 decimal places.`, `line-${n}-markup`);
   }
-  if (message.startsWith('tax_period_start to')) return say(message.replace('tax_period_start to tax_period_end must be a period', 'Enter a tax period'), 'start');
+  const [, first, last] = /^tax_period_start to .*\((\S+) to (\S+)\)/.exec(message) ?? [];
+  if (first) {
+    return say(message.replace('tax_period_start to tax_period_end must be a period', 'Enter a tax period'),
+      value('start') < first || value('start') > last ? 'start' : 'end');
+  }
   if (message.startsWith('stock_role must')) return say('Choose ‘Reseller’: the stock purchases methods are for resellers only (F2017L01274 s 6(1) and s 8).', 'stock-role');
   const [, unmet] = /^The method is not available: not met: (.*)$/.exec(message) ?? [];
   if (unmet) {

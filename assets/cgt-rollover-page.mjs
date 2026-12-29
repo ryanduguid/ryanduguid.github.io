@@ -159,6 +159,7 @@ function rolloverRefusal(error, value) {
   const [, day, year] = /^(event_date|last_cgt_event) must be in (.*)$/.exec(message) ?? [];
   if (day === 'last_cgt_event') return say(`Enter a last CGT event in ${year}`, 'sb-last-event');
   if (day) return value('rollover') === 'marriage_breakdown' ? say(`Enter a CGT event date in ${year}`, 'mb-event-date') : say(`Enter a disposal date in ${year}`, 'co-event-date');
+  if (message.startsWith('disregarded must') && Number(value('sb-capital-gain')) === 0) return say('Enter the capital gain after earlier concessions and CGT discount, above $0.', 'sb-capital-gain');
   if (message.startsWith('disregarded must')) return say(message.replace('disregarded must be above nil and at most capital_gain', 'Enter a gain to disregard above $0 and at most the capital gain'), 'sb-disregarded');
   if (message.startsWith('earnout_latest_due')) return say('Enter a latest earnout due date on or after the last CGT event.', 'sb-earnout-due');
   if (message.startsWith('facts: assets')) return value('co-assets').trim() ? say('The disposal scope is 1 asset: list only that asset.', 'co-assets') : say('Enter the assets disposed of, one per line.', 'co-assets');
