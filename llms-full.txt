@@ -1491,7 +1491,7 @@ An evaluation shows what one version did on declared fixtures. It does not prove
 
 For identity, source and release assurance, see the Evidence register. Each evaluated tool is listed on the Tools page. Choose an example for any tool.
 
-Last reviewed 25 December 2026.
+Last reviewed 29 December 2026.
 
 ## $35,957.55 profit, yet a $25,160 cash shortfall
 
@@ -8034,14 +8034,14 @@ Software issue using fictional data? Open an issue. Wrong rate, date or rule on 
 
 ## What changed since 1.9.0
 
-Monthly Close Controls has changed since 1.9.0 in ways that can alter a result or a saved file. The main changes are:
+Monthly Close Controls has changed since 1.9.0 in ways that can alter a result or a saved file. The main changes, newest first, are:
 
-- health-check and schedule-tieout also accept a trial balance in the xero-tb-csv.v1 export layout (2.2.0).
-- health-check compares contact names in any script, and a contacts, transactions or bank summary export with a header and no rows gives a MISSING_EVIDENCE finding (2.2.0).
-- bank-prep gives REVIEW instead of PASS when only the opening statement and ledger balances differ (2.2.0).
-- inter-entity-tieout screens each of a private company’s loan accounts for Division 7A exposure, not their sum, and refuses a field it does not read (2.2.0).
-- signoff refuses BLOCKED packs or artefacts with a BLOCKED exception or finding, and exceptions approvals cover 5 more task fields, which review-ready 1.4.2 and earlier refuses (2.1.0).
-- payment-check digests use keyed HMAC-SHA256 (digest_key), so 1.9.0 payment-check baselines must be regenerated (2.0.0).
+- health-check and schedule-tieout also accept a trial balance in the xero-tb-csv.v1 export layout.
+- health-check compares contact names in any script, and a contacts, transactions or bank summary export with a header and no rows gives a MISSING_EVIDENCE finding.
+- bank-prep gives REVIEW instead of PASS when only the opening statement and ledger balances differ.
+- inter-entity-tieout screens each of a private company’s loan accounts for Division 7A exposure, not their sum, and refuses a field it does not read.
+- signoff refuses BLOCKED packs or artefacts with a BLOCKED exception or finding, and exceptions approvals cover 5 more task fields, which review-ready 1.4.2 and earlier refuses.
+- payment-check digests use keyed HMAC-SHA256 (digest_key), so 1.9.0 payment-check baselines must be regenerated.
 
 ## Reproduce a refusal: output inside the checkout
 
