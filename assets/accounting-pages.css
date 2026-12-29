@@ -556,14 +556,24 @@
     margin-block: var(--space-4) var(--space-3);
   }
 
-  .accounting-page output[data-example] {
+  /* Fields that the opening answers show stay in view until the script decides. */
+  .accounting-page form:not(:has(.calc-example-actions)) [data-opens] {
+    display: grid;
+  }
+
+  .accounting-page output:has(> [data-loading]) {
     position: relative;
   }
 
-  .site-header ~ .accounting-page form:not([data-calculator="cash"]) > output[data-example] > [data-loading] {
+  .site-header ~ .accounting-page form > output > [data-loading] {
     position: absolute;
     inset-block-start: calc(100% + var(--space-4));
     inset-inline-start: 0;
+  }
+
+  /* The cash forecast shows it in the space of its example buttons, above the result. */
+  .site-header ~ .accounting-page form[data-calculator="cash"] > output > [data-loading] {
+    inset-block: auto calc(100% + var(--space-5));
   }
 }
 
@@ -579,11 +589,11 @@
 
 @media screen and (scripting: enabled) and (max-width: 24.625rem) {
   .site-header ~ .accounting-page form[data-calculator]:not([data-calculator="cash"], :has(> .calc-utility-bar))::after {
-    block-size: 8.5rem;
+    block-size: 8.5625rem;
   }
 
   .accounting-page .calc-utility-bar {
-    min-block-size: 8.5rem;
+    min-block-size: 8.5625rem;
   }
 }
 
