@@ -252,6 +252,11 @@ test('page edges and gaps that the visual evaluation found touching', async ({ p
     const share = await page.locator('.changelog-section tbody tr').first().evaluate((row) => (
       row.querySelector('td').getBoundingClientRect().width / row.getBoundingClientRect().width));
     expect(share).toBeGreaterThanOrEqual(0.6);
+    // One long command name in any row had widened the whole table, so every
+    // change ran off the right edge.
+    const sideways = await page.locator('.changelog-section .table-scroll').evaluateAll((regions) => regions
+      .map((region) => region.scrollWidth - region.clientWidth));
+    expect(sideways).toEqual([0, 0]);
     // WebKit can drop table semantics from stacked cells, so each hand-written
     // row names its roles, as the cash example's stacked table does.
     const unnamed = await page.locator('.changelog-section tbody tr').evaluateAll((rows) => rows

@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { GLOBAL_INCOME_YEARS } from '../assets/calculator-state.mjs';
 import { copyButton, resultText } from '../assets/copy-result.mjs';
-import { clearFieldError, ensureControlId, reportFirstInvalid, showFieldError } from '../assets/field-errors.mjs';
+import { clearFieldError, ensureControlId, reportFirstInvalid, showFieldError, watchPastedNumbers } from '../assets/field-errors.mjs';
 import { toTabSeparated } from '../assets/rate-tables.mjs';
 import { directoryResults, directoryRows, ranked, words } from '../assets/directory-search.mjs';
 
@@ -114,6 +114,41 @@ test('a shown field error follows the field’s label, is announced and is linke
   delete globalThis.document;
 });
 
+test('a pasted figure is read as written, and one a number field cannot hold is refused beside it', () => {
+  globalThis.document = new Document();
+  const { label, control } = numberField(document);
+  label.textContent = 'Rate (%)';
+  let numeric = true;
+  const events = [];
+  Object.assign(control, { labels: [label], matches: () => numeric, dispatchEvent: ({ type }) => events.push(type) });
+  const form = document.createElement('form');
+  watchPastedNumbers(form);
+  // The field's value after a paste, or 'browser' where the browser is left to paste the text.
+  const paste = (text) => {
+    let prevented = false;
+    const clipboardData = text === undefined ? null : { getData: () => text };
+    form.listeners.get('paste')({ target: control, clipboardData, preventDefault() { prevented = true; } });
+    return prevented ? control.value : 'browser';
+  };
+  const refusal = () => document.getElementById(`${control.id}-error`)?.textContent;
+  for (const text of [undefined, ' ', '12', '-.5', '+12.50']) assert.equal(paste(text), 'browser', String(text));
+  assert.equal(paste('1.2.3'), '');
+  assert.equal(refusal(), 'Not pasted. Enter a number using digits only.');
+  assert.deepEqual(events, []);
+  assert.equal(paste(' (1,250.50)\n'), '-1250.50');
+  assert.equal(paste('7.5%'), '7.5');
+  assert.deepEqual(events, ['input', 'input']);
+  assert.equal(paste('5 years'), '7.5');
+  assert.equal(refusal(), 'Not pasted, so this is still 7.5. Enter a number using digits only.');
+  // A text field may take a fraction or another unit, so its form decides.
+  control.type = 'text';
+  for (const text of ['7.5%', '6 2/3']) assert.equal(paste(text), 'browser', text);
+  assert.equal(paste('$85,000'), '85000');
+  numeric = false;
+  assert.equal(paste('$85,000'), 'browser');
+  delete globalThis.document;
+});
+
 test('an error goes after every field on its row, so it moves none of them', () => {
   globalThis.document = new Document();
   const [first, hidden, second, below] = Array.from({ length: 4 }, () => numberField(document));
@@ -165,7 +200,11 @@ test('all invalid controls get errors, only the first is announced and focused a
   assert.equal(group[0].focused, true);
   assert.equal(reportFirstInvalid({ ...form, elements: [valid, date] }), false, 'a date before its min is invalid even if the browser passes it');
   assert.equal(document.getElementById(`${date.id}-error`).textContent, 'Enter 1 July 2018 or later.');
-  assert.equal(reportFirstInvalid({ elements: [valid, { willValidate: false, validity: { valid: false } }] }), true);
+  // A refusal marked this field, and another field has since settled it.
+  valid.setAttribute('aria-invalid', 'true');
+  const settled = { elements: [valid, { willValidate: false, validity: { valid: false } }], querySelectorAll: () => [valid] };
+  assert.equal(reportFirstInvalid(settled), true);
+  assert.equal(valid.getAttribute('aria-invalid'), null);
   delete globalThis.document;
 });
 

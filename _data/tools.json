@@ -109,9 +109,9 @@
   "monthly-close-controls": {
     "name": "Monthly Close Controls",
     "package": "monthly-close-control-plane",
-    "repository": "ryanduguid/accounting-review-pipeline",
+    "repository": "ryanduguid/MonthEndgame",
     "path": "packages/monthly-close-control-plane",
-    "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane",
+    "codeRepository": "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/monthly-close-control-plane",
     "tagPrefix": "monthly-close-control-plane/v",
     "alternateName": [
       "What needs review before a Xero month-end close?",
@@ -125,7 +125,7 @@
     "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "PASS applies to the configured checks. A human approves the close.",
     "example": {
-      "version": "1.9.0"
+      "version": "2.2.0"
     },
     "licences": {
       "1.2.0": "GNU Affero General Public License v3.0 or later",
@@ -137,7 +137,8 @@
       "1.7.1": "GNU Affero General Public License v3.0 or later",
       "1.9.0": "GNU Affero General Public License v3.0 or later",
       "2.0.0": "GNU Affero General Public License v3.0 or later",
-      "2.1.0": "GNU Affero General Public License v3.0 or later"
+      "2.1.0": "GNU Affero General Public License v3.0 or later",
+      "2.2.0": "GNU Affero General Public License v3.0 or later"
     }
   },
   "ozzit": {
@@ -218,7 +219,8 @@
       "0.14.0": "Apache License 2.0",
       "0.15.0": "Apache License 2.0",
       "0.17.0": "Apache License 2.0",
-      "0.18.0": "Apache License 2.0"
+      "0.18.0": "Apache License 2.0",
+      "0.19.0": "Apache License 2.0"
     }
   },
   "trust-distributions": {
@@ -278,9 +280,9 @@
   "workpaper-review-gate": {
     "name": "Workpaper Review Gate",
     "package": "review-ready-gate",
-    "repository": "ryanduguid/accounting-review-pipeline",
+    "repository": "ryanduguid/MonthEndgame",
     "path": "packages/review-ready-gate",
-    "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate",
+    "codeRepository": "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/review-ready-gate",
     "tagPrefix": "review-ready-gate/v",
     "alternateName": [
       "Workpaper Review Gate for manager review packs",
@@ -293,7 +295,7 @@
     "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "READY means ready for human review, not approved or signed off.",
     "example": {
-      "version": "1.5.0"
+      "version": "1.5.1"
     },
     "licences": {
       "1.1.0": "GNU Affero General Public License v3.0 or later",
@@ -301,15 +303,16 @@
       "1.3.1": "GNU Affero General Public License v3.0 or later",
       "1.3.2": "GNU Affero General Public License v3.0 or later",
       "1.4.2": "GNU Affero General Public License v3.0 or later",
-      "1.5.0": "GNU Affero General Public License v3.0 or later"
+      "1.5.0": "GNU Affero General Public License v3.0 or later",
+      "1.5.1": "GNU Affero General Public License v3.0 or later"
     }
   },
   "xero-trial-balance": {
     "name": "Xero trial balance CSV export tool",
     "package": "xero-trial-balance-export",
-    "repository": "ryanduguid/accounting-review-pipeline",
+    "repository": "ryanduguid/MonthEndgame",
     "path": "packages/xero-trial-balance-export",
-    "codeRepository": "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export",
+    "codeRepository": "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export",
     "tagPrefix": "xero-trial-balance-export/v",
     "alternateName": [
       "How to export a Xero trial balance to CSV that balances",
@@ -324,7 +327,8 @@
     "licences": {
       "0.1.15": "MIT License",
       "1.0.1": "GNU Affero General Public License v3.0 or later",
-      "1.0.3": "GNU Affero General Public License v3.0 or later"
+      "1.0.3": "GNU Affero General Public License v3.0 or later",
+      "1.0.5": "GNU Affero General Public License v3.0 or later"
     }
   }
 }

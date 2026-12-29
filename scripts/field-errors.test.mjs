@@ -80,11 +80,30 @@ test('money and plain number limits keep their formats', () => {
 });
 
 test('pasted amounts preserve precision and refuse malformed digit grouping', () => {
-  assert.equal(pastedNumber(' -$1,234.560 ', true), '-1234.560');
-  assert.equal(pastedNumber('85,000', false), '85000');
-  assert.equal(pastedNumber('-$1,234,567.89', true), '-1234567.89');
-  for (const text of ['1234,567', ',123', '123,', '$-123', '$1.2.', '123.', '$.10', '$1,234.5,6']) assert.equal(pastedNumber(text, true), null);
-  for (const text of ['$10', '1,23', '1e6', '1.2.3']) assert.equal(pastedNumber(text, false), null);
+  assert.equal(pastedNumber(' -$1,234.560 '), '-1234.560');
+  assert.equal(pastedNumber('85,000'), '85000');
+  assert.equal(pastedNumber('-$1,234,567.89'), '-1234567.89');
+  for (const text of ['1234,567', ',123', '123,', '$1.2.', '123.', '$1,234.5,6', '1,23', '1e6', '1.2.3']) assert.equal(pastedNumber(text), null);
+});
+
+test('a pasted negative keeps its sign however it is written', () => {
+  for (const text of ['(1,250.50)', '($1,250.50)', '$(1,250.50)', '$ (1,250.50)', '( 1,250.50 )', '\u2212$1,250.50', '\u22121,250.50', '\u20131,250.50', '- $1,250.50', '$-1,250.50', '$\u22121,250.50']) {
+    assert.equal(pastedNumber(text), '-1250.50', text);
+  }
+  assert.equal(pastedNumber('(500)'), '-500');
+  assert.equal(pastedNumber('\u2212.5'), '-0.5');
+  for (const text of ['(-5)', '(\u22125)', '(500', '500)', '()', '1,250.50 CR']) assert.equal(pastedNumber(text), null, text);
+});
+
+test('pasted text loses a unit but never becomes a different figure', () => {
+  assert.equal(pastedNumber('7.5%', 'Interest rate (% a year)'), '7.5');
+  assert.equal(pastedNumber('7.5%', 'Business use percentage'), '7.5');
+  assert.equal(pastedNumber('7.5%', 'Investment return (per cent)'), '7.5');
+  assert.equal(pastedNumber('38 hours', 'Hours a week'), '38');
+  for (const text of ['$1,250.50 AUD', 'AUD 1,250.50', 'A$1,250.50', 'AU$1,250.50', '+1,250.50', '+ $1,250.50']) assert.equal(pastedNumber(text), '1250.50', text);
+  assert.equal(pastedNumber('$.10'), '0.10');
+  for (const [text, label] of [['5 years', 'Number of payments'], ['96 months', 'Effective life (years)'], ['0.8%', 'Your interest as a decimal, such as 0.5'], ['50 cents', 'Tax withheld (dollars and cents)'], ['years', 'Years']]) assert.equal(pastedNumber(text, label), null, text);
+  for (const text of ['$1.2m', '5k', '+-5', '1/2', '100\t200', '100\n200', '100 200', '9'.repeat(201)]) assert.equal(pastedNumber(text), null, text);
 });
 
 test('pattern and length errors describe the field constraints', () => {
@@ -108,5 +127,7 @@ test('step and fallback messages are unchanged', () => {
   assert.equal(fieldErrorMessage(control({ step: '0.01', stepMismatch: true })), 'Use no more than two decimal places.');
   assert.equal(fieldErrorMessage(control({ step: '5', stepMismatch: true })), 'Use a multiple of 5.');
   assert.equal(fieldErrorMessage(control({ badInput: true })), 'Enter a number using digits only.');
+  // Firefox reports a typed '85,000' as both.
+  assert.equal(fieldErrorMessage(control({ badInput: true, valueMissing: true })), 'Enter a number using digits only.');
   assert.equal(fieldErrorMessage(control({})), 'browser text');
 });

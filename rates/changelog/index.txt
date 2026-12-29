@@ -118,7 +118,7 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 
 ## Related
 
-- All Australian tax, super and duty rates
+- All maintained Australian accounting rates
 - Combined rate tables JSON
 - Announced tax measures and enacted law
 - Evidence behind the tools
@@ -205,6 +205,6 @@ Study and training loan repayment thresholds | study-loan-repayment-2026-27.csv,
 - study-loan-repayment-2022-23.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2022-23.csv
 - study-loan-repayment-2021-22.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2021-22.csv
 - study-loan-repayment-2020-21.csv: https://duguid.com.au/rates/study-loan-repayment/study-loan-repayment-2020-21.csv
-- All Australian tax, super and duty rates: https://duguid.com.au/rates/
+- All maintained Australian accounting rates: https://duguid.com.au/rates/
 - Evidence behind the tools: https://duguid.com.au/evidence/
 - Site and tool release changelog: https://duguid.com.au/changelog/

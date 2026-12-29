@@ -664,6 +664,11 @@ const supportsCue = (page) => page.evaluate(() =>
   CSS.supports('(scroll-timeline: --table-scroll inline) and (animation-timeline: --table-scroll)'));
 
 const cueStates = (page) => page.evaluate(() => new Promise((resolve) => {
+  // Firefox 162 does not run a cue inside a closed section, so open each one
+  // that holds a table, as a reader would.
+  for (const section of document.querySelectorAll('main details:has(.table-scroll, .employee-table-scroll)')) {
+    section.open = true;
+  }
   // The scroll timeline settles after layout.
   requestAnimationFrame(() => requestAnimationFrame(() => resolve(
     [...document.querySelectorAll('main :is(.table-scroll, .employee-table-scroll)')].map((region) => {
@@ -732,7 +737,7 @@ test('the scroll cue holds with reduced motion and stays off paper', async ({ pa
   expect(paper.every((region) => !region.cue)).toBe(true);
 });
 
-// Without scroll timelines (Firefox 157) the cue is a rule at the region's right
+// Without scroll timelines (Firefox before 159) the cue is a rule at the region's right
 // edge, which no computed style reports, so it is read from pixels: the edge as
 // shown differs from the edge with the rule hidden. The hiding rule goes in
 // through the CSS object model, which the pages' content security policy allows.
@@ -740,6 +745,14 @@ const hideEdgeCueOnProbe = (page) => page.evaluate(() => {
   const sheet = [...document.styleSheets]
         .find((candidate) => candidate.href && /^\/assets\/(?:site|screen)\.css$/.test(new URL(candidate.href).pathname));
   sheet.insertRule('[data-cue-probe]::before { visibility: hidden !important; }', sheet.cssRules.length);
+});
+
+// Firefox has had scroll timelines since version 159. Renaming the property in the
+// stylesheets sends a page down the path that older versions take.
+const withoutScrollTimelines = (page) => page.route(/\/assets\/(?:site|screen)\.css/, async (route) => {
+  const response = await route.fetch();
+  const css = await response.text();
+  await route.fulfill({ response, body: css.replaceAll('scroll-timeline', 'no-scroll-timeline') });
 });
 
 const edgeCueShown = async (page, region) => {
@@ -763,13 +776,12 @@ const edgeCueShown = async (page, region) => {
 // Before 14 November 2026 Firefox showed no cue at all on a table that scrolls.
 for (const width of [320, 390]) {
   test(`at ${width}px the edge cue marks exactly the tables that scroll`, async ({ page }, testInfo) => {
-    test.skip(projectKind(testInfo) !== 'desktop', 'width matrix runs once');
+    test.skip(testInfo.project.use.browserName !== 'firefox', 'the weekly Firefox run checks the edge rule');
     // Every page loads, and each visible region takes up to 4 screenshots.
-    test.setTimeout(sweepLimit(1_500));
+    test.setTimeout(sweepLimit(3_000));
     const health = observePageHealth(page);
     await page.setViewportSize({ width, height: 844 });
-    await page.goto('/');
-    test.skip(await supportsCue(page), 'the caption cue is checked in the width sweep');
+    await withoutScrollTimelines(page);
     const miscued = [];
     let checked = 0;
     let scrolling = 0;

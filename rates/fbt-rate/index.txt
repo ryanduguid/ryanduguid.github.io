@@ -74,7 +74,8 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 
 - Cents per kilometre rate for car expenses
 - Car limit for depreciation
-- Company tax and franking checks
+- FBT car calculator
+- FBT living-away-from-home allowance calculator
 - Payroll and super questions
 - About Ryan Duguid
 
@@ -90,6 +91,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Source and contact: https://github.com/ryanduguid
 - Cents per kilometre rate for car expenses: https://duguid.com.au/rates/cents-per-kilometre/
 - Car limit for depreciation: https://duguid.com.au/rates/car-limit/
-- Company tax and franking checks: https://duguid.com.au/tools/company-tax-franking/
+- FBT car calculator: https://duguid.com.au/tools/business-calculators/fbt-car/
+- FBT living-away-from-home allowance calculator: https://duguid.com.au/tools/business-calculators/fbt-lafha/
 - Payroll and super questions: https://duguid.com.au/tools/accounting-questions/payroll-super/
 - About Ryan Duguid: https://duguid.com.au/about/

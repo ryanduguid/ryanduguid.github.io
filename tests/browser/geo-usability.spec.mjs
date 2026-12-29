@@ -444,7 +444,7 @@ test('cash-flow entry points reach the workbook and About reaches review evidenc
     expect(await download.failure()).toBeNull();
   }
   await page.goto('/about/');
-  await page.locator('#work-samples').getByRole('link', { name: 'accounting review pipeline', exact: true }).click();
+  await page.locator('#work-samples').getByRole('link', { name: 'MonthEndgame', exact: true }).click();
   await expect(page).toHaveURL(/\/evaluate\/#month-end-preview$/);
   const excerpt = page.getByRole('region', { name: 'Fictional month-end exception excerpt' });
   await expect(excerpt.getByRole('row')).toHaveCount(4);

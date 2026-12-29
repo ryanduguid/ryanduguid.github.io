@@ -344,6 +344,22 @@ test('TO-2: a share link recalculates when it holds every field in use', async (
   }
 });
 
+test('TO-2: the sender and the reader of a share link learn which inputs it omits', async ({ page }) => {
+  const copiedText = await recordCopies(page);
+  await page.goto('/tools/business-calculators/abn-acn-check/');
+  const form = page.locator('form[data-calculator="abn-acn-check"]');
+  const status = form.locator('.calc-utility-status');
+  await waitForCalculator(form);
+  await form.getByRole('button', { name: 'Copy share link', exact: true }).click();
+  await expect(status).toContainText('Share link copied');
+  await expect(status).toContainText('Links and files omit ABN or ACN, digits and spaces only.');
+  const link = await copiedText();
+  await page.goto('about:blank');
+  await page.goto(link);
+  await expect(status).toContainText('Shared scenario loaded. Check the inputs and calculate.');
+  await expect(status).toContainText('Links and files omit ABN or ACN, digits and spaces only.');
+});
+
 test('TO-2: cash calculator excludes both Copy share link and generic JSON controls', async ({ page }) => {
   await page.goto('/tools/business-calculators/cash/');
   const form = page.locator('form[data-calculator="cash"]');

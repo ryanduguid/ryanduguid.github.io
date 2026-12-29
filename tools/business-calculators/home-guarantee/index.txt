@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/home-guarantee/
 
 Test a loan against the price cap, loan-to-value ratio and borrower rules for a First Home Guarantee or Family Home Guarantee.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 

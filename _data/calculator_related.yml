@@ -95,6 +95,8 @@ borrowing-expenses:
     url: /tools/business-calculators/loan/
   - label: Deductions questions
     url: /tools/accounting-questions/deductions/
+  - label: Blackhole expenditure calculator
+    url: /tools/business-calculators/blackhole-expenditure/
 depreciation-pools:
   - label: Depreciation rates and effective lives
     url: /tools/depreciation-rates/
@@ -270,6 +272,8 @@ company-tax:
     url: /tools/business-calculators/debt-forgiveness/
   - label: Thin capitalisation calculator for debt deductions the rules disallow
     url: /tools/business-calculators/thin-capitalisation/
+  - label: R&D tax offset calculator
+    url: /tools/business-calculators/rd-tax-offset/
 salary-dividend:
   - label: Company tax and franking calculator
     url: /tools/business-calculators/company-tax/
@@ -295,6 +299,10 @@ cgt:
     url: /tools/business-calculators/rental-property/
   - label: Investments, property and NSW questions
     url: /tools/accounting-questions/investments-local/
+  - label: ESIC tax offset calculator
+    url: /tools/business-calculators/esic/
+  - label: Employee share scheme discount calculator
+    url: /tools/individual-tax/ess-discount/
 crypto-cgt:
   - label: Capital gains tax calculator
     url: /tools/business-calculators/cgt/
@@ -325,6 +333,8 @@ staff:
     url: /tools/business-calculators/payroll-tax/
   - label: Workers compensation premium calculator
     url: /tools/business-calculators/workers-compensation/
+  - label: Casual and overtime pay calculator
+    url: /tools/business-calculators/casual-overtime/
 cash:
   - label: Profit vs cash flow worked example
     url: /examples/profit-vs-cash-flow/
@@ -493,6 +503,8 @@ foreign-surcharge:
     url: /tools/business-calculators/land-tax/
   - label: Transfer duty rates by state
     url: /rates/transfer-duty/
+  - label: Residential vacancy fee calculator
+    url: /tools/business-calculators/residential-vacancy-fee/
 business-days:
   - label: Payday Super business days
     url: /tools/payday-super/business-days/
@@ -537,6 +549,8 @@ sole-trader:
     url: /tools/business-calculators/payg-instalments/
   - label: GST calculator
     url: /tools/business-calculators/gst/
+  - label: Partnership net income calculator
+    url: /tools/business-calculators/partnership-net-income/
 lump-sum-arrears:
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
@@ -629,6 +643,8 @@ abn-acn-check:
     url: /tools/business-calculators/asic-fees/
   - label: Tax invoice generator
     url: /tools/business-calculators/tax-invoice/
+  - label: DGR and charity endorsement review
+    url: /tools/business-calculators/endorsement-review/
 age-pension:
   - label: Rent assistance calculator
     url: /tools/business-calculators/rent-assistance/
@@ -824,6 +840,8 @@ rent-assistance:
     url: /tools/business-calculators/age-pension/
   - label: JobSeeker payment calculator
     url: /tools/business-calculators/jobseeker-payment/
+  - label: Family Tax Benefit Part B calculator
+    url: /tools/business-calculators/ftb-part-b/
 residential-vacancy-fee:
   - label: Foreign buyer surcharge calculator
     url: /tools/business-calculators/foreign-surcharge/
@@ -941,6 +959,8 @@ residency-days:
     url: /tools/individual-tax/income-tax/
   - label: Foreign pension calculator for the part of an overseas pension excluded each year
     url: /tools/individual-tax/foreign-pension-upp/
+  - label: Non-resident withholding calculator
+    url: /tools/business-calculators/non-resident-withholding/
 scholarship-exemption:
   - label: Do I need to lodge a tax return?
     url: /tools/individual-tax/lodgment-required/

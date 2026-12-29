@@ -363,7 +363,7 @@ The footer holds the site's one advice disclaimer: a single small line, `.site-f
 - rules appear between rows, not around every cell
 - the first and current rates receive typographic emphasis, not a coloured progress bar
 - every table sits in a labelled, keyboard-focusable horizontal scroll region and keeps its columns on phones; only the changelog's rows, date above change, and the effective life tables' rows, description above figures, stack there (24 December 2026)
-- scroll regions with hidden columns show a caption-style scroll cue in browsers that support scroll timelines; in Firefox, which has none, a strong rule in the cue's colour marks the right edge until the table's end is in view
+- scroll regions with hidden columns show a caption-style scroll cue in browsers that support scroll timelines; in those that do not, such as Firefox before version 159, a strong rule in the cue's colour marks the right edge until the table's end is in view
 - no statutory value, date, source or citation changes in this redesign
 
 ### Code and install blocks

@@ -119,7 +119,7 @@ pub const CURRENT_SOFTWARE_REPOSITORIES: [(&str, &str, &str, &str); 10] = [
     (
         "xero-trial-balance-export",
         "xero-trial-balance-export",
-        "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/xero-trial-balance-export",
+        "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export",
         "Export reconciled Xero trial balances to validated CSV for Power BI, Excel and pandas.",
     ),
     (
@@ -131,7 +131,7 @@ pub const CURRENT_SOFTWARE_REPOSITORIES: [(&str, &str, &str, &str); 10] = [
     (
         "accounting-excel-toolkit",
         "accounting-excel-toolkit",
-        "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/adapters/accounting-excel-toolkit",
+        "https://github.com/ryanduguid/MonthEndgame/tree/main/adapters/accounting-excel-toolkit",
         "Power Query and VBA utilities for Australian ledger work.",
     ),
     (
@@ -149,19 +149,19 @@ pub const CURRENT_SOFTWARE_REPOSITORIES: [(&str, &str, &str, &str); 10] = [
     (
         "review-ready-gate",
         "review-ready-gate",
-        "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/review-ready-gate",
+        "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/review-ready-gate",
         "Flag incomplete workpapers before manager review. Deterministic readiness gate for Australian public practice packs.",
     ),
     (
         "australian-accounting-power-bi",
         "australian-accounting-power-bi",
-        "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/apps/australian-accounting-power-bi",
+        "https://github.com/ryanduguid/MonthEndgame/tree/main/apps/australian-accounting-power-bi",
         "Source-controlled Power BI project for Australian accounting analytics, consolidation, ATO benchmarks and Payday Super review.",
     ),
     (
         "monthly-close-control-plane",
         "monthly-close-control-plane",
-        "https://github.com/ryanduguid/accounting-review-pipeline/tree/main/packages/monthly-close-control-plane",
+        "https://github.com/ryanduguid/MonthEndgame/tree/main/packages/monthly-close-control-plane",
         "Deterministic monthly close controls for Xero-shaped trial balance exports, exception packs and human review.",
     ),
     (
@@ -268,8 +268,8 @@ pub const WORKED_EXAMPLES: [WorkedExample; 2] = [
     WorkedExample {
         rel: "tools/xero-trial-balance/index.html",
         fixture_urls: &[
-            "https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L191-L210",
-            "https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L421-L433",
+            "https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L191-L210",
+            "https://github.com/ryanduguid/MonthEndgame/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_export_tb.py#L421-L433",
         ],
         labels: &[
             ("balanced", r"\bbalanced\b"),
@@ -280,17 +280,78 @@ pub const WORKED_EXAMPLES: [WorkedExample; 2] = [
     },
 ];
 
+/// The tagged release an evaluation pack pins, from which its links and clone commands follow.
+#[derive(Clone, Copy)]
+pub struct PinnedRelease {
+    pub repository: &'static str,
+    pub package: &'static str,
+    pub version: &'static str,
+    pub commit: &'static str,
+    pub evaluation: &'static str,
+    pub expected_results: &'static str,
+}
+
+impl PinnedRelease {
+    pub fn repository_url(&self) -> String {
+        format!("https://github.com/ryanduguid/{}", self.repository)
+    }
+
+    pub fn evidence_urls(&self) -> [String; 4] {
+        let Self {
+            package,
+            version,
+            commit,
+            evaluation,
+            expected_results,
+            ..
+        } = self;
+        let url = self.repository_url();
+        [
+            format!("{url}/releases/tag/{package}/{version}"),
+            format!("{url}/tree/{commit}/packages/{package}/evaluation/{evaluation}"),
+            format!("{url}/blob/{commit}/{expected_results}"),
+            format!("{url}/blob/{commit}/packages/{package}/tests/test_evaluation_pack.py"),
+        ]
+    }
+}
+
+const REVIEW_READY_GATE: PinnedRelease = PinnedRelease {
+    repository: "MonthEndgame",
+    package: "review-ready-gate",
+    version: "v0.1.3",
+    commit: "2de565b3ce3916afe718b2b895d5474930030aee",
+    evaluation: "manager_review_gate",
+    expected_results: "packages/review-ready-gate/evaluation/manager_review_gate/expected_results.json",
+};
+
+const XERO_TRIAL_BALANCE_EXPORT: PinnedRelease = PinnedRelease {
+    repository: "MonthEndgame",
+    package: "xero-trial-balance-export",
+    version: "v0.1.6",
+    commit: "3ae854911bf36f00bd3cc3eeafd1855848896629",
+    evaluation: "xero_tb_integrity",
+    expected_results: "contracts/xero-trial-balance-v1/expected_results.json",
+};
+
+const PAYDAY_SUPER_CHECKER: PinnedRelease = PinnedRelease {
+    repository: "australian-accounting",
+    package: "payday-super-checker",
+    version: "v0.1.3",
+    commit: "8e9bd7235030b2c42bc8f2e7d2e8a60dce627182",
+    evaluation: "payday_super_evidence",
+    expected_results: "packages/payday-super-checker/evaluation/payday_super_evidence/expected_results.json",
+};
+
 pub struct EvaluationPack {
     pub rel: &'static str,
     pub url: &'static str,
-    pub product_repository: &'static str,
+    pub release: PinnedRelease,
     pub product_evidence_contract: &'static str,
-    pub permanent_commit: &'static str,
     pub sections: &'static [(&'static str, &'static str)],
     pub version_labels: &'static [&'static str],
-    pub reproduction_recipe: &'static [&'static str],
+    /// The commands after the release is cloned and its package folder opened.
+    pub reproduction_steps: &'static [&'static str],
     pub contract_text: &'static [&'static str],
-    pub product_evidence_urls: &'static [&'static str],
     pub primary_source_urls: &'static [&'static str],
     pub section_contract_text: &'static [(&'static str, &'static [&'static str])],
     pub sitemap_lastmod: Option<&'static str>,
@@ -301,9 +362,8 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
     EvaluationPack {
         rel: "evaluate/manager-review-gate/index.html",
         url: "https://duguid.com.au/evaluate/manager-review-gate/",
-        product_repository: "https://github.com/ryanduguid/accounting-review-pipeline",
+        release: REVIEW_READY_GATE,
         product_evidence_contract: "global review-ready-gate evidence hrefs must match approved review-ready-gate/v0.1.3 URLs exactly once",
-        permanent_commit: "2de565b3ce3916afe718b2b895d5474930030aee",
         sections: &[
             ("accounting-problem", "Accounting problem"),
             ("fabricated-inputs", "Fictional inputs"),
@@ -320,9 +380,7 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
             "fixture version 1",
             "source reviewed 2026-08-26",
         ],
-        reproduction_recipe: &[
-            "git clone --branch review-ready-gate/v0.1.3 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git",
-            "cd accounting-review-pipeline/packages/review-ready-gate",
+        reproduction_steps: &[
             "uv sync --locked --all-extras",
             "uv run review-ready gate --profile bas --pack examples/bas-not-ready --output outputs/evaluation-not-ready",
             "uv run review-ready gate --profile bas --pack examples/bas-ready --output outputs/evaluation-ready",
@@ -336,12 +394,6 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
             "Exit 0 with READY and no configured findings",
             "READY means no configured gate tripped; it is not approval, advice or lodgement authority.",
         ],
-        product_evidence_urls: &[
-            "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/review-ready-gate/v0.1.3",
-            "https://github.com/ryanduguid/accounting-review-pipeline/tree/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate",
-            "https://github.com/ryanduguid/accounting-review-pipeline/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/evaluation/manager_review_gate/expected_results.json",
-            "https://github.com/ryanduguid/accounting-review-pipeline/blob/2de565b3ce3916afe718b2b895d5474930030aee/packages/review-ready-gate/tests/test_evaluation_pack.py",
-        ],
         primary_source_urls: &[
             "https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/business-activity-statements-bas",
             "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/when-and-how-to-report-and-pay-gst/monthly-gst-reporting",
@@ -353,9 +405,8 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
     EvaluationPack {
         rel: "evaluate/xero-trial-balance-integrity/index.html",
         url: "https://duguid.com.au/evaluate/xero-trial-balance-integrity/",
-        product_repository: "https://github.com/ryanduguid/accounting-review-pipeline",
+        release: XERO_TRIAL_BALANCE_EXPORT,
         product_evidence_contract: "global xero-trial-balance-export evidence hrefs must match approved permanent URLs exactly once",
-        permanent_commit: "3ae854911bf36f00bd3cc3eeafd1855848896629",
         sections: &[
             ("accounting-problem", "Accounting problem"),
             ("intended-reviewer", "Intended reviewer"),
@@ -373,9 +424,7 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
             "fixture version 1",
             "source reviewed 2026-08-26",
         ],
-        reproduction_recipe: &[
-            "git clone --branch xero-trial-balance-export/v0.1.6 --depth 1 https://github.com/ryanduguid/accounting-review-pipeline.git",
-            "cd accounting-review-pipeline/packages/xero-trial-balance-export",
+        reproduction_steps: &[
             "python -m pip install --require-hashes -r requirements.lock",
             "python -B -m unittest tests.test_evaluation_pack -v",
             "python -B -m unittest discover -s tests -v",
@@ -401,12 +450,6 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
             "The integrity control does not prove completeness, classification, accounting treatment or client approval.",
             "It does not assess source data accuracy, reporting period suitability or fitness for a particular client review.",
         ],
-        product_evidence_urls: &[
-            "https://github.com/ryanduguid/accounting-review-pipeline/releases/tag/xero-trial-balance-export/v0.1.6",
-            "https://github.com/ryanduguid/accounting-review-pipeline/tree/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/evaluation/xero_tb_integrity",
-            "https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/contracts/xero-trial-balance-v1/expected_results.json",
-            "https://github.com/ryanduguid/accounting-review-pipeline/blob/3ae854911bf36f00bd3cc3eeafd1855848896629/packages/xero-trial-balance-export/tests/test_evaluation_pack.py",
-        ],
         primary_source_urls: &[
             "https://developer.xero.com/documentation/api/accounting/reports",
             "https://developer.xero.com/documentation/guides/oauth2/scopes/",
@@ -418,9 +461,8 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
     EvaluationPack {
         rel: "evaluate/payday-super-evidence/index.html",
         url: "https://duguid.com.au/evaluate/payday-super-evidence/",
-        product_repository: "https://github.com/ryanduguid/australian-accounting",
+        release: PAYDAY_SUPER_CHECKER,
         product_evidence_contract: "global payday-super-checker evidence hrefs must match approved release, permanent evaluation and source-review URLs exactly once",
-        permanent_commit: "8e9bd7235030b2c42bc8f2e7d2e8a60dce627182",
         sections: &[
             ("accounting-problem", "Accounting problem"),
             ("intended-reviewer", "Intended reviewer"),
@@ -439,9 +481,7 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
             "fixture version 1",
             "source reviewed 15 August 2026",
         ],
-        reproduction_recipe: &[
-            "git clone --branch payday-super-checker/v0.1.3 --depth 1 https://github.com/ryanduguid/australian-accounting.git",
-            "cd australian-accounting/packages/payday-super-checker",
+        reproduction_steps: &[
             "uv run --locked --extra dev --python 3.12 payday-super-check evaluation/payday_super_evidence/fixtures/timely_remittance_no_receipt.csv --as-at 2026-08-20 -o timely-report.csv",
             "uv run --locked --extra dev --python 3.12 payday-super-check evaluation/payday_super_evidence/fixtures/late_remittance_no_receipt.csv --as-at 2026-08-20 -o late-remittance-report.csv",
             "uv run --locked --extra dev --python 3.12 payday-super-check evaluation/payday_super_evidence/fixtures/receipt_on_due_date.csv --as-at 2026-08-20 -o on-time-report.csv",
@@ -461,12 +501,6 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
             "Experimental review aid. Not a compliance determination.",
             "the first to contain the evaluation directory",
             "evaluation artefacts are fixed to that release\u{2019}s commit",
-        ],
-        product_evidence_urls: &[
-            "https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v0.1.3",
-            "https://github.com/ryanduguid/australian-accounting/tree/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence",
-            "https://github.com/ryanduguid/australian-accounting/blob/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence/expected_results.json",
-            "https://github.com/ryanduguid/australian-accounting/blob/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/tests/test_evaluation_pack.py",
         ],
         primary_source_urls: &[
             "https://www.legislation.gov.au/C2004A04402/latest/text",
@@ -493,6 +527,23 @@ pub const EVALUATION_PACKS: [EvaluationPack; 3] = [
         llms_section: Some("Evaluation packs"),
     },
 ];
+
+impl EvaluationPack {
+    pub fn reproduction_recipe(&self) -> Vec<String> {
+        let release = &self.release;
+        let (repository, package) = (release.repository, release.package);
+        let mut recipe = vec![
+            format!(
+                "git clone --branch {package}/{} --depth 1 {}.git",
+                release.version,
+                release.repository_url()
+            ),
+            format!("cd {repository}/packages/{package}"),
+        ];
+        recipe.extend(self.reproduction_steps.iter().map(|s| (*s).to_owned()));
+        recipe
+    }
+}
 
 /// rel, (external href, external label, preceding label).
 pub const ARTICLE_TOC_EXTERNAL_LINKS: [(&str, (&str, &str, &str)); 1] = [(
@@ -828,7 +879,7 @@ pub const CALCULATOR_MARKERS: [&str; 5] = [
     "id=\"bonus-rows\"",
     "type=\"submit\"",
 ];
-pub const CALCULATOR_REQUIRED_IDS: [&str; 31] = [
+pub const CALCULATOR_REQUIRED_IDS: [&str; 30] = [
     "calc-form",
     "branch-fields",
     "sacrificed",
@@ -846,7 +897,6 @@ pub const CALCULATOR_REQUIRED_IDS: [&str; 31] = [
     "result-actions",
     "print-working",
     "employee-reference-help",
-    "fields-baseRate",
     "baseRate",
     "overtime",
     "allowances",

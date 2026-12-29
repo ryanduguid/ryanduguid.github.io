@@ -55,7 +55,7 @@ function isUnsignedDecimal(str) {
 export const ALLOWED_PATTERN_VALIDATORS = new Map([
   ['[A-Za-z]{3}', (str) => /^[A-Za-z]{3}$/.test(str)],
   ['[0-9]{4}-[0-9]{2}', (str) => /^[0-9]{4}-[0-9]{2}$/.test(str)],
-  ['\\d+(\\.\\d+)?', isUnsignedDecimal],
+  ['\\d*\\.?\\d+', isUnsignedDecimal],
 ]);
 
 /** @param {string} text */

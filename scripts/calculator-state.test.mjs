@@ -238,7 +238,7 @@ test('long structured input fits a file when its encoded link exceeds the limit'
 });
 
 test('structured text rejects unsupported formats, missing values and excess length', () => {
-  const spec = { name: 'units', kind: 'text', pattern: '\\d+(\\.\\d+)?', required: true, maxLength: 8 };
+  const spec = { name: 'units', kind: 'text', pattern: '\\d*\\.?\\d+', required: true, maxLength: 8 };
   for (const value of ['1', '0.50']) assert.equal(validateFieldValue(spec, value), value);
   for (const value of ['.1', '1.', '1.2.3', '3a', '-3']) {
     assert.throws(() => validateFieldValue(spec, value), /required format/);
