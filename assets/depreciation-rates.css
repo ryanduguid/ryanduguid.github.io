@@ -148,6 +148,10 @@ html {
   cursor: pointer;
 }
 
+.depreciation-page #browse-tables > details > summary {
+  font-weight: 600;
+}
+
 .depreciation-page #browse-tables details details details {
   margin-inline-start: var(--space-5);
 }

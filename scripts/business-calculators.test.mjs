@@ -4163,6 +4163,16 @@ test('the land tax rates table shows every band of each general scale', () => {
   assert.deepEqual(shown, expected);
   const [, , rate, over] = landTaxPlaces['AU-WA'].data.mrit.split(';')[1].split(',');
   assert.ok(landTaxHtml.includes(`charges metropolitan region improvement tax of ${rate}% of the value over ${dollars(over)} on land`));
+  for (const [, amount] of landTaxHtml.matchAll(/(\$[\d,]+) fixed charge/g)) assert.equal(amount, dollars(landTaxPlaces['AU-ACT'].data.fixed));
+});
+
+// The page script puts the share buttons after a download button, so a table between that button
+// and the result would push them to the foot of a long schedule.
+test('a download button sits directly under the example result, above the tables', () => {
+  for (const name of ['loan', 'lease', 'hire-purchase', 'tax-invoice']) {
+    const html = readFileSync(new URL(`../_includes/calculators/${name}.html`, import.meta.url), 'utf8');
+    assert.match(html, /\{% include calculator-example\.html [^\n]*%\}\r?\n<button type="button" data-csv=/, name);
+  }
 });
 
 // Worked by hand from the rates read on 16 November 2026: each surcharge and MRIT starts at its

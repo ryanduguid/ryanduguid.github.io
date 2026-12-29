@@ -30,7 +30,7 @@ tool: wip-schedule
       work-in-progress schedule: earned revenue after AASB 15 para B19
       exclusions, constrained unapproved variations, and a contract asset or
       contract liability per job.</p>
-    {% include tool-meta.html published="25 August 2026" reviewed="23 December 2026" %}
+    {% include tool-meta.html published="25 August 2026" reviewed="29 December 2026" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install the-wip-tally</a>
@@ -135,7 +135,7 @@ wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31</code></pre>
     <h2>Common questions</h2>
     <div class="faq">
       <h3>How do I calculate over-billings and under-billings (contract liabilities and contract assets)?</h3>
-      <p>Divide costs to date by total estimated costs, leaving out costs that do not reflect progress, and multiply by the transaction price to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another.</p>
+      <p>Divide costs to date by total estimated costs, leaving waste and uninstalled materials out of both, to get progress. Multiply the transaction price less the cost of uninstalled materials by progress, then add that cost back to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another.</p>
       <h3>Does wasted cost accelerate percentage complete?</h3>
       <p>No. Para B19(a) amounts are stripped from the progress measure and kept in estimated cost at completion, so they hit margin instead of pulling revenue forward.</p>
       <h3>Are unapproved variations booked in full?</h3>
@@ -238,7 +238,7 @@ wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31</code></pre>
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-25",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-23",
       "alternateName": [
         "Construction WIP under AASB 15: over- or under-billed?",
         "the-wip-tally",
@@ -266,7 +266,7 @@ wip-tally schedule examples/sample_contracts.csv --as-at 2026-08-31</code></pre>
           "name": "How do I calculate over-billings and under-billings (contract liabilities and contract assets)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divide costs to date by total estimated costs, leaving out costs that do not reflect progress, and multiply by the transaction price to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another."
+            "text": "Divide costs to date by total estimated costs, leaving waste and uninstalled materials out of both, to get progress. Multiply the transaction price less the cost of uninstalled materials by progress, then add that cost back to get revenue to date. Subtract certified billings. A positive amount is an under-billing (a contract asset) and a negative amount an over-billing (a contract liability). The engine never offsets one job against another."
           }
         },
         {
