@@ -169,15 +169,15 @@ test('the form sends one interest, its deferral facts only once one is entered, 
 
 test('the form refuses a blank amount it would need rather than reading it as 0', () => {
   const right = { kind: 'right', valuation: 'market', 'exercise-price': '1', 'share-market-value': '5000', 'market-value': '3000' };
-  const blanks = [[{ 'market-value': '' }, 'the market value when acquired'], [{ 'market-value': '2500', consideration: ' ' }, 'the amount you paid'],
-    [{ 'market-value': '2500', 'start-up': 'yes', turnover: '' }, 'the aggregated turnover'],
-    [{ ...right, 'exercise-price': '' }, 'the total exercise price'],
-    [{ ...right, 'share-market-value': '' }, 'the market value of the shares the rights may acquire'],
-    [{ ...right, valuation: 'regulations', 'exercise-price': '' }, 'the total exercise price'],
-    [{ 'market-value': '4000', consideration: '1000', 'real-risk': 'yes', disposed: '2026-01-01' }, 'the cost base'],
-    [{ 'market-value': '2500', 'taxable-income': '90000', 'fringe-benefits': '' }, 'your reportable fringe benefits']];
-  for (const [fields, label] of blanks) {
-    assert.throws(() => essDiscountFormInput(ask(fields)), { code: 'input.missing_field', message: `Enter ${label}, or 0.` }, label);
+  const blanks = [[{ 'market-value': '' }, 'the market value when acquired', 'market-value'], [{ 'market-value': '2500', consideration: ' ' }, 'the amount you paid', 'consideration'],
+    [{ 'market-value': '2500', 'start-up': 'yes', turnover: '' }, 'the aggregated turnover', 'turnover'],
+    [{ ...right, 'exercise-price': '' }, 'the total exercise price', 'exercise-price'],
+    [{ ...right, 'share-market-value': '' }, 'the market value of the shares the rights may acquire', 'share-market-value'],
+    [{ ...right, valuation: 'regulations', 'exercise-price': '' }, 'the total exercise price', 'exercise-price'],
+    [{ 'market-value': '4000', consideration: '1000', 'real-risk': 'yes', disposed: '2026-01-01' }, 'the cost base', 'cost-base'],
+    [{ 'market-value': '2500', 'taxable-income': '90000', 'fringe-benefits': '' }, 'your reportable fringe benefits', 'fringe-benefits']];
+  for (const [fields, label, field] of blanks) {
+    assert.throws(() => essDiscountFormInput(ask(fields)), { code: 'input.missing_field', message: `Enter ${label}, or 0.`, field }, label);
   }
 });
 

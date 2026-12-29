@@ -296,7 +296,7 @@ function formDeferral(value, share, acquired) {
   const facts = { restrictions_lifted: dayOrNull('restrictions-lifted') };
   if (!share) Object.assign(facts, { exercised: dayOrNull('exercised'), share_restrictions_lifted: dayOrNull('share-lifted') });
   if (acquired < '2022-07-01') facts.employment_ended = dayOrNull('employment-ended');
-  return { ...facts, disposed: dayOrNull('disposed'), cost_base: formAmount(value('cost-base'), 'the cost base'),
+  return { ...facts, disposed: dayOrNull('disposed'), cost_base: formAmount(value('cost-base'), 'the cost base', 'cost-base'),
     taxing_point_value: text('tp-value') ? { date: text('tp-date'), market_value: text('tp-value') } : null };
 }
 
@@ -304,7 +304,7 @@ function formDeferral(value, share, acquired) {
 export function essDiscountFormInput(value) {
   const text = (/** @type {string} */ name) => value(name).trim();
   const share = value('kind') === 'share';
-  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label);
+  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label, name);
   /** @type {Record<string, unknown>} */
   const item = { kind: share ? 'share' : 'right', acquired: text('acquired'), consideration: amount('consideration', 'the amount you paid') };
   if (!share) {

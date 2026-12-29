@@ -2158,25 +2158,50 @@ fn check_source_dates(
 }
 
 fn sources_applied_text(tree: &Tree, rel: &str, failures: &mut Vec<String>) -> String {
-    let lists: Vec<usize> = tree
-        .descendants(Tree::ROOT, Some("ul"), true)
-        .into_iter()
-        .filter(|&list| tree.has_class(list, "sources"))
-        .collect();
-    let forms = tree
+    let forms: Vec<Vec<usize>> = tree
         .descendants(Tree::ROOT, Some("form"), true)
         .into_iter()
         .filter(|&form| tree.attr(form, "data-calculator").is_some())
-        .count();
-    if lists.len() != forms {
+        .map(|form| {
+            let mut lists = tree.descendants(form, Some("ul"), true);
+            lists.retain(|&list| tree.has_class(list, "sources"));
+            lists
+        })
+        .collect();
+    if forms.iter().any(|lists| lists.len() != 1) {
+        let found: Vec<String> = forms.iter().map(|lists| lists.len().to_string()).collect();
         failures.push(format!(
-            "{rel}: expected one Sources applied list per form, found {} for {forms}",
-            lists.len()
+            "{rel}: expected one Sources applied list per form, found {} for {}",
+            found.join(" and "),
+            forms.len()
         ));
     }
-    lists
+    forms
         .iter()
+        .flatten()
         .map(|&list| tree.text(list))
         .collect::<Vec<_>>()
         .join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn each_form_needs_its_own_sources_list() {
+        let list = r#"<ul class="sources"><li>Read</li></ul>"#;
+        let failures = |first: &str, second: &str| {
+            let form = |lists: &str| format!(r#"<form data-calculator="a">{lists}</form>"#);
+            let mut failures = Vec::new();
+            let tree = core::parse_structure(&(form(first) + &form(second)));
+            sources_applied_text(&tree, "page", &mut failures);
+            failures
+        };
+        assert!(failures(list, list).is_empty());
+        assert_eq!(
+            failures(&list.repeat(2), ""),
+            ["page: expected one Sources applied list per form, found 2 and 0 for 2"]
+        );
+    }
 }

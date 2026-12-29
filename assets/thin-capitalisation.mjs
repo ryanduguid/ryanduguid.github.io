@@ -576,7 +576,11 @@ export function thinCapitalisationResult(value, aud) {
   try {
     r = thinCapitalisation(input);
   } catch (error) {
-    return associatesRefusal(error);
+    const [, at, why] = /^entry (\d): (.* is not one of the 15 income years before .*)$/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (!at) return associatesRefusal(error);
+    // The command counts only the rows with an amount.
+    const n = CARRY_ROWS.filter((row) => value(`frt-amount-${row}`) !== '')[Number(at) - 1];
+    throw Object.assign(new Error(`Earlier disallowed amount ${n}: ${why}`), { field: `frt-year-${n}` });
   }
   const money = (/** @type {string} */ text) => aud(Number(text));
   const a = new Map(Object.entries(r.amounts));

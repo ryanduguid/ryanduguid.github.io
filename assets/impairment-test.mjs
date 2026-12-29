@@ -257,7 +257,16 @@ export function impairmentTestInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function impairmentTestResult(value, aud) {
   const input = impairmentTestFormInput(value);
-  const r = impairmentTest(input);
+  let r;
+  try {
+    r = impairmentTest(input);
+  } catch (error) {
+    const [, at] = /^asset (\d): goodwill takes no floor/.exec(error instanceof Error ? error.message : '') ?? [];
+    if (!at) throw error;
+    // The command counts only the assets with a name.
+    const n = FORM_ASSETS.filter((row) => value(`label-${row}`) !== '')[Number(at) - 1];
+    throw Object.assign(new Error(`Clear the floor of asset ${n}: goodwill takes no floor, as it may be reduced to nil (AASB 136 para 104(a)).`), { field: `floor-${n}` });
+  }
   const money = (/** @type {string | undefined} */ text) => aud(Number(text));
   return { inputs: impairmentTestInputsText(input, aud), principal: 0,
     rows: [['Impairment loss', money(r.amounts.impairment_loss)], ['Recoverable amount', money(r.amounts.recoverable_amount)],

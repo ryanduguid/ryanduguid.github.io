@@ -661,7 +661,13 @@ const RESULT_OF = new Map(Object.entries(RESULT));
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function atoPenaltiesInterestResult(value, aud) {
   const input = atoPenaltiesFormInput(value);
-  const r = atoPenaltiesInterest(input);
+  let r;
+  try {
+    r = atoPenaltiesInterest(input);
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'period.unsupported') Object.assign(error, { field: LAST_DATE[/** @type {keyof typeof LAST_DATE} */ (input.question)] });
+    throw error;
+  }
   const { rows, working } = /** @type {NonNullable<ReturnType<typeof RESULT_OF.get>>} */ (RESULT_OF.get(r.question))(r, aud);
   const note = [...r.warnings, r.remission].join('. ');
   return { inputs: atoPenaltiesInputsText(input, aud), rows, principal: 0, note, tables: { working } };

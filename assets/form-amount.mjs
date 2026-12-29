@@ -9,15 +9,15 @@ const currency = new Intl.NumberFormat('en-AU', { style: 'currency', currency: '
 
 /**
  * A form amount ('$85,000.50' or '85000.5') as plain decimal text, refused in the page's words.
- * @param {string} text @param {string} label what the field holds, as in 'Enter …'
+ * @param {string} text @param {string} label what the field holds, as in 'Enter …' @param {string} [field] the form field to mark
  */
-export function formAmount(text, label) {
+export function formAmount(text, label, field) {
   const trimmed = text.trim();
-  if (trimmed === '') throw Object.assign(new Error(`Enter ${label}, or 0.`), { code: 'input.missing_field' });
+  if (trimmed === '') throw Object.assign(new Error(`Enter ${label}, or 0.`), { code: 'input.missing_field', field });
   try {
     number(trimmed, { max: 1e12, money: true });
   } catch (error) {
-    throw Object.assign(new Error(`For ${label}: ${/** @type {Error} */ (error).message}`), { code: 'input.amount_invalid' });
+    throw Object.assign(new Error(`For ${label}: ${/** @type {Error} */ (error).message}`), { code: 'input.amount_invalid', field });
   }
   return trimmed.replaceAll('$', '').replaceAll(',', '');
 }
