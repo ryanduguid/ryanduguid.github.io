@@ -547,7 +547,7 @@ fn band_over(band: Band) -> u64 {
     }
 }
 
-/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), as in force at 1 July 2025, in cents.
+/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), last amended 1 July 2017, in cents.
 fn nt_duty(dollars: u64) -> u64 {
     let d = u128::from(dollars);
     let cents = if dollars <= 525_000 {
