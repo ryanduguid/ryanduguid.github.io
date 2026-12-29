@@ -330,7 +330,9 @@ pub fn description_candidates(
         ": effective life {years}, prime cost {rates}. Updated {updated} ({table}, {}).",
         source.year(),
     );
-    let compact = format!(": effective life {years}, prime cost {rates}. Updated {updated}.");
+    // The full term where the same label still fits, else 'life' rather than a shorter label.
+    let compact = format!(": life {years}, prime cost {rates}. Updated {updated}.");
+    let spelled = format!(": effective{}", &compact[1..]);
     let labels = h1_candidates(group, entry);
     let row_first = row_first(group, entry);
     let preferred = table_a_labels(
@@ -344,7 +346,7 @@ pub fn description_candidates(
         .iter()
         .chain(&labels)
         .chain(&row_first)
-        .flat_map(|label| [format!("{label}{full}"), format!("{label}{compact}")])
+        .flat_map(|label| [&full, &spelled, &compact].map(|end| format!("{label}{end}")))
         .filter(|text| text.chars().count() <= DESCRIPTION_MAX)
         .collect();
     out.dedup();
