@@ -254,8 +254,8 @@ psi-determination:
     url: /tools/business-calculators/pcg-2021-4/
   - label: Sole trader tax set-aside calculator
     url: /tools/individual-tax/sole-trader/
-  - label: Companies and trusts questions
-    url: /tools/accounting-questions/company-compliance/
+  - label: Whether the personal services income rules apply to contracting income
+    url: /tools/accounting-questions/business-setup/#q28
 franking-account:
   - label: Company tax and franking calculator
     url: /tools/business-calculators/company-tax/
@@ -722,6 +722,8 @@ esic:
   - label: Income tax calculator
     url: /tools/individual-tax/income-tax/
 fbt-return:
+  - label: FBT rate and gross-up rates
+    url: /rates/fbt-rate/
   - label: FBT car calculator
     url: /tools/business-calculators/fbt-car/
   - label: Meal entertainment calculator
