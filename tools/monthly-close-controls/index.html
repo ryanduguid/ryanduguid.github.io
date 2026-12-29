@@ -126,7 +126,7 @@ tool: monthly-close-controls
           <section id="get-it" class="install-panel">
             <h2>Run the example</h2>
             <p class="install-needs">The current GitHub release, <a href="https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v{{ release.version }}">v{{ release.version }} ({{ release.dateLabel }})</a>, ships prebuilt executables for Linux, macOS and Windows on x86_64 and arm64 without a Rust toolchain. The worked example below runs version {{ tool.example.version }}, which you can also build from its signed tag with Rust 1.99 or later. The example needs no Xero account, API access or client files.</p>
-            <p>Install v{{ release.version }} together with <code>review-ready-gate</code> 1.5.1 or later, so the gate recognises its new findings.</p>
+            <p>Install v{{ release.version }} together with <code>review-ready-gate</code> 1.5.1 or later, so the gate accepts ledger tasks that name its missing evidence, account coverage and out-of-period findings.</p>
             <pre tabindex="0" role="region" aria-label="Build Monthly Close Controls from its release tag"><code><span class="cmd">cargo install --locked --git https://github.com/ryanduguid/MonthEndgame --tag monthly-close-control-plane/v{{ tool.example.version }} monthly-close-control-plane</span></code></pre>
             <pre tabindex="0" role="region" aria-label="Run the fictional monthly close review"><code><span class="cmd">close-control demo --output close-control-demo</span></code></pre>
             <p>Expect exit code 2 and <code>close-control: REVIEW; 9 exception(s); 6 client query(ies) drafted</code>, followed by the absolute path of each of the 4 pack files. The command writes the fictional files to <code>inputs</code> and the pack to <code>pack</code>. Choose a new or empty directory; the command refuses one inside a checkout. Keep review packs outside version control.</p>
@@ -143,7 +143,8 @@ tool: monthly-close-controls
               <li><code>health-check</code> compares contact names in any script, and a contacts, transactions or bank summary export with a header and no rows gives a <code>MISSING_EVIDENCE</code> finding.</li>
               <li><code>bank-prep</code> gives <code>REVIEW</code> instead of <code>PASS</code> when only the opening statement and ledger balances differ.</li>
               <li><code>inter-entity-tieout</code> screens each of a private company’s loan accounts for Division 7A exposure, not their sum, and refuses a field it does not read.</li>
-              <li><code>signoff</code> refuses <code>BLOCKED</code> packs or artefacts with a <code>BLOCKED</code> exception or finding, and <code>exceptions</code> approvals cover 5 more task fields, which <code>review-ready</code> 1.4.2 and earlier refuses.</li>
+              <li><code>signoff</code> refuses to approve <code>BLOCKED</code> packs or artefacts with a <code>BLOCKED</code> exception or finding, and <code>exceptions</code> approvals cover 5 more task fields, which <code>review-ready</code> 1.4.2 and earlier refuses.</li>
+              <li><code>view</code>, <code>queue</code>, <code>compare</code>, <code>drivers</code>, <code>render</code> and the binder refuse a pack with a mismatched status or a control or formatting character, so an earlier pack may need a new review.</li>
               <li><code>payment-check</code> digests use keyed HMAC-SHA256 (<code>digest_key</code>), so 1.9.0 payment-check baselines must be regenerated.</li>
             </ul>
           </section>

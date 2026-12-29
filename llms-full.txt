@@ -7044,7 +7044,7 @@ Releases from v1.1.0 (including v1.5.1) are under the GNU Affero General Public 
 
 ## Get it
 
-Download review-ready-gate/v1.5.1 (29 December 2026) for Windows, Linux or macOS on x86_64 or aarch64 under the GNU Affero General Public License v3.0 or later. The review-ready executable runs without Python or Rust; PyPI stays at the final 1.4.2 release, so install v1.5.1 from GitHub Releases. Install v1.5.1 together with monthly-close-control-plane 2.2.0 or later to use their new checks. It accepts an exception-ledger task that names a missing evidence, account coverage or out-of-period finding from close-control health-check, and lists the ledger’s SHA-256 in the pack’s source evidence. compare gives NOT_COMPARABLE, not NOT_RAISED, for a finding absent from a later run whose file is missing or empty. The gate refuses an audit log that overlaps a review input, ledger or key file. Since 1.5.0 it verifies approvals across 5 more task fields (1.4.2 and earlier refuses exception-ledger approvals from close-control 2.1.0 onwards), and an audit key needs at least 16 bytes, which --audit-key-env can supply. A BAS self-review must also state its reporting method, simpler or full, and that it is a draft. The release guide shows how to verify the download and its signed provenance.
+Download review-ready-gate/v1.5.1 (29 December 2026) for Windows, Linux or macOS on x86_64 or aarch64 under the GNU Affero General Public License v3.0 or later. The review-ready executable runs without Python or Rust; PyPI stays at the final 1.4.2 release, so install v1.5.1 from GitHub Releases. Install v1.5.1 together with monthly-close-control-plane 2.2.0 or later to use their new checks. It accepts an exception-ledger task that names a missing evidence, account coverage or out-of-period finding from close-control health-check, and lists the ledger’s SHA-256 in the pack’s source evidence. compare gives NOT_COMPARABLE, not NOT_RAISED, for every finding absent from a later run that has a missing or empty file. The gate refuses an audit log that overlaps a review input, ledger or key file. Since 1.5.0 it verifies approvals across 5 more task fields (1.4.2 and earlier refuses exception-ledger approvals from close-control 2.1.0 onwards), and an audit key needs at least 16 bytes, which --audit-key-env can supply. A BAS self-review must also state its reporting method, simpler or full, and that it is a draft. The release guide shows how to verify the download and its signed provenance.
 
 ### Reproduce the v1.5.1 example
 
@@ -8012,7 +8012,7 @@ PASS means the configured checks passed on the supplied files. REVIEW or BLOCKED
 
 The current GitHub release, v2.2.0 (29 December 2026), ships prebuilt executables for Linux, macOS and Windows on x86_64 and arm64 without a Rust toolchain. The worked example below runs version 2.2.0, which you can also build from its signed tag with Rust 1.99 or later. The example needs no Xero account, API access or client files.
 
-Install v2.2.0 together with review-ready-gate 1.5.1 or later, so the gate recognises its new findings.
+Install v2.2.0 together with review-ready-gate 1.5.1 or later, so the gate accepts ledger tasks that name its missing evidence, account coverage and out-of-period findings.
 
 ```
 cargo install --locked --git https://github.com/ryanduguid/MonthEndgame --tag monthly-close-control-plane/v2.2.0 monthly-close-control-plane
@@ -8040,7 +8040,8 @@ Monthly Close Controls has changed since 1.9.0 in ways that can alter a result o
 - health-check compares contact names in any script, and a contacts, transactions or bank summary export with a header and no rows gives a MISSING_EVIDENCE finding.
 - bank-prep gives REVIEW instead of PASS when only the opening statement and ledger balances differ.
 - inter-entity-tieout screens each of a private company’s loan accounts for Division 7A exposure, not their sum, and refuses a field it does not read.
-- signoff refuses BLOCKED packs or artefacts with a BLOCKED exception or finding, and exceptions approvals cover 5 more task fields, which review-ready 1.4.2 and earlier refuses.
+- signoff refuses to approve BLOCKED packs or artefacts with a BLOCKED exception or finding, and exceptions approvals cover 5 more task fields, which review-ready 1.4.2 and earlier refuses.
+- view, queue, compare, drivers, render and the binder refuse a pack with a mismatched status or a control or formatting character, so an earlier pack may need a new review.
 - payment-check digests use keyed HMAC-SHA256 (digest_key), so 1.9.0 payment-check baselines must be regenerated.
 
 ## Reproduce a refusal: output inside the checkout
