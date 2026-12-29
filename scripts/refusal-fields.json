@@ -331,7 +331,7 @@
   {"calc": "lump-sum-arrears", "change": {"latest-year": "2021-22", "earlier-1-year": "2023-24"}, "field": "earlier-1-year", "message": "Enter 2023-24 in one of the 2 latest accrual years, with its taxable income: it is a recent accrual year."},
   {"calc": "lump-sum-arrears", "change": {"resident": "no"}, "field": null, "message": "This calculator works the offset only for a person resident in Australia for the whole of the year of receipt"},
   {"calc": "lump-sum-arrears", "change": {"before-year": "2025-26"}, "field": "before-year", "message": "2025-26 is not before the year of receipt"},
-  {"calc": "lump-sum-arrears", "change": {"latest-gain": "500", "earlier-1-year": "", "earlier-1-arrears": ""}, "field": "latest-gain", "message": "net capital gain: with fewer than 3 accrual years only taxable income is used."},
+  {"calc": "lump-sum-arrears", "change": {"latest-gain": "500", "earlier-1-year": "", "earlier-1-arrears": "", "earlier-2-year": "", "earlier-2-arrears": "", "earlier-3-year": "", "earlier-3-arrears": "", "earlier-4-year": "", "earlier-4-arrears": ""}, "field": "latest-gain", "message": "net capital gain: with fewer than 3 accrual years only taxable income is used."},
   {"calc": "lump-sum-arrears", "change": {"before-year": "2024-25"}, "field": "before-year", "message": "2024-25 is given more than once"},
   {"calc": "luxury-car-tax", "change": {"kind-1": ""}, "field": "kind-1", "message": "Fill line 1 before line 2."},
   {"calc": "luxury-car-tax", "change": {"kind-1": "price_adjustment"}, "field": "supplied-1", "message": "Line 1: choose the financial year of the supply, whose threshold applies."},
