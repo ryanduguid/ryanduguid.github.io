@@ -125,7 +125,7 @@
     "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "PASS applies to the configured checks. A human approves the close.",
     "example": {
-      "version": "1.9.0"
+      "version": "2.2.0"
     },
     "licences": {
       "1.2.0": "GNU Affero General Public License v3.0 or later",
@@ -137,7 +137,8 @@
       "1.7.1": "GNU Affero General Public License v3.0 or later",
       "1.9.0": "GNU Affero General Public License v3.0 or later",
       "2.0.0": "GNU Affero General Public License v3.0 or later",
-      "2.1.0": "GNU Affero General Public License v3.0 or later"
+      "2.1.0": "GNU Affero General Public License v3.0 or later",
+      "2.2.0": "GNU Affero General Public License v3.0 or later"
     }
   },
   "ozzit": {
@@ -294,7 +295,7 @@
     "needs": "Windows, Linux or macOS on x86_64 or aarch64. The executable runs without Python or Rust.",
     "boundary": "READY means ready for human review, not approved or signed off.",
     "example": {
-      "version": "1.5.0"
+      "version": "1.5.1"
     },
     "licences": {
       "1.1.0": "GNU Affero General Public License v3.0 or later",
@@ -302,7 +303,8 @@
       "1.3.1": "GNU Affero General Public License v3.0 or later",
       "1.3.2": "GNU Affero General Public License v3.0 or later",
       "1.4.2": "GNU Affero General Public License v3.0 or later",
-      "1.5.0": "GNU Affero General Public License v3.0 or later"
+      "1.5.0": "GNU Affero General Public License v3.0 or later",
+      "1.5.1": "GNU Affero General Public License v3.0 or later"
     }
   },
   "xero-trial-balance": {
@@ -325,7 +327,8 @@
     "licences": {
       "0.1.15": "MIT License",
       "1.0.1": "GNU Affero General Public License v3.0 or later",
-      "1.0.3": "GNU Affero General Public License v3.0 or later"
+      "1.0.3": "GNU Affero General Public License v3.0 or later",
+      "1.0.5": "GNU Affero General Public License v3.0 or later"
     }
   }
 }

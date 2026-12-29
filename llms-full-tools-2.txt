@@ -787,7 +787,7 @@ Source: https://duguid.com.au/tools/subcontractor-ledgers/
 
 The subcontractor ledger skills for Claude Code cover progress claims, retention schedules, work in progress and overbilling and underbilling under AASB 15, fuel tax credits, the Coal LSL levy, payroll tax on contractors, and plant and equipment costing.
 
-Current release australian-accounting-skills v0.19.0, 28 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 29 December 2026.
+Current release australian-accounting-skills v0.19.0, 28 December 2026, from the australian-accounting-skills repository. Release licence: Apache License 2.0. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -842,7 +842,7 @@ This method measures adherence to visible instructions. It does not test indepen
 
 Needs an AI coding agent such as Claude Code or Codex, and Node.
 
-Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the 4 core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.19.0 (commit 2e3d707d), published on 28 December 2026. It has 130 skills, including these 10 workflows, under the Apache License 2.0, with 284 validation cards and Python behavioural tests covering all 130 skills. Its Claude Code plugin calls Aus Accounting MCP 1.0.1, a native executable that you install first and that holds calculators 2.3.7, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.19.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
+Release v0.3.1 contains 65 skills, including these 10 subcontractor workflows; 72 of its 76 validation cards have confirmed results from a whole-card model run; the 4 core failure cards it adds have no recorded live verdict. Release v0.5.0 has 76 skills and moves the pack from Apache-2.0 to FSL-1.1-ALv2, with Apache-2.0 as the future licence. The installation guide pins v0.18.0 (commit 6228fd90), published on 24 December 2026. It has 130 skills, including these 10 workflows, under the Apache License 2.0, with 284 validation cards and Python behavioural tests covering all 130 skills. Its Claude Code plugin pins Aus Accounting MCP 0.17.2, which installs a 2.3 release of the calculators on x86-64 Windows and Linux, whilst the copy-only install and Codex plugin carry the skills only and start no MCP server. In v0.5.0, contractor-super-tpar points to the provision or ATO page for figures that change instead of stating them, so its cards need a rerun at the revised commit, and wip-over-under-billing gains steps for verifying and citing a local AASB corpus snapshot. Use Adopt for the v0.18.0 installation under the Apache License 2.0 or its separate development option. The v0.4.0 installation guide covers that historical tag. The contracting workflows are included in this unified pack.
 
 Source on GitHub
 
@@ -880,6 +880,8 @@ Not as working figures. Each skill encodes the workflow, the tie-outs and the ex
 - Repeat the evaluation: https://duguid.com.au/tools/subcontractor-ledgers/#reproduce
 - TheWIPTally: https://duguid.com.au/tools/wip-schedule/
 - evaluation method: https://github.com/ryanduguid/australian-accounting-skills/blob/e152a3acf1b5daf59eecc52cbf8503b4d9fac31f/docs/EVAL.md
+- v0.18.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.18.0
+- Apache License 2.0: https://github.com/ryanduguid/australian-accounting-skills/blob/v0.18.0/LICENSE
 - Adopt: https://duguid.com.au/tools/australian-tax-ai-agents/#install
 - v0.4.0 installation guide: https://github.com/ryanduguid/australian-accounting-skills/blob/2e16e47016c6451c0fe8fc8af8a47cf7e7fc3034/docs/installation.md#tagged-65-workflow-release
 - Source on GitHub: https://github.com/ryanduguid/australian-accounting-skills
@@ -1057,7 +1059,7 @@ Source: https://duguid.com.au/tools/xero-trial-balance/
 
 The Xero trial balance export pulls the trial balance from Xero’s own reporting API and refuses to write the CSV unless both the month’s movement and the year-to-date figures balance.
 
-Current release xero-trial-balance-export v1.0.3, 23 December 2026, from the MonthEndgame repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 24 December 2026.
+Current release xero-trial-balance-export v1.0.5, 29 December 2026, from the MonthEndgame repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 24 December 2026.
 
 Delivery
 
@@ -1104,11 +1106,11 @@ The exporter comes without a warranty. Review the CSV before you use it as a wor
 
 ## Get it
 
-The commands install v1.0.3 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
+The commands install v1.0.5 under the GNU Affero General Public License v3.0 or later. Setup needs Git, Rust 1.99 or later and a Xero developer app, about 5 minutes of one-off setup. Xero’s free Starter plan lets an app have up to 5 connections, at 1,000 API calls a day per organisation; Works with Xero covers the paid plans and Xero’s exemption for an integration built solely for your own practice or a single client. It works with Xero’s free Demo Company, so nothing has to touch a live ledger.
 
 ```
 git clone https://github.com/ryanduguid/MonthEndgame.git
-git -C MonthEndgame checkout xero-trial-balance-export/v1.0.3
+git -C MonthEndgame checkout xero-trial-balance-export/v1.0.5
 cd MonthEndgame/packages/xero-trial-balance-export
 cargo install --locked --path .
 # copy .env.example to .env and add the app's client ID and secret, then:
@@ -1122,7 +1124,7 @@ export-tb --date 2026-06-30
 # writes a CSV such as demo-company-au-...-tb-2026-06-30-accrual.csv, only when both balance checks pass
 ```
 
-The commands above install the current release, v1.0.3 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. If you used the Python version, run xero-tb-auth once more, because the export now also needs accounting.settings.read. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
+The commands above install the current release, v1.0.5 (its source). The native commands replace the Python scripts. The CSV columns and token cache carry over. If you used the Python version, run xero-tb-auth once more, because the export now also needs accounting.settings.read. The fictional worked example stays pinned to v0.1.6, the release its evaluation tests.
 
 Source on GitHub
 
@@ -1168,16 +1170,16 @@ No file is written. The balance check runs before anything reaches disk, and bot
 
 ## Links
 
-- v1.0.3: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.3
+- v1.0.5: https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.5
 - MonthEndgame: https://github.com/ryanduguid/MonthEndgame/tree/main/packages/xero-trial-balance-export
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/MonthEndgame/blob/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/MonthEndgame/blob/xero-trial-balance-export/v1.0.5/packages/xero-trial-balance-export/LICENSE
 - Install the exporter: https://duguid.com.au/tools/xero-trial-balance/#get-it
 - Read the worked example: https://duguid.com.au/tools/xero-trial-balance/#synthetic-worked-example
 - XeroAPI accepted my correction to its command-line report flags: https://github.com/XeroAPI/xero-command-line/pull/44
 - Read the accepted-work record: https://duguid.com.au/evidence/#accepted-upstream-work
 - Starter plan: https://developer.xero.com/pricing
 - Works with Xero: https://duguid.com.au/works-with/xero/
-- its source: https://github.com/ryanduguid/MonthEndgame/tree/xero-trial-balance-export/v1.0.3/packages/xero-trial-balance-export
+- its source: https://github.com/ryanduguid/MonthEndgame/tree/xero-trial-balance-export/v1.0.5/packages/xero-trial-balance-export
 - Open an issue: https://github.com/ryanduguid/MonthEndgame/issues
 - contact page: https://duguid.com.au/contact/
 - Report a correction: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml

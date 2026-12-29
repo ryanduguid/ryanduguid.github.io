@@ -21,11 +21,11 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.3"
   },
   "monthly-close-controls": {
-    "version": "2.1.0",
-    "tag": "monthly-close-control-plane/v2.1.0",
-    "date": "2026-12-25",
-    "dateLabel": "25 December 2026",
-    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.1.0"
+    "version": "2.2.0",
+    "tag": "monthly-close-control-plane/v2.2.0",
+    "date": "2026-12-29",
+    "dateLabel": "29 December 2026",
+    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.2.0"
   },
   "ozzit": {
     "version": "3.16.0",
@@ -63,18 +63,18 @@
     "url": "https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.2"
   },
   "workpaper-review-gate": {
-    "version": "1.5.0",
-    "tag": "review-ready-gate/v1.5.0",
-    "date": "2026-12-25",
-    "dateLabel": "25 December 2026",
-    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.0"
+    "version": "1.5.1",
+    "tag": "review-ready-gate/v1.5.1",
+    "date": "2026-12-29",
+    "dateLabel": "29 December 2026",
+    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.1"
   },
   "xero-trial-balance": {
-    "version": "1.0.3",
-    "tag": "xero-trial-balance-export/v1.0.3",
-    "date": "2026-12-23",
-    "dateLabel": "23 December 2026",
-    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.3"
+    "version": "1.0.5",
+    "tag": "xero-trial-balance-export/v1.0.5",
+    "date": "2026-12-29",
+    "dateLabel": "29 December 2026",
+    "url": "https://github.com/ryanduguid/MonthEndgame/releases/tag/xero-trial-balance-export/v1.0.5"
   },
   "coal-lsl-levy": {
     "version": "7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9",
