@@ -4,7 +4,7 @@
 
 Canonical machine index: https://duguid.com.au/llms.txt
 
-Last reviewed 27 December 2026. Page and source-review dates are recorded on the linked pages; this index date does not renew an engine's legal review.
+Last reviewed 28 December 2026. Page and source-review dates are recorded on the linked pages; this index date does not renew an engine's legal review.
 
 Licence: Ryan Duguid’s code for this website uses Apache-2.0 (https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE). His original page prose uses CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Data compilations and artwork retain their existing terms (https://duguid.com.au/licence/, plain text at https://duguid.com.au/LICENSE-DATA-AND-ARTWORK). Each tool page identifies the licence for its release or source revision. Earlier releases and third-party material keep their own terms.
 
@@ -43,7 +43,7 @@ Scope: duguid.com.au is a personal index of accounting tools. Ryan Duguid is not
 - [Works with Xero](https://duguid.com.au/works-with/xero/): read-only trial balance report export to a local CSV, developer app and consent requirements, fictional evaluation and ledger write refusal.
 - [Works with MYOB](https://duguid.com.au/works-with/myob/): local Payday Super CSV timing checks via `payday-super-check import` for MYOB AccountRight (`--vendor myob-ar`) and MYOB Business (`--vendor myob-business`, saved from Excel to flat CSV), no live MYOB API access, remittance-only Paid Date or Payment date limit and unverified live-export caveat.
 - [Works with Claude](https://duguid.com.au/works-with/claude/): hosted Aus Accounting MCP for public checks, local Aus Accounting MCP in Claude Code or Claude Desktop, preparation skills in Claude Code, runtime requirements and model provider disclosure.
-- [Hosted connector](https://duguid.com.au/works-with/claude/#quickstart): keyless Streamable HTTP at `https://duguid.com.au/mcp`, also listed in [Claude’s directory](https://claude.ai/directory/connectors/aus-accounting). Use public or fictional inputs only. It has 8 stateless tools and serves 159 of 181 worksheets. The [stop dates](https://duguid.com.au/works-with/claude/#connector-dates) say when each tool stops answering. Verify the `x-connector-release` header before use.
+- [Hosted connector](https://duguid.com.au/works-with/claude/#quickstart): keyless Streamable HTTP at `https://duguid.com.au/mcp`, also listed in [Claude’s directory](https://claude.ai/directory/connectors/aus-accounting). Use public or fictional inputs only. It has 14 stateless tools and serves 159 of 181 worksheets. The [stop dates](https://duguid.com.au/works-with/claude/#connector-dates) say when each tool stops answering. Verify the `x-connector-release` header before use.
 
 ## For AI agents
 

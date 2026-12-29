@@ -97,6 +97,20 @@ for (const [path, kind] of [
   });
 }
 
+test('a refused field loses its error once another field settles it', async ({ page }) => {
+  const form = await open(page, '/tools/business-calculators/fbt-car/', 'fbt-car');
+  const cost = form.locator('[name="cost"]');
+  const submit = form.locator('button[type="submit"]');
+  await cost.fill('0');
+  await submit.click();
+  await expect(cost).toHaveAttribute('aria-invalid', 'true');
+  await form.locator('[name="method"][value="statutory"]').check();
+  await submit.click();
+  await expect(form.locator('output .result-rows').first()).toBeVisible();
+  await expect(cost).not.toHaveAttribute('aria-invalid');
+  await expect(form.locator('.field-error')).toHaveCount(0);
+});
+
 test('fields in a table keep a whole date, amount or choice in view without overlapping', async ({ page }) => {
   for (const kind of ['franking-account', 'psi-determination', 'pcg-2021-4-allocation', 'cgt']) {
     const form = await open(page, `/tools/business-calculators/${kind}/`, kind);

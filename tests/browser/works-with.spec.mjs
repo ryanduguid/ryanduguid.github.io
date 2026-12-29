@@ -76,11 +76,11 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page.locator('#quickstart')).toContainText('A$100.00');
   await expect(page.locator('#quickstart')).toContainText('A$1,000.00');
   await expect(page.locator('#quickstart')).toContainText('source link');
-  await expect(page.locator('#quickstart')).toContainText('"year":"2026-27"');
+  await expect(page.locator('#quickstart')).toContainText('"year":"2024-25"');
   await expect(page.locator('#quickstart')).toContainText('validation refusal');
   await expect(page.locator('#quickstart')).toContainText('direct HTTP inspection');
   await expect(page.locator('#quickstart')).toContainText('calc_payday_super_deadline refuses from 31 March 2027 00:00 UTC (11 am AEDT)');
-  await expect(page.locator('#quickstart')).toContainText('the other 7 tools keep answering until 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30), when all 8 stop');
+  await expect(page.locator('#quickstart')).toContainText('the other 13 tools keep answering until 30 June 2027 00:00 UTC (10 am AEST, serve-until=2027-06-30), when all 14 stop');
   const fixtureText = await page.locator('#gst-quickstart-fixture').textContent();
   const fixture = JSON.parse(fixtureText ?? '{}');
   expect(fixture).toEqual({
@@ -104,7 +104,7 @@ test('Claude discovery distinguishes local MCP from skills and reaches the exist
   await expect(page).toHaveURL('/works-with/');
 });
 
-test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal contract', async ({ page, request }) => {
+test('hosted GST quickstart fixture verifies 2025-26 output and 2024-25 refusal contract', async ({ page, request }) => {
   await page.goto('/works-with/claude/');
   const fixture = JSON.parse((await page.locator('#gst-quickstart-fixture').textContent()) ?? '{}');
   expect(fixture).toEqual({
@@ -147,7 +147,7 @@ test('hosted GST quickstart fixture verifies 2025-26 output and 2026-27 refusal 
         jsonrpc: '2.0',
         id: 2,
         method: 'tools/call',
-        params: { name: 'calculate_tax_worksheet', arguments: { facts: { ...fixture, year: '2026-27' } } },
+        params: { name: 'calculate_tax_worksheet', arguments: { facts: { ...fixture, year: '2024-25' } } },
       },
     });
     expect(badRes.status()).toBe(200);

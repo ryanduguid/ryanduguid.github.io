@@ -135,7 +135,7 @@
       "8953757611d42a2bce7db1cea8aefc4224909b3853da7a41f972c0fc43145eac"
     ],
     "tools/australian-tax-ai-agents/index.html": [
-      "60aa632627d727def9db0c9dffcb52456ff2fe99b4c713373f5e5e820c88a608"
+      "88fded5ec8a12f730ba0dd69d7fdd153e9730ce9c753ee6603ffab7190f99f2e"
     ],
     "tools/bas-due-dates/index.html": [
       "59762c9d905fbed518f89f1b29646fffb48071c11051f641bb7c3a7589448193"
@@ -615,10 +615,10 @@
       "e22cdd86e5933546dbc6b1cce0d79a9afd15622f95616c7c2b1005791275fff9"
     ],
     "works-with/claude/index.html": [
-      "0c31e7b4ec8736c2111338af125f6511e80517d486e37148a71471029a432689"
+      "f22319e3533e2ad3ec37af67e6f6a0a1990c1f1b1ee55332c28161dace31e69d"
     ],
     "works-with/index.html": [
-      "37ac863762f0668d465439c819135219cf35d657039cf5177a8c930a4fd31943"
+      "0053b731359e1375ba73e9a1088130fa0446487b989411ebc08a7776837016be"
     ],
     "works-with/myob/index.html": [
       "67d3c64f4657d300f275f261f57ceb97ba318dcdedaf521966a31d6bf7777841"
@@ -629,7 +629,7 @@
   },
   "protected_files": {
     "robots.txt": "18d6a7d73dbde21fcae1ba0ac8ccd5750ced144637be01d142ea5dc16ee96a9d",
-    "sitemap.xml": "d1bce7634b3710173e1548e6cb44382e63dbc81446ff9f778007d585e1c8b518"
+    "sitemap.xml": "fb792d0cbb261a1ce865ee59ecb757658eb62ddfb4aa5b3acb32e7e08b7c7b75"
   },
   "protected_main_links": {
     "rates/cents-per-kilometre/index.html": [
