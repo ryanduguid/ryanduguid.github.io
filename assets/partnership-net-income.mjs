@@ -214,7 +214,13 @@ export function partnershipResult(value, aud) {
   if (partners.every((p) => isPlainDecimal(p.interest_percentage)) && Math.abs(total - 100) > 1e-9) {
     throw new Error(`Enter partner interests that total 100%; these total ${Number(total.toPrecision(12))}%.`);
   }
-  const r = partnershipNetIncome(input);
+  let r;
+  try {
+    r = partnershipNetIncome(input);
+  } catch (error) {
+    if (!(error instanceof Error && error.message.startsWith('excluded_deductions is part of deductions'))) throw error;
+    throw Object.assign(new Error('The deductions under section 290-150 or Division 36 are part of all deductions, so they cannot be more than them.'), { field: 'excluded-deductions' });
+  }
   const isLoss = Number(r.partnership_loss) > 0;
   const rows = [['Assessable income', aud(Number(r.assessable_income))], ['Deductions counted (s 90)', aud(Number(r.deductions_counted))]];
   const principal = rows.push(isLoss ? ['Partnership loss (s 90)', aud(Number(r.partnership_loss))] : ['Net income (s 90)', aud(Number(r.net_income))]) - 1;

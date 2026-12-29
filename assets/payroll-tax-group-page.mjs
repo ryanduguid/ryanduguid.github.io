@@ -72,7 +72,14 @@ const ROWS = new Map([['taxable_wages', 'Group taxable wages in the jurisdiction
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function payrollGroupResult(value, aud) {
   const input = payrollGroupFormInput(value);
-  const r = payrollTaxGroup(input);
+  let r;
+  try {
+    r = payrollTaxGroup(input);
+  } catch (error) {
+    const unstated = error instanceof Error && /^([A-D])'s interstate_wages is not stated/.exec(error.message);
+    if (!unstated) throw error;
+    throw Object.assign(new Error(`Enter person ${unstated[1]}’s taxable wages in other states and territories, or 0.`), { field: `interstate-${unstated[1].toLowerCase()}` });
+  }
   /** @type {[string, string][]} */
   const rows = Object.entries(r.amounts).map(([id, amount]) => [`${ROWS.get(id)}${id.startsWith('whole_')
     ? ` (${CENTS_CLAUSES.get(/** @type {string} */ (input.jurisdiction))})` : ''}`, aud(Number(amount))]);

@@ -9312,12 +9312,14 @@ test('FBT return page writes a rebatable employer\'s days, entertainment and exe
   const third = calculations.fbtInstalmentFormInput((name) => ({ ...fields, quarter: '3', vary: 'yes', previous: '', credits: '' })[name] ?? '');
   assert.deepEqual([third.previous_instalments, third.previous_credits], [undefined, undefined]);
   assert.throws(() => instalment({ quarter: '3', vary: 'yes', estimate: '28000', reason: '31', previous: ' ', credits: '' }),
-    { message: /^previous_instalments is required to vary the second, third or fourth instalment/ });
+    { message: 'Enter the instalments for the year that fell due before this one, or 0.', field: 'previous' });
+  assert.throws(() => instalment({ vary: 'no', 'ato-instalment': '' }), { message: 'Enter the ATO instalment amount at F1.', field: 'ato-instalment' });
+  assert.throws(() => instalment({ quarter: '1', vary: 'yes', estimate: '' }), { message: 'Enter the estimated FBT for the year at F2.', field: 'estimate' });
   assert.ok(instalment({ quarter: '3', vary: 'yes', estimate: '28000', reason: '31', previous: '14000', credits: '' }).inputs
     .endsWith('earlier instalments $14000.00 less credits $0.00'));
   const rebatable = (more) => calculations.fbtReturnResult((name) => ({ ...fields, kind: 'rebatable', ...more })[name] ?? '', shown);
   for (const blank of ['rebatable-days', 'employer-days']) {
-    assert.throws(() => rebatable({ [blank]: '' }), { code: 'fbt_return.rebatable_days_invalid' }, blank);
+    assert.throws(() => rebatable({ [blank]: '' }), { message: `Enter the ${blank.replace('-', ' ')} in the year.`, field: blank });
   }
   // $10,000 of type 2 benefits: 10,000 / 0.53 with the cents dropped is $18,867; the ATO's 1.8868 gives $18,868, as the page says.
   const one = { ...fields, kind: 'taxable', 'b1-employee': 'A', 'b1-label': '23E', 'b1-type': 'type_2', 'b1-excluded': 'no', 'b1-gross': '10000',
@@ -10440,7 +10442,7 @@ test('the alcohol excise page shows the command’s duty for every case its form
   const formOf = (call) => ({ year: call.year, used: call.remission_used_this_year, 'manufacturer-from': call.manufacturer_from ?? '',
     'duty-paid': yesNo(call.duty_paid), ...Object.fromEntries(call.lines.flatMap((line, i) => [[`date-${i + 1}`, line.date], [`product-${i + 1}`, line.product],
       [`volume-${i + 1}`, line.volume_litres], [`strength-${i + 1}`, line.strength_percent], [`labelled-${i + 1}`, line.labelled_strength_percent ?? ''],
-      [`container-${i + 1}`, line.container_litres], [`pressurised-${i + 1}`, line.pressurised_system === undefined ? '' : yesNo(line.pressurised_system)],
+      [`container-${i + 1}`, line.container_litres ?? '1'], [`pressurised-${i + 1}`, line.pressurised_system === undefined ? '' : yesNo(line.pressurised_system)],
       [`remission-${i + 1}`, yesNo(line.remission)]])) });
   const cases = s5Enterable('alcohol-excise', formOf, calculations.alcoholFormInput);
   const seen = new Set();
@@ -11471,6 +11473,35 @@ test('consolidation eliminations keeps the command’s decimal signs, places and
   assert.equal(consolRefusal(consolCall((v) => { v.subsidiaries[0].lines[0].account = 'x'.repeat(201); })), 'consolidation_eliminations.item_invalid');
 });
 
+test('a blank or nil field is refused in the page’s words, with the field to mark', () => {
+  /** @type {[string, keyof typeof calculations, Record<string, string>, string, string][]} */
+  const refusals = [
+    ['alcohol-excise', 'alcoholExciseResult', { 'date-1': '' }, 'date-1', 'Enter the day the goods on line 1 were entered.'],
+    ['alcohol-excise', 'alcoholExciseResult', { 'container-1': '' }, 'container-1', 'Enter the beer container size for line 1.'],
+    ['book-to-tax', 'bookToTaxResult', { adjustments: '0' }, 'adjustments', 'Write reconciling item 1 as label | permanent or temporary | add or subtract | amount, with a label of up to 200 characters and an amount from 0 to 1,000,000,000,000, to the cent and without commas.'],
+    ['book-to-tax', 'bookToTaxResult', { adjustments: 'Fines | permanent | add | 1\n'.repeat(501) }, 'adjustments', 'Enter at most 500 reconciling items.'],
+    ['borrowing-expenses', 'borrowingResult', { 'start-2': '' }, 'start-2', 'Enter the day the money for loan 2 was first borrowed.'],
+    ['fbt-return', 'fbtReturnResult', { 'b2-gross': '' }, 'b2-gross', 'Enter the gross taxable value of benefit 2.'],
+    ['fbt-return', 'fbtReturnResult', { 'b2-gross': '0' }, 'b2-gross', 'The employee contribution and taxable value of benefit 2 together exceed its gross taxable value.'],
+    ['foreign-resident-withholding', 'frcgwResult', { 'vendor-2-rate': '' }, 'vendor-2-rate', 'Enter the varied rate for vendor 2, such as 0.05 for 5%.'],
+    ['foreign-resident-withholding', 'frcgwResult', { 'vendor-3-interest': '0' }, 'vendor-3-interest', 'Enter an interest above 0 for vendor 3.'],
+    ['impairment-test', 'impairmentTestResult', { 'carrying-2': '' }, 'carrying-2', 'Enter the carrying amount of asset 2.'],
+    ['leave-provisions', 'leaveProvisionsResult', { 'line-2-hours': '' }, 'line-2-hours', 'Enter the hours for line 2.'],
+    ['leave-provisions', 'leaveProvisionsResult', { 'line-2-years': '' }, 'line-2-years', 'Enter the years to settlement for line 2.'],
+    ['partnership-net-income', 'partnershipResult', { deductions: '0' }, 'excluded-deductions', 'The deductions under section 290-150 or Division 36 are part of all deductions, so they cannot be more than them.'],
+    ['residential-vacancy-fee', 'rvfResult', { consideration: '0' }, 'consideration', 'Enter a consideration for the dwelling above $0.'],
+    ['residential-vacancy-fee', 'rvfResult', { ownership: 'tenants_in_common', share: '' }, 'share', 'Enter the share held as a tenant in common, above 0 and below 1, such as 0.5 for half.'],
+    ['smsf-member-allocation', 'smsfMemberAllocationResult', { 'income-tax': '0' }, 'income-tax', 'The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.'],
+    ['tofa-accruals', 'tofaResult', { benefits: '0' }, 'benefits', 'Enter at least 2 financial benefits, each on its own line as date | amount.'],
+    ['trading-stock', 'tradingStockResult', { 'market-2': '' }, 'market-2', 'Enter the market selling value of item 2: the value elected for it needs this.'],
+  ];
+  for (const [page, name, change, field, message] of refusals) {
+    const fields = { ...formDefaults(calculatorInclude(page)), ...change };
+    const result = /** @type {(value: (name: string) => string, aud: (value: number) => string) => unknown} */ (calculations[name]);
+    assert.throws(() => result((key) => fields[key] ?? '', String), { message, field }, `${page} ${field}`);
+  }
+});
+
 test('consolidation eliminations reads the page’s text areas and lists each journal line', () => {
   const html = calculatorInclude('consolidation-eliminations');
   const fields = formDefaults(html);
@@ -11479,9 +11510,20 @@ test('consolidation eliminations reads the page’s text areas and lists each jo
   assert.deepEqual(r.tables.journals[0], ['S Ltd: investment and equity at acquisition', 'Share capital', '$60,000.00', '$0.00']);
   assert.equal(r.tables.journals[1][0], 'S Ltd: investment and equity at acquisition');
   assert.deepEqual(r.tables.lines[0], ['Cash', 'asset', '$79,000.00', '$0.00', '$79,000.00']);
-  // A line with too few cells reaches the command, which refuses it by its place.
-  assert.throws(() => calculations.consolidationResult((name) => (name === 'parent-lines' ? 'Cash | asset' : fields[name] ?? ''), aud),
-    { code: 'consolidation_eliminations.item_invalid', message: 'P Ltd line 1: must be a decimal string, at most 2 dp and 1e12 either side of nil.' });
+  // The command refuses a line with too few cells, and the page says which line, cell and text area.
+  const page = (more) => () => calculations.consolidationResult((name) => ({ ...fields, ...more })[name] ?? '', aud);
+  const signed = 'to the cent and without commas, such as 1250.50, up to 1,000,000,000,000 either side of 0.';
+  const unsigned = 'to the cent and without commas, such as 1250.50, from 0 to 1,000,000,000,000.';
+  assert.throws(page({ 'parent-lines': 'Cash | asset' }), { message: `Enter the amount on line 1 of the parent’s trial balance ${signed}`, field: 'parent-lines' });
+  assert.throws(page({ 'sub-lines': '0' }), { message: 'Enter the class on line 1 of the subsidiary’s trial balance as asset, liability, equity, income or expense.', field: 'sub-lines' });
+  assert.throws(page({ equity: '0' }), { message: `Enter the amount on line 1 of the subsidiary’s equity at acquisition ${signed}`, field: 'equity' });
+  assert.throws(page({ equity: '\n' }), { message: 'S Ltd: equity at acquisition must be a list of 1 to 500 entries.', field: 'equity' });
+  assert.throws(page({ balances: '0' }), { message: `Enter the amount on line 1 of the intra-group balances ${unsigned}`, field: 'balances' });
+  assert.throws(page({ transactions: ' | Sales | P Ltd | Cost of sales | 1' }), { message: 'Enter each entity and account on line 1 of the intra-group income and expenses, in up to 200 characters.', field: 'transactions' });
+  assert.throws(page({ unrealised: '0' }), { message: `Enter the profit on line 1 of the unrealised profit in closing inventory ${unsigned}`, field: 'unrealised' });
+  assert.throws(page({ nci: '0' }), { message: /^Enter the non-controlling interest at acquisition: 0 for a wholly owned subsidiary, /, field: 'nci' });
+  // A refusal already in plain words stands.
+  assert.throws(page({ dividends: 'yes' }), { code: 'consolidation_eliminations.intra_group_dividends' });
   assert.match(calculations.consolidationInputsText(consolCall((v) => { v.subsidiaries[0].ownership = '0.3333'; }), aud), / holds 33\.33% of S Ltd/);
   // One of each reads in the singular; none or more in the plural.
   assert.match(calculations.consolidationInputsText(consolCall((v) => { v.intra_group_balances = []; v.unrealised_profits.push(v.unrealised_profits[0]); }), aud),
@@ -12392,8 +12434,13 @@ test('the payroll tax grouping page’s worked example is the form’s first cas
 // Every Act's deduction turns on the group's Australian wages, so a blank taken as nil can free a liable group: both the
 // engine and the page refuse a group member whose interstate wages are blank in every place, citing that Act's clause.
 test('the payroll tax grouping engine and page refuse a group member whose interstate wages are blank, in every place', () => {
-  const result = (/** @type {Record<string, string>} */ form) => calculations.payrollGroupResult((/** @type {string} */ name) => (
-    { employer: 'A', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A', 'interstate-a': '0', ...form })[name] ?? '', aud);
+  const on = (/** @type {Record<string, string>} */ form) => (/** @type {string} */ name) => (
+    { employer: 'A', 'link-1': 'related', 'from-1': 'A', 'to-1': 'B', dge: 'A', 'interstate-a': '0', ...form })[name] ?? '';
+  const result = (/** @type {Record<string, string>} */ form) => calculations.payrollGroupResult(on(form), aud);
+  const refused = (/** @type {Record<string, string>} */ form, /** @type {string} */ message, /** @type {string} */ jurisdiction) => {
+    assert.throws(() => calculations.payrollTaxGroup(calculations.payrollGroupFormInput(on(form))), { code: 'payroll_tax_group.fact_invalid', message }, jurisdiction);
+    assert.throws(() => result(form), { message: 'Enter person B’s taxable wages in other states and territories, or 0.', field: 'interstate-b' }, jurisdiction);
+  };
   // Victoria, A $600,000 and B $300,000: taken as nil, B's blank frees the group; B's $5,000,000 elsewhere leaves it
   // liable with a nil deduction. South Australia, the ACT and Western Australia likewise.
   for (const [jurisdiction, a, b, deduction, clause] of [
@@ -12404,7 +12451,7 @@ test('the payroll tax grouping engine and page refuse a group member whose inter
   ]) {
     const form = { jurisdiction, 'taxable-a': a, 'taxable-b': b };
     const message = `B's interstate_wages is not stated: ${clause}, so state "0.00" where a member paid none.`;
-    assert.throws(() => result(form), { code: 'payroll_tax_group.fact_invalid', message }, jurisdiction);
+    refused(form, message, jurisdiction);
     const r = result({ ...form, 'interstate-b': '5000000' });
     assert.equal(r.rows[r.principal][1], deduction, jurisdiction);
     assert.doesNotMatch(r.note, /no member is liable/, jurisdiction);
@@ -12416,8 +12463,7 @@ test('the payroll tax grouping engine and page refuse a group member whose inter
     ['nt', "Payroll Tax Act 2009 (NT) Sch 1 cl 7 counts the group's actual interstate wages (GIW)"],
   ]) {
     const message = `B's interstate_wages is not stated: ${clause}, so state "0.00" where a member paid none.`;
-    assert.throws(() => result({ jurisdiction, 'taxable-a': '900000', 'taxable-b': '300000', order: 'B', allowed: 'yes' }),
-      { code: 'payroll_tax_group.fact_invalid', message }, jurisdiction);
+    refused({ jurisdiction, 'taxable-a': '900000', 'taxable-b': '300000', order: 'B', allowed: 'yes' }, message, jurisdiction);
   }
   // A business outside the group needs no figure.
   assert.equal(result({ jurisdiction: 'vic', 'taxable-a': '600000', 'taxable-b': '300000', 'interstate-b': '0', 'taxable-c': '1' }).rows[0][1],
@@ -13084,7 +13130,7 @@ test('the book-to-tax page sends each fact and line, and keeps BigInt AUD precis
     assert.throws(() => b2tPage({ [name]: 'yes' }), { code: `book_to_tax.${code}` });
   }
   assert.throws(() => b2tPage({ profit: '0' }), { message: /^The company can choose at most \$0\.00: /, field: 'deducted' });
-  assert.throws(() => b2tPage({ adjustments: 'Fines | permanent | add | 1.00 | extra' }), { code: 'book_to_tax.adjustment_invalid' });
+  assert.throws(() => b2tPage({ adjustments: 'Fines | permanent | add | 1.00 | extra' }), { message: /^Write reconciling item 1 as label \| /, field: 'adjustments' });
   const nil = b2tPage({ profit: '-0.00', adjustments: '\n\n', opening: '0.00', deducted: '0.00' });
   assert.equal(nil.inputs, '2025-26; accounting profit $0.00; net exempt income $0.00; earlier tax losses $0.00; tax losses chosen $0.00');
   assert.deepEqual(nil.rows[0], ['Taxable income', '$0.00']);

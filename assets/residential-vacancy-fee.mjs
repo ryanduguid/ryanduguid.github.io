@@ -278,16 +278,24 @@ export function residentialVacancyFee(call) {
 export function rvfFormInput(value) {
   const waived = value('waiver') === 'full';
   const start = value('start');
+  const aboveNil = (/** @type {string} */ name, /** @type {string} */ words) => {
+    const text = value(name).trim();
+    if (text !== '' && Number(text) === 0) throw Object.assign(new Error(`Enter ${words} above $0.`), { field: name });
+    return text;
+  };
   /** @type {Record<string, unknown>} */
   const call = { vacancy_year_start: start, held_full_vacancy_year: value('held') === 'yes',
     residentially_occupied_days: /^\d+$/.test(value('days').trim()) ? Number(value('days').trim()) : value('days'),
     return_lodged_on_time: value('lodged') === 'yes', exemption: value('exemption') || null, acquisition_basis: value('basis'),
     ownership: value('ownership'), application_fee_waiver: waived ? 'full' : 'none', vacancy_fee_waiver_or_remission: false,
     year: value('year'), scope_confirmed: true };
-  if (!waived && value('from') === 'stated') return { ...call, application_fee_payable: value('fee').trim() };
-  if (!waived) call.consideration = value('consideration').trim();
+  if (!waived && value('from') === 'stated') return { ...call, application_fee_payable: aboveNil('fee', 'an application fee') };
+  if (!waived) call.consideration = aboveNil('consideration', 'a consideration for the dwelling');
   if (!waived || start >= '2024-04-09') Object.assign(call, { dwelling_kind: value('kind'), application_date: value('applied') });
-  if (value('ownership') === 'tenants_in_common') call.ownership_share = value('share').trim();
+  if (value('ownership') === 'tenants_in_common') {
+    if (Number(value('share')) === 0) throw Object.assign(new Error('Enter the share held as a tenant in common, above 0 and below 1, such as 0.5 for half.'), { field: 'share' });
+    call.ownership_share = value('share').trim();
+  }
   return call;
 }
 

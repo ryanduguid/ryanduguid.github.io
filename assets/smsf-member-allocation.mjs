@@ -431,7 +431,13 @@ export function smsfMemberAllocationInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(v: number) => string} aud */
 export function smsfMemberAllocationResult(value, aud) {
   const input = smsfMemberAllocationFormInput(value);
-  const r = smsfMemberAllocation(input);
+  let r;
+  try {
+    r = smsfMemberAllocation(input);
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'smsf_member_allocation.refund_with_retirement_phase')) throw error;
+    throw Object.assign(new Error('The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.'), { field: 'income-tax' });
+  }
   const money = (/** @type {string} */ text) => aud(Number(text) || 0);
   /** @type {[string, string][]} */
   const rows = [

@@ -13,6 +13,7 @@
 // Litres of alcohol are held in billionths of a litre and duty in thousandths of a dollar, so each step is exact.
 
 import { dateArg, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { requireFields } from './money.mjs';
 
 export const ALCOHOL_YEARS = ['2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const PARAMS = /** @type {const} */ ([['lines', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);
@@ -282,10 +283,12 @@ export function alcoholFormInput(value) {
   for (let n = 1; n <= LINES_ON_PAGE; n += 1) {
     if (value(`volume-${n}`).trim() === '') continue;
     const product = value(`product-${n}`);
+    requireFields(value, [[`date-${n}`, `the day the goods on line ${n} were entered`], [`strength-${n}`, `the actual strength for line ${n}`]]);
     /** @type {Record<string, unknown>} */
     const line = { date: value(`date-${n}`), product, volume_litres: value(`volume-${n}`), strength_percent: value(`strength-${n}`) };
     if (value(`labelled-${n}`).trim() !== '') line.labelled_strength_percent = value(`labelled-${n}`);
     if (product === 'beer') {
+      requireFields(value, [[`container-${n}`, `the beer container size for line ${n}`]]);
       line.container_litres = value(`container-${n}`);
       if (value(`pressurised-${n}`) !== '') line.pressurised_system = value(`pressurised-${n}`) === 'yes';
     }

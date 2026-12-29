@@ -192,6 +192,11 @@ export function bookToTaxResult(value, aud) {
   try {
     a = bookToTax(input).amounts;
   } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'book_to_tax.adjustment_invalid') {
+      const item = /^adjustment (\d+)/.exec(error.message);
+      throw Object.assign(new Error(item ? `Write reconciling item ${item[1]} as label | permanent or temporary | add or subtract | amount, with a label of up to 200 characters and an amount from 0 to 1,000,000,000,000, to the cent and without commas.`
+        : `Enter at most ${MOST} reconciling items.`), { field: 'adjustments' });
+    }
     const most = error instanceof Error && 'code' in error && error.code === 'book_to_tax.losses_deducted_invalid' && /choose: ([\d.]+)/.exec(error.message);
     if (!most) throw error;
     throw Object.assign(new Error(`The company can choose at most ${formatted(most[1])}: the lesser of its income after deductions and the earlier losses left after net exempt income.`), { field: 'deducted' });

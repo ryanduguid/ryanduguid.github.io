@@ -399,6 +399,9 @@ export function tofaAmounts(call) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function tofaResult(value, aud) {
   const input = tofaFormInput(value);
+  if (input.financial_benefits.length < 2) {
+    throw Object.assign(new Error('Enter at least 2 financial benefits, each on its own line as date | amount.'), { field: 'benefits' });
+  }
   let r;
   try {
     r = tofaAccruals(input);

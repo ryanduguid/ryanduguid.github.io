@@ -24,6 +24,14 @@ export function number(value, { min = 0, max = 1e9, places = 2, integer = false,
   return result === 0 ? 0 : result;
 }
 
+/** Refuses the first blank field of a form in the page's words; the page then marks it.
+ * @param {(name: string) => string} value
+ * @param {[string, string][]} fields each field a calculation needs and what it holds, as in 'Enter …' */
+export function requireFields(value, fields) {
+  const blank = fields.find(([name]) => value(name).trim() === '');
+  if (blank) throw Object.assign(new Error(`Enter ${blank[1]}.`), { field: blank[0] });
+}
+
 /** Digits with an optional minus sign and decimal part, such as '-12.30', split into those parts;
  * null for anything else, '1.' and '.5' included.
  * @param {string} text */

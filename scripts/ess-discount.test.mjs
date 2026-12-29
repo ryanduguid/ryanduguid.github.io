@@ -187,6 +187,8 @@ test('the result shows each label, the taxing point when deferred and where anot
   const later = essDiscountResult(ask({ 'market-value': '2500', 'real-risk': 'yes', 'cost-base': '0', 'restrictions-lifted': '2026-08-01' }), aud);
   assert.deepEqual(later.rows.slice(1, 3), [['Treatment', 'Deferred (s 83A-105(3))'], ['Deferred taxing point', '2026-08-01 (s 83A-115(4))']]);
   assert.equal(later.note, 'The interest’s amount is included in 2026-27, not 2025-26');
+  assert.throws(() => essDiscountResult(ask({ 'market-value': '2500', 'taxable-income': '90000', 'cost-base': '0' }), aud),
+    { message: 'Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.', field: 'cost-base' });
   const startUp = essDiscountResult(ask({ 'market-value': '100', consideration: '90', 'start-up': 'yes', unlisted: 'yes',
     'under-ten-years': 'yes', turnover: '1000', 'employer-resident': 'yes', 'taxable-income': '1' }), aud);
   assert.deepEqual(startUp.rows[2], ['Start-up discount not included', '$10.00']);

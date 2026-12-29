@@ -11,6 +11,7 @@
 
 import { field, flag, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { percentFraction } from './gst-adjustments-page.mjs';
+import { requireFields } from './money.mjs';
 import { add, cmp, div, halfUp, mul, pyDecimal, q, sub } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
@@ -234,9 +235,11 @@ const FORM_ASSETS = [1, 2, 3];
  * @param {(name: string) => string} value */
 export function impairmentTestFormInput(value) {
   const optional = (/** @type {string} */ key, /** @type {string} */ name) => (value(name) === '' ? {} : { [key]: value(name) });
+  const rows = FORM_ASSETS.filter((n) => value(`label-${n}`) !== '');
+  requireFields(value, rows.map((n) => [`carrying-${n}`, `the carrying amount of asset ${n}`]));
   return { cash_flows: FORM_YEARS.map((n) => value(`flow-${n}`)).filter((flow) => flow !== ''),
     ...optional('terminal_value', 'terminal'), discount_rate: percentFraction(value('rate')), ...optional('fair_value_less_costs_of_disposal', 'fair'),
-    assets: FORM_ASSETS.filter((n) => value(`label-${n}`) !== '').map((n) => ({ label: value(`label-${n}`), carrying_amount: value(`carrying-${n}`),
+    assets: rows.map((n) => ({ label: value(`label-${n}`), carrying_amount: value(`carrying-${n}`),
       goodwill: value(`goodwill-${n}`) === 'yes', ...optional('floor', `floor-${n}`) })),
     revalued: value('revalued') === 'yes', non_controlling_interest: value('nci') === 'yes', year: value('year'), scope_confirmed: true };
 }

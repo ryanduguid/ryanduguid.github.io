@@ -330,7 +330,15 @@ const TREATMENTS = new Map([['no_discount', 'No discount (s 83A-20)'], ['start_u
 
 /** The page's result. @param {(name: string) => string} value @param {(n: number) => string} aud */
 export function essDiscountResult(value, aud) {
-  const r = essDiscount(essDiscountFormInput(value));
+  const input = essDiscountFormInput(value);
+  let r;
+  try {
+    r = essDiscount(input);
+  } catch (error) {
+    if (!(error instanceof Error && error.message.includes('is not an input of an interest whose treatment is'))) throw error;
+    throw Object.assign(new Error('Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.'),
+      { field: FORM_DEFERRAL.find((name) => value(name).trim() !== '') });
+  }
   const row = /** @type {Record<string, any>} */ (r.interests[0]);
   const money = (/** @type {string} */ key) => aud(Number(new Map(Object.entries(r.amounts)).get(key)));
   const rows = [['Discount on the interest', aud(Number(row.discount))],

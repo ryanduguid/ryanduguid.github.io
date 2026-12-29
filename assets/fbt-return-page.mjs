@@ -6,6 +6,7 @@
 
 import { fbtReturn, ITEM_23 } from './fbt-return.mjs';
 import { fbtInstalment } from './fbt-instalment.mjs';
+import { requireFields } from './money.mjs';
 
 /** The benefit rows the form offers. */
 export const FBT_RETURN_ROWS = 6;
@@ -29,6 +30,7 @@ export function fbtFormInput(value) {
   const kind = value('kind');
   if (kind !== 'taxable') input.employer_kind = kind;
   if (kind === 'rebatable') {
+    requireFields(value, [['rebatable-days', 'the rebatable days in the year'], ['employer-days', 'the employer days in the year']]);
     input.rebatable_days = days(value('rebatable-days'));
     input.employer_days = days(value('employer-days'));
   }
@@ -44,6 +46,11 @@ export function fbtFormInput(value) {
     if (ALWAYS_EXCLUDED.includes(field('label')) && field('excluded') !== 'yes') {
       throw Object.assign(new Error(`Set ‘Excluded from reporting’ to Yes for benefit ${n}: category ${field('label')} is always excluded.`), { field: `b${n}-excluded` });
     }
+    requireFields(value, [[`b${n}-gross`, `the gross taxable value of benefit ${n}`], [`b${n}-taxable`, `the taxable value of benefit ${n}`]]);
+    const cents = (/** @type {string} */ name) => Math.round(Number(field(name)) * 100);
+    if (cents('contribution') + cents('taxable') > cents('gross')) {
+      throw Object.assign(new Error(`The employee contribution and taxable value of benefit ${n} together exceed its gross taxable value.`), { field: `b${n}-gross` });
+    }
     /** @type {Record<string, unknown>} */
     const b = { employee: field('employee'), label: field('label'), gst_type: field('type'), excluded: field('excluded') === 'yes',
       gross_taxable_value: field('gross'), taxable_value: field('taxable') };
@@ -51,7 +58,10 @@ export function fbtFormInput(value) {
     const extra = field('extra');
     if (extra === 'packaged') b.entertainment = 'salary_packaged';
     if (extra === 'not-packaged') b.entertainment = 'not_salary_packaged';
-    if (extra === 'ev') Object.assign(b, { electric_car_exempt: true, reportable_taxable_value: field('reportable') });
+    if (extra === 'ev') {
+      requireFields(value, [[`b${n}-reportable`, `the notional taxable value of the electric car in benefit ${n}`]]);
+      Object.assign(b, { electric_car_exempt: true, reportable_taxable_value: field('reportable') });
+    }
     benefits.push(b);
   }
   input.benefits = benefits;
@@ -107,6 +117,8 @@ export function fbtInstalmentFormInput(value) {
 /** The instalment form's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function fbtInstalmentResult(value, aud) {
   const input = fbtInstalmentFormInput(value);
+  requireFields(value, input.estimated_tax === undefined ? [['ato-instalment', 'the ATO instalment amount at F1']] : [['estimate', 'the estimated FBT for the year at F2']]);
+  if (input.estimated_tax !== undefined && input.quarter !== 1) requireFields(value, [['previous', 'the instalments for the year that fell due before this one, or 0']]);
   const r = fbtInstalment(input);
   const a = (/** @type {unknown} */ text) => aud(Number(text));
   const inputs = `quarter ${r.quarter} of the FBT year ended 31 March ${r.year}, `

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { financeSchedule } from './finance-schedule.mjs';
-import { ratioCents } from './money.mjs';
+import { ratioCents, requireFields } from './money.mjs';
 
 // Borrowing expenses under ITAA 1997 s 25-25 for several loans and every income year of each:
 // the `borrowing-expenses-schedule` command of ryanduguid/australian-accounting ported line for
@@ -499,6 +499,7 @@ export function borrowingFormInput(value) {
   for (let n = 1; n <= FORM_LOANS; n += 1) {
     if (blank(value(`expenses-${n}`))) continue;
     if (loans.length !== n - 1) throw new Error(`Fill in loan ${n - 1} before loan ${n}.`);
+    requireFields(value, [[`start-${n}`, `the day the money for loan ${n} was first borrowed`]]);
     const optional = (/** @type {string} */ name) => (blank(value(name)) ? null : value(name));
     /** @type {Record<string, unknown>} */
     const loan = { borrowing_expenses: value(`expenses-${n}`), loan_start: value(`start-${n}`), loan_term_end: optional(`term-end-${n}`),

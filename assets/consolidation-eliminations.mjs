@@ -506,10 +506,43 @@ export function consolidationInputsText(x, aud) {
     + `${some(x.intra_group_transactions, 'intra-group transaction')}, ${some(x.unrealised_profits, 'unrealised profit')} at a tax rate of ${x.tax_rate}`;
 }
 
+/** The page's words for a refusal that names the command's fields, and the field to mark; null for any other.
+ * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x @returns {[string, string] | null} */
+function pageRefusal(message, x) {
+  if (message.includes('nci_at_acquisition')) {
+    return ['Enter the non-controlling interest at acquisition: 0 for a wholly owned subsidiary, or an amount above 0 for any other (AASB 3 para 19).', 'nci'];
+  }
+  const subName = x.subsidiaries[0].name;
+  // How the command starts a row's refusal, the text area, its title, and what its text cells and its figure are.
+  const areas = [[`${x.parent.name} line`, 'parent-lines', 'the parent’s trial balance', 'the account', 'amount'],
+    [`${subName} line`, 'sub-lines', 'the subsidiary’s trial balance', 'the account', 'amount'],
+    [`${subName} equity_at_acquisition`, 'equity', 'the subsidiary’s equity at acquisition', 'the account', 'amount'],
+    ['intra-group balance', 'balances', 'the intra-group balances', 'each entity and account', 'amount'],
+    ['intra-group transaction', 'transactions', 'the intra-group income and expenses', 'each entity and account', 'amount'],
+    ['unrealised profit', 'unrealised', 'the unrealised profit in closing inventory', 'each entity and account', 'profit']];
+  for (const [start, name, title, text, figure] of areas) {
+    const row = message.startsWith(`${start} `) ? /^(\d+): (.*)$/s.exec(message.slice(start.length + 1)) : null;
+    const where = `on line ${row?.[1]} of ${title}`;
+    if (row?.[2].startsWith('class must')) return [`Enter the class ${where} as asset, liability, equity, income or expense.`, name];
+    if (row?.[2].startsWith('must be text')) return [`Enter ${text} ${where}, in up to ${LONGEST_LABEL} characters.`, name];
+    if (row?.[2].startsWith('must be a decimal')) {
+      return [`Enter the ${figure} ${where} to the cent and without commas, such as 1250.50, `
+        + `${row[2].endsWith('either side of nil.') ? 'up to 1,000,000,000,000 either side of 0' : 'from 0 to 1,000,000,000,000'}.`, name];
+    }
+  }
+  return message.includes('equity_at_acquisition') ? [message.replace('equity_at_acquisition', 'equity at acquisition'), 'equity'] : null;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function consolidationResult(value, aud) {
   const input = consolidationFormInput(value);
-  const r = consolidationEliminations(input);
+  let r;
+  try {
+    r = consolidationEliminations(input);
+  } catch (error) {
+    const words = error instanceof Error ? pageRefusal(error.message, input) : null;
+    throw words ? Object.assign(new Error(words[0]), { field: words[1] }) : error;
+  }
   const a = r.amounts;
   const money = (/** @type {string} */ text) => aud(Number(text));
   return { inputs: consolidationInputsText(input, aud), principal: 0,
