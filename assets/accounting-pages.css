@@ -531,6 +531,11 @@
     margin-block: var(--space-4) var(--space-3);
   }
 
+  /* Fields that the opening answers show stay in view until the script decides. */
+  .accounting-page form:not(:has(.calc-example-actions)) [data-opens] {
+    display: block;
+  }
+
   .accounting-page output:has(> [data-loading]) {
     position: relative;
   }

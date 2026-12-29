@@ -106,7 +106,7 @@
 <label class="field" for="fx-currency">Currency code, such as USD<input enterkeyhint="next" id="fx-currency" name="fx-currency" type="text" maxlength="3" pattern="[A-Za-z]{3}" autocapitalize="characters" value="USD" required /></label>
 <label class="field" for="fx-amount">Amount in that currency (up to 4 decimal places)<input enterkeyhint="next" id="fx-amount" name="fx-amount" type="number" inputmode="decimal" min="0" max="1000000000000" step="0.0001" value="6000" required /></label>
 </div>
-<fieldset data-show-field="fx-kind" data-show-values="ordinary_income"><legend>When the income was derived and received</legend>
+<fieldset data-show-field="fx-kind" data-show-values="ordinary_income" hidden disabled data-opens><legend>When the income was derived and received</legend>
 <div class="form-grid">
 <label class="field" for="fx-derived">Date derived<input id="fx-derived" name="fx-derived" type="date" min="1900-01-01" max="2100-12-31" value="2026-01-15" required /></label>
 <label class="field" for="fx-received">Date received, if received (optional)<input id="fx-received" name="fx-received" type="date" min="1900-01-01" max="2100-12-31" /></label>
@@ -153,7 +153,7 @@
 <label class="field" for="fx-rate-date">Date the rate is for<input id="fx-rate-date" name="fx-rate-date" type="date" min="1900-01-01" max="2100-12-31" required /></label>
 </div>
 </fieldset>
-<fieldset data-show-field="fx-basis" data-show-values="average"><legend>The averaging period, up to 12 months</legend>
+<fieldset data-show-field="fx-basis" data-show-values="average" hidden disabled data-opens><legend>The averaging period, up to 12 months</legend>
 <div class="form-grid">
 <label class="field" for="fx-from">From<input id="fx-from" name="fx-from" type="date" min="1900-01-01" max="2100-12-31" value="2025-07-01" required /></label>
 <label class="field" for="fx-to">To<input id="fx-to" name="fx-to" type="date" min="1900-01-01" max="2100-12-31" value="2026-06-30" required /></label>
