@@ -40,7 +40,14 @@ test('a pasted negative stays negative, and text that is not a figure is refused
   await paste(actual, '1,250.50 CR');
   await expect(actual).toHaveValue('-1250.50');
   await expect(actual).toHaveAttribute('aria-invalid', 'true');
-  await expect(form.locator('.field-error')).toHaveText('Not pasted. Enter a number using digits only.');
+  await expect(form.locator('.field-error')).toHaveText('Not pasted, so this is still -1250.50. Enter a number using digits only.');
+  await paste(actual, '1.7.2026');
+  await expect(actual).toHaveValue('-1250.50');
+  // The result uses the figure still in the field, so the error goes.
+  await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(form.locator('output .result-rows').first()).toBeVisible();
+  await expect(form.locator('.field-error')).toHaveCount(0);
+  await paste(actual, 'abc');
   await actual.fill('90');
   await expect(form.locator('.field-error')).toHaveCount(0);
 });
@@ -50,6 +57,8 @@ test('a text field still takes a pasted fraction', async ({ page }) => {
   const life = form.locator('[name="effective-life"]');
   await paste(life, '6 2/3');
   await expect(life).toHaveValue('6 2/3');
+  await paste(life, '96 months');
+  await expect(life).toHaveValue('96 months');
   await expect(form.locator('.field-error')).toHaveCount(0);
 });
 

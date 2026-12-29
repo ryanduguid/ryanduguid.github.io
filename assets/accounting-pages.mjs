@@ -17,7 +17,6 @@ import {
   parseScenarioJson,
   parseShareFragment,
   readFormValues,
-  typedValue,
   readStoredIncomeYear,
   resolveIncomeYear,
   showsFor,
@@ -256,7 +255,7 @@ function initialiseCalculators({
     let csv = '';
     const cashDownload = form.querySelector('#download-cash');
     const csvDownload = form.querySelector('button[data-csv]');
-    const value = name => typedValue(form.elements.namedItem(name));
+    const value = name => fieldErrors.typedValue(form.elements.namedItem(name));
     const money = name => aud(Number(value(name)));
     const conditionalFields = form.querySelectorAll('fieldset[data-show-field]');
     const showFields = () => {
@@ -429,16 +428,12 @@ function initialiseCalculators({
       // A result taller than the window ends up aligned to its foot; its answer is at the top.
       output.querySelector('.result-row--principal')?.scrollIntoView({ behavior: 'instant', block: 'nearest' });
     };
-    /** The field that the last refusal marked: the reader may settle it in another field.
-     * @type {HTMLElement | null} */
-    let refused = null;
     const markProblem = (error, fallback) => { // eslint-disable-line xss/no-mixed-html -- sets field text and focus only, never returns HTML
       const name = error?.field;
       const found = typeof name === 'string' && (form.elements.namedItem(name) || form.elements.namedItem(name.replaceAll('_', '-')));
       const control = found instanceof RadioNodeList ? [...found].find((radio) => radio.checked) ?? found[0] : found;
       if (control instanceof HTMLElement && !control.matches(':disabled')) {
         fieldErrors.showFieldError(control, inputMessage(error), false);
-        refused = control;
         const drawer = control.closest('details');
         if (drawer) drawer.open = true;
         control.focus();
@@ -517,8 +512,6 @@ function initialiseCalculators({
     form.addEventListener('submit', event => {
       event.preventDefault();
       invalidate();
-      if (refused) fieldErrors.clearFieldError(refused);
-      refused = null;
       if (!fieldErrors.reportFirstInvalid(form)) {
         emitChart('duguid:calculator-invalid', null);
         return;

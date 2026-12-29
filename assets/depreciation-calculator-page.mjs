@@ -14,7 +14,7 @@ import {
   readCalculation, scheduleColumns, scheduleCsv, years,
 } from './depreciation-working.mjs';
 import { copyButton } from './copy-result.mjs';
-import { clearFieldError, reportFirstInvalid, watchPastedNumbers } from './field-errors.mjs';
+import { clearFieldError, reportFirstInvalid, typedValue, watchPastedNumbers } from './field-errors.mjs';
 
 /** @typedef {import('./depreciation-rates.mjs').Entry} Entry */
 /** @typedef {import('./depreciation-working.mjs').Run} Run */
@@ -177,7 +177,7 @@ function refuse(control, error) {
  * @template T @param {HTMLInputElement} control @param {(text: string) => T} parse @returns {T | null} */
 function read(control, parse) {
   try {
-    return parse(control.value);
+    return parse(typedValue(control));
   } catch (error) {
     refuse(control, error);
     return null;

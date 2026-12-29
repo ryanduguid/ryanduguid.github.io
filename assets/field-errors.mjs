@@ -27,20 +27,33 @@ export function isMoneyField(control) {
 }
 
 // Accounts write a loss as '(1,250.50)', and results here print U+2212 for a minus. A browser drops
-// what a number field cannot hold, so either one would arrive as a positive amount.
-export function pastedNumber(text) {
+// what a number field cannot hold, so either one would arrive as a positive amount. A unit is dropped
+// only if the field's label names it: '5 years' is not 5 monthly payments.
+export function pastedNumber(text, label = '') {
   if (text.length > 200) return null;
-  const value = text.trim()
-    .replace(/\s*(?:AUD|%|km|hours?|days?|weeks?|months?|years?)$/i, '')
-    .replace(/([-\u2212\u2013$(])\s+|\s+(?=\))/g, '$1')
+  const unit = /(?:%|[a-z]{2,})$/i.exec(text.trim())?.[0].toLowerCase() ?? '';
+  if (unit && unit !== 'aud' && !label.toLowerCase().split(/[^a-z%]+/).includes(unit)) return null;
+  const value = text.trim().slice(0, -unit.length || undefined).trim()
+    .replace(/^AUD\s*|^A(?=\$)/i, '')
+    .replace(/([-+\u2212\u2013$(])\s+|\s+(?=\))/g, '$1')
     .replace(/^\$\(/, '($')
     .replace(/^\((.+)\)$/, '-$1')
-    .replace(/^[\u2212\u2013]/, '-');
+    .replace(/^(\$?)[-\u2212\u2013]/, '-$1')
+    .replace(/^\+/, '');
   const parts = value.replace(/^-?\$?/, '').replace(/^\./, '0.').split('.', 3);
   if (parts.length > 2 || (parts.length === 2 && !/^\d+$/.test(parts[1]))) return null;
   const [first, ...groups] = parts[0].split(',');
   if (!/^\d+$/.test(first) || (groups.length && first.length > 3) || groups.some(group => !/^\d{3}$/.test(group))) return null;
   return value.replace(/[$,]/g, '').replace(/^-?(?=\.)/, '$&0');
+}
+
+/**
+ * A control's value, with the 0 that a typed '.5' leaves out and the calculators need.
+ * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} control
+ */
+export function typedValue(control) {
+  const { inputMode, type, value } = control;
+  return type === 'number' || inputMode === 'decimal' ? value.replace(/^-?(?=\.)/, '$&0') : value;
 }
 
 /** Reads a pasted figure as written. A number field that cannot hold it says so; a text field takes the text. */
@@ -49,12 +62,12 @@ export function watchPastedNumbers(form) {
     const control = event.target;
     if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-money]')) return;
     const text = event.clipboardData?.getData('text/plain').trim();
-    if (!text || /^[+-]?[\d.]+$/.test(text)) return;
-    const digits = pastedNumber(text);
+    if (!text || /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(text)) return;
+    const digits = pastedNumber(text, control.labels?.[0]?.textContent ?? '');
     if (digits === null && control.type !== 'number') return;
     event.preventDefault();
     if (digits === null) {
-      showFieldError(control, 'Not pasted. Enter a number using digits only.');
+      showFieldError(control, `Not pasted${control.value && `, so this is still ${control.value}`}. Enter a number using digits only.`);
       return;
     }
     control.value = digits;
@@ -170,8 +183,10 @@ export function showFieldError(control, text = fieldErrorMessage(control), annou
   control.setAttribute('aria-describedby', [...tokens].join(' '));
 }
 
-// Mark every invalid field but announce and focus only the first.
+// Mark every invalid field but announce and focus only the first. An earlier refusal goes: another
+// field may have settled it.
 export function reportFirstInvalid(form) {
+  for (const control of form.querySelectorAll('[aria-invalid]')) clearFieldError(control);
   let first;
   const radioGroups = new Set();
   for (const control of form.elements) {
