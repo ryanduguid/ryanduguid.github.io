@@ -139,6 +139,18 @@ for (const calculator of PRIVACY_PAGES) {
   }
 }
 
+test('a calculator whose script cannot load says so, and Retry recovers it', async ({ page }) => {
+  const start = '**/assets/calculator-state.mjs*';
+  await page.route(start, (route) => route.abort());
+  await page.goto('/tools/business-calculators/gst/');
+  const calculate = page.getByRole('button', { name: 'Calculate', exact: true });
+  await expect(page.getByText('Calculators could not load.')).toBeVisible();
+  await expect(calculate).toBeDisabled();
+  await page.unroute(start);
+  await page.getByRole('button', { name: 'Retry loading calculators' }).click();
+  await expect(calculate).toBeEnabled();
+});
+
 test.describe('calculator privacy check', () => {
   test.use({ javaScriptEnabled: false });
   test('sees the figure leave when a form has no dialog method', async ({ page }) => {

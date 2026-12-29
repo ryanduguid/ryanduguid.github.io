@@ -46,4 +46,23 @@
     });
     applyLayout(layout.matches);
   }
+
+  // A page script that fails to load leaves its form disabled, so say why and offer a retry.
+  window.addEventListener?.('error', ({ target, filename }) => {
+    if (!(target.src ? /\/accounting-pages\.mjs/ : /\/assets\/[\w-]+\.mjs/).test(target.src || filename)) return;
+    for (const form of doc.querySelectorAll('form[data-calculator]')) {
+      if (!form.querySelector('fieldset').disabled) continue;
+      const retry = doc.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Retry loading calculators';
+      retry.addEventListener('click', async () => {
+        retry.disabled = true;
+        // A plain reload can reuse old cached modules, so fetch them again first.
+        const modules = performance.getEntriesByType('resource').filter(({ name }) => name.includes('.mjs'));
+        await Promise.allSettled(modules.map(({ name }) => fetch(name, { cache: 'reload' })));
+        location.reload();
+      });
+      form.querySelector('output').replaceChildren('Calculators could not load. ', retry);
+    }
+  }, true);
 }
