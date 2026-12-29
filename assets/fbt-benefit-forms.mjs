@@ -94,7 +94,7 @@ function meal(form, calculate, { aud, value, money }) {
   // The years from the register's first valid year to the year before this one, oldest first.
   const years = [];
   for (let ended = first; ended < Number(year.ended); ended += 1) years.push(ended);
-  const earlier = years.map((ended) => form.elements.namedItem(`earlier-${ended}`)?.value ?? '');
+  const earlier = years.map((ended) => form.elements.namedItem(`earlier-${ended}`) ? value(`earlier-${ended}`) : '');
   const r = calculate.fbtMealEntertainment({ method, expenses: value('expenses'), registerBenefits: value('register-benefits'),
     registerTotal: value('register-total'), firstYear: value('first-year'), earlier }, year);
   if (method === 'split') {

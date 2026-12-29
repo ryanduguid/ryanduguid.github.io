@@ -103,6 +103,7 @@ Yes. Alongside the tax deduction for up to 3 loans (including refinancing chains
 - Rental property calculator
 - Loan repayment schedule calculator
 - Deductions questions
+- Blackhole expenditure calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -117,3 +118,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Deductions questions: https://duguid.com.au/tools/accounting-questions/deductions/
+- Blackhole expenditure calculator: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/

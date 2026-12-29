@@ -89,6 +89,7 @@ Rent assistance equals 75 cents for each dollar of fortnightly rent above the th
 
 - Age pension calculator
 - JobSeeker payment calculator
+- Family Tax Benefit Part B calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
@@ -100,3 +101,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - Age pension calculator: https://duguid.com.au/tools/business-calculators/age-pension/
 - JobSeeker payment calculator: https://duguid.com.au/tools/business-calculators/jobseeker-payment/
+- Family Tax Benefit Part B calculator: https://duguid.com.au/tools/business-calculators/ftb-part-b/

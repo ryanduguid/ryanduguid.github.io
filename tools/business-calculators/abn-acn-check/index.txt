@@ -77,6 +77,7 @@ No. The check is arithmetic only and calls no external register; unissued number
 
 - ASIC fees calculator
 - Tax invoice generator
+- DGR and charity endorsement review
 
 Check digit test only. Confirm registration separately.
 
@@ -89,3 +90,4 @@ Check digit test only. Confirm registration separately.
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
 - ASIC fees calculator: https://duguid.com.au/tools/business-calculators/asic-fees/
 - Tax invoice generator: https://duguid.com.au/tools/business-calculators/tax-invoice/
+- DGR and charity endorsement review: https://duguid.com.au/tools/business-calculators/endorsement-review/

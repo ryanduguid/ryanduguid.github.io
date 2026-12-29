@@ -901,7 +901,7 @@
   },
 
   "home-guarantee": {
-    "checked": "2026-12-02",
+    "checked": "2026-12-29",
     "function": "homeGuarantee",
     "example": "On {call.0.issue_date} in {call.0.year}, a {call.0.stream=first_home:First Home Guarantee} loan of {call.0.loan_amount} in {call.0.area=nsw_capital_regional:a New South Wales capital city or regional centre} for {call.0.borrowers|n} borrowers on a {call.0.property_value} home gives a {result.loan_to_value_ratio|n}% loan-to-value ratio and {result.deposit} deposit. It sits within the {result.price_cap} price cap, {call.0.facts.no_property_10_years=true:assuming every eligibility fact of the Housing Australia Investment Mandate Direction holds}.",
     "rows": [
@@ -2075,7 +2075,7 @@
     ]
   },
   "portable-lsl-levy": {
-    "checked": "2026-11-24",
+    "checked": "2026-12-29",
     "function": "plslFigures",
     "example": "{call.0.jurisdiction=vic:In Victoria}, an employer in the {call.0.scheme=community_services:community services} scheme paying {call.0.ordinary_wages} of ordinary wages in {call.0.year} owes a portable long service leave levy of {result.levy}.",
     "rows": [

@@ -233,6 +233,8 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - llms.txt: https://duguid.com.au/llms.txt
 - monthly-close-control-plane/v2.2.0: https://github.com/ryanduguid/MonthEndgame/releases/tag/monthly-close-control-plane/v2.2.0
 - review-ready-gate/v1.5.1: https://github.com/ryanduguid/MonthEndgame/releases/tag/review-ready-gate/v1.5.1
+- Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
+- portable LSL levy calculator: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - Reformed Agent page: https://duguid.com.au/reformed-agent/
 - v0.25.10: https://github.com/yungSNAT/reformed-agent/releases/tag/v0.25.10
 - aus-accounting-connector/v0.5.0: https://github.com/ryanduguid/australian-accounting/releases/tag/aus-accounting-connector/v0.5.0
@@ -324,7 +326,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - instant asset write-off: https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - depreciation pools: https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - CGT roll-overs: https://duguid.com.au/tools/business-calculators/cgt-rollover/
-- Announced tax measures: https://duguid.com.au/rates/announced-not-yet-law/
 - Lump sum in arrears: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
 - Payday Super charge: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - tax invoice: https://duguid.com.au/tools/business-calculators/tax-invoice/
@@ -373,7 +374,6 @@ Published 30 August 2026. Last reviewed 28 December 2026.
 - ABN and ACN check digit checker: https://duguid.com.au/tools/business-calculators/abn-acn-check/
 - residential vacancy fee: https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/
 - ESIC tax offset: https://duguid.com.au/tools/business-calculators/esic/
-- portable LSL levy: https://duguid.com.au/tools/business-calculators/portable-lsl-levy/
 - employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/
 - depreciation register data file: https://duguid.com.au/tools/depreciation-rates/effective-life.json
 - blackhole expenditure: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
