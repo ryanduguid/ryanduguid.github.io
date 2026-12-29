@@ -558,7 +558,7 @@
 
   /* Fields that the opening answers show stay in view until the script decides. */
   .accounting-page form:not(:has(.calc-example-actions)) [data-opens] {
-    display: block;
+    display: grid;
   }
 
   .accounting-page output:has(> [data-loading]) {
