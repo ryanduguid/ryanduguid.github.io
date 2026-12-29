@@ -302,10 +302,28 @@ export function trustStreamingInputsText(x, aud) {
   return parts.join('; ');
 }
 
+/** How a refusal that 1 of the trust's amounts answers starts, and that amount's form field. */
+const REFUSAL_FIELDS = [['Franking credits cannot exceed', 'credits'], ['Deductions directly relevant to the franked distributions cannot', 'franked-deductions'],
+  ['Enter the capital gain before', 'gain'], ['The capital gain remaining after losses and concessions must', 'gain-remaining']];
+
+/** The form field a refusal is about, if it is about 1. @param {string} message @param {(name: string) => string} value */
+function refusedField(message, value) {
+  if (!message.includes(': the amounts specifically entitled to are part of')) return REFUSAL_FIELDS.find(([start]) => message.startsWith(start))?.[1];
+  const held = (/** @type {number} */ n, /** @type {string} */ part) => cents(value(`b${n}-${part}`) || '0');
+  const row = [1, 2, 3, 4].find((n) => held(n, 'gain') + held(n, 'franked') > held(n, 'entitlement'));
+  return `b${row}-${held(Number(row), 'gain') > held(Number(row), 'entitlement') ? 'gain' : 'franked'}`;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function trustStreamingResult(value, aud) {
   const input = trustStreamingFormInput(value);
-  const r = trustStreaming(input);
+  let r;
+  try {
+    r = trustStreaming(input);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    throw Object.assign(refused, { field: refusedField(refused.message, value) });
+  }
   const t = r.trustee;
   const pct = (/** @type {number | null} */ p) => (p === null ? 'not needed' : `${p.toLocaleString('en-AU', { maximumFractionDigits: 2 })}%`);
   const rows = [['Net income of the trust', aud(r.amounts.netIncome)], ['Division 6E net income, shared by present entitlement', aud(r.amounts.division6ENetIncome)],

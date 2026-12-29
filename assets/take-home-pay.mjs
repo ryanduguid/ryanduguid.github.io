@@ -6,7 +6,7 @@
 // guarantee. It also works the PAYG amount withheld from each pay under the Commissioner's Schedules 1
 // and 8 for the year, which is a different figure from the year's tax spread evenly.
 import { daysInYear, incomeTax, medicareLevySurcharge } from './income-tax.mjs';
-import { cents as amountCents, ratioCents } from './money.mjs';
+import { cents as amountCents, fieldError, ratioCents } from './money.mjs';
 import { studyLoanRepayment } from './study-loan.mjs';
 import { PAYS, withholding } from './payg-withholding.mjs';
 
@@ -158,7 +158,7 @@ export function takeHomePay(pay) {
   else superGuarantee = nearest(capCents * tenths, 1000);
   const salary = pay.includesSuper ? entered - superGuarantee : entered;
   const sacrifice = amountCents(pay.sacrifice) * pays;
-  if (sacrifice > salary) throw new Error('Enter salary sacrifice no more than the salary.');
+  if (sacrifice > salary) throw fieldError('Enter salary sacrifice no more than the salary.', 'sacrifice');
   const paid = salary - sacrifice;
   const resident = pay.residency === 'resident';
   const deduction = pay.year >= STANDARD_DEDUCTION_FROM && resident ? Math.min(100000, paid) : 0;

@@ -379,11 +379,32 @@ export function wetInputsText(input, aud) {
   return [input.year, ...dealings, salesText, rebate].filter(Boolean).join('; ');
 }
 
+/** A refusal of a dealing's price or quantity with the field to mark; a dealing is numbered by its row on the page.
+ * @param {Error} error @param {(name: string) => string} value */
+function pageRefusal(error, value) {
+  const [, at, why] = /^Dealing (\d): (the quantity|enter the (?:retail |purchase )?price)/.exec(error.message) ?? [];
+  if (!at) return error;
+  const n = Array.from({ length: WET_FORM_DEALINGS }, (_, i) => i + 1).filter((i) => value(`kind-${i}`) !== '')[Number(at) - 1];
+  const refused = (/** @type {string} */ field) => Object.assign(error, { message: error.message.replace(/\d/, String(n)), field });
+  const quantities = why === 'the quantity';
+  if (quantities && !scaled(value(`quantity-${n}`), 4)) return refused(`quantity-${n}`);
+  if (!quantities && !(why === 'enter the price' && ['retail_sale', 'own_use'].includes(value(`kind-${n}`)))) return refused(`price-${n}`);
+  // Any other is in the period's wholesale sales, whose blank rows are not read.
+  const sale = Array.from({ length: WET_FORM_SALES }, (_, j) => j + 1).filter((j) => value(`sale-quantity-${j}`) || value(`sale-price-${j}`))
+    .find((j) => (quantities ? !scaled(value(`sale-quantity-${j}`), 4) : scaled(value(`sale-price-${j}`), 2) === null));
+  return refused(`sale-${quantities ? 'quantity' : 'price'}-${sale}`);
+}
+
 /** The page's result: the totals and labels as rows, and each dealing in the table.
  * @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function wineEqualisationTaxResult(value, aud) {
   const input = wetFormInput(value);
-  const r = wineEqualisationTax(input);
+  let r;
+  try {
+    r = wineEqualisationTax(input);
+  } catch (error) {
+    throw pageRefusal(/** @type {Error} */ (error), value);
+  }
   const claimed = r.dealings.some((d) => d.rebate);
   const rows = [['Wine tax for the period', aud(r.wineTax)], ['Label 1C, WET payable, in whole dollars', aud(r.label1c)]];
   if (claimed) {

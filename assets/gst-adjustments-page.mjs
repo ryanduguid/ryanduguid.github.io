@@ -183,6 +183,8 @@ function workedAdjustment(value, worksheet, input) {
     const nil = NIL.find(([key]) => message.startsWith(`${key} of nil`));
     if (nil) throw Object.assign(new Error(`Enter ${/^e/.test(nil[2]) ? 'an' : 'a'} ${nil[2]} above 0%, or leave it blank if it is 100%.`), { field: nil[1] });
     if (message.startsWith('attributed_period_end must be')) throw fieldError('Enter the last day of the tax period, which must be the last day of a month.', 'cp-attributed');
+    const part = /^The (current|future) financial acquisitions’ credits cannot exceed/.exec(message);
+    if (part) throw fieldError(message, `fat-${part[1]}-financial`);
     if (message.startsWith('ended_on falls')) throw Object.assign(new Error(message.replace('ended_on', 'The day the application ended')), { field: 'cp-ended' });
     throw error;
   }

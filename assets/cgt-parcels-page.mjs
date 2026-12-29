@@ -14,9 +14,9 @@ const WORDS = new Map([['acquisition_cost', 'the purchase cost'], ['incidental_c
   ['capital_proceeds', 'the sale proceeds'], ['units', 'the number of units'], ['acquired', 'the purchase date'],
   ['date', 'the sale date'], ['security', 'the code'], ['parcel', 'the parcel name']]);
 
-/** A refusal of the page's input. @param {string} message @returns {never} */
-function refused(message) {
-  throw Object.assign(new Error(message), { code: 'cgt_parcels.page_input' });
+/** A refusal of the page's input. @param {string} message @param {string} [field] @returns {never} */
+function refused(message, field) {
+  throw Object.assign(new Error(message), { code: 'cgt_parcels.page_input', field });
 }
 
 /** The command's refusal in the page's words: its parcel or disposal number as the form's line, and the input
@@ -35,7 +35,7 @@ export function parcelLines(text) {
   return lines(text).map((entries, i) => {
     if (entries.length < 6 || entries.length > 9) {
       refused(`Parcel line ${i + 1}: enter a name, the code, the purchase date, the units, the purchase cost and the buying costs, `
-        + 'then optionally the costs of owning, the capital improvements and the title costs, separated by spaces.');
+        + 'then optionally the costs of owning, the capital improvements and the title costs, separated by spaces.', 'parcel-lines');
     }
     const [parcel, security, acquired, units, cost, incidental, owning, improvements, title] = entries;
     return { parcel, security, acquired, units, acquisition_cost: cost, incidental_costs: incidental,
@@ -51,12 +51,12 @@ export function saleLines(text, selected) {
     const [security, date, units, proceeds, selling, ...picks] = entries;
     if (entries.length < 5 || (selected ? picks.length === 0 : picks.length > 0)) {
       refused(`Sale line ${i + 1}: enter the code, the sale date, the units, the sale proceeds and the selling costs`
-        + `${selected ? ', then each parcel sold as name:units' : ''}, separated by spaces.`);
+        + `${selected ? ', then each parcel sold as name:units' : ''}, separated by spaces.`, 'sale-lines');
     }
     const sale = { security, date, units, capital_proceeds: proceeds, incidental_costs: selling };
     return selected ? { ...sale, parcels: picks.map((pick) => {
       const at = pick.lastIndexOf(':');
-      if (at < 1) refused(`Sale line ${i + 1}: enter each parcel sold as name:units, such as A:100.`);
+      if (at < 1) refused(`Sale line ${i + 1}: enter each parcel sold as name:units, such as A:100.`, 'sale-lines');
       return { parcel: pick.slice(0, at), units: pick.slice(at + 1) };
     }) } : sale;
   });
@@ -83,7 +83,10 @@ export function cgtParcelsResult(value, aud) {
   try {
     r = cgtParcels(input);
   } catch (error) {
-    if (error instanceof Error && 'code' in error && String(error.code).startsWith('cgt_parcels.')) refused(inPageWords(error.message));
+    if (error instanceof Error && 'code' in error && String(error.code).startsWith('cgt_parcels.')) {
+      const words = inPageWords(error.message).replace('a YYYY-MM-DD date from 1900 to 2100', 'a day from 1900 to 2100, such as 2026-02-02');
+      refused(words, [['Parcel line', 'parcel-lines'], ['Sale line', 'sale-lines']].find(([start]) => words.startsWith(start))?.[1]);
+    }
     throw error;
   }
   const a = new Map(Object.entries(r.amounts));

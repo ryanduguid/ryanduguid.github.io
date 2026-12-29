@@ -12,6 +12,7 @@
 // compilation 264 and the ATO's crypto asset pages on 29 November 2026.
 
 import { addMonths, field, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const CRYPTO_CGT_YEARS = ['2025-26', '2026-27'];
 const PARAMS = /** @type {const} */ ([['entity', 'raw'], ['identification', 'raw'], ['parcels', 'raw'], ['disposals', 'raw'],
@@ -477,19 +478,19 @@ function checkForm(value) {
   if (date === null) throw new Error('Enter the date of the sale or swap.');
   const year = value('year');
   if (incomeYear(date) !== year) {
-    throw new Error(`The sale or swap on ${formatDay(date)} is in the ${incomeYear(date)} income year, not ${year}: choose the year it is in. `
-      + `The page works ${CRYPTO_CGT_YEARS.join(' and ')}.`);
+    throw fieldError(`The sale or swap on ${formatDay(date)} is in the ${incomeYear(date)} income year, not ${year}: choose the year it is in. `
+      + `The page works ${CRYPTO_CGT_YEARS.join(' and ')}.`, 'year');
   }
   const units = (/** @type {string} */ name, /** @type {string} */ what) => {
     const dec = parseDecimal(value(name));
     if (!(dec?.finite && !dec.negative && dec.exponent >= -UNIT_PLACES && dec.coefficient > 0n
       && dec.coefficient <= 10n ** BigInt(12 - dec.exponent))) {
-      throw new Error(`Enter ${what} above 0 and up to 1 trillion, to at most ${UNIT_PLACES} decimal places.`);
+      throw fieldError(`Enter ${what} above 0 and up to 1 trillion, to at most ${UNIT_PLACES} decimal places.`, name);
     }
   };
   const dollars = (/** @type {string} */ name, /** @type {string} */ what, /** @type {boolean} */ needed) => {
     if (!needed && !value(name)) return;
-    try { money(parseDecimal(value(name))); } catch { throw new Error(`Enter ${what} in dollars and cents, from $0 up to $1 trillion.`); }
+    try { money(parseDecimal(value(name))); } catch { throw fieldError(`Enter ${what} in dollars and cents, from $0 up to $1 trillion.`, name); }
   };
   units('units', 'the units disposed of');
   dollars('proceeds', 'the sale price or the market value of the crypto received', true);
@@ -506,7 +507,7 @@ function checkForm(value) {
     dollars(`cost-${n}`, `parcel ${n}’s price paid`, true);
     dollars(`fees-${n}`, `parcel ${n}’s fees on buying`, false);
   }
-  if (!dated) throw new Error('Enter the date at least one parcel was bought.');
+  if (!dated) throw fieldError('Enter the date at least one parcel was bought.', 'acquired-1');
 }
 
 /** The form's input as the command's call: a resident individual's parcels of one crypto asset, first in first out, and one sale or swap.
@@ -554,8 +555,14 @@ export function cryptoCgtResult(value, aud) {
   try {
     r = cryptoCgt(input);
   } catch (error) {
-    const words = PAGE_REFUSALS.get(String(/** @type {{code?: string}} */ (error).code));
-    throw words ? new Error(words) : error;
+    const { code, message } = /** @type {Error & { code: string }} */ (error);
+    const [, late] = /^parcel (\d): it was acquired after/.exec(message) ?? [];
+    if (late) {
+      const { parcel } = input.parcels[Number(late) - 1];
+      throw fieldError(`${parcel} was bought after the ${input.year} income year ended.`, `acquired-${parcel.slice(-1)}`);
+    }
+    const words = PAGE_REFUSALS.get(code);
+    throw words ? Object.assign(new Error(words), { field: code === 'cgt_parcels.units_not_held' ? 'units' : undefined }) : error;
   }
   const a = (/** @type {string} */ text) => aud(Number(text));
   /** @type {[string, string][]} */

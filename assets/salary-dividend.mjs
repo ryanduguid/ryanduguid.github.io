@@ -15,7 +15,7 @@
 // (last updated 13 August 2026) and 'Standard deduction for work-related expenses' (last updated
 // 2 November 2026). The income tax, offsets and Medicare levy are the site's income tax engine's;
 // the super guarantee rate and base and the Division 293 rule are the take-home pay engine's.
-import { cents, ratioCents } from './money.mjs';
+import { cents, fieldError, ratioCents } from './money.mjs';
 import { incomeTax, MEDICARE_THRESHOLDS, RESIDENT_SCALES } from './income-tax.mjs';
 import { SUPER_GUARANTEE, division293 } from './take-home-pay.mjs';
 
@@ -151,8 +151,8 @@ export function salaryDividend(pay) {
   const other = cents(pay.other);
   const largest = largestSalary(profit, y);
   if (salary > largest) {
-    throw new Error(`Enter a salary of no more than $${(largest / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}: `
-      + 'the profit also pays its super guarantee.');
+    throw fieldError(`Enter a salary of no more than $${(largest / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}: `
+      + 'the profit also pays its super guarantee.', 'salary');
   }
   const chosen = split(salary, profit, other, y);
   // Rounding to the cent and taxable income to the dollar move the total by cents from one dollar of

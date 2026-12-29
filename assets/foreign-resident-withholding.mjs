@@ -332,7 +332,14 @@ export function frcgwResult(value, aud) {
       const n = [1, 2, 3].filter((row) => value(`vendor-${row}-interest`).trim() !== '')[Number(refused[1]) - 1];
       throw fieldError(`Enter the varied rate for vendor ${n} from 0 to 1, such as 0.05 for 5%.`, `vendor-${n}-rate`);
     }
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    const [, full] = /^A varied rate cannot exceed the full rate of (\S+) for/.exec(message) ?? [];
+    if (full) {
+      const n = [1, 2, 3].find((row) => value(`vendor-${row}-interest`).trim() !== '' && value(`vendor-${row}-document`) === 'variation' && Number(value(`vendor-${row}-rate`)) > Number(full));
+      throw fieldError(message, `vendor-${n}-rate`);
+    }
+    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)];
+    if (code === 'foreign_resident_withholding.option_exceeds_price') throw fieldError(words, 'option');
     throw words ? new Error(words) : error;
   }
   const rows = [['Withholding base (first element of the cost base less any option fee)', aud(Number(r.amounts.withholding_base))],

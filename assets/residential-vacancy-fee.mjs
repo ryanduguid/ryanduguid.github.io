@@ -319,11 +319,13 @@ const PAGE_REFUSALS = new Map([
   ['input.amount_invalid', 'Enter each amount from $0 to $1,000,000,000,000, to the cent.'],
   ['input.decimal_unreadable', 'Enter each amount as a number, such as 1250.50.'],
   ['input.date_invalid', 'Enter each date as a day from 1900 to 2100.'],
-  ['residential_vacancy_fee.days_invalid', 'Enter the days occupied as a whole number no more than the days in the vacancy year.'],
-  ['residential_vacancy_fee.date_outside_year', 'Choose the financial year the vacancy year starts in.'],
 ]);
 /** How a refusal that a field or choice answers starts, the page's words for it and the field to mark. */
 const FIELD_REFUSALS = [
+  ['vacancy_year_start must be in', 'Choose the financial year the vacancy year starts in.', 'year'],
+  ['residentially_occupied_days must be', 'Enter the days occupied as a whole number no more than the days in the vacancy year.', 'days'],
+  ['application_date must be a YYYY-MM-DD date', 'Enter the date the application or notice was given.', 'applied'],
+  ['application_date cannot be after', 'Enter a date the application or notice was given on or before the first day of the vacancy year: the dwelling was notified to the Treasurer or acquired under a developer’s exemption certificate.', 'applied'],
   ['Supply application_fee_payable for other_exemption_certificate', 'Choose ‘The fee paid, entered below’: under another exemption certificate, the application fee is the Division 7 fee payable for that certificate (Fees Regulations s 45(a)).', 'from'],
   ['Omit application_fee_payable for developer_exemption_certificate', 'Choose ‘The fee schedule, from the consideration’: under a developer’s exemption certificate, the application fee comes from the consideration, the dwelling and the date the application or notice was given (Fees Regulations s 44).', 'from'],
   ['application_fee_waiver cannot be full for developer_exemption_certificate', 'Choose No for ‘Application fee waived’: under a developer’s exemption certificate, the purchaser paid no application fee to waive (Fees Regulations s 44).', 'waiver'],

@@ -174,10 +174,20 @@ export function smsfInputsText(x, aud) {
     + `${status.length ? `; ${status.join(' and ')}` : ''}`;
 }
 
+/** The field each refusal's message starts by naming. */
+const REFUSED_FIELDS = [['no tfn contributions exceeds', 'no-tfn'], ['contribution deductions exceeds', 'contribution-deductions'],
+  ['Disregarded small fund assets', 'segregated']];
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function smsfTaxResult(value, aud) {
   const input = smsfFormInput(value);
-  const r = smsfTax(input);
+  let r;
+  try {
+    r = smsfTax(input);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    throw Object.assign(refused, { field: REFUSED_FIELDS.find(([start]) => refused.message.startsWith(start))?.[1] });
+  }
   const a = (/** @type {string} */ id) => aud(Number(new Map(Object.entries(r.amounts)).get(id)));
   const has = (/** @type {string} */ id) => r.values.get(id) !== 0n;
   /** @type {[string, string][]} */

@@ -506,9 +506,26 @@ export function consolidationInputsText(x, aud) {
     + `${some(x.intra_group_transactions, 'intra-group transaction')}, ${some(x.unrealised_profits, 'unrealised profit')} at a tax rate of ${x.tax_rate}`;
 }
 
+/** The field whose entity or account a refusal names; undefined for any other.
+ * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x @param {(name: string) => string} value */
+function namingField(message, x, value) {
+  const [parentName, sub] = [x.parent.name, x.subsidiaries[0]];
+  if (message === `${parentName} has no asset line ${sub.investment_account}.`) return 'investment';
+  if (message.startsWith(`${parentName}'s ${sub.investment_account} holds `)) return 'consideration';
+  if (message.startsWith(`${sub.name} has no equity line `)) return 'equity';
+  const named = (/** @type {string} */ entity, /** @type {string} */ account) => message.startsWith(`${entity}'s ${account} holds `)
+    || CLASSES.some((cls) => message === `${entity} has no ${cls} line ${account}.`);
+  return ['balances', 'transactions', 'unrealised'].find((name) => cells(value(name)).some((row) => row.some((entity) => (
+    message === `${entity} is not the parent or a subsidiary given.` || row.some((account) => named(entity, account))))));
+}
+
 /** The page's words for a refusal that names the command's fields, and the field to mark; null for any other.
- * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x @returns {[string, string] | null} */
-function pageRefusal(message, x) {
+ * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x @param {(name: string) => string} value
+ * @returns {[string, string] | null} */
+function pageRefusal(message, x, value) {
+  if (message.startsWith('tax_rate must') || message.startsWith('Enter tax rate in digits')) {
+    return ['Enter the tax rate on eliminated unrealised profit as a fraction of 0 or more and less than 1, with at most 6 decimal places, such as 0.3.', 'tax-rate'];
+  }
   if (message.includes('nci_at_acquisition')) {
     return ['Enter the non-controlling interest at acquisition: 0 for a wholly owned subsidiary, or an amount above 0 for any other (AASB 3 para 19).', 'nci'];
   }
@@ -533,7 +550,9 @@ function pageRefusal(message, x) {
         + `${row[2].endsWith('either side of nil.') ? 'up to 1,000,000,000,000 either side of 0' : 'from 0 to 1,000,000,000,000'}.`, name];
     }
   }
-  return message.includes('equity_at_acquisition') ? [message.replace('equity_at_acquisition', 'equity at acquisition'), 'equity'] : null;
+  if (message.includes('equity_at_acquisition')) return [message.replace('equity_at_acquisition', 'equity at acquisition'), 'equity'];
+  const field = namingField(message, x, value);
+  return field ? [message, field] : null;
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
@@ -543,7 +562,7 @@ export function consolidationResult(value, aud) {
   try {
     r = consolidationEliminations(input);
   } catch (error) {
-    const words = pageRefusal(/** @type {Error} */ (error).message, input);
+    const words = pageRefusal(/** @type {Error} */ (error).message, input, value);
     throw words ? Object.assign(new Error(words[0]), { field: words[1] }) : error;
   }
   const a = r.amounts;

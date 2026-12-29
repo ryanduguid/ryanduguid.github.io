@@ -137,7 +137,13 @@ export function casualOvertimeInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function casualOvertimeResult(value, aud) {
   const input = casualOvertimeFormInput(value);
-  const r = casualOvertime(input);
+  let r;
+  try {
+    r = casualOvertime(input);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    throw refused.message.startsWith('A casual employee’s loading') ? Object.assign(refused, { field: 'leave' }) : refused;
+  }
   const base = r.rules === 'payday' ? 'qualifying earnings' : 'ordinary time earnings';
   /** @type {[string, string][]} */
   const rows = [[`Ordinary hours at the base rate`, aud(r.ordinaryPay)]];

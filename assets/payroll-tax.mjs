@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, ratioCents } from './money.mjs';
+import { fieldError, number, ratioCents } from './money.mjs';
 
 // Annual payroll tax for 2026-27 for one employer that is not a member of a group and pays wages
 // for the whole year. The figures are those of the page's data file,
@@ -146,7 +146,7 @@ export function payrollTax(wages, australian, place) {
   if (!rule) throw new Error('Choose a state or territory.');
   const own = wagesCents(wages);
   const all = typeof australian === 'string' && australian.trim() === '' ? own : wagesCents(australian);
-  if (all < own) throw new Error('Enter total Australian wages of at least the wages in the state or territory.');
+  if (all < own) throw fieldError('Enter total Australian wages of at least the wages in the state or territory.', 'australian');
   const drops = centsClause(place) !== undefined;
   const part = drops ? wholeDollars(own) : own;
   const whole = drops ? part + wholeDollars(all - own) : all;

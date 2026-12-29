@@ -7,6 +7,7 @@
 // (main at fb4f1cf) ported line for line, with its inputs, 40-digit arithmetic, rounding and refusal codes.
 
 import { field, formatDay, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 import { add, cents, cmp, dec, div, down, halfUp, int, mul, pyDecimal, sub } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
@@ -383,7 +384,8 @@ export function smsfMemberAllocationFormInput(value) {
     if (excCell !== '') account.minimum_exception = parseBoolCell(excCell);
     if (extra.length) account.extra = extra.join(' | ');
     if (byLabel.has(label)) {
-      refuse('smsf_member_allocation.account_invalid', `account ${idx + 1}: label '${label}' is already used by another account, so its transactions could not be routed.`);
+      throw Object.assign(new Error(`account ${idx + 1}: label '${label}' is already used by another account, so its transactions could not be routed.`),
+        { code: 'smsf_member_allocation.account_invalid', field: 'accounts' });
     }
     byLabel.set(label, account);
     return account;
@@ -392,7 +394,8 @@ export function smsfMemberAllocationFormInput(value) {
     const [target, date, type, amount, ...extra] = cells;
     const owner = byLabel.get(target);
     if (!owner) {
-      refuse('smsf_member_allocation.transaction_invalid', `transaction ${idx + 1}: account '${target}' is not in the accounts list.`);
+      throw Object.assign(new Error(`transaction ${idx + 1}: account '${target}' is not in the accounts list.`),
+        { code: 'smsf_member_allocation.transaction_invalid', field: 'transactions' });
     }
     const tx = extra.length ? { date, type, amount, extra: extra.join(' | ') } : { date, type, amount };
     /** @type {unknown[]} */ (owner.transactions).push(tx);
@@ -428,6 +431,24 @@ export function smsfMemberAllocationInputsText(x, aud) {
     + `income tax ${aud(Number(x.income_tax) || 0)}`;
 }
 
+/** A refusal in the page's words, with the field to mark. @param {Error & { code?: string }} error
+ * @param {ReturnType<typeof smsfMemberAllocationFormInput>} input */
+function pageRefusal(error, input) {
+  const { code, message } = error;
+  if (/^transaction \d+: needs/.test(message)) {
+    const first = Number(input.year.slice(0, 4));
+    return fieldError(`Write each transaction as account label | date | type | amount, with a date in the ${input.year} income year (${first}-07-01 to ${first + 1}-06-30), a type this page lists and an amount above 0, to the cent.`, 'transactions');
+  }
+  if (code === 'smsf_member_allocation.account_invalid' && message.startsWith('account ')) {
+    return Object.assign(error, { message: 'Write each member account as label | kind | opening | age on 1 July | minimum exception, with a kind this page lists and an opening balance of 0 or more, to the cent. Give a whole age from 0 to 150 for a pension only, with yes as the minimum exception where one applies.', field: 'accounts' });
+  }
+  if (code === 'smsf_member_allocation.refund_with_retirement_phase') {
+    return fieldError('The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.', 'income-tax');
+  }
+  if (message.includes(': closing balance falls below 0')) return Object.assign(error, { field: Number(input.net_earnings) < 0 ? 'net-earnings' : 'income-tax' });
+  return error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(v: number) => string} aud */
 export function smsfMemberAllocationResult(value, aud) {
   const input = smsfMemberAllocationFormInput(value);
@@ -435,12 +456,7 @@ export function smsfMemberAllocationResult(value, aud) {
   try {
     r = smsfMemberAllocation(input);
   } catch (error) {
-    if (error instanceof Error && /^transaction \d+: needs/.test(error.message)) {
-      const first = Number(input.year.slice(0, 4));
-      throw Object.assign(new Error(`Write each transaction as account label | date | type | amount, with a date in the ${input.year} income year (${first}-07-01 to ${first + 1}-06-30), a type this page lists and an amount above 0, to the cent.`), { field: 'transactions' });
-    }
-    if (!(error instanceof Error && 'code' in error && error.code === 'smsf_member_allocation.refund_with_retirement_phase')) throw error;
-    throw Object.assign(new Error('The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.'), { field: 'income-tax' });
+    throw pageRefusal(/** @type {Error} */ (error), input);
   }
   const money = (/** @type {string} */ text) => aud(Number(text) || 0);
   /** @type {[string, string][]} */

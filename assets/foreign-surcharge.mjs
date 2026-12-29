@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, POSITIVE_FRACTION, ratioCents } from './money.mjs';
+import { fieldError, number, POSITIVE_FRACTION, ratioCents } from './money.mjs';
 import { landTaxCents } from './land-tax.mjs';
 
 // Foreign purchaser duty surcharges and foreign owner land tax surcharges, with each jurisdiction's
@@ -195,7 +195,7 @@ function checkBuyer(b) {
   for (const days of [b.daysBefore, b.daysDecember]) number(days, { max: 366, integer: true });
   for (const held of [b.capital, b.defaults, b.absentee]) hundredths(held);
   if (hundredths(b.largest) > hundredths(b.combined)) {
-    throw new Error('The largest foreign interest cannot be more than all foreign interests together.');
+    throw fieldError('The largest foreign interest cannot be more than all foreign interests together.', 'largest');
   }
 }
 
@@ -250,7 +250,7 @@ export function foreignSurcharge(buyer, purchase) {
   checkBuyer(buyer);
   const whole = { min: 1, max: 1e9, integer: true, money: true };
   const share = number(purchase.share, whole);
-  if (share > number(purchase.value, whole)) throw new Error('The buyer’s share cannot be worth more than the whole property.');
+  if (share > number(purchase.value, whole)) throw fieldError('The buyer’s share cannot be worth more than the whole property.', 'share');
   const land = number(purchase.land, { max: 1e9, integer: true, money: true });
   const tests = /** @type {{duty?: (b: ForeignBuyer) => Verdict, land?: (b: ForeignBuyer) => Verdict}} */ (
     TESTS[/** @type {keyof typeof TESTS} */ (purchase.place)]);
@@ -350,6 +350,18 @@ export function firbApplicationFee({ kind, consideration, ownership, interest },
   return { feeYear, fee, whole, ownership, notes };
 }
 
+/** The FIRB fee, its refusals marking the form's fields. @type {typeof firbApplicationFee} */
+function pageFirbFee(firb, use) {
+  try {
+    return firbApplicationFee(firb, use);
+  } catch (error) {
+    const refused = /** @type {Error & { field?: string }} */ (error);
+    if (refused.message.startsWith('Enter the consideration for')) refused.field = 'firb-consideration';
+    if (refused.message.startsWith('Enter the FIRB ownership share')) refused.field = 'firb-interest';
+    throw refused;
+  }
+}
+
 /** The page's result: its inputs sentence, labelled rows, note and the comparison table. `generals`
  * holds each jurisdiction's general transfer duty on the whole property, which the caller works out
  * from its transfer duty scale, or null where the property is not residential. The comparison puts
@@ -358,7 +370,7 @@ export function firbApplicationFee({ kind, consideration, ownership, interest },
  * @param {FirbApplication} firb @param {(value: number) => string} aud */
 export function foreignSurchargeResult(buyer, purchase, generals, firb, aud) {
   const r = foreignSurcharge(buyer, purchase);
-  const { fee, feeYear, ownership, notes: firbNotes } = firbApplicationFee(firb, purchase.use);
+  const { fee, feeYear, ownership, notes: firbNotes } = pageFirbFee(firb, purchase.use);
   const law = FOREIGN_SURCHARGES[purchase.place];
   const general = generals[purchase.place];
   const money = (/** @type {string} */ text) => aud(Number(text));

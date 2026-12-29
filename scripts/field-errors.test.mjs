@@ -4,13 +4,24 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { globSync, readFileSync } from 'node:fs';
+import * as c from '../assets/business-calculators.mjs';
+import { typedValue } from '../assets/calculator-state.mjs';
 import { cgtParcelsResult } from '../assets/cgt-parcels-page.mjs';
-import { dbIncomeCapFormInput } from '../assets/defined-benefit-income-cap.mjs';
+import { dbIncomeCapFormInput, dbIncomeCapResult } from '../assets/defined-benefit-income-cap.mjs';
+import { fbtBenefitResult } from '../assets/fbt-benefit-forms.mjs';
+import { fhssResult } from '../assets/fhss-result.mjs';
 import { fieldErrorMessage, pastedNumber, showKeypads } from '../assets/field-errors.mjs';
-import { foreignPensionFormInput } from '../assets/foreign-pension-upp.mjs';
+import { foreignPensionFormInput, foreignPensionResult } from '../assets/foreign-pension-upp.mjs';
 import { frcgwFormInput } from '../assets/foreign-resident-withholding.mjs';
+import { helpIndexationResult } from '../assets/help-indexation.mjs';
+import { individualResult } from '../assets/individual-tax-results.mjs';
+import { lodgmentRequiredResult } from '../assets/lodgment-required.mjs';
+import { pensionMinimumResult } from '../assets/pension-minimum.mjs';
+import { residencyDaysResult } from '../assets/residency-days.mjs';
 import { crystallisationFormInput } from '../assets/super-crystallisation.mjs';
-import { formReader } from './form-fields.mjs';
+import { transferBalanceResult } from '../assets/transfer-balance-result.mjs';
+import { workExpensesResult } from '../assets/work-expenses-result.mjs';
+import { aud, formReader, openingFields } from './form-fields.mjs';
 
 // A minimal stand-in for an <input>: the message logic reads only type, the
 // inputmode attribute, min, max, step and the validity flags. `attribute` is the type
@@ -198,4 +209,124 @@ test('step and fallback messages are unchanged', () => {
   // Firefox reports a typed '85,000' as both.
   assert.equal(fieldErrorMessage(control({ badInput: true, valueMissing: true })), 'Enter a number using digits only.');
   assert.equal(fieldErrorMessage(control({})), 'browser text');
+});
+
+// The calculators that assets/accounting-pages.mjs does not call as `c.result(value, aud)`, with its arguments:
+// `v` reads a field, `yes` a yes or no field, `checked` a checkbox, `data` the chosen radio's data and `form` the form.
+const scale = (radio) => radio.scale.split(';').map((row) => row.split(','));
+const finance = (kind) => ({ v }) => c.financeResult({ solve: v('solve'), amount: v('amount'), rate: v('rate'), payments: v('payments'),
+  payment: v('payment'), balloon: v('balloon'), balloonKind: v('balloon-kind'), frequency: v('frequency'), timing: v('timing'),
+  start: v('start') }, aud, kind === 'loan' ? null : v('agreement'));
+// Jekyll writes this table into the business days form's data-holidays.
+const HOLIDAYS = JSON.parse(readFileSync(new URL('../_data/payday_super_business_days.json', import.meta.url), 'utf8')).non_business_days;
+const OWN_CALLS = new Map(Object.entries({
+  loan: finance('loan'),
+  'hire-purchase': finance('hire-purchase'),
+  lease: ({ v }) => c.leaseResult(v, aud),
+  'vehicle-class': ({ v, data }) => {
+    const year = data('year');
+    return c.vehicleClass(Object.fromEntries(['body', 'seats', 'gvm', 'kerb', 'payload', 'accessories', 'modified', 'cost', 'credit', 'fuel', 'use']
+      .map((name) => [name, v(name)])), { carLimit: year.carLimit, fuelEfficientThreshold: year.fuelEfficient, otherThreshold: year.other });
+  },
+  'pcg-2021-4': ({ v, yes }) => c.pcgRisk({ gateway1: yes('gateway1'), gateway2: yes('gateway2'), entitlement: v('entitlement'),
+    returned: v('returned'), tax: v('tax'), factor3: yes('factor3'), remuneration: v('remuneration'), benchmark: v('benchmark') }),
+  'pcg-2021-4-allocation': ({ v, data }) => c.pcgAllocationResult(v, { name: v('year'), ...data('year') }, aud, String),
+  'payg-instalments': ({ v }) => c.paygInstalment({ method: v('method'), notified: v('notified'), instalment: v('instalment'),
+    estimatedTax: v('estimated-tax'), earlier: v('earlier'), credits: v('credits'), income: v('income'), rate: v('rate'),
+    estimatedIncome: v('estimated-income'), earlierIncome: v('earlier-income'), previousRate: v('previous-rate') }),
+  'payroll-tax': ({ v }) => c.payrollTaxResult(v('wages'), v('australian'), v('jurisdiction'), aud),
+  'lodgment-required': ({ v, checked }) => lodgmentRequiredResult(v, checked),
+  'psi-determination': ({ v, checked }) => c.psiDeterminationResult(v, checked, aud),
+  'franking-account': ({ v }) => c.frankingAccountResult(v, aud),
+  'defined-benefit-income-cap': ({ v }) => dbIncomeCapResult(v),
+  'fbt-car': ({ v, yes, form }) => c.fbtCar({ method: v('method'), cost: v('cost'), accessories: v('accessories'), reduced: yes('reduced'),
+    days: v('days'), costs: v('costs'), businessUse: v('business-use'), contribution: v('contribution') },
+  { days: form.dataset.yearDays, type: v('type'), fbtRate: form.dataset.fbtRate }),
+  'residency-days': ({ v }) => residencyDaysResult(v),
+  'trust-loss-tests': ({ v }) => c.trustLossResult(v),
+  'salary-dividend': ({ v, yes }) => c.salaryDividendResult({ year: v('year'), profit: v('profit'), baseRate: yes('base-rate'),
+    salary: v('salary'), other: v('other') }, aud),
+  'help-indexation': ({ v }) => helpIndexationResult(v, aud),
+  'break-even': ({ v }) => c.breakEven(v('fixed'), v('price'), v('variable')),
+  'cgt-rollover': ({ v }) => c.cgtRolloverResult(v, aud),
+  'company-tax': ({ v, yes }) => {
+    const year = (prefix) => ({ turnover: v(`${prefix}turnover`), assessable: v(`${prefix}assessable`), passive: v(`${prefix}passive`) });
+    return c.companyTaxPageResult({ ...year(''), taxable: v('taxable'), existed: yes('existed'), prior: year('prior-'),
+      dividend: v('dividend'), franking: v('franking'), marginal: v('marginal') }, v, aud, c.companyTaxResult);
+  },
+  'objection-deadline': ({ v }) => c.objectionDeadline(v('decision'), v('group'), v('notice'), v('first'), v('amended')),
+  'foreign-pension-upp': ({ v }) => foreignPensionResult(v),
+  'pension-minimum': ({ v }) => pensionMinimumResult(v, aud),
+  'div7a-schedule': ({ v, yes }) => c.div7aScheduleResult({ made: v('made'), amount: v('amount'), term: v('term'), assumedRate: v('assumed-rate'),
+    repayments: v('repayments'), marginalRate: v('marginal-rate'), franking: v('franking'), lodgment: yes('lodgment'),
+    refinanced: yes('refinanced'), interposed: yes('interposed') }, aud),
+  'foreign-surcharge': ({ v, yes, radios }) => c.foreignSurchargeResult({ type: v('buyer'), status: v('status'), daysBefore: v('days-before'),
+    daysDecember: v('days-december'), nzResident: yes('nz-resident'), resides: yes('resides'), absent: yes('absent'), home: yes('home'),
+    overseas: yes('overseas'), largest: v('largest'), combined: v('combined'), absentee: v('absentee'), capital: v('capital'), amendable: yes('amendable'),
+    control: yes('control'), named: yes('named'), defaults: v('defaults'), exemption: yes('exemption') },
+  { place: v('jurisdiction'), use: v('use'), value: v('value'), share: v('share'), land: v('land') },
+  Object.fromEntries(radios('jurisdiction').map(([place, radio]) => [place,
+    v('use') === 'residential' ? c.transferDuty(v('value'), scale(radio)).duty : null])),
+  { kind: v('firb'), consideration: v('firb-consideration'), ownership: v('firb-ownership'),
+    interest: v('firb-ownership') === 'tenant-in-common' ? v('firb-interest') : undefined }, aud),
+  'business-days': ({ v }) => c.businessDaysResult({ mode: v('mode'), place: v('place'), start: v('start'), end: v('end'),
+    count: v('count') }, c.parseHolidays(JSON.stringify(HOLIDAYS))),
+  'land-tax': ({ v, yes, checked, data }) => c.landTaxYear(v('value'), data('jurisdiction'),
+    { trust: v('owner') === 'trust', foreign: yes('foreign'), surchargeValue: v('surcharge-value'), metro: checked('metro') }),
+  'sole-trader-company': ({ v, yes }) => c.soleTraderCompanyResult({ year: v('year'), profit: v('profit'), takenOut: v('taken-out'),
+    salary: v('salary'), baseRate: yes('base-rate'), offset: yes('offset') }, aud),
+  'first-home-owner-grant': ({ v, checked, data }) => c.firstHomeOwnerGrantResult(v, checked, scale(data('jurisdiction')), c.firstHomeDuty, aud),
+  'transfer-balance': ({ v }) => transferBalanceResult(v, aud),
+  'work-expenses': ({ v }) => workExpensesResult(v, aud),
+  cash: ({ v }) => c.cashForecast(v('opening'), Array.from({ length: 13 }, (_, i) => ({ receipts: v(`receipts-${i + 1}`), payments: v(`payments-${i + 1}`) })),
+    v('buffer'), { week: v('week'), amount: v('amount'), delay: v('delay') }),
+  cgt: ({ v, checked }) => c.cgtResult(v, checked, aud),
+  fhss: ({ v }) => fhssResult(v, aud),
+  'gst-margin-scheme': ({ v, yes }) => c.gstMarginSchemeResult({ interest: v('interest'), taxable: yes('taxable'), agreed: yes('agreed'),
+    acquired: v('acquired'), associate: yes('associate'), method: v('method'), price: v('price'), basis: v('basis'), cost: v('cost'),
+    part: v('part'), whole: v('whole'), valuationDay: v('valuation-day'), registrationAtTransition: v('registration-at-transition'),
+    valuationProperty: v('valuation-property'), registrationEffectiveDay: v('registration-effective-day'),
+    registrationApplicationDay: v('registration-application-day') }, aud),
+}));
+
+test('each refusal in refusal-fields.json marks its field', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const page = read('assets/accounting-pages.mjs');
+  const simple = new Map([...page.matchAll(/\['([\w-]+)', \(c, v, a\) => c\.(\w+)\(v, a\)\]/g)].map(([, calc, name]) => [calc, name]));
+  const forms = new Map(globSync('_includes/**/*.html', { cwd: new URL('..', import.meta.url) }).map(read)
+    .map((html) => html.replace(/\{% include ([\w/-]+\.html)[^%]*%\}/g, (_, path) => read(`_includes/${path}`)))
+    .flatMap((html) => [...html.matchAll(/<form\b[^>]*data-calculator="([^"]+)"/g)].map(([, calc]) => [calc, html])));
+  const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  const dataset = (tag) => Object.fromEntries([...tag.matchAll(/\sdata-([a-z\d-]+)="([^"]*)"/g)]
+    .map(([, key, value]) => [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]));
+  for (const { calc, change, field, message } of JSON.parse(read('scripts/refusal-fields.json'))) {
+    const html = forms.get(calc);
+    const tags = [...html.matchAll(/<(?:input|select|textarea)\b[^>]*>/g)].map(([tag]) => tag);
+    const named = (name) => tags.filter((tag) => attribute(tag, 'name') === name);
+    for (const name of Object.keys(change)) assert.ok(named(name).length, `${calc} has no field named ${name}`);
+    // A radio group with no choice made reads as ''.
+    const fields = new Map([...openingFields(html), ...Object.entries(change)]);
+    const v = (name) => {
+      const [tag] = named(name);
+      return typedValue({ type: attribute(tag, 'type'), inputMode: attribute(tag, 'inputmode'), pattern: attribute(tag, 'pattern'), value: fields.get(name) ?? '' });
+    };
+    const checked = (name) => change[name] ?? /\schecked\b/.test(named(name)[0]);
+    const radios = (name) => named(name).map((tag) => [attribute(tag, 'value'), dataset(tag)]);
+    const form = { dataset: dataset(html.match(/<form\b[^>]*>/)[0]), elements: { namedItem: (name) => named(name)[0] ?? null } };
+    const run = () => {
+      if (simple.has(calc)) return c[simple.get(calc)](v, aud);
+      const own = OWN_CALLS.get(calc);
+      if (own) return own({ v, checked, radios, form, yes: (name) => v(name) === 'yes', data: (name) => new Map(radios(name)).get(v(name)) });
+      return individualResult(calc, v, aud) ?? fbtBenefitResult(form, c, { aud, value: v, money: (name) => aud(Number(v(name))) });
+    };
+    const row = `${calc} ${JSON.stringify(change)}`;
+    let error;
+    try { run(); } catch (thrown) { error = thrown; }
+    assert.equal(error?.constructor, Error, `${row}: ${error?.stack ?? 'no refusal'}`);
+    // The page writes a range's limits with thousands separators, as inputMessage does here.
+    const text = error.message.replace(/between (-?\d+) and (-?\d+)\.$/, (_, low, high) =>
+      `between ${Number(low).toLocaleString('en-AU')} and ${Number(high).toLocaleString('en-AU')}.`);
+    assert.ok(text.includes(message), `${row}: '${text}' lacks '${message}'`);
+    assert.equal(error.field, field ?? undefined, `${row}: ${text}`);
+  }
 });

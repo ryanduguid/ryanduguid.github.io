@@ -7,7 +7,7 @@
 // business's taxable sales less its GST credits, as a share of each invoice and an amount each
 // quarter, month and week. The tax itself is the income tax calculator's.
 import { daysInYear, incomeTax, medicareLevySurcharge } from './income-tax.mjs';
-import { number, ratioCents, ratioPercent } from './money.mjs';
+import { fieldError, number, ratioCents, ratioPercent } from './money.mjs';
 import { studyLoanRepayment } from './study-loan.mjs';
 
 /** The income years this calculator covers, newest first: the offset is 16% in each. */
@@ -90,18 +90,18 @@ export function soleTraderSetAside(s) {
   const [income, expenses, wages, deductions, contributions, credits, invoice] = [s.income, s.expenses, s.wages,
     s.deductions, s.super, s.credits, s.invoice].map(amountCents);
   if (expenses > income) {
-    throw new Error('Enter business expenses no more than the business income: a loss is not worked here.');
+    throw fieldError('Enter business expenses no more than the business income: a loss is not worked here.', 'expenses');
   }
   const profit = income - expenses;
   const deduction = s.year >= STANDARD_DEDUCTION_FROM ? Math.min(100000, wages) : 0;
   if (deductions + contributions > profit + wages - deduction) {
-    throw new Error('Enter other deductions and super contributions no more than the profit and wages less any '
-      + 'standard deduction.');
+    throw fieldError('Enter other deductions and super contributions no more than the profit and wages less any '
+      + 'standard deduction.', contributions > deductions ? 'super' : 'deductions');
   }
   const gstOnIncome = s.gst ? nearest(income, GST_TENTHS) : 0;
-  if (!s.gst && credits) throw new Error('Enter 0 for GST credits when the business is not registered for GST.');
+  if (!s.gst && credits) throw fieldError('Enter 0 for GST credits when the business is not registered for GST.', 'credits');
   if (credits > gstOnIncome) {
-    throw new Error('Enter GST credits no more than the GST on the business income: a refund is not worked here.');
+    throw fieldError('Enter GST credits no more than the GST on the business income: a refund is not worked here.', 'credits');
   }
   const taxable = Math.floor((profit + wages - deduction - deductions - contributions) / 100);
   const reported = Math.floor(contributions / 100);

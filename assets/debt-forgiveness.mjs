@@ -12,6 +12,7 @@
 // amount is whole cents, so the command's decimal arithmetic is exact here in BigInt cents.
 
 import { field, flag, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const DEBT_FORGIVENESS_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const MOST = 200;
@@ -260,7 +261,18 @@ export function debtForgivenessInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function debtForgivenessResult(value, aud) {
   const input = debtForgivenessFormInput(value);
-  const r = debtForgiveness(input);
+  let r;
+  try {
+    r = debtForgiveness(input);
+  } catch (error) {
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    if (code !== 'debt_forgiveness.forgone_not_eligible') throw error;
+    const n = message.charAt('debt '.length);
+    throw fieldError(`Choose Yes for ‘The agreement meets s 245-90’ for debt ${n}, or clear the capital loss or deduction forgone: it counts only where `
+      + 'debtor and creditor are companies under common ownership from when the debt was incurred until it was forgiven (s 245-90(1)), the '
+      + 'creditor would otherwise have a capital loss or a deduction under s 8-1 or s 25-35 of at least the agreed amount (s 245-90(2) and (3)) '
+      + 'and the agreement meets s 245-90(4).', `agreement-${n}`);
+  }
   const money = (/** @type {string | number | boolean | undefined} */ v) => aud(Number(v));
   const a = r.amounts;
   const reductions = [['Tax loss', r.tax_losses], ['Net capital loss', r.net_capital_losses], ['Expenditure', r.expenditures], ['Cost base', r.cost_bases]]

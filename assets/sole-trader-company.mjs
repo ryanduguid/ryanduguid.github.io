@@ -16,7 +16,7 @@
 // the sole trader's tax is the sole trader calculator's, the company's tax and franking credit the
 // company tax calculator's, and the owner's tax, super guarantee and super tax the salary against
 // dividends calculator's, which takes them from the income tax and take-home pay engines.
-import { cents, ratioCents } from './money.mjs';
+import { cents, fieldError, ratioCents } from './money.mjs';
 import { COMPANY_TAX_LAW, companyTax } from './company-tax.mjs';
 import { largestSalary, law, SALARY_DIVIDEND_YEARS, SUPER_TAX, superGuaranteeOn, taxOn } from './salary-dividend.mjs';
 import { soleTraderSetAside } from './sole-trader.mjs';
@@ -106,7 +106,15 @@ export function soleTraderCompany(s) {
 /** The page's result: its inputs sentence, labelled rows and note.
  * @param {Structures} s @param {(value: number) => string} aud */
 export function soleTraderCompanyResult(s, aud) {
-  const r = soleTraderCompany(s);
+  let r;
+  try {
+    r = soleTraderCompany(s);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (message.startsWith('Enter a salary of no more than')) throw fieldError(message, 'salary');
+    if (message.startsWith('Enter an amount taken out')) throw fieldError(message, 'taken-out');
+    throw error;
+  }
   const { rate } = SUPER_GUARANTEE[s.year];
   const notes = ['Neither total is advice on a structure. Retained profit may bring more personal tax or a refund '
     + 'when paid out, and super stays in the fund until retirement'];

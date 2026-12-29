@@ -390,12 +390,7 @@ const OV_STMT_FORM = /** @type {const} */ ([
   ['statement_worldwide_assets', 'ov-stmt-assets'],
   ['statement_average_australian_assets', 'ov-stmt-aus'],
 ]);
-const INWARD_STMT_FORM = /** @type {const} */ ([
-  ['statement_worldwide_debt', 'stmt-debt'],
-  ['statement_worldwide_equity', 'stmt-equity'],
-  ['statement_worldwide_assets', 'stmt-assets'],
-  ['statement_average_australian_assets', 'stmt-aus'],
-]);
+const INWARD_STMT_FORM = OV_STMT_FORM.map(([key, name]) => [key, name.replace('ov-', '')]);
 const ADI_WORLD_FORM = /** @type {const} */ ([
   ['worldwide_capital_risk_weighted_assets', 'wc-rwa'],
   ['worldwide_capital_tier_1_prudential_capital_deductions', 'wc-t1-deductions'],
@@ -577,7 +572,13 @@ export function thinCapitalisationFinancialAdiInputsText(x, aud) {
 export function thinCapitalisationFinancialAdiResult(value, aud) {
   const input = thinCapitalisationFinancialAdiFormInput(value);
   let r;
-  try { r = thinCapitalisationFinancialAdi(input); } catch (error) { return associatesRefusal(error); }
+  try { r = thinCapitalisationFinancialAdi(input); } catch (error) {
+    const [, key, why] = /^(\w+) is needed: (.* uses) all of them\.$/.exec(/** @type {Error} */ (error).message) ?? [];
+    const statement = value('class').startsWith('outward_') ? OV_STMT_FORM : INWARD_STMT_FORM;
+    const [, name] = [...statement, ...ADI_WORLD_FORM].find(([k]) => k === key) ?? [];
+    if (!name) return associatesRefusal(error);
+    throw Object.assign(/** @type {Error} */ (error), { message: `Enter the ${INPUT_WORDS.find(([k]) => k === key)?.[1]}: ${why} all 4 figures.`, field: name });
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   const a = new Map(Object.entries(r.amounts));
   /** @type {Array<[string, string]>} */

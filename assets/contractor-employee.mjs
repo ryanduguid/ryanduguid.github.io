@@ -20,7 +20,7 @@
 // Income tax on each side is the take-home pay and sole trader engines' (resident, full year, no other
 // income). Amounts are in cents; every rate product is exact and rounds half up to the cent once.
 
-import { ratioCents, ratioPercent, number } from './money.mjs';
+import { fieldError, ratioCents, ratioPercent, number } from './money.mjs';
 import { CONCESSIONAL_CAP, SUPER_GUARANTEE, takeHomePay } from './take-home-pay.mjs';
 import { soleTraderSetAside } from './sole-trader.mjs';
 
@@ -186,10 +186,38 @@ export function section12Note(r) {
     + 'The super guarantee is still owed if the person is an employee in the ordinary meaning';
 }
 
+/** How a refusal that 1 entry answers starts, the field to mark and the page's words where the engine's name another form's entries. */
+const FIELD_REFUSALS = [
+  ['Enter a non-labour part', 'non-labour'],
+  ['Enter the contractor’s own super', 'own-super'],
+  ['Enter other deductions and super', 'own-super', 'Enter the contractor’s own super no more than the fee less the business expenses.'],
+];
+
+/** A refusal with the field to mark. @param {Error} error @param {Engagement} input */
+function pageRefusal(error, input) {
+  const { message } = error;
+  if (message.startsWith('Enter leave of fewer')) {
+    return fieldError(message, Number(input.otherLeave) > Number(input.annualLeave) ? 'other-leave' : 'annual-leave');
+  }
+  // Each amount is within its field's limit, so only the wages or the fee they give is over an engine's.
+  if (message.startsWith('Enter an amount between')) {
+    const wages = Number(input.salary) * (1 + Number(input.annualLeave) * Number(input.loading) / (WEEKS * 100));
+    return wages > 1e9 ? fieldError('Enter a salary that is no more than $1,000,000,000 a year with the leave loading.', 'salary')
+      : fieldError('Enter a rate an hour that gives a fee of no more than $1,000,000,000 for the year.', 'rate');
+  }
+  const [, field, words = message] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
+  return field ? fieldError(words, field) : error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function contractorEmployeeResult(value, aud) {
   const input = contractorFormInput(value);
-  const r = contractorEmployee(input);
+  let r;
+  try {
+    r = contractorEmployee(input);
+  } catch (error) {
+    throw pageRefusal(/** @type {Error} */ (error), input);
+  }
   const hours = r.hoursWorked.toLocaleString('en-AU', { maximumFractionDigits: 2 });
   const signed = (/** @type {number} */ n) => (n < 0 ? `-${aud(-n)}` : aud(n));
   const gstLabel = { none: 'Contractor: GST, none as not registered', cost: 'Contractor: GST, not claimable',

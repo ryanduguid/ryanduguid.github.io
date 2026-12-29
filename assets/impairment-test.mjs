@@ -11,7 +11,7 @@
 
 import { field, flag, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { percentFraction } from './gst-adjustments-page.mjs';
-import { requireFields } from './money.mjs';
+import { fieldError, requireFields } from './money.mjs';
 import { add, cmp, div, halfUp, mul, pyDecimal, q, sub } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
@@ -261,10 +261,17 @@ export function impairmentTestResult(value, aud) {
   try {
     r = impairmentTest(input);
   } catch (error) {
-    const [, at] = /^asset (\d): goodwill takes no floor/.exec(/** @type {Error} */ (error).message) ?? [];
-    if (!at) throw error;
+    const { message } = /** @type {Error} */ (error);
+    const [, at] = /^asset (\d): goodwill takes no floor/.exec(message) ?? [];
     // The command counts only the assets with a name.
-    const n = FORM_ASSETS.filter((row) => value(`label-${row}`) !== '')[Number(at) - 1];
+    const rows = FORM_ASSETS.filter((row) => value(`label-${row}`) !== '');
+    if (message.startsWith('assets may hold one goodwill line')) {
+      const goodwill = rows.filter((row) => value(`goodwill-${row}`) === 'yes');
+      throw goodwill.length > 1 ? fieldError('Choose Yes for ‘Goodwill’ on 1 asset only.', `goodwill-${goodwill.at(-1)}`)
+        : fieldError('Enter a carrying amount above $0 for at least 1 asset.', `carrying-${rows[0]}`);
+    }
+    if (!at) throw error;
+    const n = rows[Number(at) - 1];
     throw Object.assign(new Error(`Clear the floor of asset ${n}: goodwill takes no floor, as it may be reduced to nil (AASB 136 para 104(a)).`), { field: `floor-${n}` });
   }
   const money = (/** @type {string | undefined} */ text) => aud(Number(text));

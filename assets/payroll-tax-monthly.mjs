@@ -8,6 +8,7 @@
 // rounded half up to cents, where the command's 40-digit decimals can take an exact half cent under it.
 
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 import { CENTS_CLAUSES } from './payroll-tax.mjs';
 import { saPhased } from './payroll-tax-group.mjs';
 import { cents, cmp, dec, down, exact, int, max, q } from './withholding-decimal.mjs';
@@ -503,7 +504,14 @@ export function payrollMonthlyInputsText(x, aud) {
 /** Render result rows for assets/accounting-pages.mjs. @param {(name: string) => string} value @param {(v: number) => string} aud */
 export function payrollMonthlyResult(value, aud) {
   const input = payrollMonthlyFormInput(value);
-  const r = payrollTaxMonthly(input);
+  let r;
+  try {
+    r = payrollTaxMonthly(input);
+  } catch (error) {
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    if (code !== 'payroll_tax_monthly.last_period') throw error;
+    throw fieldError(message.replace(/Use payroll-tax with .*$/, 'Use the annual payroll tax reconciliation calculator.'), 'month');
+  }
   const entries = Object.entries(r.amounts);
   if (input.jurisdiction === 'qld') {
     // Queensland's formulas take the estimated wages as 1 total, so its rows show that total, not the interstate part of it.

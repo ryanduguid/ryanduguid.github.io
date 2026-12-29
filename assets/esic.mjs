@@ -11,6 +11,7 @@
 
 import { add, cmp, decText, flag, int, isZero, money, mul, readCall, refuse, rendered, scopeYear, sub, yearFirst } from './aa-port.mjs';
 import { formAmount } from './form-amount.mjs';
+import { fieldError } from './money.mjs';
 
 export const ESIC_YEARS = ['2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21', '2019-20', '2018-19',
   '2017-18', '2016-17'];
@@ -279,7 +280,13 @@ export function esicResult(value, aud) {
       throw Object.assign(new Error(`Choose a year no later than ${input.year}, the income year the shares were issued, for when the company was ${
         registered ? 'registered in the ABR' : 'incorporated'}.`), { code: 'esic.incorporation_after_year', field: registered ? 'registered' : 'incorporated' });
     }
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
+    const { code } = /** @type {{ code?: string }} */ (error);
+    if (code === 'esic.amount_above_income') {
+      throw fieldError('Enter an Accelerating Commercialisation Grant and an R&D clawback that together are no more than the assessable income of the previous year.',
+        Number(value('grant')) > Number(value('income')) ? 'grant' : 'clawback');
+    }
+    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)];
+    if (code === 'esic.innovation_items_invalid') throw fieldError(words, 'items');
     throw words ? new Error(words) : error;
   }
   const a = r.amounts;

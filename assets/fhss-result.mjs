@@ -47,10 +47,23 @@ export function fhssFormFacts(value) {
   };
 }
 
+/** The form field a refusal's code is about. */
+const REFUSAL_FIELDS = new Map([['scope.not_confirmed', 'scope'], ['fhss.actual_requires_determination', 'release-request-date']]);
+
+/** The release worked out, with the entry a refusal is about marked. @param {ReturnType<typeof fhssFormFacts>} facts */
+function workedRelease(facts) {
+  try {
+    return fhss(facts);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw Object.assign(refused, { field: REFUSAL_FIELDS.get(refused.code) });
+  }
+}
+
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud */
 export function fhssResult(value, aud) {
   const facts = fhssFormFacts(value);
-  const r = fhss(facts);
+  const r = workedRelease(facts);
   const a = r.amounts;
   const estimate = r.earningsBasis === 'estimate';
   const actual = r.releaseBasis === 'actual';

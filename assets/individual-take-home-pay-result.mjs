@@ -5,15 +5,26 @@ import { SUPER_GUARANTEE, takeHomePay } from './take-home-pay.mjs';
 import { scheduleResult } from './take-home-schedules.mjs';
 import { WITHHOLDING_COMMANDS, withholdingSchedule } from './withholding-schedules.mjs';
 import { RESIDENCY, PERIOD, cents, settle } from './individual-format.mjs';
+import { fieldError } from './money.mjs';
 
 /** @param {string} text */
 function datedPayments(text) {
   if (!text.trim()) return undefined;
   return text.trim().split(/\r?\n/).filter((line) => line.trim()).map((line) => {
     const [payday, grossSalary, superEarnings, extra] = line.trim().split(/\s+/);
-    if (!superEarnings || extra) throw new Error('Enter one payday, gross salary and earnings for super per line.');
+    if (!superEarnings || extra) throw fieldError('Enter one payday, gross salary and earnings for super per line.', 'dated-pay');
     return { payday, grossSalary, superEarnings };
   });
+}
+
+/** The pay worked out, with the dated payments marked where they are refused. @param {import('./take-home-pay.mjs').Pay} pay */
+function worked(pay) {
+  try {
+    return takeHomePay(pay);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    throw /dated|payday/i.test(refused.message) ? Object.assign(refused, { field: 'dated-pay' }) : refused;
+  }
 }
 
 /** @param {ReturnType<typeof takeHomePay>} r
@@ -63,7 +74,7 @@ export function result(value, aud) {
   const payslipWithheld = value('payslip-withheld').trim() || undefined;
   const pay = { year, residency: value('residency'), salary: value('salary'), period,
     includesSuper: included, sacrifice: value('sacrifice'), studyLoan: loan, hospitalCover: covered, datedPay, payslipWithheld };
-  const r = takeHomePay(pay);
+  const r = worked(pay);
   const superLabel = datedPay ? 'Employer super guarantee from dated earnings' : 'Estimated employer super guarantee';
   const rows = [['Salary for the year', aud(r.salary)], ['Salary sacrificed to super', aud(r.sacrifice)],
     [superLabel, aud(r.superGuarantee)], ['Standard deduction for work-related expenses', aud(r.deduction)],

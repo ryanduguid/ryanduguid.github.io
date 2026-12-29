@@ -366,6 +366,18 @@ function refuseNorfolkIsland(answer) {
   if (answer !== 'no') throw new Error('Say whether any of the pay is Norfolk Island salary or wages.');
 }
 
+const REFUSAL_FIELDS = [['The next regular payday must be after', 'next-payday'], ['A contribution the fund receives on or after', 'late']];
+
+/** The charge for the form's payday, with the entry a refusal is about marked. @param {PaydayCharge} inputs */
+function pageCharge(inputs) {
+  try {
+    return paydaySuperCharge(inputs);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    throw Object.assign(refused, { field: REFUSAL_FIELDS.find(([words]) => refused.message.startsWith(words))?.[1] });
+  }
+}
+
 /** The page's inputs, rows and note for either regime.
  * @param {(name: string) => string} value the form's value for a field
  * @param {(amount: number) => string} aud money as the page writes it */
@@ -394,7 +406,7 @@ export function sgcPaydayResult(value, aud) {
     determination: value('determination'), earnings: value('earnings'), earlier: value('earlier'), onTime: value('on-time'),
     late: value('late'), received: value('received'), assessment: value('assessment'), assessed: value('assessed'),
     disclosure: value('disclosure'), lodged: value('disclosed'), assumedRate: value('assumed-rate') });
-  const r = paydaySuperCharge(inputs);
+  const r = pageCharge(inputs);
   const timing = TIMING[inputs.timing];
   const extra = `${inputs.timing.includes('out-of-cycle') ? `, regular qualifying earnings paid ${plainDay(dayOf(inputs.nextPayday))}` : ''}`
     + `${inputs.timing.includes('exceptional') ? `, determination made ${plainDay(dayOf(inputs.determination))}` : ''}`;

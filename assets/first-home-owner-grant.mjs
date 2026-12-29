@@ -224,6 +224,10 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   return { ...out, grant: amount, cap, reason: '' };
 }
 
+/** What a refusal that 1 entry answers says, and that entry's form field. */
+const REFUSAL_FIELDS = [['choose where the Western Australian home is', 'wa-location'], ['the value the cap tests is taken only', 'cap-value'],
+  ['taken only for a home built', 'contract-price'], ...[...FHOG_FACTS, ...FHOG_CASE_FACTS].map((f) => [FACT_NAMES[f], `fact-${f}`])];
+
 /** The engine's input from the form: `value` gives a field's value and `checked` a checkbox's state.
  * @param {(name: string) => string} value @param {(name: string) => boolean} checked */
 export function fhogFormInput(value, checked) {
@@ -258,7 +262,13 @@ export function fhogInputsText(input, aud) {
  */
 export function firstHomeOwnerGrantResult(value, checked, scale, firstHomeDuty, aud) {
   const input = fhogFormInput(value, checked);
-  const r = firstHomeOwnerGrant(input);
+  let r;
+  try {
+    r = firstHomeOwnerGrant(input);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    throw Object.assign(refused, { field: REFUSAL_FIELDS.find(([words]) => refused.message.includes(words))?.[1] });
+  }
   const name = FHOG[input.place].name;
   const rows = [['First home owner grant', r.reason ? `${aud(r.grant)}: ${r.reason}` : aud(r.grant)],
     ['Value cap', r.capTested === 'none' ? r.cap : `${r.cap}, tested on ${r.capTested}`], ['Residence requirement you stated', r.residence]];

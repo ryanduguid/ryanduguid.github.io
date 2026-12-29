@@ -9,7 +9,7 @@
 // 24 November 2026 and reread on 29 November 2026. The External Territory route (s 168-5(1A)) is not worked.
 
 import { dateArg, field, flag, longDay as day, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
-import { pageRun, requireFields } from './money.mjs';
+import { fieldError, pageRun, requireFields } from './money.mjs';
 
 export const TOURIST_REFUND_YEARS = ['2025-26', '2026-27'];
 /** The GST Regulations compilation read starts on this day. */
@@ -268,10 +268,31 @@ export function touristRefundInputsText(x, aud) {
     + items.join('; ');
 }
 
+/** The field to mark for a refusal, by code; an item's takes the item's number. */
+const REFUSED_FIELDS = new Map([['period.unsupported', 'departure'], ['tourist_refund.departure_not_covered', 'departure'],
+  ['tourist_refund.item_invalid', 'gst'], ['tourist_refund.gst_exceeds_price_share', 'gst']]);
+
+/** A refusal with the field to mark, an item numbered by its row on the page rather than its place among those sent.
+ * @param {unknown} error @param {(name: string) => string} value @returns {never} */
+function touristRefusal(error, value) {
+  const refused = /** @type {Error & { code: string }} */ (error);
+  const field = REFUSED_FIELDS.get(refused.code);
+  const [, place, why] = /^item (\d): (.*)$/.exec(refused.message) ?? [];
+  if (!place) throw Object.assign(refused, { field });
+  const n = FORM_ITEMS.filter((row) => value(`goods-${row}`) !== '')[Number(place) - 1];
+  if (refused.code === 'tourist_refund.date_invalid') throw fieldError(`Enter the day item ${n} was bought, on or before the departure day.`, `date-${n}`);
+  throw Object.assign(refused, { message: `item ${n}: ${why}`, field: field && `${field}-${n}` });
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function touristRefundResult(value, aud) {
   const input = touristRefundFormInput(value);
-  const r = pageRun(() => touristRefund(input));
+  let r;
+  try {
+    r = pageRun(() => touristRefund(input));
+  } catch (error) {
+    return touristRefusal(error, value);
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   return { inputs: touristRefundInputsText(input, aud), principal: 0, note: r.notes.join(' ').replace(/\.$/, ''),
     rows: [['Total refund', money(r.amounts.total_refund)], ['GST refund', money(r.amounts.gst_refund)],

@@ -1,6 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { fieldError } from './money.mjs';
 import { PACKAGING_YEARS, salaryPackaging } from './salary-packaging.mjs';
 
 const EMPLOYER = /** @type {Record<string, string>} */ ({ charity: 'a public benevolent institution or health promotion charity',
@@ -9,9 +10,17 @@ const EMPLOYER = /** @type {Record<string, string>} */ ({ charity: 'a public ben
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const flag = (/** @type {string} */ name) => value(name) === 'yes';
-  const r = salaryPackaging({ year: value('year'), residency: value('residency'), employer: value('employer'),
-    salary: value('salary'), typeTwo: value('type-two'), typeOne: value('type-one'), meals: value('meals'),
-    mealsTypeOne: flag('meals-type-one'), studyLoan: flag('study-loan'), hospitalCover: flag('cover') });
+  let r;
+  try {
+    r = salaryPackaging({ year: value('year'), residency: value('residency'), employer: value('employer'),
+      salary: value('salary'), typeTwo: value('type-two'), typeOne: value('type-one'), meals: value('meals'),
+      mealsTypeOne: flag('meals-type-one'), studyLoan: flag('study-loan'), hospitalCover: flag('cover') });
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (!message.startsWith('The benefits packaged')) throw error;
+    // The largest of the 3 benefits is the one to change.
+    throw fieldError(message, ['type-two', 'type-one', 'meals'].reduce((most, name) => (Number(value(name)) > Number(value(most)) ? name : most)));
+  }
   const rows = [['Benefits packaged, at their taxable value', aud(r.packaged)]];
   if (r.grossedTypeOne) rows.push(['Type 1 benefits grossed up under s 5B(1F), to the dollar', aud(r.grossedTypeOne)]);
   rows.push(['Type 2 benefits grossed up under s 5B(1G), to the dollar', aud(r.grossedTypeTwo)],

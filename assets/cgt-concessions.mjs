@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, number } from './money.mjs';
+import { cents, fieldError, number } from './money.mjs';
 
 // Which small business CGT concessions in Division 152 of the Income Tax Assessment Act 1997 are
 // open for a capital gain from CGT event A1 (a disposal) of an asset used in a business, on a sale
@@ -87,7 +87,7 @@ function checkScope(x) {
     throw new Error('An asset acquired before 20 September 1985 is a pre-CGT asset: the capital gain is disregarded '
       + '(subsection 104-10(5)), so no concession is needed.');
   }
-  if (acquired >= event) throw new Error('The sale contract must come after the purchase contract.');
+  if (acquired >= event) throw fieldError('The sale contract must come after the purchase contract.', 'event');
   if (yearsLater(acquired, 15) === event) {
     throw new Error('Whether an asset bought on the same date 15 years before the sale was owned for 15 years '
       + '(sections 152-35 and 152-105) turns on the time of day of each contract: this page cannot tell.');
@@ -122,14 +122,14 @@ function activeAsset(x, acquired, event) {
   let to = event;
   if (x.ceased) {
     const ceased = dateOf(x.ceased, 'day the business ceased');
-    if (ceased < acquired || ceased > event) throw new Error('Enter the day the business ceased from the purchase to the sale contract.');
+    if (ceased < acquired || ceased > event) throw fieldError('Enter the day the business ceased from the purchase to the sale contract.', 'ceased');
     chosen(x.extension, YES_NO, 'Choose whether the Commissioner allowed longer than 12 months.');
     // Subparagraph 152-35(2)(b)(ii): a business that ceased in the 12 months before the event, or a longer period allowed.
     if (ceased >= yearsLater(event, -1) || x.extension === 'yes') to = ceased;
   }
   const testDays = dayOf(to) - dayOf(acquired) + 1;
   const activeDays = number(x.active, { integer: true, max: 100_000 });
-  if (activeDays > testDays) throw new Error(`The days active cannot exceed the ${testDays.toLocaleString('en-AU')} days of the test period.`);
+  if (activeDays > testDays) throw fieldError(`The days active cannot exceed the ${testDays.toLocaleString('en-AU')} days of the test period.`, 'active');
   const over15 = yearsLater(acquired, 15) < event;
   if (over15 && activeDays >= SEVEN_AND_A_HALF.shortest && activeDays < SEVEN_AND_A_HALF.longest) {
     throw new Error('A total of 7.5 years is 2,736 to 2,746 days, depending on the leap days and months the active '
@@ -144,9 +144,9 @@ function activeAsset(x, acquired, event) {
  * @param {ConcessionAnswers} x @param {string} event */
 function individualOf(x, event) {
   const born = dateOf(x.born, 'date of birth');
-  if (born >= event) throw new Error('The date of birth must come before the sale contract.');
+  if (born >= event) throw fieldError('The date of birth must come before the sale contract.', 'born');
   const choice = dateOf(x.choice, 'day of the choice');
-  if (choice < event) throw new Error('The choice is made on or after the sale contract.');
+  if (choice < event) throw fieldError('The choice is made on or after the sale contract.', 'choice');
   chosen(x.retiring, YES_NO, 'Choose whether the sale is in connection with retirement.');
   chosen(x.incapacitated, YES_NO, 'Choose whether the individual is permanently incapacitated.');
   const fiftyFifth = yearsLater(born, 55);
@@ -175,9 +175,9 @@ export function cgtConcessions(x) {
   const { acquired, event } = checkScope(x);
   const business = smallBusiness(x);
   if (x.passive !== 'none' && x.business !== 'no') {
-    throw new Error('A passively held asset is one used in another entity\u2019s business while you carry on none yourself, '
+    throw fieldError('A passively held asset is one used in another entity\u2019s business while you carry on none yourself, '
       + 'other than in partnership (paragraphs 152-10(1A)(b) and (1B)(c)): answer No to a business carried on, or No to '
-      + 'passively held.');
+      + 'passively held.', 'passive');
   }
   const netValue = cents(x.netAssets);
   const netAssets = netValue <= NET_ASSETS;

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { ratioCents, requireFields } from './money.mjs';
+import { fieldError, ratioCents, requireFields } from './money.mjs';
 
 // Fuel tax credits for business fuel acquired from 1 July 2022, the `fuel-tax-credits` command of
 // ryanduguid/australian-accounting ported line for line: its inputs, rate periods, rounding and
@@ -393,11 +393,11 @@ export function fuelFormInput(value) {
     const [quantity, cost, price] = [`quantity-${i}`, `cost-${i}`, `price-${i}`].map(value);
     const line = { fuel, use: value(`use-${i}`), acquired: value(`acquired-${i}`) };
     if (!blank(quantity) && (!blank(cost) || !blank(price))) {
-      throw new Error(`Line ${i}: enter the ${FTC_FUELS[/** @type {keyof typeof FTC_FUELS} */ (fuel)]?.unit ?? 'quantity'}, or the cost and the average price, not both.`);
+      throw fieldError(`Line ${i}: enter the ${FTC_FUELS[/** @type {keyof typeof FTC_FUELS} */ (fuel)]?.unit ?? 'quantity'}, or the cost and the average price, not both.`, `quantity-${i}`);
     }
     if (!blank(quantity)) lines.push({ ...line, quantity });
     else if (!blank(cost) || !blank(price)) lines.push({ method: 'litres_from_cost', ...line, cost, average_price_cents_per_litre: price });
-    else throw new Error(`Line ${i}: enter the quantity, or the cost and the average price.`);
+    else throw fieldError(`Line ${i}: enter the quantity, or the cost and the average price.`, `quantity-${i}`);
   }
   const vehicle = ['litres', 'public-km', 'total-km', 'weight', 'per-km'].map((name) => value(`basic-${name}`));
   if (vehicle.some((text) => !blank(text))) {
@@ -456,6 +456,15 @@ export function fuelTaxCreditsResult(value, aud) {
     }
     if (message.includes('exactly one of public_road_km')) throw Object.assign(new Error('Enter either the heavy vehicle’s kilometres on public roads or its total kilometres.'), { field: 'basic-public-km' });
     if (message.includes('exactly one of rigid_truck')) throw Object.assign(new Error('Enter either the rigid truck’s gross weight or its engine report’s litres a kilometre.'), { field: 'basic-weight' });
+    if (message.includes('enter the litres of diesel')) requireFields(value, [['basic-litres', 'the heavy vehicle’s litres of eligible diesel']]);
+    if (message.endsWith('the return is given before the fuel was acquired.')) throw fieldError(message, 'return-date');
+    const outside = /^Line (\d+)( was acquired outside .*)$/.exec(message);
+    if (outside) {
+      // The command numbers the lines filled in, then the heavy vehicle.
+      const line = [1, 2, 3, 4].filter((i) => value(`fuel-${i}`) !== '').at(Number(outside[1]) - 1);
+      if (line) throw fieldError(`Line ${line}${outside[2]}`, `acquired-${line}`);
+      throw fieldError(`The heavy vehicle’s diesel${outside[2]}`, 'basic-acquired');
+    }
     throw error;
   }
   const rows = [];

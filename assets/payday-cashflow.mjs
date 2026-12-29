@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, ratioCents } from './money.mjs';
+import { cents, fieldError, ratioCents } from './money.mjs';
 import { paydaySuperDue } from './sgc-payday.mjs';
 
 // The cash timing of super guarantee for one quarter of 2026-27 under Payday Super, against the
@@ -77,7 +77,7 @@ export function paydayCashflow(inputs) {
   if (!quarter) throw new Error('Choose a quarter of 2026-27.');
   // Section 17A(2): 12% of the qualifying earnings, rounded half up to the cent.
   const sg = Number(ratioCents(BigInt(cents(inputs.earnings)) * 12n, 100n));
-  if (sg === 0) throw new Error('Enter ordinary time earnings of at least $0.05 each payday, so that 12% of them is a cent or more.');
+  if (sg === 0) throw fieldError('Enter ordinary time earnings of at least $0.05 each payday, so that 12% of them is a cent or more.', 'earnings');
   const quarterlyDue = dayOf(quarter.due);
   let ahead = 0;
   let weighted = 0;
@@ -118,7 +118,14 @@ export function cashflowInputsText(inputs, aud) {
 export function paydayCashflowResult(value, aud) {
   const inputs = { quarter: value('quarter'), cycle: /** @type {PayCycle} */ (value('cycle')), firstPayday: value('first-payday'),
     earnings: value('earnings') };
-  const r = paydayCashflow(inputs);
+  let r;
+  try {
+    r = paydayCashflow(inputs);
+  } catch (error) {
+    const refused = /** @type {Error & { field?: string }} */ (error);
+    if (refused.message.startsWith('Enter the first payday of the quarter')) refused.field = 'first-payday';
+    throw refused;
+  }
   const quarterlyDue = dayOf(r.quarterlyDue);
   const rows = r.paydays.map((p) => [`Payday ${plainDay(dayOf(p.payday))}: ${aud(p.sg)}, fund must receive it by`,
     `${longDay(dayOf(p.due))}${p.partDay ? ' (earliest possible)' : ''}, ${count(p.daysEarlier, 'day')} before the quarterly date`]);

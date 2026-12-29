@@ -7,7 +7,7 @@
 // Instrument 2022/603, s 4, Compilation No. 1, 11 September 2024, read 19 November 2026). Every
 // other assumption is an input.
 import { wholeDollars } from './income-tax.mjs';
-import { cents, number, ratioCents } from './money.mjs';
+import { cents, fieldError, number, ratioCents } from './money.mjs';
 import { CONCESSIONAL_CAP, SUPER_GUARANTEE } from './take-home-pay.mjs';
 
 /** The first year projected, whose caps, super guarantee rate and maximum contribution base apply. */
@@ -65,8 +65,8 @@ function parseProjectionInputs(p) {
   // Instrument s 4: the assumed retirement age is the greater of the age entered and the preservation age.
   const retire = Math.max(number(p.retire, { min: 15, max: LAST_AGE, integer: true }), PRESERVATION_AGE);
   if (retire <= age) {
-    throw new Error('Enter a retirement age after your current age; '
-      + 'this projection does not cover an account already paying a pension.');
+    throw fieldError('Enter a retirement age after your current age; '
+      + 'this projection does not cover an account already paying a pension.', 'retire');
   }
   const rates = { employer: percent(p.employer, 30), earn: percent(p.returnRate, 20), fee: percent(p.percentFee, 5) };
   const [growth, discount] = [percent(p.growth, 10), percent(p.discount, 10)];

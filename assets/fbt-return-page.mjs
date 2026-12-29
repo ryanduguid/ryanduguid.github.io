@@ -6,7 +6,7 @@
 
 import { fbtReturn, ITEM_23 } from './fbt-return.mjs';
 import { fbtInstalment } from './fbt-instalment.mjs';
-import { requireFields } from './money.mjs';
+import { fieldError, requireFields } from './money.mjs';
 
 /** The benefit rows the form offers. */
 export const FBT_RETURN_ROWS = 6;
@@ -135,7 +135,13 @@ export function fbtInstalmentResult(value, aud) {
   const input = fbtInstalmentFormInput(value);
   requireFields(value, input.estimated_tax === undefined ? [['ato-instalment', 'the ATO instalment amount at F1']] : [['estimate', 'the estimated FBT for the year at F2']]);
   if (input.estimated_tax !== undefined && input.quarter !== 1) requireFields(value, [['previous', 'the instalments for the year that fell due before this one, or 0']]);
-  const r = fbtInstalment(input);
+  let r;
+  try {
+    r = fbtInstalment(input);
+  } catch (error) {
+    if (!/** @type {Error} */ (error).message.startsWith('previous_credits exceed')) throw error;
+    throw fieldError('Enter credits claimed at 6B of no more than the instalments for the year that fell due before this one: a section 112A credit is at most the instalments paid before it, less earlier credits (FBTAA ss 111(1) and 112(1)).', 'credits');
+  }
   const a = (/** @type {unknown} */ text) => aud(Number(text));
   const inputs = `quarter ${r.quarter} of the FBT year ended 31 March ${r.year}, `
     + (r.varied ? `estimate ${a(input.estimated_tax)}, reason code ${input.reason_code}${input.previous_instalments === undefined ? ''

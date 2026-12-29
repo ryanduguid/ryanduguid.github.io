@@ -3,7 +3,7 @@
 
 // business-core.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
 import { GIC_QUARTERS } from './business-core.mjs';
-import { need, requireFields } from './money.mjs';
+import { fieldError, need, requireFields } from './money.mjs';
 
 // ATO interest and penalties, each before any remission: the `ato-interest-penalties` command of
 // ryanduguid/australian-accounting ported line for line (its inputs, exact arithmetic, rounding and
@@ -644,12 +644,25 @@ const RESULT = {
 };
 const RESULT_OF = new Map(Object.entries(RESULT));
 
+/** Marks the field a GIC refusal is about. @param {Error} error @param {(name: string) => string} value */
+function markGic(error, value) {
+  const payment = /^Payment (\d+): enter a date from the due date/.exec(error.message);
+  if (payment) {
+    // The command numbers only the payments entered.
+    const n = [1, 2, 3].filter((i) => !blank(value(`gic-paid-on-${i}`))).at(Number(payment[1]) - 1);
+    throw fieldError(error.message.replace(/^Payment \d+/, `Payment ${n}`), `gic-paid-on-${n}`);
+  }
+  if (error.message.startsWith('Enter a last day on or after the due date')) Object.assign(error, { field: 'gic-to' });
+  if (error.message.includes('enter an assumed rate')) Object.assign(error, { field: 'gic-assumed' });
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function atoPenaltiesInterestResult(value, aud) {
   const input = atoPenaltiesFormInput(value);
   let r;
   try { r = atoPenaltiesInterest(input); } catch (error) {
     if (error instanceof Error && 'code' in error && error.code === 'period.unsupported') Object.assign(error, { field: LAST_DATE[/** @type {keyof typeof LAST_DATE} */ (input.question)] });
+    markGic(/** @type {Error} */ (error), value);
     throw error;
   }
   const { rows, working } = /** @type {NonNullable<ReturnType<typeof RESULT_OF.get>>} */ (RESULT_OF.get(r.question))(r, aud);

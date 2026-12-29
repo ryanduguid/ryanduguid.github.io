@@ -426,6 +426,13 @@ function housing(form, calculate, { aud, value, money }) {
   return { inputs, rows, principal: rows.length - 2, note: housingNote(method, r, type) };
 }
 
+/** How a refusal that one entry answers starts, and the field to mark. */
+const FIELD_REFUSALS = [['The deduction for the interest accrued cannot', 'deduction'], ['The register’s meal entertainment must be', 'register-total'],
+  ['The deduction for the employee’s contribution cannot', 'contribution-deduction'], ['The payment or reimbursement cannot', 'paid'],
+  ['The deduction for the recipient’s portion cannot', 'portion-deduction'], ['Enter the period start date', 'period-start'],
+  ['Enter the period end date', 'period-end'], ['The period start date must', 'period-start'], ['Tenancy days must', 'tenancy-days'],
+  ['Enter eligible adult or child days', 'adult-days']];
+
 /** The result of the FBT benefit form `form`, for renderResult in accounting-pages.mjs.
  * @param {HTMLFormElement} form @param {Record<string, Function>} calculate the engines
  * @param {{aud: Function, value: Function, money: Function}} format the page's helpers */
@@ -435,5 +442,11 @@ export function fbtBenefitResult(form, calculate, format) {
     ['fbt-expense-payment', expensePayment], ['fbt-residual', residual]])
     .get(form.dataset.calculator);
   if (!result) throw new Error('Unknown calculator.');
-  return result(form, calculate, format);
+  try {
+    return result(form, calculate, format);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    const [, field] = FIELD_REFUSALS.find(([start]) => refused.message.startsWith(start)) ?? [];
+    throw Object.assign(refused, field ? { field } : {});
+  }
 }

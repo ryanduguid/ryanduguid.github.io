@@ -100,7 +100,7 @@ export function dbIncomeCapResult(value) {
     r = definedBenefitIncomeCap(input);
   } catch (error) {
     if (/** @type {{code?: string}} */ (error).code === 'input.date_invalid') refuse('input.date_invalid', 'Enter the first day as a date from 1900 to 2100.');
-    throw error;
+    throw Object.assign(/** @type {Error} */ (error), { field: 'first-day' });
   }
   const a = r.amounts;
   const rows = [

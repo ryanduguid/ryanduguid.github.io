@@ -6,14 +6,31 @@ import { NOVATED_YEARS, novatedLease } from './novated-lease.mjs';
 const CAR = /** @type {Record<string, string>} */ ({ bev: 'battery electric car', fcev: 'hydrogen fuel cell car',
   phev: 'plug-in hybrid', other: 'petrol, diesel or hybrid car' });
 
+/** The refusal with the form's field to mark. @param {unknown} error @param {(name: string) => string} value */
+function leaseRefusal(error, value) {
+  const refused = /** @type {Error & { field?: string }} */ (error);
+  if (refused.message.startsWith('The car was first held and used after')) refused.field = 'first-used';
+  if (/^(?:Say whether luxury car tax|The luxury car tax timing|The taxable first retail sale) /.test(refused.message)) refused.field = 'lct-timing';
+  if (refused.message.startsWith('The car’s costs cannot exceed')) {
+    refused.field = Number(value('gst-costs')) >= Number(value('other-costs')) ? 'gst-costs' : 'other-costs';
+  }
+  return refused;
+}
+
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const flag = (/** @type {string} */ name) => value(name) === 'yes';
-  const r = novatedLease({ year: value('year'), residency: value('residency'), salary: value('salary'), studyLoan: flag('study-loan'),
+  const input = { year: value('year'), residency: value('residency'), salary: value('salary'), studyLoan: flag('study-loan'),
     hospitalCover: flag('cover'), kind: value('kind'), firstUsed: value('first-used'), commitment: flag('commitment'),
     saleYear: value('sale-year'), price: value('price'), otherSupply: flag('other-supply'), lctTiming: value('lct-timing'),
     reduced: flag('reduced'),
-    days: value('days'), gstCosts: value('gst-costs'), otherCosts: value('other-costs') });
+    days: value('days'), gstCosts: value('gst-costs'), otherCosts: value('other-costs') };
+  let r;
+  try {
+    r = novatedLease(input);
+  } catch (error) {
+    throw leaseRefusal(error, value);
+  }
   const rows = [[`Statutory formula value for ${value('days')} days`, aud(r.taxableValue)],
     [`Luxury car tax threshold for fuel-efficient cars, ${value('sale-year')}`, aud(r.threshold)],
     ['Electric car exemption', r.exempt ? 'applies' : `does not apply: ${r.reason}`],

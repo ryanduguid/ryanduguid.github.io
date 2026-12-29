@@ -11,6 +11,7 @@
 
 import { addMonths, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, fromInput, lit, mul, sub, text, whole } from './aa-decimal.mjs';
+import { fieldError, need } from './money.mjs';
 
 export const VIC_PROPERTY_YEARS = ['2025', '2026', '2027'];
 const PARAMS = /** @type {const} */ ([['tax', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);
@@ -183,14 +184,16 @@ export function vicPropertyFormInput(value) {
   const call = { tax, year: value('year'), scope_confirmed: true };
   const yes = (/** @type {string} */ name) => value(name) === 'yes';
   if (tax === 'vacant_residential_land') {
-    Object.assign(call, { capital_improved_value: value('civ'), residential_land: value('land') });
+    Object.assign(call, { capital_improved_value: need(value, 'civ', 'the capital improved value in whole dollars'), residential_land: value('land') });
     if (value('land') !== 'undeveloped') {
       call.new_residential_concession = yes('concession');
       if (!yes('concession')) Object.assign(call, { liable_previous_tax_year: yes('previous'), liable_tax_year_before: yes('before') });
     }
   } else if (tax === 'commercial_industrial') call.entry_date = value('entry');
   else {
-    call.parcels = titlesGiven(value).map((n) => ({ civ_before: value(`before-${n}`), civ_after: value(`after-${n}`) }));
+    call.parcels = titlesGiven(value).map((n) => ({
+      civ_before: need(value, `before-${n}`, `the capital improved value of title ${n} before the rezoning`),
+      civ_after: need(value, `after-${n}`, `the capital improved value of title ${n} after the rezoning`) }));
   }
   return call;
 }
@@ -217,7 +220,14 @@ export function vicPropertyInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function vicPropertyResult(value, aud) {
   const input = vicPropertyFormInput(value);
-  const r = vicPropertyTaxes(input);
+  let r;
+  try {
+    r = vicPropertyTaxes(input);
+  } catch (error) {
+    if (!/** @type {Error} */ (error).message.startsWith('new_residential_concession was claimed')) throw error;
+    throw fieldError('The section 88EB concession does not apply in 2025: it needs an exemption under section 88EA in an earlier tax year, '
+      + 'and section 88EA commenced on 1 January 2025.', 'concession');
+  }
   /** @type {[string, string][]} */
   const rows = [];
   if (r.tax === 'vacant_residential_land') rows.push(['Rate', `${Number(r.rates.vrlt_rate) * 100}% of the capital improved value`]);
