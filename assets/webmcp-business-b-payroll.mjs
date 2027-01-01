@@ -166,7 +166,8 @@ export function salaryDividendTool(kit, salaryDividend) {
       + 'for 2021-22 to 2026-27 in AUD when all company profit is paid out: company tax (25% base rate entity or 30%), '
       + 'franking credit, owner income tax and Medicare levy (with the $1,000 standard deduction from 2026-27), 15% super '
       + 'contributions tax and Division 293 tax, cash and super kept after tax, and the split that keeps the most. Assumes '
-      + 'private hospital cover and no other concessional contributions, work deductions, study loans or retained profits.',
+      + 'private hospital cover and no other concessional contributions, work deductions, study loans or retained profits, '
+      + 'and leaves out the low income super tax offset, up to $500 back on the contributions tax.',
     inputSchema: record({
       incomeYear: choice(SALARY_DIVIDEND_YEARS, 'Income year from 2021-22 to 2026-27.'),
       companyProfit: text('cost', 'Company taxable profit before the owner\'s salary and super guarantee, in AUD.'),
@@ -322,7 +323,7 @@ export function sgcPaydayTool(kit, calculate) {
   const { text, choice, record, tool, dollars, CALCULATORS } = kit;
   return tool({
     name: 'calculate_sgc_payday',
-    title: 'SGC and Payday Super due date calculator',
+    title: 'Payday Super due date and SGC calculator',
     description: 'Superannuation guarantee due date and charge in AUD for one employee under 2026-27 Payday Super '
       + '(SGAA 1992 ss 16B, 17A, 18C, 18D, 19A and 19B; 12% on qualifying earnings up to $270,830, notional earnings '
       + 'compounding at daily GIC and administrative uplift under regs 13C-13D) or under the 2022-23 to 2025-26 quarterly '
@@ -345,7 +346,7 @@ export function sgcPaydayTool(kit, calculate) {
       lateReceiptDate: text('date', 'Payday regime with receivedLate > 0: date the fund received late contributions, YYYY-MM-DD.'),
       assessmentDate: text('date', 'Payday regime with a base shortfall: assessment date as YYYY-MM-DD (after every possible due date, to 2031-06-30).'),
       disqualifyingAssessment: { type: 'boolean', description: 'Payday regime: true if a disqualifying ATO assessment or estimate applies (removes 20-point uplift reduction); false when omitted.' },
-      voluntaryDisclosureDate: text('date', 'Payday regime: date an approved voluntary disclosure statement was lodged before assessmentDate, YYYY-MM-DD; omit when none.'),
+      voluntaryDisclosureDate: text('date', 'Payday regime: date an approved voluntary disclosure statement was lodged, after the due date and before assessmentDate, YYYY-MM-DD; omit when none.'),
       assumedGicRate: text('percent', 'Payday regime: assumed annual GIC rate in per cent (0.01 to 100) for days after 2027-03-31; required when notional earnings accrue after 2027-03-31.'),
       incomeYear: choice(['2022-23', '2023-24', '2024-25', '2025-26'], 'Quarter regime: income year of the quarter.'),
       quarter: choice(['1', '2', '3', '4'], 'Quarter regime: "1" (Jul-Sep), "2" (Oct-Dec), "3" (Jan-Mar) or "4" (Apr-Jun).'),

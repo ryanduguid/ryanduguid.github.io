@@ -24,6 +24,47 @@ export function number(value, { min = 0, max = 1e9, places = 2, integer = false,
   return result === 0 ? 0 : result;
 }
 
+/** A refusal that names the form field to mark. @param {string} message @param {string} field */
+export const fieldError = (message, field) => Object.assign(new Error(message), { field });
+
+/** A count with its unit: '1 day', '365 days'. @param {string | number} n @param {string} unit */
+export const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
+
+/** A command's text for a page, which is a calculator to its reader. @param {string} text */
+export const pageWords = (text) => text.replace(/\bth(?:is|e) command\b/g, 'this calculator');
+
+/** A command run for a page, so that a refusal reads as the page's own.
+ * @template T @param {() => T} run @returns {T} */
+export function pageRun(run) {
+  try {
+    return run();
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    refused.message = pageWords(refused.message);
+    throw refused;
+  }
+}
+
+/** Reads one field, so that its refusal marks it.
+ * @template T @param {string} field @param {() => T} fn @returns {T} */
+export function parseField(field, fn) {
+  try { return fn(); } catch (err) { throw fieldError(/** @type {Error} */ (err).message, field); }
+}
+
+/** Refuses the first blank field of a form in the page's words; the page then marks it.
+ * @param {(name: string) => string} value
+ * @param {[string, string][]} fields each field a calculation needs and what it holds, as in 'Enter …' */
+export function requireFields(value, fields) {
+  const blank = fields.find(([name]) => value(name).trim() === '');
+  if (blank) throw fieldError(`Enter ${blank[1]}.`, blank[0]);
+}
+
+/** A field's text, asked for by its words when blank. @param {(name: string) => string} value @param {string} name @param {string} words */
+export function need(value, name, words) {
+  requireFields(value, [[name, words]]);
+  return value(name);
+}
+
 /** Digits with an optional minus sign and decimal part, such as '-12.30', split into those parts;
  * null for anything else, '1.' and '.5' included.
  * @param {string} text */
@@ -64,6 +105,10 @@ export const ratioCents = (numerator, denominator) => {
   }
   return (2n * numerator + denominator) / (2n * denominator);
 };
+/** A Northern Territory tax liability of numerator / denominator cents, down to a multiple of 5 cents: Taxation Administration
+ * Act 2007 (NT) s 27, for stamp duty and payroll tax (s 3A(1)). Apply it once, to the exact liability and to no part of it.
+ * @param {bigint} numerator @param {bigint} denominator @returns {bigint} cents */
+export const fiveCentsDown = (numerator, denominator) => numerator / (5n * denominator) * 5n;
 /** @param {bigint} numerator @param {bigint} denominator */
 export const ratioMoney = (numerator, denominator) => Number(ratioCents(numerator, denominator)) / 100;
 // Percentages round half away from zero to 0.01, as Excel's ROUND does, from the

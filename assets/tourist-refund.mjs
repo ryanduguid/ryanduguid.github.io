@@ -9,6 +9,7 @@
 // 24 November 2026 and reread on 29 November 2026. The External Territory route (s 168-5(1A)) is not worked.
 
 import { dateArg, field, flag, longDay as day, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { count, fieldError, pageRun, requireFields } from './money.mjs';
 
 export const TOURIST_REFUND_YEARS = ['2025-26', '2026-27'];
 /** The GST Regulations compilation read starts on this day. */
@@ -247,6 +248,8 @@ export function touristRefundFormInput(value) {
   const minutes = value('minutes');
   const items = FORM_ITEMS.filter((n) => value(`goods-${n}`) !== '').map((n) => {
     const goods = value(`goods-${n}`);
+    requireFields(value, [[`date-${n}`, `the day item ${n} was bought`], [`price-${n}`, `the price of item ${n}`],
+      [`gst-${n}`, `the GST on the tax invoice for item ${n}, or 0`]]);
     return { date: value(`date-${n}`), price: value(`price-${n}`), gst: value(`gst-${n}`), goods, taxable_supply: yes(`taxable-${n}`),
       tax_invoice: yes(`invoice-${n}`), partly_consumed: yes(`consumed-${n}`),
       ...(goods === 'wine' ? { wine_tax_borne: yes(`borne-${n}`), wine_tax_refunded_or_credited: yes(`reduced-${n}`) } : {}) };
@@ -261,14 +264,38 @@ export function touristRefundFormInput(value) {
 export function touristRefundInputsText(x, aud) {
   const items = x.items.map((/** @type {Record<string, any>} */ item, /** @type {number} */ i) => `item ${i + 1} ${item.goods.replace('_', ' ')} `
     + `bought ${day(item.date)}, ${aud(Number(item.price))} with ${aud(Number(item.gst))} GST`);
-  return `${x.year}; leaving by ${x.departing_by} on ${day(x.departure_date)}, at the TRS facility ${x.minutes_before_departure} minutes before departure; `
+  return `${x.year}; leaving by ${x.departing_by} on ${day(x.departure_date)}, at the TRS facility ${count(x.minutes_before_departure, 'minute')} before departure; `
     + items.join('; ');
+}
+
+/** The field to mark for a refusal, by code; an item's takes the item's number. */
+const REFUSED_FIELDS = new Map([['period.unsupported', 'departure'], ['tourist_refund.departure_not_covered', 'departure'],
+  ['tourist_refund.item_invalid', 'gst'], ['tourist_refund.gst_exceeds_price_share', 'gst']]);
+
+/** A refusal with the field to mark, an item numbered by its row on the page rather than its place among those sent.
+ * @param {unknown} error @param {(name: string) => string} value @param {(value: number) => string} aud @returns {never} */
+function touristRefusal(error, value, aud) {
+  const refused = /** @type {Error & { code: string }} */ (error);
+  const field = REFUSED_FIELDS.get(refused.code);
+  if (refused.code === 'period.unsupported') throw fieldError(`Enter a departure day from 1 November 2025 to 30 June 20${TOURIST_REFUND_YEARS[TOURIST_REFUND_YEARS.length - 1].slice(-2)}.`, 'departure');
+  const [, place, why] = /^item (\d): (.*)$/.exec(refused.message) ?? [];
+  if (!place) throw Object.assign(refused, { field });
+  const n = FORM_ITEMS.filter((row) => value(`goods-${row}`) !== '')[Number(place) - 1];
+  if (refused.code === 'tourist_refund.date_invalid') throw fieldError(`Enter the day item ${n} was bought, on or before the departure day.`, `date-${n}`);
+  const words = why.replace(/^gst (\S+) is more than one eleventh of the price (\S+) \((\S+)\)/, (_, gst, price, most) =>
+    `the GST of ${aud(Number(gst))} is more than one eleventh of the price of ${aud(Number(price))} (${aud(Number(most))})`).replace(/^gst is/, 'the GST is');
+  throw Object.assign(refused, { message: `Item ${n}: ${words}`, field: field && `${field}-${n}` });
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function touristRefundResult(value, aud) {
   const input = touristRefundFormInput(value);
-  const r = touristRefund(input);
+  let r;
+  try {
+    r = pageRun(() => touristRefund(input));
+  } catch (error) {
+    return touristRefusal(error, value, aud);
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   return { inputs: touristRefundInputsText(input, aud), principal: 0, note: r.notes.join(' ').replace(/\.$/, ''),
     rows: [['Total refund', money(r.amounts.total_refund)], ['GST refund', money(r.amounts.gst_refund)],

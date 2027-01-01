@@ -54,7 +54,10 @@ export const minorsFormTests = (page) => {
     // The other grounds' facts are not sent.
     assert.equal(row(page({ 'mi-person': 'carer_allowance', 'mi-dependent': 'yes', 'mi-ft-1': 'no' }), 'Basic income tax'), '$0.00');
     assert.throws(() => page({ 'mi-special': 'yes' }), (error) => error.code === 'minors_income.special_income_component');
-    assert.throws(() => page({ 'mi-taxable': '1001' }), (error) => error.code === 'minors_income.facts_inconsistent');
+    for (const more of [{ 'mi-taxable': '1001' }, { 'mi-other': '0' }]) {
+      assert.throws(() => page(more), { field: 'mi-taxable',
+        message: 'Taxable income is more than the assessable income entered. Enter all the assessable income, or a lower taxable income.' });
+    }
   });
 };
 

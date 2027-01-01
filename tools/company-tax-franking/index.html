@@ -26,8 +26,8 @@ tool: company-tax-franking
         </nav>
         <div class="article-intro">
           <h1>{{ tool.name }}</h1>
-          <p class="lead-note">The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule.</p>
-    {% include tool-meta.html published="24 August 2026" reviewed="23 December 2026" %}
+          <p class="lead-note">The company tax and franking worksheets run the base rate entity test, track the franking account and check the Division 203 benchmark rule. To work out a company’s franking account balance in your browser, with nothing to install, use the free <a href="/tools/business-calculators/franking-account/">franking account calculator</a>.</p>
+    {% include tool-meta.html published="24 August 2026" reviewed="1 January 2027" %}
 {% include tool-facts.html %}
           <div class="article-actions">
             <a class="button" href="#get-it">Install the-exchequer-tally</a>
@@ -74,7 +74,7 @@ tool: company-tax-franking
       <li>Tests whether a company is a base rate entity for a given financial year, against the aggregated turnover threshold and the 80% passive income test.</li>
       <li>Tracks a franking account ledger and checks franking deficit tax and any offset reduction for supported debit types, subject to the conditions under Common questions.</li>
       <li>Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls. If distributions fall in both halves of the income year, it refuses until you state whether the company is private, because that sets the franking period.</li>
-      <li>Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one.</li>
+      <li>Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one. For a loss carry back claim, state <code>net_exempt_income</code> for the claim year and for each earlier year, even when it is nil.</li>
     </ul>
     <p>The rate test and the dividend statement take command-line options. The other worksheets read a JSON object, set out in the release instructions under <a href="#get-it">Get it</a>.</p>
     </section>
@@ -97,7 +97,7 @@ tool: company-tax-franking
     <p class="install-needs">Needs Rust 1.99 or later to build from crates.io. The command installs v{{ tool.example.version }} under the <a href="https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v{{ tool.example.version }}/packages/the-exchequer-tally/LICENSE">GNU Affero General Public License v3.0 or later</a>.</p>
     <pre tabindex="0" role="region" aria-label="Company tax checker installation command"><code>cargo install the-exchequer-tally --locked --version {{ tool.example.version }}</code></pre>
     <p><a href="https://crates.io/crates/the-exchequer-tally/{{ tool.example.version }}">Published package</a> and <a href="https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v{{ tool.example.version }}/packages/the-exchequer-tally/README.md">release instructions</a>.</p>
-    <p>To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v{{ release.version }}">the-exchequer-tally/v{{ release.version }}</a>, published on 23 December 2026 with provenance attestations. It needs no Python or Rust. The worked example runs the same version from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.</p>
+    <p>To skip the build, download the executable for Windows, Linux or macOS on x86_64 or aarch64 from the current release, <a href="https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v{{ release.version }}">the-exchequer-tally/v{{ release.version }}</a>, published on {{ release.dateLabel }} with provenance attestations. It needs no Python or Rust. The worked example runs v{{ tool.example.version }} from PyPI. That is the final PyPI release: new versions go to crates.io and GitHub only.</p>
     <p><a href="https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally">Source on GitHub</a> · Primary sources: <a href="https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates">ATO company tax rates</a> and <a href="https://www.legislation.gov.au/C2004A05138/latest/text"><span>Division 203 of the <em>Income Tax Assessment Act 1997</em></span></a>.</p>
     <p>Software issue using fictional data? <a href="https://github.com/ryanduguid/australian-accounting/issues">Open an issue</a> or <a href="mailto:ryan@duguid.com.au?subject=Company%20tax%20and%20franking%20checks">email with the tool named in the subject</a>. If the email link does not open, the <a href="/contact/">contact page</a> spells the address out. Wrong rate, date or rule on this page? <a href="https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml">Report a correction</a>.</p>
     <!-- geo-blocks -->
@@ -154,7 +154,7 @@ Applicable Tax Rate:     25.0%</code></pre>
       "description": "Inspect company tax and franking worksheets from operator-established facts. Have a registered tax agent review the tax position before relying on a result.",
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-12-23",
+      "dateModified": "2027-01-01",
       "license": "https://duguid.com.au/privacy/#licences",
       "isPartOf": {
         "@id": "https://duguid.com.au/#website"
@@ -221,15 +221,15 @@ Applicable Tax Rate:     25.0%</code></pre>
       "isAccessibleForFree": true,
       "inLanguage": "en-AU",
       "datePublished": "2026-08-24",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-29",
       "alternateName": [
         "Company tax rate and franking account checker",
         "the-exchequer-tally",
         "Company tax and franking checks"
       ],
-      "softwareVersion": "1.0.3",
+      "softwareVersion": "1.0.4",
       "codeRepository": "https://github.com/ryanduguid/australian-accounting/tree/main/packages/the-exchequer-tally",
-      "license": "https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.3/packages/the-exchequer-tally/LICENSE",
+      "license": "https://github.com/ryanduguid/australian-accounting/blob/the-exchequer-tally/v1.0.4/packages/the-exchequer-tally/LICENSE",
       "sameAs": [
         "https://crates.io/crates/the-exchequer-tally",
         "https://pypi.org/project/the-exchequer-tally/"

@@ -949,12 +949,13 @@ fn signs_outside_the_fonts_use_the_symbol_markup_in_the_body_only() {
 
 /// What masking keeps, as the generator reads it: the guide's terms, which bring in
 /// its paragraphs, a cross-reference such as ' \u{2013} see Table B Computers', whose
-/// marker becomes a link, addresses, which the pages link, and the joining words a cut
-/// may not end on.
+/// marker becomes a link, the Register's name, which the pages link, and the joining
+/// words a cut may not end on.
 fn kept(text: &str) -> Vec<(usize, usize)> {
     let lower = text.to_ascii_lowercase();
     let mut out: Vec<(usize, usize)> = site_tools::effective_life_pages::guide_terms()
         .chain([
+            "federal register of legislation",
             " \u{2013} see table a ",
             " \u{2013} see table b ",
             // Literal qualifiers used by title_candidates to distinguish
@@ -977,13 +978,6 @@ fn kept(text: &str) -> Vec<(usize, usize)> {
                 .collect::<Vec<_>>()
         })
         .collect();
-    let mut at = 0;
-    for word in text.split(' ') {
-        if word.starts_with("http") {
-            out.push((at, at + word.len()));
-        }
-        at += word.len() + 1;
-    }
     // Joining words as whole runs of letters, since the generator also splits words at
     // hyphens: 'ride-on' and 'ride on' must mask alike.
     let mut start = None;

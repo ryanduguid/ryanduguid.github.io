@@ -574,6 +574,67 @@ fn the_pages_artifact_survives_a_rerun_of_only_the_failed_jobs() {
     assert!(upload.contains("overwrite: true"), "{upload}");
 }
 
+/// A rerun of only the failed jobs, days later, still finds what earlier jobs uploaded.
+/// No later job reads the archive kept for SonarCloud, so it alone expires after a day.
+#[test]
+fn artifacts_later_jobs_need_outlive_a_day() {
+    let workflow = checks_workflow();
+    let short: Vec<&str> = workflow
+        .split("uses: actions/upload-artifact@")
+        .skip(1)
+        .filter(|step| {
+            let days = step.split("retention-days: ").nth(1).unwrap();
+            days.starts_with("1\n")
+        })
+        .map(|step| {
+            let name = step.split("\n          name: ").nth(1).unwrap();
+            name.lines().next().unwrap()
+        })
+        .collect();
+    assert_eq!(short, ["coverage-codecov-windows"]);
+}
+
+/// CI's site checks leave the Rust suites to `rust-tests`, whose 2 groups take every
+/// integration target between them. `rust-coverage` refuses a suite that ran in neither
+/// group or in both, then holds the merged total to the floor.
+#[test]
+fn every_rust_suite_check_site_names_runs_in_ci() {
+    use site_tools::check_site::{AFTER_BUILD, BEFORE_BUILD, CHECKS, Check};
+    let tests = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests");
+    for check in CHECKS.iter().chain(&BEFORE_BUILD).chain(&AFTER_BUILD) {
+        if let Check::Tests(suites) = check {
+            for suite in *suites {
+                assert!(tests.join(format!("{suite}.rs")).is_file(), "{suite}");
+            }
+        }
+    }
+    let workflow = checks_workflow();
+    for (name, line) in [
+        ("checks", "check_site --ci \"--$PART\"\n"),
+        ("checks", "          pages --write\n"),
+        ("rust-tests", "        group: [site, rest]\n"),
+        ("rust-tests", "jekyll --version\n"),
+        ("rust-tests", "grep -q '^DA:' \"$out/coverage.lcov\" ||"),
+        ("rust-tests", "              *) group=rest ;;\n"),
+        (
+            "rust-tests",
+            "cargo llvm-cov --locked --no-report \"${args[@]}\"\n",
+        ),
+        ("rust-coverage", "    needs: rust-tests\n"),
+        (
+            "rust-coverage",
+            "sort \"$RUNNER_TEMP\"/linux/*/suites | diff \"$RUNNER_TEMP/expected\" - ||\n",
+        ),
+        (
+            "rust-coverage",
+            "awk 1 \"$RUNNER_TEMP\"/linux/*/coverage.lcov",
+        ),
+        ("rust-coverage", "exit hit < 0.8 * found\n"),
+    ] {
+        assert!(job(&workflow, name).contains(line), "{name}: {line}");
+    }
+}
+
 /// The published binary and tree come from main's own `tools` job, which restores no
 /// Rust or gem cache on a push and packages the tree only there.
 #[test]
@@ -685,7 +746,7 @@ fn early_publication_needs_the_proof_and_otherwise_falls_back() {
 #[test]
 fn every_check_still_gates_main_and_every_publishing_job_is_reported() {
     let workflow = checks_workflow();
-    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-coverage, browser, lighthouse";
+    let checks = "coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-tests, rust-coverage, browser, lighthouse";
     assert!(
         job(&workflow, "checks-gates")
             .contains(&format!("    needs: [{checks}]\n    if: always()\n"))
@@ -730,7 +791,7 @@ fn the_aggregate_exempts_only_publication_uploads_and_scheduled_checks() {
     assert!(workflow.contains(
         "\"$RUNNER_TEMP/release-policy\" check-gates .github/workflows/checks.yml checks-gates --exempt deploy --exempt fuzzing --exempt publication --exempt codecov --exempt cross-browser --exempt report-failure --exempt tested-tree --exempt deploy-tested\n"
     ));
-    assert!(job(&workflow, "checks").contains("        part: [rest, links]\n"));
+    assert!(job(&workflow, "checks").contains("        part: [quick, links]\n"));
     let tools = job(&workflow, "tools");
     let render = tools.find("site-tools build_site\n").unwrap();
     let inputs = tools.find("site-tools mutation_check --write ").unwrap();

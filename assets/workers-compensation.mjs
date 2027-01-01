@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number } from './money.mjs';
+import { count, fieldError, number, parseField } from './money.mjs';
 
 // One employer's workers compensation premium for a 2026-27 policy, from the wages it declares
 // and the industry or premium rate its insurer gives it. The rate is the user's: no industry rate
@@ -99,7 +99,7 @@ const choice = (value, choices, message) => {
  * (its rate includes GST) added after.
  * @param {bigint} wages @param {bigint} rate @param {bigint} apprentice @param {WcInput} x @returns {WcPremium} */
 function nsw(wages, rate, apprentice, x) {
-  const dust = rateOf(x.dust, 'the dust diseases rate', { max: 10 });
+  const dust = parseField('dust', () => rateOf(x.dust, 'the dust diseases rate', { max: 10 }));
   const reward = rateOf(x.reward, 'the Safe Employer Reward', { max: 100 });
   const app = at(wages, rate);
   // icare's APP is wages × the WIC rate, with no rounding before the $30,000 test, so the
@@ -201,7 +201,7 @@ function queensland(wages, rate, apprentice, x) {
  * @param {bigint} wages @param {bigint} rate @param {bigint} apprentice @param {WcInput} x @returns {WcPremium} */
 function southAustralia(wages, rate, apprentice, x) {
   const first = choice(x.firstYear, ['yes', 'no'], 'Choose whether this is the employer’s first full financial year registered.') === 'yes';
-  const claims = first ? 0n : moneyCents(x.claims, 'the claims costs');
+  const claims = first ? 0n : parseField('claims', () => moneyCents(x.claims, 'the claims costs'));
   // Hundred-millionths of a cent, so the base premium, the discount and the cap are exact.
   const unit = 100000000n;
   const base = wages * rate * 100n;
@@ -271,7 +271,7 @@ export function workersCompensation(x) {
   const usesApprentices = ['AU-NSW', 'AU-QLD', 'AU-SA'].includes(x.place);
   const apprentice = usesApprentices ? moneyCents(x.apprentice, 'the apprentice wages') : 0n;
   if (!usesApprentices && x.apprentice.trim() !== '' && moneyCents(x.apprentice, 'the apprentice wages') !== 0n) {
-    throw new Error(`There is no apprentice deduction for ${WC_SCHEMES[x.place].name} here: enter 0 apprentice wages${x.place === 'AU-VIC' ? ', and leave exempt apprentice and trainee pay out of the remuneration' : ''}.`);
+    throw fieldError(`There is no apprentice deduction for ${WC_SCHEMES[x.place].name} here: enter 0 apprentice wages${x.place === 'AU-VIC' ? ', and leave exempt apprentice and trainee pay out of the remuneration' : ''}.`, 'apprentice');
   }
   // icare takes the incentive off 'after premium payable is calculated' without saying whether before
   // or after GST, and SIRA's Guidelines cl 6.10 (read 30 November 2026) set the rebate at no less than
@@ -284,7 +284,7 @@ export function workersCompensation(x) {
   // The Notice (No. 1) of 2026 works the 2026-27 estimate and the 2025-26 actual premium (sections 5
   // and 6); the 2026-27 actual premium is for a later notice.
   if (x.place === 'AU-QLD' && actualWages !== null) {
-    throw new Error('WorkCover Queensland Notice (No. 1) of 2026 sets no year-end adjustment on actual wages for a policy commencing in 2026-27: leave the actual wages blank.');
+    throw fieldError('WorkCover Queensland Notice (No. 1) of 2026 sets no year-end adjustment on actual wages for a policy commencing in 2026-27: leave the actual wages blank.', 'actual');
   }
   let actual = null;
   if (actualWages !== null) {
@@ -311,7 +311,7 @@ export function workersCompensationResult(value, aud) {
     'vicEmployer', 'days', 'buyout', 'qldStart', 'firstYear', 'claims'].map((name) => [name, value(fields[/** @type {keyof typeof fields} */ (name)] ?? name)])));
   const r = workersCompensation(x);
   const shown = (/** @type {bigint} */ cents) => aud(Math.abs(Number(cents)) / 100);
-  const rows = r.lines.map(([label, cents]) => [label, shown(cents)]);
+  const rows = r.lines.map(([label, cents]) => [label.replace(' × 1 days ÷', ' × 1 day ÷'), shown(cents)]);
   rows.push(['Premium payable on the estimated wages', aud(r.total)]);
   const principal = rows.length - 1;
   if (r.adjustment !== null && r.actualTotal !== null) {
@@ -326,7 +326,7 @@ export function workersCompensationResult(value, aud) {
   /** @type {Partial<Record<WcPlace, string>>} */
   const schemeFacts = {
     'AU-NSW': `${apprentices}, dust diseases rate ${x.dust}%, Safe Employer Reward ${x.reward}%`,
-    'AU-VIC': `, ${x.vicEmployer === 'new' ? 'a new' : 'a small'} employer registered ${x.days} days${x.buyout === 'yes' ? ', excess bought out' : ''}`,
+    'AU-VIC': `, ${x.vicEmployer === 'new' ? 'a new' : 'a small'} employer registered ${count(x.days, 'day')}${x.buyout === 'yes' ? ', excess bought out' : ''}`,
     'AU-QLD': `, policy commencing ${QLD_STARTS[/** @type {keyof typeof QLD_MINIMUM} */ (x.qldStart)]}${apprentices}`,
     'AU-SA': `${x.firstYear === 'yes' ? ', first full financial year registered' : `, claims costs ${aud(r.claims)}`}${apprentices}`,
   };

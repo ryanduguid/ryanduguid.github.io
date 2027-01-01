@@ -31,6 +31,23 @@ test('a stated exchange rate translates a foreign amount and each malformed item
   const form = new Map(Object.entries({ 'fx-kind': 'gift', 'fx-year': '2023-24', 'fx-currency': 'nzd', 'fx-amount': '1000', 'fx-rate': '1.1',
     'fx-source': 'RBA', 'fx-basis': 'specific', 'fx-rate-date': '2024-03-01' }));
   assert.equal(refusal(() => foreignIncomeConversionResult((name) => form.get(name) ?? '', String)), 'foreign_income_conversion.kind_invalid');
+  // A refusal of the rate's dates drops the command's names and marks the field.
+  const page = (change) => () => foreignIncomeConversionResult((name) => ({ ...Object.fromEntries(form), 'fx-kind': 'ordinary_income', 'fx-derived': '2024-03-01', ...change })[name] ?? '', String); // eslint-disable-line security/detect-object-injection -- name is one of the form's own fields
+  const period = ' (an average is of the rates during a period not exceeding 12 months, used for amounts relating to that period).';
+  assert.throws(page({ 'fx-basis': 'average', 'fx-from': '2024-03-02', 'fx-to': '2024-03-01' }),
+    { message: `The last day of the averaging period is before its first day${period}`, field: 'fx-to' });
+  assert.throws(page({ 'fx-basis': 'average', 'fx-from': '2023-01-01', 'fx-to': '2024-03-01' }),
+    { message: `The averaging period is longer than 12 months${period}`, field: 'fx-to' });
+  // The amount is received, so translated, on 1 March: a period that starts after that starts too late, and one that ends before it ends too early.
+  const missed = { message: `The averaging period does not contain the day the amount is translated on${period}` };
+  assert.throws(page({ 'fx-basis': 'average', 'fx-derived': '2024-03-20', 'fx-received': '2024-03-01', 'fx-from': '2024-03-02', 'fx-to': '2024-03-31' }), { ...missed, field: 'fx-from' });
+  assert.throws(page({ 'fx-basis': 'average', 'fx-from': '2024-02-01', 'fx-to': '2024-02-29' }), { ...missed, field: 'fx-to' });
+  for (const [kind, day, words] of [['ordinary_income', 'fx-derived', 'ordinary income'], ['statutory_income', 'fx-included', 'statutory income'],
+    ['deduction', 'fx-deductible', 'a deduction'], ['depreciating_asset_cost', 'fx-held', 'a depreciating asset’s cost'], ['cgt_event', 'fx-event', 'a CGT amount'],
+    ['foreign_tax_paid', 'fx-tax-paid', 'foreign income tax paid']]) {
+    assert.throws(page({ 'fx-kind': kind, [day]: '2024-03-01', 'fx-rate-date': '2024-03-02' }), { field: 'fx-rate-date',
+      message: `The rate is for 2024-03-02, but the rule for ${words} translates at the rate applicable on 2024-03-01. State that day's rate, or an average rate.` });
+  }
 });
 
 test('row headers map to the dates they cover', () => {
@@ -83,4 +100,37 @@ test('every rate table row header on a page loading the script is in a known for
       }
     }
   }
+});
+
+// SIC is the base interest rate plus 3 points and GIC the base plus 7 (Taxation Administration Act 1953, Schedule 1, s 280-105, and s 8AAD).
+test('the pages that state a SIC rate give the latest GIC rate less 4 points', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\s+/g, ' '); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed pages of this repository
+  const [names, ...rows] = readFileSync(new URL('../rates/general-interest-charge/general-interest-charge-rates.csv', import.meta.url), 'utf8') // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed file of this repository
+    .trim().split(/\r?\n/).map((line) => line.split(','));
+  const [now, before] = rows.map((cells) => {
+    const row = Object.fromEntries(names.map((name, i) => [name, cells[i]])); // eslint-disable-line security/detect-object-injection -- the index comes from the map over the header
+    const annual = Math.round(Number(row.annual_rate_percent) * 100) - 400;
+    const year = Number(row.quarter_start.slice(0, 4));
+    const start = new Date(`${row.quarter_start}T00:00:00Z`);
+    const month = (date) => date.toLocaleDateString('en-AU', { month: 'long', timeZone: 'UTC' });
+    return {
+      annual: `${(annual / 100).toFixed(2)}%`,
+      daily: `${(annual / 100 / (year % 4 === 0 ? 366 : 365)).toFixed(8)}%`,
+      quarter: `${month(start)} to ${month(new Date(`${row.quarter_end}T00:00:00Z`))} ${year}`,
+    };
+  });
+  assert.deepEqual([now.annual, now.daily, before.annual, before.daily], ['7.93%', '0.02172603%', '7.51%', '0.02057534%'], 'as the ATO lists them');
+  const page = read('rates/general-interest-charge/index.html');
+  assert.ok(page.includes(`<strong>${now.annual} a year (${now.daily} a day) for ${now.quarter}.</strong>`));
+  assert.ok(page.includes(`For ${before.quarter} the rate was ${before.annual} a year (${before.daily} a day). The SIC rate`));
+  assert.ok(read('rates/index.html').includes(`shortfall interest charge (SIC) is 4 points lower, at ${now.annual}.`));
+  assert.ok(read('_includes/calculators/ato-penalties-interest.html').includes(`(${now.annual} a year for ${now.quarter})`));
+});
+
+// Excel reads a CSV as UTF-8 only where the file starts with the marker EF BB BF.
+test('the Ozzit function index and the daily calendar open in Excel with every character right', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url)); // eslint-disable-line security/detect-non-literal-fs-filename -- fixed files of this repository
+  const { tag } = JSON.parse(read('scripts/release_record.json')).components.ozzit.documented;
+  assert.match(read(`assets/ozzit-functions-${tag}.csv`).toString('utf8'), /^\uFEFFfunction,.*\noz\.\w+λ,/);
+  assert.ok(read('tools/payday-super/business-days/payday-super-business-days-v2.csv').every((byte) => byte < 128));
 });

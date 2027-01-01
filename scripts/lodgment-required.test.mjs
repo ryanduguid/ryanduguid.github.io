@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { code } from './form-fields.mjs';
-import { LODGMENT_YEARS, lodgmentFormInput, lodgmentRequired, lodgmentRequiredResult } from '../assets/lodgment-required.mjs';
+import { LODGMENT_YEARS, lodgmentAnswer, lodgmentFormInput, lodgmentRequired, lodgmentRequiredResult } from '../assets/lodgment-required.mjs';
 
 const fixture = createRequire(import.meta.url)('./lodgment-required-engine-differential.json');
 // Every runner (check_site, mutation-check and `node --test scripts/`) starts in the site's root.
@@ -124,7 +124,7 @@ test('the form opens on its worked example and refuses a blank amount in words',
   const r = lodgmentRequiredResult(...form(FORM, ['trigger-payg_withheld']));
   assert.equal(r.rows.at(-1).join('|'), 'Return required|Yes');
   assert.equal(r.principal, r.rows.length - 1);
-  assert.match(r.note, /by 31 October 2026 if you lodge yourself$/);
+  assert.match(r.note, /by Monday 2 November 2026 if you lodge yourself, as 31 October is a Saturday$/);
   assert.equal(code(() => lodgmentRequiredResult(...form({ ...FORM, 'taxable-income': '' }))), 'input.missing_field');
   assert.throws(() => lodgmentRequiredResult(...form({ ...FORM, year: '2026-27' })), /choose an earlier year/);
   assert.throws(() => lodgmentRequiredResult(...form({ ...FORM, residency: 'part_year', months: '13' })), /whole number from 1 to 12/);
@@ -132,4 +132,79 @@ test('the form opens on its worked example and refuses a blank amount in words',
   const relieved = lodgmentRequiredResult(...form({ ...FORM, 'taxable-income': '20000', listed: 'yes' }));
   assert.match(relieved.note, /the exception in subsection 7\(2\) applies$/);
   assert.equal(relieved.rows.at(-1)[1], 'No');
+});
+
+// The ATO's 'Do you need to lodge a tax return?' pages for 2021 to 2026 (read 29 December 2026), Reason 3.
+test('the page says where the ATO asks for a return that the instrument excuses', () => {
+  const note = (/** @type {Record<string, string>} */ change) => lodgmentRequiredResult(...form({ ...FORM, listed: 'yes', 'listed-other': 'no', ...change })).note;
+  const asks = (/** @type {string} */ limit) => new RegExp(`applies\\. But the ATO’s instructions say to lodge if you received a listed payment and your taxable income was more than \\$${limit}, so lodge or check with the ATO$`); // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- the limits are the literals below
+  assert.match(note({ 'taxable-income': '22576' }), asks('22,575'));
+  assert.match(note({ 'taxable-income': '22575.99' }), /subsection 7\(2\) applies$/);
+  assert.match(note({ year: '2020-21', 'taxable-income': '21885' }), asks('21,884'));
+  assert.match(note({ year: '2020-21', 'taxable-income': '21884' }), / applies$/);
+  // Reason 2, not Reason 3, covers a person eligible for the seniors and pensioners offset.
+  assert.match(note({ 'taxable-income': '30000', sapto: 'yes', 'sapto-rebate': '30000' }), / applies$/);
+  assert.match(note({ 'taxable-income': '40000', sapto: 'yes', 'sapto-rebate': '34919.99' }), / applies$/);
+  assert.match(note({ 'taxable-income': '40000', sapto: 'yes', 'sapto-rebate': '34920' }), /say to lodge if you were eligible for the seniors and pensioners tax offset and your rebate income was more than \$34,919, so /);
+  // The other reason for a person under 18, which the instruments from 2023-24 excuse after a listed payment.
+  const young = { 'under-18': 'yes', 'under-18-income': '1000', 'taxable-income': '19000', 'listed-other': 'yes' };
+  assert.match(note({ ...young, dividends: '417' }), /say to lodge if you were under 18 and had more than \$416 of dividends or distributions, with /);
+  assert.match(note({ ...young, dividends: '416' }), / applies$/);
+  assert.match(note({ ...young, year: '2022-23', dividends: '417' }), /^You must lodge for 2022-23 under /);
+});
+
+// Reason 2 has no listed payment or taxable income condition, and rebate income adds back losses and super deductions.
+test('the ATO reason for a senior follows the rebate income limit of the year and category', () => {
+  const base = lodgmentFormInput(...form({ ...FORM, 'taxable-income': '15000' }));
+  const early = { single: 32279, apart: 31279, together: 28974 };
+  const late = { single: 34919, apart: 33732, together: 30994 };
+  for (const [year, limits] of Object.entries({ '2020-21': early, '2021-22': early, '2022-23': early, '2023-24': early, '2024-25': late, '2025-26': late })) {
+    for (const [category, limit] of Object.entries(limits)) {
+      const at = (/** @type {string} */ rebate_income) => lodgmentAnswer({ ...base, year, sapto: { rebate_income, category } });
+      assert.deepEqual([at(`${limit}.99`).answer, at(`${limit}.99`).atoReason], [false, null], `${year} ${category}`);
+      assert.ok(at(`${limit + 1}`).atoReason?.endsWith(`rebate income was more than $${limit.toLocaleString('en-AU')}`), `${year} ${category}`);
+    }
+  }
+  const senior = { ...FORM, 'taxable-income': '15000', sapto: 'yes', 'sapto-rebate': '40000' };
+  assert.match(lodgmentRequiredResult(...form(senior)).note, /requires a return\. But the ATO’s instructions say to lodge if you were eligible for the seniors /);
+  assert.match(lodgmentRequiredResult(...form({ ...senior, 'sapto-rebate': '30000' })).note, /requires a return; you may still lodge/);
+  // A person who must lodge under the instrument needs no other reason.
+  const must = lodgmentAnswer(lodgmentFormInput(...form({ ...senior, 'taxable-income': '40000' })));
+  assert.deepEqual([must.answer, must.atoReason], [true, null]);
+});
+
+// The ATO's 'Preparing your tax return' page (read 29 December 2026): where 31 October falls on a weekend, the due date is the next business day.
+test('the page moves a due date that falls on a weekend to the Monday', () => {
+  const note = (/** @type {string} */ year) => lodgmentRequiredResult(...form({ ...FORM, year }, ['trigger-payg_withheld'])).note;
+  assert.match(note('2020-21'), /, by Monday 1 November 2021 if you lodge yourself, as 31 October is a Sunday$/);
+  assert.match(note('2024-25'), /, by 31 October 2025 if you lodge yourself$/);
+});
+
+// The ATO's 'Do you need to lodge a tax return? 2026' (read 29 December 2026): tax withheld is Reason 1, and any reason that applies means a return.
+test('the page still requires a return where an exception does not name a condition met', () => {
+  const instrument = 'the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026';
+  const answer = (/** @type {Record<string, string>} */ change, ticked = ['trigger-payg_withheld']) => {
+    const r = lodgmentRequiredResult(...form({ ...FORM, ...change }, ticked));
+    return [r.rows.at(-1)[1], r.note];
+  };
+  const due = 'by Monday 2 November 2026 if you lodge yourself, as 31 October is a Saturday';
+  const listed = ['Yes', `You must lodge for 2025-26 under paragraph 6(2)(a) of ${instrument}, ${due}. The exception in subsection 7(2) does not name it, and the ATO says to lodge if any of its reasons applies`];
+  assert.deepEqual(answer({ 'taxable-income': '20000', listed: 'yes' }), listed);
+  // A child support parent gets the same answer, not the refusal kept for a parent this instrument does not require to lodge.
+  assert.deepEqual(answer({ 'taxable-income': '20000', listed: 'yes', 'child-support': 'yes' }), listed);
+  const senior = answer({ 'taxable-income': '34000', sapto: 'yes', 'sapto-rebate': '34000' }, ['trigger-payg_withheld', 'trigger-reportable_amounts']);
+  assert.equal(senior[0], 'Yes');
+  assert.match(senior[1], /under paragraph 6\(2\)\(a\), paragraph 6\(2\)\(n\) of .+\. The exception in subsection 7\(3\) does not name them, /);
+  assert.equal(answer({ year: '2022-23', 'taxable-income': '20000', listed: 'yes' })[0], 'Yes');
+  assert.match(answer({ 'taxable-income': '20000', listed: 'yes', sapto: 'yes', 'sapto-rebate': '20000' })[1], /\. The exceptions in subsection 7\(2\) and subsection 7\(3\) do not name it, /);
+  // The ATO's reason for tax withheld covers residents only, and its $416 reason not a person who received a listed payment.
+  assert.equal(answer({ residency: 'none', listed: 'yes' })[0], 'No');
+  assert.equal(answer({ residency: 'none', listed: 'yes' }, ['trigger-payg_withheld', 'trigger-business'])[0], 'Yes');
+  assert.equal(answer({ residency: 'none' })[0], 'Yes');
+  const young = { year: '2022-23', 'under-18': 'yes', 'under-18-income': '1000', 'taxable-income': '19000', listed: 'yes' };
+  assert.equal(answer(young, [])[0], 'No');
+  assert.equal(answer({ ...young, dividends: '417' }, [])[0], 'Yes');
+  // Paragraph 7(1)(f) names every condition, and with nothing else met the exception still relieves the person.
+  assert.equal(answer({ 'taxable-income': '20000', whm: 'yes' })[0], 'No');
+  assert.throws(() => answer({ 'taxable-income': '20000', listed: 'yes', 'child-support': 'yes' }, []), /separate instrument for parents/);
 });

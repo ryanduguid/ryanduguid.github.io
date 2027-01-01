@@ -4,7 +4,7 @@
 
 ## Ported to Rust
 
-- `check_deployment` and `indexnow_batches` replace the inline Python in the Pages deployment job. Check both revision markers against the workflow commit. The second command compares both pairs of sitemaps, sorts new, changed and removed URLs and writes JSON batches of up to 10,000 URLs. JSON spacing varies. The verification file must match its published filename. The workflow still handles HTTP requests.
+- `check_deployment` and `indexnow_batches` replace the inline Python in the Pages deployment job. Check both revision markers against the workflow commit. The second command compares both pairs of sitemaps, adds pages whose `index.txt` differs from the live copy under the same date, sorts new, changed and removed URLs and writes JSON batches of up to 10,000 URLs. JSON spacing varies. The verification file must match its published filename. The workflow still handles HTTP requests.
 - [`build_rates_changelog`](src/rates_changelog.rs) replaces `scripts/build-rates-changelog.mjs` and `scripts/rates-changelog-template.mjs`. After `site-tools build_rates_json --write`, run `site-tools build_rates_changelog --write` to update `rates/changelog/index.html` and the annual CSVs or `--check` to compare every byte without writing. `check_site` runs the check before Jekyll.
   - The [rates tests](tests/rates/changelog.rs) compare the whole committed page, including ordering, amounts, dates, source links, duty bands and LF endings. The [template](src/rates_changelog.tmpl) uses Rust format fields. Double literal braces in JSON and Liquid.
   - The command requires exactly one mode. A missing or stale page returns 1 and bad arguments return 2. It rejects invalid dates and dollar amounts, conflicting schedules, duplicate thresholds, announced rows and non-HTTPS citations before replacing the page. The source labels match a domain or one of its subdomains. Unknown hosts keep their names.
@@ -30,7 +30,7 @@ Constraint numbering follows the repository implementation standard:
 | Path | Language / runtime | Constraint | Reason retained |
 | --- | --- | --- | --- |
 | `scripts/form-fields.mjs`, `scripts/income-year-review.mjs` and `scripts/super-income-cases.mjs` | Node ESM | 1 | The Node suites import these helpers directly to exercise the browser modules, including form readers, income-year coverage sweeps and callbacks. |
-| `scripts/rate-limits.mjs` | Node 24 ESM | 1 | Imports the browser modules to read the last day each calculator's rates cover, for the weekly issue. |
+| `scripts/rate-limits.mjs` | Node 24 ESM | 1 | Imports the browser modules to read the last day each calculator's rates cover, for the daily issue. |
 | `scripts/*.test.mjs` | Node 24 ESM | 1, 2 | Import the browser ES modules from `assets/*.mjs` under `node:test` to verify the browser calculator engines; `site-tools mutation_check` runs them against mutated copies. |
 | `scripts/render-social-cards.mjs` (+ `scripts/capture-social-cards.spec.mjs`) | Node 24 / Playwright | 1, 2 | Renders SVG social-card templates to PNG using headless Chromium via `@playwright/test`. |
 | `scripts/capture-coal-lsl-proof.mjs` (+ `scripts/capture-coal-lsl-proof.spec.mjs`, `scripts/coal-lsl-proof-fixture.mjs`) | Node 24 / Playwright | 1, 2 | Drives interactive DOM calculation and captures WebP proof screenshots in headless Chromium via `@playwright/test`. |

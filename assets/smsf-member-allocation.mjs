@@ -6,7 +6,8 @@
 // s 307-80(3) retirement-phase ECPI status: the `smsf-member-allocation` command of ryanduguid/australian-accounting
 // (main at fb4f1cf) ported line for line, with its inputs, 40-digit arithmetic, rounding and refusal codes.
 
-import { field, formatDay, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { field, longDay, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 import { add, cents, cmp, dec, div, down, halfUp, int, mul, pyDecimal, sub } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
@@ -129,8 +130,9 @@ function parseAccounts(given, span) {
       age = ageRaw;
       minimumException = excRaw ?? false;
       if (kind === 'transition_to_retirement' && age >= 64) {
-        refuse('smsf_member_allocation.transition_reaches_65', `account ${n}: a member aged ${age} on 1 July reaches 65 during the year `
-          + '(ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet.');
+        refuse('smsf_member_allocation.transition_reaches_65', `account ${n}: a member aged ${age} on 1 July ${age === 64
+          ? 'reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet.'
+          : 'has reached 65, so the TRIS is in the retirement phase (ITAA 1997 s 307-80(3)). Enter it as account_based_pension.'}`);
       }
     }
     const txs = parseTransactions(o.get('transactions'), span);
@@ -383,7 +385,8 @@ export function smsfMemberAllocationFormInput(value) {
     if (excCell !== '') account.minimum_exception = parseBoolCell(excCell);
     if (extra.length) account.extra = extra.join(' | ');
     if (byLabel.has(label)) {
-      refuse('smsf_member_allocation.account_invalid', `account ${idx + 1}: label '${label}' is already used by another account, so its transactions could not be routed.`);
+      throw Object.assign(new Error(`account ${idx + 1}: label '${label}' is already used by another account, so its transactions could not be routed.`),
+        { code: 'smsf_member_allocation.account_invalid', field: 'accounts' });
     }
     byLabel.set(label, account);
     return account;
@@ -392,7 +395,8 @@ export function smsfMemberAllocationFormInput(value) {
     const [target, date, type, amount, ...extra] = cells;
     const owner = byLabel.get(target);
     if (!owner) {
-      refuse('smsf_member_allocation.transaction_invalid', `transaction ${idx + 1}: account '${target}' is not in the accounts list.`);
+      throw Object.assign(new Error(`transaction ${idx + 1}: account '${target}' is not in the accounts list.`),
+        { code: 'smsf_member_allocation.transaction_invalid', field: 'transactions' });
     }
     const tx = extra.length ? { date, type, amount, extra: extra.join(' | ') } : { date, type, amount };
     /** @type {unknown[]} */ (owner.transactions).push(tx);
@@ -428,10 +432,49 @@ export function smsfMemberAllocationInputsText(x, aud) {
     + `income tax ${aud(Number(x.income_tax) || 0)}`;
 }
 
+/** A refusal in the page's words, with the field to mark. @param {Error & { code?: string }} error
+ * @param {ReturnType<typeof smsfMemberAllocationFormInput>} input @param {(v: number) => string} aud */
+function pageRefusal(error, input, aud) {
+  const { code, message } = error;
+  if (code === 'smsf_member_allocation.balance_negative') {
+    return Object.assign(error, { message: message.replace(/\((-\d+\.\d{2})\)\.$/, (_, closing) => `(${aud(Number(closing))}).`)
+      .replace(/ on (\d{4}-\d{2}-\d{2});/, (_, iso) => ` on ${longDay(iso)};`) });
+  }
+  if (/^transaction \d+: needs/.test(message)) {
+    const first = Number(input.year.slice(0, 4));
+    return fieldError(`Write each transaction as account label | date | type | amount, with a date in the ${input.year} income year (${first}-07-01 to ${first + 1}-06-30), a type this page lists and an amount above 0, to the cent.`, 'transactions');
+  }
+  if (code === 'smsf_member_allocation.account_invalid' && message.startsWith('account ')) {
+    return Object.assign(error, { message: `Write ${message.slice(0, message.indexOf(':'))} as label | kind | opening | age on 1 July | minimum exception, with a kind this page lists and an opening balance of 0 or more, to the cent. Give a whole age from 0 to 150 for a pension only, with yes as the minimum exception where one applies.`, field: 'accounts' });
+  }
+  if (message.includes(' on 1 July has reached 65')) return fieldError(`A${message.slice(1)}`, 'accounts');
+  if (code === 'smsf_member_allocation.pension_not_whole_year') {
+    const label = message.slice(0, message.indexOf(': a pension account must'));
+    const opensAtNil = input.accounts.some((a) => a.label === label && Number(a.opening_balance) === 0);
+    return fieldError(`${label}: a pension account must run for the whole year, with an opening balance above 0 and a balance above 0 at the end of every day.`, opensAtNil ? 'accounts' : 'transactions');
+  }
+  if (code === 'smsf_member_allocation.transaction_not_allowed') return Object.assign(error, { field: 'transactions' });
+  if (code === 'smsf_member_allocation.no_balance') {
+    return fieldError('Every account has a weighted balance of 0, so the net earnings cannot be shared.', 'accounts');
+  }
+  if (code === 'smsf_member_allocation.tax_unallocable') {
+    return fieldError('The income tax differs from the contributions tax, but no account can take the difference: each is tax-exempt or has a weighted balance of 0.', 'income-tax');
+  }
+  if (code === 'smsf_member_allocation.refund_with_retirement_phase') {
+    return fieldError('The fund income tax is less than the contributions tax, which leaves a refund beside a tax-exempt pension account. Check whether the refund belongs to refundable tax offsets on exempt income rather than to the taxed accounts alone.', 'income-tax');
+  }
+  return error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(v: number) => string} aud */
 export function smsfMemberAllocationResult(value, aud) {
   const input = smsfMemberAllocationFormInput(value);
-  const r = smsfMemberAllocation(input);
+  let r;
+  try {
+    r = smsfMemberAllocation(input);
+  } catch (error) {
+    throw pageRefusal(/** @type {Error} */ (error), input, aud);
+  }
   const money = (/** @type {string} */ text) => aud(Number(text) || 0);
   /** @type {[string, string][]} */
   const rows = [

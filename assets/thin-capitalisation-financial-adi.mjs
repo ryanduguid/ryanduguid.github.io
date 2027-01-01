@@ -11,7 +11,7 @@ import { field, flag, readFields, refuse, scope } from './aa-command.mjs';
 import {
   ZERO, lit, add, sub, mul, div, cents, cmp, max0, shown, total, fact, notUsed, missing, OLDER, PARAMS, OPTIONAL,
   THIN_CAPITALISATION_YEARS, deductions, checkUnused, required, optionalAmount, exemption, shares, testAndClass,
-  decText, DEDUCTION_ROWS,
+  decText, DEDUCTION_ROWS, associatesRefusal,
 } from './thin-capitalisation.mjs';
 
 /** @typedef {import('./thin-capitalisation.mjs').D} D */
@@ -390,12 +390,7 @@ const OV_STMT_FORM = /** @type {const} */ ([
   ['statement_worldwide_assets', 'ov-stmt-assets'],
   ['statement_average_australian_assets', 'ov-stmt-aus'],
 ]);
-const INWARD_STMT_FORM = /** @type {const} */ ([
-  ['statement_worldwide_debt', 'stmt-debt'],
-  ['statement_worldwide_equity', 'stmt-equity'],
-  ['statement_worldwide_assets', 'stmt-assets'],
-  ['statement_average_australian_assets', 'stmt-aus'],
-]);
+const INWARD_STMT_FORM = OV_STMT_FORM.map(([key, name]) => [key, name.replace('ov-', '')]);
 const ADI_WORLD_FORM = /** @type {const} */ ([
   ['worldwide_capital_risk_weighted_assets', 'wc-rwa'],
   ['worldwide_capital_tier_1_prudential_capital_deductions', 'wc-t1-deductions'],
@@ -470,11 +465,14 @@ const RATIO_WORDS = /** @type {const} */ ([
   ['worldwide_group_capital_ratio', 'Worldwide group capital ratio'],
 ]);
 
-/** A ratio as the command writes it, cut (never rounded) after 12 decimal places so a share just above 0.5 never reads as 0.5.
+/** A ratio as the command writes it, without its E notation, cut (never rounded) after 12 decimal places so a share just above 0.5 never reads as 0.5.
  * @param {string} text */
 const ratioShown = (text) => {
-  const [whole, fraction = ''] = text.split('.');
-  return fraction.length > 12 ? `${whole}.${fraction.slice(0, 12)}…` : text;
+  if (/E\+|^0E/.test(text)) return String(Number(text));
+  const [digits, power] = text.split('E-');
+  const plain = power ? `0.${'0'.repeat(Number(power) - 1)}${digits.replace('.', '')}` : text;
+  const [whole, fraction = ''] = plain.split('.');
+  return fraction.length > 12 ? `${whole}.${fraction.slice(0, 12)}…` : plain;
 };
 
 /** The ADI fields of the page's call.
@@ -576,7 +574,14 @@ export function thinCapitalisationFinancialAdiInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function thinCapitalisationFinancialAdiResult(value, aud) {
   const input = thinCapitalisationFinancialAdiFormInput(value);
-  const r = thinCapitalisationFinancialAdi(input);
+  let r;
+  try { r = thinCapitalisationFinancialAdi(input); } catch (error) {
+    const [, key, why] = /^(\w+) is needed: (.* uses) all of them\.$/.exec(/** @type {Error} */ (error).message) ?? [];
+    const statement = value('class').startsWith('outward_') ? OV_STMT_FORM : INWARD_STMT_FORM;
+    const [, name] = [...statement, ...ADI_WORLD_FORM].find(([k]) => k === key) ?? [];
+    if (!name) return associatesRefusal(error);
+    throw Object.assign(/** @type {Error} */ (error), { message: `Enter the ${INPUT_WORDS.find(([k]) => k === key)?.[1]}: ${why} all 4 figures.`, field: name });
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   const a = new Map(Object.entries(r.amounts));
   /** @type {Array<[string, string]>} */
@@ -592,8 +597,6 @@ export function thinCapitalisationFinancialAdiResult(value, aud) {
     inputs: thinCapitalisationFinancialAdiInputsText(input, aud),
     principal: 0,
     rows,
-    tables: {
-      deductions: r.debt_deductions.map((d) => [d.label, money(d.amount), money(d.disallowed), money(d.allowed)]),
-    },
+    tables: { deductions: r.debt_deductions.map((d) => [d.label, money(d.amount), money(d.disallowed), money(d.allowed)]) },
   };
 }

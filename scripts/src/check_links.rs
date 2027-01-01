@@ -15,8 +15,8 @@
 //! from a `.gov.au` host is asked again once, after a minute, as those sites drop pages for
 //! moments. A second 404, a 404 from any other host, a 410, a 403 from any other host or any
 //! other error still fails.
-//! With `--transient-warnings`, links still failing with HTTP 429, 5xx or a timeout
-//! after their retries, and web.archive.org snapshots that fail with a transport
+//! With `--transient-warnings`, links still failing with HTTP 429, 5xx, a timeout or a
+//! temporary name lookup failure after their retries, and web.archive.org snapshots that fail with a transport
 //! error, are reported as warnings instead.
 //! Transport, clock and output are passed in so tests can answer for the network.
 use crate::check_links_data::*;
@@ -177,13 +177,15 @@ impl Clock for SystemClock {
     }
 }
 
-/// Whether a fetch that exhausted its retries may be a brief outage: HTTP 429, 5xx or
-/// a timeout. Other HTTP errors, DNS and other transport failures are not.
+/// Whether a fetch that exhausted its retries may be a brief outage: HTTP 429, 5xx,
+/// a timeout or a name lookup the resolver calls temporary. Other HTTP errors, unknown
+/// hosts and other transport failures are not.
 pub fn is_transient(error: &NetError) -> bool {
     match error {
         NetError::Http { code, .. } => *code == 429 || (500..600).contains(code),
         NetError::Timeout(_) => true,
-        _ => false,
+        NetError::Url(reason) => reason.contains("Temporary failure in name resolution"),
+        NetError::Other(_) => false,
     }
 }
 
@@ -356,9 +358,11 @@ pub type PrefetchedVerdicts = HashMap<String, (Verdict, Vec<String>)>;
 /// A fresh transport and clock for one prefetch worker.
 pub type Transport<'a> = dyn Fn() -> (Box<dyn Opener>, Box<dyn Clock>) + Sync + 'a;
 
-/// Requests in flight at once to one host, and overall.
+/// Requests in flight at once to one host, and overall. A silent `.gov.au` host holds its
+/// requests for up to 165 s each. 6 such hosts held 9 workers at once on 1 January 2027, so
+/// with 8 every other host waited.
 const PER_HOST: usize = 3;
-const WORKERS: usize = 8;
+const WORKERS: usize = 16;
 
 /// Links in a row to one `.gov.au` host that time out before the rest are not asked for. One
 /// more than can be in flight, so neighbouring dead links alone never stop a host that answers.

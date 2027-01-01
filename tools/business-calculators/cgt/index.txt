@@ -6,7 +6,7 @@ Source: https://duguid.com.au/tools/business-calculators/cgt/
 
 # Capital gains tax calculator
 
-The capital gain or loss on one sale to 30 June 2027: discount or indexation, losses, and the main residence and 6-year rules, each step cited.
+Free, no sign-up: the capital gain or loss on one sale to 30 June 2027, with discount or indexation, losses, and the main residence and 6-year rules, each step cited.
 
 Published 19 November 2026. Last checked 4 December 2026.
 
@@ -35,6 +35,16 @@ Floor area used to produce income, such as a rented room or a surgery (%) First 
 ‘How to enter a sale in the CGT calculator’ says where each cost goes.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: An individual, an Australian resident; an investment or business asset bought under a contract of 1 July 1997 and sold under a contract of 1 February 2026 for $496,000.00; purchase price $144,000.00, buying costs $20,000.00 on 1 July 1997, improvement or title cost $30,000.00 on 1 October 2025, selling costs $12,500.00, costs of owning $0.00, capital works deductions $255.00; capital losses this year $0.00, from earlier years $0.00; other taxable income $90,000. Method Discount method: held at least 12 months, so the discount applies (sections 115-25 and 115-100) Capital proceeds $496,000.00 Cost base $206,245.00 Indexed cost base $211,493.00 Total current year capital gains (label H) $289,755.00 CGT discount of 50% $144,877.50 Net capital gain $144,877.50 Net capital gain (label A), whole dollars $144,877 By the indexation method instead Net capital gain $284,507.00 Extra income tax and Medicare levy for 2025-26, estimate $56,942.19 The CGT event happened in 2025-26, the income year of the sale contract (subsection 104-10(3)); the estimate adds label A to the other taxable income at the resident rates, with the low income tax offset and the Medicare levy, and leaves out other offsets, the Medicare levy surcharge and study loan repayments.
+
+## Sources applied
+
+- The law: Parts 3-1 and 3-3 of the Income Tax Assessment Act 1997 as at 21 May 2026 (Compilation No. 264), read 19 November 2026, the last compilation before the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (Act No. 49 of 2026, read 19 November 2026), whose Schedule 1 applies to assessments for the income year that includes 1 July 2027 (items 82 to 84). The sections used were last amended in 2019 or earlier, so one text covers every sale contract from 1 July 2020. Each result row names its section.
+- Method and order: section 102-5 (losses before the discount), sections 114-1, 114-5, 114-10 and 960-275 (indexation), sections 115-25 and 115-100 (the discount of 50% for an individual or trust and 33 1/3% for a complying super fund) and sections 110-25, 110-45 and 110-55 (cost base and reduced cost base). Where more than one method is open, the page shows the one with the smaller net capital gain and the other beside it, as examples 11 to 13 of the ATO’s guide compare them.
+- Main residence: sections 118-110, 118-130, 118-135, 118-145, 118-185, 118-190 and 118-192, with the ownership period from settlement to settlement and both days counted, as in ATO: Real estate and main residence (Guide to capital gains tax 2026, last updated 30 May 2026), read 19 November 2026. Its examples 64, 67, 68, 70, 71 and 72 give the same day counts and figures here. The 6 years for a rented home run from its first day of income use to the sixth anniversary inclusive, as example 72 counts 2,192 days from 29 September 1997 to 29 September 2003; example 80 counts a day fewer, so its taxable gain here is $8,124.27, not $8,147.
+- Index numbers: the CPI for each quarter from September 1985 to September 1999 in ATO: Appendix 2 Consumer price index (CPI) (published 30 May 2026), read 19 November 2026. Each factor is 68.7 over the index number for the quarter the cost was incurred, to 3 decimal places, rounding up from 5 in the fourth (subsection 960-275(5)); a cost from 1 July 1999 has a factor of 1.000.
+- Worked examples: ATO: How to work out your capital gain or capital loss (last updated 30 May 2026), read 19 November 2026, examples 9 to 15 and 53 to 54. The page opens on example 54, Brett’s rental property, and gives his label H of $289,755 and label A of $144,877.
+- The tax estimate: the site’s income tax calculator, for the income year of the sale contract, at the resident rates with the low income tax offset and the Medicare levy.
+- Supplied by you: the dates, the proceeds and each cost, the losses, whether a home was the main residence and when, each absence choice, the floor area used to produce income and the market value. Amounts are worked exactly in cents, and each indexed amount, exemption share and discount rounds half up to the cent once.
 
 ## How the CGT calculator works
 
@@ -80,7 +90,16 @@ One parcel a line: a name, the code, the purchase contract date, the units, the 
 
 Parcels boughtA ABC 2020-08-03 1000 5200 19.95 B ABC 2025-09-15 1000 8000 19.95 SalesABC 2026-02-02 1500 13500 29.95 Other discount capital gains this year (AUD) Other capital gains this year, not discount gains (AUD) Other capital losses this year (AUD) Net capital losses from earlier years (AUD)
 
-Calculate
+Calculate Enter the inputs and calculate.
+
+## Sources applied
+
+- The law: sections 102-5, 104-10, 110-25, 110-55, 112-30, 115-25, 115-100 and 116-40 of the Income Tax Assessment Act 1997 as at 21 May 2026 (Compilation No. 264), the text the CGT calculator above applies. Each parcel is a separate CGT asset, and the costs and proceeds of a sale are shared between its units in proportion.
+- Matching: Taxation Determination TD 33 paragraph 4, which accepts first in, first out where the shares sold cannot be identified, and the taxpayer’s own selection, and ATO: Keeping records of shares and units, both read 27 November 2026.
+- The 12 months: ATO: CGT discount, read 27 November 2026, which leaves out the day bought and the day of the CGT event.
+- Foreign and temporary residents: ATO: CGT discount for foreign residents (last updated 9 October 2026), read 4 December 2026: a foreign or temporary resident individual is not entitled to the full 50% discount on an asset acquired after 8 May 2012, and to none when a foreign or temporary resident for the whole ownership period. The share parcels form therefore covers Australian resident individuals only.
+- The calculation: the cgt-parcels command of australian-accounting, ported line for line and checked against it.
+- Supplied by you to the share parcels form: the parcels, the sales, the other gains and losses, and which parcels each sale takes.
 
 ## What the share parcels form does not cover
 
@@ -157,13 +176,25 @@ Yes. It applies the 50% discount for eligible assets held more than 12 months, i
 - Small business CGT concessions checker
 - Rental property calculator
 - Investments, property and NSW questions
+- ESIC tax offset calculator
+- Employee share scheme discount calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- ATO’s page on the reform: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/2026-05-21/text
+- Treasury Laws Amendment (Tax Reform No. 1) Act 2026: https://www.legislation.gov.au/C2026A00049/asmade/text
+- ATO: Real estate and main residence: https://www.ato.gov.au/forms-and-instructions/capital-gains-tax-guide-2026/about-capital-gains-tax/real-estate-and-main-residence
+- ATO: Appendix 2 Consumer price index (CPI): https://www.ato.gov.au/forms-and-instructions/capital-gains-tax-guide-2026/appendixes/appendix-2-consumer-price-index-cpi
+- ATO: How to work out your capital gain or capital loss: https://www.ato.gov.au/forms-and-instructions/capital-gains-tax-guide-2026/about-capital-gains-tax/how-to-work-out-your-capital-gain-or-capital-loss
 - income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
+- December 2026 determination: https://www.legislation.gov.au/F2026L01736/latest/text
+- ATO’s page on the reform: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/capital-gains-tax-reform
+- Taxation Determination TD 33: https://www.ato.gov.au/law/view/document?DocID=CGD/TD33/NAT/ATO/00001
+- ATO: Keeping records of shares and units: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/shares-and-similar-investments/keeping-records-of-shares-and-units
+- ATO: CGT discount: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/calculating-your-cgt/cgt-discount
+- ATO: CGT discount for foreign residents: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/cgt-discount-for-foreign-residents
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/cgt/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -172,3 +203,5 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Investments, property and NSW questions: https://duguid.com.au/tools/accounting-questions/investments-local/
+- ESIC tax offset calculator: https://duguid.com.au/tools/business-calculators/esic/
+- Employee share scheme discount calculator: https://duguid.com.au/tools/individual-tax/ess-discount/

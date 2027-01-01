@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/trust-streaming/
 
 Shares of a discretionary trust’s net income.
 
-Published 26 November 2026. Last checked 26 November 2026.
+Published 26 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -66,13 +66,22 @@ A blank beneficiary is skipped. Entitlement is present entitlement to trust inco
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: other trust income $80,000.00, other net income $80,000.00; franked distributions $70,000.00 with franking credits $30,000.00; capital gain $100,000.00, $50,000.00 after losses and the 50% CGT discount, $100,000.00 in trust income; beneficiaries: Alex (an individual) entitled to $120,000.00, $100,000.00 of it from the capital gain; Bea Pty Ltd (a company) entitled to $80,000.00, $50,000.00 of it from franked distributions. Net income of the trust $230,000.00 Division 6E net income, shared by present entitlement $80,000.00 Beneficiaries’ assessable income from the trust, together $175,714.29 Trustee assessed under s 99A(4A), no beneficiary presently entitled $54,285.71 Trustee’s tax at 45% $24,428.57 Less the trustee’s franking credit offset $4,285.71 Trustee’s income tax after the offset (before the Medicare levy) $20,142.86 Each extra capital gain is the attributable gain times 2, reversing the 50% CGT discount; the net capital gain assumes the beneficiary has no other gains or losses. Assessable income here is the Division 6 share, the net capital gain, the attributable franked distribution and the franking credit.
 
+## Sources applied
+
+- Division 6 and Division 6E of the Income Tax Assessment Act 1936: sections 95 (net income and the adjusted Division 6 percentage), 99A, 102UW, 102UX and 102UY, read 26 November 2026.
+- Subdivision 115-C of the Income Tax Assessment Act 1997: sections 115-215, 115-222, 115-225, 115-227 and 115-228; Subdivision 207-B: sections 207-35, 207-37, 207-45, 207-55, 207-57 and 207-58, read 26 November 2026.
+- The 45% rate: section 12(9) of the Income Tax Rates Act 1986, read 26 November 2026.
+- Later years: Schedule 1 item 84 of Act No. 49 of 2026 (streamed capital gains, from the income year that includes 1 July 2027) and Schedule 1 item 21 of Act No. 112 of 2026 (the minimum tax on discretionary trusts, for income years starting on or after 1 July 2028), read 29 December 2026.
+- The ATO’s Calculating the extra capital gain, Calculating shares of the franked distribution and attached franking credit, Avoiding double taxation: Division 6E and Where the trustee is assessed (each last updated 27 June 2024) and Rateable reduction (last updated 19 December 2024), whose worked examples are the calculator’s test cases, read 26 November 2026.
+- Supplied by you: the trust’s income and net income by class, the concessions applied to the gain, and each beneficiary’s present and specific entitlements.
+
 ## How the trust streaming calculator works
 
 The calculator shares a resident discretionary trust’s net income for one income year between up to 4 beneficiaries and the trustee. A beneficiary specifically entitled to part of a capital gain or franked distribution is treated as entitled to the gain or distribution times the benefit they receive over the net benefit referable to it. The part nobody is specifically entitled to is shared by adjusted Division 6 percentage: present entitlement less the amounts specifically entitled to, over trust income less all such amounts, as the ATO’s examples work it. A share of the capital gain over the gain, times the gain remaining after losses and concessions, is the attributable gain. The beneficiary has an extra capital gain of twice that for a gain the trust discounted or reduced by the small business 50% reduction, or 4 times for both, and then applies their own discount. A share of the franked distributions gives the same share of the distributions less directly relevant deductions, and of the franking credits. Where net income without franking credits is less than the net capital gain and net franked distributions together, both are reduced rateably. Division 6E takes the capital gain, franked distributions and franking credits out of income and net income, and each beneficiary is assessed on the rest of the net income in proportion to their present entitlement to the rest of the income. The trustee is assessed under section 99A at 45% on the part no beneficiary is presently entitled to, with its share of a discounted gain grossed up, and gets its share of the franking credits as a tax offset. Each amount is worked exactly and rounded to the cent once.
 
 ## What the trust streaming calculator does not cover
 
-The calculator does not decide whether a beneficiary is presently or specifically entitled, whether the deed allows streaming, or whether a resolution was made in time: you enter the entitlements as established. It takes one capital gain and treats the franked distributions as one class (section 207-59); a trust with several gains needs each worked separately. It assumes every beneficiary is a resident not under a legal disability and assessed under section 97, so it leaves out section 98 assessments for minors, beneficiaries under a legal disability and non-residents, Division 6AA, and the trustee’s choice to be assessed on a capital gain (section 115-230). It does not apply section 99 to deceased estates or other section 99A(2) trusts, and does not cover non-resident trusts, managed investment trusts, AMITs, public trading trusts or trust losses. It does not work out the capital gain, losses, discount, trust income or net income, the 45-day holding rule or other franking integrity rules, the Medicare levy, or any beneficiary’s own tax. It gives no advice on section 100A reimbursement agreements, family trust elections or family trust distribution tax, or distributions to a bucket company and Division 7A: those are out of scope. Results are planning estimates: check them against the trust deed, the resolutions and the ATO’s guidance.
+The calculator does not work an income year that includes 1 July 2027 or a later one: the capital gains rules change from that year, and a minimum tax on discretionary trusts applies to years starting on or after 1 July 2028. It does not decide whether a beneficiary is presently or specifically entitled, whether the deed allows streaming, or whether a resolution was made in time: you enter the entitlements as established. It takes one capital gain and treats the franked distributions as one class (section 207-59); a trust with several gains needs each worked separately. It assumes every beneficiary is a resident not under a legal disability and assessed under section 97, so it leaves out section 98 assessments for minors, beneficiaries under a legal disability and non-residents, Division 6AA, and the trustee’s choice to be assessed on a capital gain (section 115-230). It does not apply section 99 to deceased estates or other section 99A(2) trusts, and does not cover non-resident trusts, managed investment trusts, AMITs, public trading trusts or trust losses. It does not work out the capital gain, losses, discount, trust income or net income, the 45-day holding rule or other franking integrity rules, the Medicare levy, or any beneficiary’s own tax. It gives no advice on section 100A reimbursement agreements, family trust elections or family trust distribution tax, or distributions to a bucket company and Division 7A: those are out of scope. Results are planning estimates: check them against the trust deed, the resolutions and the ATO’s guidance.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -124,6 +133,30 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- 95: https://www.ato.gov.au/law/view/document?docid=PAC/19360027/95
+- 99A: https://www.ato.gov.au/law/view/document?docid=PAC/19360027/99A
+- 102UW: https://www.ato.gov.au/law/view/document?docid=PAC/19360027/102UW
+- 102UX: https://www.ato.gov.au/law/view/document?docid=PAC/19360027/102UX
+- 102UY: https://www.ato.gov.au/law/view/document?docid=PAC/19360027/102UY
+- 115-215: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/115-215
+- 115-222: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/115-222
+- 115-225: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/115-225
+- 115-227: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/115-227
+- 115-228: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/115-228
+- 207-35: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/207-35
+- 207-37: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/207-37
+- 207-45: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/207-45
+- 207-55: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/207-55
+- 207-57: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/207-57
+- 207-58: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/207-58
+- section 12(9) of the Income Tax Rates Act 1986: https://www.ato.gov.au/law/view/document?docid=PAC/19860107/12
+- Act No. 49 of 2026: https://www.legislation.gov.au/C2026A00049/latest/text
+- Act No. 112 of 2026: https://www.legislation.gov.au/C2026A00112/latest/text
+- Calculating the extra capital gain: https://www.ato.gov.au/businesses-and-organisations/trusts/trust-income-losses-and-capital-gains/streaming-trust-capital-gains-and-franked-distributions/capital-gains/calculating-the-extra-capital-gain
+- Calculating shares of the franked distribution and attached franking credit: https://www.ato.gov.au/businesses-and-organisations/trusts/trust-income-losses-and-capital-gains/streaming-trust-capital-gains-and-franked-distributions/franked-distributions/calculating-shares-of-the-franked-distribution-and-attached-franking-credit
+- Avoiding double taxation: Division 6E: https://www.ato.gov.au/businesses-and-organisations/trusts/trust-income-losses-and-capital-gains/streaming-trust-capital-gains-and-franked-distributions/avoiding-double-taxation-division-6e
+- Where the trustee is assessed: https://www.ato.gov.au/businesses-and-organisations/trusts/trust-income-losses-and-capital-gains/streaming-trust-capital-gains-and-franked-distributions/capital-gains/where-the-trustee-is-assessed
+- Rateable reduction: https://www.ato.gov.au/businesses-and-organisations/trusts/trust-income-losses-and-capital-gains/streaming-trust-capital-gains-and-franked-distributions/capital-gains/rateable-reduction
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/trust-streaming/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

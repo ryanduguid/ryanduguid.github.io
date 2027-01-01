@@ -45,6 +45,20 @@ test('an obvious search puts the obvious page first', async ({ request }) => {
     'cents per km': '/rates/cents-per-kilometre/',
     'hecs': '/tools/individual-tax/study-loan/',
     'payroll tax': '/tools/business-calculators/payroll-tax/',
+    'december quarter bas': '/tools/bas-due-dates/',
+    'when is super due': '/tools/business-calculators/sgc-payday/',
+    'company tax return due date': '/tools/bas-due-dates/',
+    'smsf annual return due date': '/tools/bas-due-dates/',
+    'trust resolution': '/tools/accounting-questions/company-compliance/#q86',
+    'made redundant': '/tools/business-calculators/termination-payment/',
+    'pay rise': '/tools/individual-tax/take-home-pay/',
+    'franked dividend': '/tools/business-calculators/company-tax/',
+    'rental loss': '/tools/business-calculators/rental-property/',
+    'invoice template': '/tools/business-calculators/tax-invoice/',
+    'selling shares': '/tools/business-calculators/cgt/',
+    'late bas': '/tools/business-calculators/ato-penalties-interest/',
+    'complete bas': '/tools/accounting-questions/gst-bas/#q36',
+    'first employee': '/tools/business-calculators/staff/',
   }).map(([query, href]) => [query, [ranked(rows, words(query))[0]?.href, href]]));
   expect(Object.fromEntries(Object.entries(first).map(([query, [got]]) => [query, got])))
     .toEqual(Object.fromEntries(Object.entries(first).map(([query, [, href]]) => [query, href])));

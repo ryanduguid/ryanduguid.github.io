@@ -54,6 +54,14 @@ Aggregated turnover includes that of connected entities and affiliates. The prev
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: an income year from 2021-22, this year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00, taxable income $104,000.00; previous year aggregated turnover $104,000.00, assessable income $104,000.00, base rate entity passive income $4,000.00; dividend $30,000.00 franked at 100%, shareholder’s marginal rate 30%. Company tax rate: 25% A base rate entity (section 23AA), with passive income 3.85% of assessable income Tax on taxable income $26,000.00 Corporate tax rate for imputation purposes: 25% A base rate entity (section 23AA) Maximum franking credit on the dividend $10,000.00 Franking credit at 100% $10,000.00 Grossed-up dividend in the shareholder’s assessable income $40,000.00 Shareholder’s tax at 30% on it $12,000.00 Franking tax offset $10,000.00 Tax left to pay on the dividend $2,000.00 Franking credits round down to the cent, so the credit stated never exceeds the maximum (section 202-65).
 
+## Sources applied
+
+- Rate and test: subsection 23(2) and sections 23AA and 23AB of the Income Tax Rates Act 1986 (Compilation No. 66, 1 July 2026), read 18 November 2026: 25% for a base rate entity and 30% otherwise, where a base rate entity has no more than 80% of its assessable income as base rate entity passive income and aggregated turnover of less than $50 million. The tax rounds half up to the cent.
+- Franking: the definitions of corporate tax rate for imputation purposes and corporate tax gross-up rate in section 995-1, the maximum franking credit in section 202-60 and section 202-65, the gross-up and tax offset in section 207-20 and the refund in section 67-25 of the Income Tax Assessment Act 1997, read 18 November 2026. Franking credits round down to the cent.
+- Worked examples: ATO, Changes to company tax rates (last updated 4 September 2026), and Allocating franking credits, read 18 November 2026.
+- Calculation statement: the company-tax-statement command of australian-accounting, ported. Sections 36-10 and 36-17 (tax losses, net exempt income and the order losses are deducted), 165-10, 165-12, 165-13 and 165-211 (the loss tests) and Division 160 (section 160-5 onwards) of the Income Tax Assessment Act 1997 on the ATO’s legal database, read 26 November 2026: Division 160 as substituted by Treasury Laws Amendment (Tax Reform No. 2) Act 2026 (No. 71 of 2026) for income years starting on or after 1 July 2026, and as in force before it for 2020-21 to 2022-23; the ATO’s Tax reform: tax loss carry-back, read 26 November 2026; the labels and order of the calculation statement in the ATO’s Company tax return 2026 instructions.
+- Supplied by you: turnover, assessable income, passive income and taxable income for this year and the previous year, whether the company existed then, the dividend, its franking percentage and the shareholder’s marginal rate; for the statement, deductions, net exempt income, prior-year losses with the outcome of their loss test, tax offsets, credits and the carry back facts.
+
 ## How the company tax and franking calculator works
 
 The calculator applies the base rate entity test of section 23AA of the Income Tax Rates Act 1986 to this year’s figures: aggregated turnover under $50 million, and base rate entity passive income of no more than 80% of assessable income. A base rate entity pays 25% of its taxable income, and any other company 30% (subsection 23(2)).
@@ -125,11 +133,28 @@ Yes. Section 995-1 of the ITAA 1997 determines the corporate tax rate for imputa
 - Division 7A loan calculator
 - Commercial debt forgiveness calculator for the losses and cost bases it reduces
 - Thin capitalisation calculator for debt deductions the rules disallow
+- R&D tax offset calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up; franking credits round down to the cent, so a credit never exceeds the maximum.
 
 ## Links
 
+- Income Tax Rates Act 1986: https://www.legislation.gov.au/C2004A03348/latest/text
+- section 995-1: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/995-1
+- section 202-60: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/202-60
+- section 202-65: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/202-65
+- section 207-20: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/207-20
+- section 67-25: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/67-25
+- Changes to company tax rates: https://www.ato.gov.au/tax-rates-and-codes/company-tax-rate-changes
+- Allocating franking credits: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/imputation/paying-dividends-and-other-distributions/allocating-franking-credits
+- 36-10: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/36-10
+- 36-17: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/36-17
+- 165-10: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/165-10
+- 165-12: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/165-12
+- 165-13: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/165-13
+- 165-211: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/165-211
+- section 160-5: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/160-5
+- Tax reform: tax loss carry-back: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/tax-reform-tax-loss-carry-back
 - company tax and franking worksheets: https://duguid.com.au/tools/company-tax-franking/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/company-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
@@ -140,3 +165,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Division 7A loan calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - Commercial debt forgiveness calculator for the losses and cost bases it reduces: https://duguid.com.au/tools/business-calculators/debt-forgiveness/
 - Thin capitalisation calculator for debt deductions the rules disallow: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
+- R&D tax offset calculator: https://duguid.com.au/tools/business-calculators/rd-tax-offset/

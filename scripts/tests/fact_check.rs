@@ -1893,7 +1893,7 @@ fn rates_hub_queries_type_every_csv_column() {
     assert_eq!(queried, csvs);
 }
 
-/// What a rate page must state, from the row of its CSV in force today in Sydney.
+/// What a rate page must state, from one row of its CSV.
 struct RateFact {
     year: String,
     value: String,
@@ -1957,8 +1957,26 @@ fn in_force<'a>(
         .unwrap()
 }
 
+/// The days a page may still state the period that has just ended, so a prepared change can
+/// land without failing every other pull request. The source-freshness run lists the page
+/// in its issue from the first of them.
+const GRACE_DAYS: i64 = 7;
+
 fn rate_fact(slug: &str) -> RateFact {
-    rate_fact_on(slug, &site_tools::rates_register::today().isoformat())
+    let page = read(&format!("rates/{slug}/index.html"));
+    stated_fact(slug, &page, &site_tools::rates_register::today())
+}
+
+/// The row a page is held to: the one in force today, or the one before it if the title
+/// states that one in the first days of a period.
+fn stated_fact(slug: &str, html: &str, today: &site_tools::py::Date) -> RateFact {
+    let title = page_title(html);
+    let before = today.add_days(-GRACE_DAYS).unwrap();
+    [today, &before]
+        .into_iter()
+        .map(|day| rate_fact_on(slug, &day.isoformat()))
+        .find(|fact| title_failures(&title, fact).is_empty())
+        .unwrap_or_else(|| rate_fact_on(slug, &today.isoformat()))
 }
 
 fn rate_fact_on(slug: &str, today: &str) -> RateFact {
@@ -2095,11 +2113,8 @@ fn rate_fact_on(slug: &str, today: &str) -> RateFact {
                     a.total_cmp(&b)
                 })
                 .unwrap();
-            let last = in_force(&rows, "checked_at", today);
-            let fact = (
-                income_year(field(last, "checked_at")),
-                percent(field(top, "rate_percent")),
-            );
+            let last = rows.iter().map(|r| field(r, "checked_at")).max().unwrap();
+            let fact = (income_year(last), percent(field(top, "rate_percent")));
             (rows, fact)
         }
         other => panic!("no CSV rule for {other}"),
@@ -2148,6 +2163,12 @@ fn first_figure(text: &str) -> Option<String> {
     re(r"\$[\d,]+|\d+(?:\.\d+)?%|\d+ cents|\d+ TBD", 0)
         .search(text)
         .map(|m| m[0].to_owned())
+}
+
+fn page_title(html: &str) -> String {
+    re(r"<title>(.*?)</title>", S)
+        .search(html)
+        .map_or(String::new(), |m| m[1].to_owned())
 }
 
 /// Where a title stops asking for the CSV's year or answering with its value.
@@ -2231,9 +2252,7 @@ fn labelled_dates(meta: &str, label: &str) -> Vec<String> {
 /// Where a rate page or its index entry disagrees with the facts from its CSV.
 fn rate_page_failures(slug: &str, html: &str, index: &str, fact: &RateFact) -> Vec<String> {
     let mut failures = Vec::new();
-    let title = re(r"<title>(.*?)</title>", S)
-        .search(html)
-        .map_or(String::new(), |m| m[1].to_owned());
+    let title = page_title(html);
     failures.extend(title_failures(&title, fact));
 
     let tree = parse_structure(html);
@@ -2405,6 +2424,71 @@ fn a_rate_page_states_the_period_in_force_and_rolls_over_on_its_first_day() {
             (&*fact.year, &*fact.value),
             (year, value),
             "{slug} on {day}"
+        );
+    }
+}
+
+/// A page whose title states one row and whose text states another, and its index entry.
+fn rate_fixture(slug: &str, title: &RateFact, body: &RateFact, index: &RateFact) -> [String; 2] {
+    let times = |fact: &RateFact, label: &str| -> String {
+        fact.checked
+            .iter()
+            .map(|d| format!(r#"{label}<time datetime="{d}">{}</time> "#, format_date(d)))
+            .collect()
+    };
+    let (title, value) = (
+        format!("What is the rate for {}? {}", title.year, title.value),
+        &body.value,
+    );
+    let page = format!(
+        r#"<title>{title}</title><meta name="description" content="{value} a year">
+<script type="application/ld+json">{{"@type": "WebPage", "name": "{title}", "description": "{value} a year", "datePublished": "2026-01-01", "dateModified": "2026-01-01"}}</script>
+<p class="short-answer">{value} a year</p><p class="rate-entry__value">{value}</p>
+<p class="page-meta">Published <time datetime="2026-01-01">1 January 2026</time> Last reviewed <time datetime="2026-01-01">1 January 2026</time> {}</p>
+<p>every row was rechecked on {}</p>"#,
+        times(body, "Source checked "),
+        format_date(&body.checked[0]),
+    );
+    let entry = format!(
+        r#"<div class="rate-entry"><a href="/rates/{slug}/">Rate</a><p class="rate-entry__value">{}</p>{}</div>"#,
+        index.value,
+        times(index, ""),
+    );
+    [page, entry]
+}
+
+#[test]
+fn a_rate_page_may_state_the_last_period_for_7_days_but_never_a_mix() {
+    let slug = "general-interest-charge";
+    let (older, old, new) = ("2026-07-01", "2026-10-01", "2027-01-01");
+    for (today, title, body, index, passes) in [
+        // The day before: only the period in force.
+        ("2026-12-31", old, old, old, true),
+        ("2026-12-31", new, new, new, false),
+        // The first day: either row, whole.
+        ("2027-01-01", old, old, old, true),
+        ("2027-01-01", new, new, new, true),
+        ("2027-01-01", new, old, old, false),
+        ("2027-01-01", old, new, new, false),
+        ("2027-01-01", old, old, new, false),
+        ("2027-01-01", new, new, old, false),
+        ("2027-01-01", older, older, older, false),
+        // Day 7, then day 8.
+        ("2027-01-07", old, old, old, true),
+        ("2027-01-07", new, new, new, true),
+        ("2027-01-08", old, old, old, false),
+        ("2027-01-08", new, new, new, true),
+    ] {
+        let [title_fact, body_fact, index_fact] =
+            [title, body, index].map(|day| rate_fact_on(slug, day));
+        let [page, entry] = rate_fixture(slug, &title_fact, &body_fact, &index_fact);
+        let day = site_tools::py::Date::fromisoformat(today).unwrap();
+        let fact = stated_fact(slug, &page, &day);
+        let failures = rate_page_failures(slug, &page, &entry, &fact);
+        assert_eq!(
+            failures.is_empty(),
+            passes,
+            "{title}, {body} and {index} on {today}: {failures:#?}"
         );
     }
 }

@@ -8,6 +8,7 @@
 // rounded half up to cents, where the command's 40-digit decimals can take an exact half cent under it.
 
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError, fiveCentsDown } from './money.mjs';
 import { CENTS_CLAUSES } from './payroll-tax.mjs';
 import { saPhased } from './payroll-tax-group.mjs';
 import { cents, cmp, dec, down, exact, int, max, q } from './withholding-decimal.mjs';
@@ -55,7 +56,7 @@ const optMoneyQ = (entry) => (entry === undefined ? null : q(money(entry.dec), 1
 /** @param {boolean} needed @param {Field | undefined} entry @param {string} key @param {string} why */
 function when(needed, entry, key, why) {
   if (needed && entry === undefined) refuse('input.missing_field', `${key} is required ${why}.`);
-  if (!needed && entry !== undefined) refuse('input.field_unknown', `${key} is an input only ${why}`);
+  if (!needed && entry !== undefined) refuse('input.field_unknown', `${key} is an input only ${why}.`);
   return entry;
 }
 
@@ -120,8 +121,8 @@ function readStatedDeduction(fields, place, iw, eiw) {
   const allowed = needed || place === 'qld' || place === 'sa' || ((place === 'vic' || place === 'act') && iw.p !== 0n);
   const entry = fields.get('stated_deduction');
   if (needed || !allowed) {
-    const why = 'when required or optional for the jurisdiction and interstate facts';
-    when(needed, entry, 'stated_deduction', why);
+    when(needed, entry, 'stated_deduction', needed ? 'in the Northern Territory, and in Western Australia with interstate wages'
+      : 'in the Northern Territory, Queensland and South Australia, and in Western Australia, Victoria and the ACT with interstate wages');
   }
   return optMoneyQ(entry);
 }
@@ -358,7 +359,8 @@ function workNt(m) {
     refuse('payroll_tax_monthly.deduction_above_cap', 'stated_deduction cannot be more than the threshold amount over 12, $208,333.33 (Payroll Tax Act 2009 (NT) Sch 2 cll 6(1) and 7(2)).');
   }
   const taxable = aboveNil(sub(m.tw, deduction));
-  const tax = mul(taxable, dec('0.055'));
+  const exactTax = mul(taxable, dec('0.055'));
+  const tax = q(fiveCentsDown(exactTax.p * 100n, exactTax.q), 100n);
   return {
     steps: [['deduction', deduction], ['taxable_amount', taxable], ['payroll_tax', tax]],
     charges: 1,
@@ -462,7 +464,17 @@ export function payrollMonthlyFormInput(value) {
   };
   if (jurisdiction === 'vic' || jurisdiction === 'qld') call.regional_employer = value('regional') === 'yes';
   if (jurisdiction === 'qld' && localMonth) call.previous_interstate_wage_payer = value('previous-interstate') === 'yes';
+  if ((jurisdiction === 'nsw' || jurisdiction === 'qld') && call.month === '2027-06') {
+    throw Object.assign(new Error('Choose a month from July to May: New South Wales and Queensland work out June in the annual return. Use the annual payroll tax reconciliation calculator.'), { field: 'month' });
+  }
   const stated = value('stated-deduction').trim();
+  if (stated === '' && (jurisdiction === 'nt' || (jurisdiction === 'wa' && waInterstate))) {
+    throw Object.assign(new Error('Enter the monthly deduction: it is required in the Northern Territory, and in Western Australia with interstate wages.'), { field: 'stated-deduction' });
+  }
+  const estimate = Number(value('estimated-taxable'));
+  if (estimate === 0 || (CENTS_CLAUSES.has(jurisdiction) && estimate < 1)) {
+    throw Object.assign(new Error('Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'), { field: 'estimated-taxable' });
+  }
   if (allowsDeduction && stated !== '') call.stated_deduction = stated;
   if (jurisdiction === 'qld') {
     const pt = value('primary-threshold').trim();
@@ -493,10 +505,21 @@ export function payrollMonthlyInputsText(x, aud) {
   return parts.join(', ');
 }
 
+/** The month worked, a refused deduction named as the form names it, with its field. @param {ReturnType<typeof payrollMonthlyFormInput>} input */
+function monthlyInPageWords(input) {
+  try {
+    return payrollTaxMonthly(input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (!message.startsWith('stated_deduction ')) throw error;
+    throw fieldError(message.replace('stated_deduction', 'The monthly deduction'), 'stated-deduction');
+  }
+}
+
 /** Render result rows for assets/accounting-pages.mjs. @param {(name: string) => string} value @param {(v: number) => string} aud */
 export function payrollMonthlyResult(value, aud) {
   const input = payrollMonthlyFormInput(value);
-  const r = payrollTaxMonthly(input);
+  const r = monthlyInPageWords(input);
   const entries = Object.entries(r.amounts);
   if (input.jurisdiction === 'qld') {
     // Queensland's formulas take the estimated wages as 1 total, so its rows show that total, not the interstate part of it.

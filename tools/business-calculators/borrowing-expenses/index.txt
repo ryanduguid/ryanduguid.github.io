@@ -40,6 +40,15 @@ Borrowing expenses (AUD) Day the money was first borrowed Last day of the loan c
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2024-25; loan 1: $1,600.00 of borrowing expenses from 3 July 2020, contract to 2 July 2045, 100% income use; loan 2: $1,670.00 of borrowing expenses from 17 July 2020, contract to 16 July 2040, 81.3397% income use. Borrowing expenses, all loans $3,270.00 Maximum deduction for 2024-25 $653.65 Unapportioned costs after 2024-25 $16.38 Section 25-25 amount for 2024-25 $591.36 ITAA 1997 s 26-102 can limit deductions for vacant land holding costs incurred from 1 July 2019, including ongoing costs of borrowing to acquire the land. The s 25-25 amounts are before any applicable limit. Check which costs and exceptions apply.
 
+## Sources applied
+
+- The deduction: section 25-25 of the Income Tax Assessment Act 1997 at the ATO’s legal database, read 19 November 2026. Borrowing expenses are deductible to the extent the money is used to produce assessable income (subsections (1) to (3)). Each year’s maximum is the expenditure left over the days left in the period of the loan, times those days in the year (subsection (4)). The period is the shortest of the contract, the time to repayment and 5 years from the first borrowing (subsection (5)). At $100 or less the expenditure is deducted in the year it is incurred (subsection (6)). Every day is counted, both ends included, under the Acts Interpretation Act 1901 sections 2G(2) and 36(1): 5 years from 29 February end on 28 February.
+- The examples: the ATO’s Borrowing expenses (last updated 22 May 2026), read 19 November 2026: Peter’s $1,600 from 3 July gives $318.07 in the first year and $1.75 in the sixth, and Fiona and Max’s $1,670 at 170,000/209,000 rental use gives $259.62, $271.53, $271.53, $272.27, $271.53 and $11.90. This page opens on both and gives those figures, each maximum rounded to the cent and carried forward as the ATO’s examples are.
+- From 2027-28: section 26-155, read 19 November 2026, inserted by Act No 49 of 2026 for the 2027-28 income year and later years, quarantines residential rental deductions that exceed residential rental income after the other provisions have worked them out. This page works the year and flags it. A holiday home or other leisure facility is refused unless subsection 26-50(3) applies all year (section 26-50).
+- The calculation ports the borrowing-expenses-schedule command of the australian-accounting calculators, and its tests run the same cases through both.
+- The accounting column uses AASB 9 Financial Instruments and AASB 123 Borrowing Costs (compilation 2). AASB 9 compilation 6 covers periods beginning from January to June 2026. Compilation 7, checked on 20 November 2026, covers periods beginning from July to December 2026. Check the AASB’s list of versions and amendments for your reporting period. The borrowing expenses reduce the liability at initial recognition (AASB 9 paragraph 5.1.1) and are amortised by the effective interest method over the expected life (Appendix A, paragraphs B5.4.1 to B5.4.4). A loan repaid early is extinguished and what is left is written off (paragraphs 3.3.1 to 3.3.3). For refinancing with the same lender, paragraph B3.3.6 counts fees paid minus fees received between you and the lender, including fees either pays on behalf of the other. At 10% or more, the borrowing costs less fees received are part of the gain or loss on extinguishment (paragraph B3.3.6A). AASB 123 paragraphs 5, 6(a) and 8 capitalise borrowing costs on a qualifying asset.
+- Supplied by you: the borrowing expenses and whether each one is one, the dates, the income use each year, the other borrowing expenses, and for the accounting column the amount, rate, payments over the expected life, whether the asset qualifies and, for a refinancing with the same lender, the fees paid and received.
+
 ## How the borrowing expenses calculator works
 
 The borrowing expenses calculator works out the deduction for costs of borrowing money, such as loan establishment fees, mortgage registration and lender’s mortgage insurance, under section 25-25 for up to 3 loans and every income year of each. Each year’s maximum is what is left of the expenditure over the days left in the period of the loan, times those days in the year, rounded to the cent. The deduction is that maximum times the year’s income use, which can change from year to year.
@@ -83,7 +92,7 @@ A $1,500 loan refinanced on 31 December 2025 by an $800 loan: the first deducts 
 Peter’s loan used half for income from 2022-23: 2023-24’s maximum of $320.70 at 50% | 2023-24; loan 1: $1,600.00 of borrowing expenses from 3 July 2020, contract to 2 July 2045, income use by year | borrowing expenses $1,600.00, maximum deduction $320.70, deduction $160.35, unapportioned costs remaining $321.58
 $60 and $40 of borrowing expenses on 2 loans first drawn in 2025-26 make $100, deducted that year (section 25-25(6)) | 2025-26; loan 1: $60.00 of borrowing expenses from 1 August 2025, contract to 31 July 2028, 100% income use; loan 2: $40.00 of borrowing expenses from 1 February 2026, 100% income use | borrowing expenses $100.00, maximum deduction $100.00, deduction $100.00, unapportioned costs remaining $0.00
 A loan first drawn before 1 July 2017 | 2024-25; loan 1: $1,600.00 of borrowing expenses from 30 June 2017, contract to 2 July 2045, 100% income use | Refused: loan 1: a loan first drawn before 1 July 2017 is out of scope: s 25-25 was read as it applies from the 2017-18 income year
-A refinancing that does not start on the day the earlier loan was repaid | 2026-27; loan 1: $1,500.00 of borrowing expenses from 1 September 2024, contract to 31 August 2028, repaid 31 December 2025, 100% income use; loan 2: $800.00 of borrowing expenses from 1 January 2026, refinancing loan 1, 100% income use | Refused: loan 2: refinances must be the number of an earlier loan in loans, repaid on this loan's loan_start and refinanced by no other loan
+A refinancing that does not start on the day the earlier loan was repaid | 2026-27; loan 1: $1,500.00 of borrowing expenses from 1 September 2024, contract to 31 August 2028, repaid 31 December 2025, 100% income use; loan 2: $800.00 of borrowing expenses from 1 January 2026, refinancing loan 1, 100% income use | Refused: loan 2: refinances must be the number of an earlier loan in loans, repaid on this loan's loan start and refinanced by no other loan
 An income year after 2027-28 | 2028-29; loan 1: $1,600.00 of borrowing expenses from 3 July 2020, contract to 2 July 2045, 100% income use | Refused: choose an income year from 2017-18 to 2027-28
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
@@ -103,13 +112,22 @@ Yes. Alongside the tax deduction for up to 3 loans (including refinancing chains
 - Rental property calculator
 - Loan repayment schedule calculator
 - Deductions questions
+- Blackhole expenditure calculator
 
 Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
 
 ## Links
 
-- Section 26-102: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/deductions-for-vacant-land
+- section 25-25: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/25-25
 - Borrowing expenses: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/rental-expenses/borrowing-expenses
+- section 26-155: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/26-155
+- section 26-50: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/26-50
+- australian-accounting: https://github.com/ryanduguid/australian-accounting
+- AASB 123 Borrowing Costs: https://standards.aasb.gov.au/aasb-123-mar-2020
+- compilation 6: https://standards.aasb.gov.au/aasb-9-feb-2025
+- Compilation 7: https://standards.aasb.gov.au/aasb-9-feb-2025-0
+- AASB’s list of versions and amendments: https://standards.aasb.gov.au/superseded-versions?pronouncement=211&standard_no=45
+- Section 26-102: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/land-vacant-land-and-subdividing/deductions-for-vacant-land
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/borrowing-expenses/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -117,3 +135,4 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Rental property calculator: https://duguid.com.au/tools/business-calculators/rental-property/
 - Loan repayment schedule calculator: https://duguid.com.au/tools/business-calculators/loan/
 - Deductions questions: https://duguid.com.au/tools/accounting-questions/deductions/
+- Blackhole expenditure calculator: https://duguid.com.au/tools/business-calculators/blackhole-expenditure/

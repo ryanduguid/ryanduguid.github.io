@@ -31,7 +31,7 @@ const RENTAL_EXPENSE_FIELDS = [
 
 /** @param {Array<Record<string, any>> | undefined} payers */
 function mapPsiPayers(payers) {
-  if (payers === undefined) {
+  if (!payers?.length) {
     return [{ amount: '0', associate: false, offer: false, result: false, tools: false, defects: false }];
   }
   return payers.map(({

@@ -6,7 +6,7 @@
 // (Sustaining the Superannuation Contribution Concession) Imposition Act 2013: 15% of the taxable
 // contributions. The compilation's endnotes show ss 291-20, 293-20 and 293-25 last amended by Act
 // No. 81, 2016, for 2017-18, so the same rules cover every year here.
-import { cents } from './money.mjs';
+import { cents, fieldError } from './money.mjs';
 import { wholeDollars } from './income-tax.mjs';
 import { CONCESSIONAL_CAP, division293, juneQuarterRelief } from './take-home-pay.mjs';
 
@@ -32,7 +32,7 @@ const THRESHOLD = 25000000;
  *   whole dollars */
 export function division293Income({ taxable, fhss, trust, fringe, losses, lumpSum }) {
   const base = Math.max(0, taxable - fhss);
-  if (lumpSum > base) throw new Error('The zero-rate lump sum is part of taxable income, so it cannot exceed taxable income less the FHSS amount.');
+  if (lumpSum > base) throw fieldError('The zero-rate lump sum is part of taxable income, so it cannot exceed taxable income less the FHSS amount.', 'lump-sum');
   return base + trust + fringe + losses - lumpSum;
 }
 
@@ -43,7 +43,7 @@ const income = (d) => {
   const parts = { taxable: wholeDollars(d.taxable), fhss: wholeDollars(d.fhss), trust: wholeDollars(d.trust),
     fringe: wholeDollars(d.fringe), losses: wholeDollars(d.losses), lumpSum: wholeDollars(d.lumpSum) };
   if (parts.lumpSum && d.year >= '2024-25') {
-    throw new Error('From 2024-25 nobody under 60 has reached preservation age, so no super lump sum is taxed at 0% (section 301-20).');
+    throw fieldError('From 2024-25 nobody under 60 has reached preservation age, so no super lump sum is taxed at 0% (section 301-20).', 'lump-sum');
   }
   return division293Income(parts) * 100;
 };

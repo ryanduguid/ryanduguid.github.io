@@ -55,7 +55,7 @@ export const CONFIRMED_HOLIDAYS = /** @type {[string, string, string[]][]} */ ([
   ['2027-03-27', 'Easter Saturday', EASTER_SAT_STATES],
   ['2027-03-28', 'Easter Sunday', ALL_STATES],
   ['2027-03-29', 'Easter Monday', ALL_STATES],
-  ['2027-04-25', 'ANZAC Day', ['NSW', 'SA', 'TAS', 'VIC', 'WA']],
+  ['2027-04-25', 'ANZAC Day', ['ACT', 'NSW', 'SA', 'TAS', 'VIC', 'WA']],
   ['2027-04-26', 'ANZAC Day; ANZAC Day (observed)', ['ACT', 'NSW', 'NT', 'QLD', 'WA']],
   ['2027-05-03', 'Labour Day; May Day', ['NT', 'QLD']],
   ['2027-05-31', 'Reconciliation Day', ['ACT']],
@@ -195,8 +195,9 @@ export function terminationPaymentTool(kit, terminationPayment) {
       + 'benefit employment termination payment (ETP) to an employee who supplied their TFN: code R (excluded) part '
       + 'against the $270,000 ETP cap first, then code O (non-excluded) part against the smaller of the remaining '
       + 'ETP cap and the $180,000 whole-of-income cap less other taxable payments, at 17% (preservation age on '
-      + '30 June 2027) or 32% within each cap and 47% above. Refuses invalid dates of birth outside 1900 to '
-      + '2027-06-30. Does not cover death benefit ETPs, no-TFN payees, foreign residents or unused leave (Schedule 7).',
+      + '30 June 2027) or 32% within each cap and 47% above. The tax-free part needs dismissal or retirement before '
+      + 'age pension age (ss 83-175 and 83-180), so it refuses a redundancy amount for a birth date to 1958-06-30, and invalid '
+      + 'dates of birth outside 1900 to 2027-06-30. Does not cover death benefit ETPs, no-TFN payees, foreign residents or unused leave (Schedule 7).',
     inputSchema: record({
       genuineRedundancyPayment: text('cost', 'Genuine redundancy or early retirement scheme payment before its tax-free part, in AUD; "0" when omitted.'),
       completedYearsOfService: whole(0, 150, 'Completed years of service (0 to 150); 0 when omitted.'),
@@ -224,6 +225,7 @@ export function terminationPaymentTool(kit, terminationPayment) {
         rateAboveCapPercent: Number(ETP_YEAR.rateAbove),
         taxFreeLimit: dollars(r.taxFreeLimit),
         taxFreeRedundancyPart: dollars(r.taxFree),
+        taxFreeOnlyIfLeftBefore: r.turns67,
         codeRTaxableComponent: dollars(r.excluded),
         codeRWithholding: dollars(r.excludedWithholding),
         wholeOfIncomeCapRemaining: dollars(r.wholeOfIncomeCap),

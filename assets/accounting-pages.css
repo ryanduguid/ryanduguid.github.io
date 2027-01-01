@@ -19,11 +19,11 @@
   max-width: 76rem;
 }
 
-:where(.accounting-page) .accounting-content section > :is(h2, h3) + :is(p, ul, ol, .table-scroll) {
+:where(.accounting-page) .accounting-content section > :is(h2, h3) + :is(p, ul, ol, .faq, .table-scroll) {
   margin-block-start: var(--space-4);
 }
 
-:where(.accounting-page) .accounting-content > :is(section, .report-link) + section {
+:where(.accounting-page) .accounting-content > :is(section, .report-link, p) + section {
   margin-block-start: clamp(var(--space-6), 4vw, var(--space-7));
 }
 
@@ -308,6 +308,31 @@
   block-size: 3rem;
 }
 
+/* A field in a table keeps a whole date, amount or choice in view, and the table
+   scrolls. The cash forecast fits its 2 amounts on a phone instead. */
+.accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select, > input:not([type="checkbox"], [type="radio"])) {
+  min-width: 11rem;
+}
+
+.accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select[name^="event-"][name$="-type"]) {
+  min-width: max-content;
+}
+
+/* Paper cannot scroll, so the widest table and column give way. */
+@media print {
+  #psi-determination .table-scroll td > .field:has(> select, > input:not([type="checkbox"], [type="radio"])) {
+    min-width: 8rem;
+  }
+
+  #psi-determination .table-scroll :is(th, td) {
+    padding-inline-start: 0.25rem;
+  }
+
+  .accounting-page form .table-scroll:not(.cash-scroll) td > .field:has(> select[name^="event-"][name$="-type"]) {
+    min-width: 19rem;
+  }
+}
+
 /* Choices take the bordered options of the Tools page's Delivery filter, each
    question on its own row of the form. */
 .accounting-page form fieldset:not([hidden]):has(> label > input[type="radio"]) {
@@ -513,7 +538,8 @@
 /* Hold the space of the example and share buttons until the script adds them,
    and show the loading line in the second, so that the page does not move. The
    cash forecast and embedded calculators have no share buttons. Each second
-   height is for the widths where the buttons take 2 rows. */
+   height is for the widths where the buttons take 2 rows. The buttons keep it
+   too, as a narrower fallback font can fit them on 1 row. */
 @media screen and (scripting: enabled) {
   .accounting-page form[data-calculator] > fieldset:first-of-type:not(:has(> .calc-example-actions))::after {
     content: "";
@@ -530,14 +556,29 @@
     margin-block: var(--space-4) var(--space-3);
   }
 
-  .accounting-page output[data-example] {
+  /* Fields that the opening answers show stay in view until the script decides. */
+  .accounting-page form:not(:has(.calc-example-actions)) [data-opens] {
+    display: grid;
+  }
+
+  .accounting-page output:has(> [data-loading]) {
     position: relative;
   }
 
-  .site-header ~ .accounting-page form:not([data-calculator="cash"]) > output[data-example] > [data-loading] {
+  .site-header ~ .accounting-page form > output > [data-loading] {
     position: absolute;
     inset-block-start: calc(100% + var(--space-4));
     inset-inline-start: 0;
+  }
+
+  /* Below a download button, where the space is held. */
+  .site-header ~ .accounting-page form:has(> [data-csv]) > output > [data-loading] {
+    inset-block-start: calc(100% + 44px + 3 * var(--space-4));
+  }
+
+  /* The cash forecast shows it in the space of its example buttons, above the result. */
+  .site-header ~ .accounting-page form[data-calculator="cash"] > output > [data-loading] {
+    inset-block: auto calc(100% + var(--space-5));
   }
 }
 
@@ -545,11 +586,19 @@
   .accounting-page form[data-calculator] > fieldset:first-of-type:not(:has(> .calc-example-actions))::after {
     block-size: calc(88px + var(--space-2));
   }
+
+  .accounting-page .calc-example-actions {
+    min-block-size: calc(88px + var(--space-2));
+  }
 }
 
 @media screen and (scripting: enabled) and (max-width: 24.625rem) {
   .site-header ~ .accounting-page form[data-calculator]:not([data-calculator="cash"], :has(> .calc-utility-bar))::after {
-    block-size: 8.5rem;
+    block-size: 8.5625rem;
+  }
+
+  .accounting-page .calc-utility-bar {
+    min-block-size: 8.5625rem;
   }
 }
 
@@ -687,6 +736,7 @@
   }
 
   body.print-working .site-footer__inner {
+    break-inside: avoid;
     padding-block: var(--space-2) 0;
     font-size: 8pt;
   }

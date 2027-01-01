@@ -9,7 +9,8 @@
 // line, with its inputs, 120-digit arithmetic, rounding and refusal codes in the order the command checks them. The
 // command read ITAA 1997 compilation 268 (1 October 2026) on 26 November 2026.
 
-import { dateArg, field, flag, formatDay, money, monthsEnd, parseDecimal, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { dateArg, field, flag, formatDay, longDay, money, monthsEnd, parseDecimal, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError, requireFields } from './money.mjs';
 import { cmp, context, dec, halfUp, int, pyDecimal, q } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
@@ -381,8 +382,8 @@ const WHO = new Map([['individual', 'an individual'], ['super_or_scheme', 'a sup
 export function tofaInputsText(x, aud) {
   const figures = x.entity_type === 'individual' ? '' : ` with aggregated turnover of ${aud(Number(x.aggregated_turnover))}, assets of `
     + `${aud(Number(x.assets))} and financial assets of ${aud(Number(x.financial_assets))}`;
-  return `${x.year}; ${WHO.get(x.entity_type) ?? x.entity_type}${figures}; ${x.financial_benefits.length} financial benefits from ${x.start} `
-    + `to ${x.end} in ${x.interval_months}-month intervals${x.qualifying_security ? ', a qualifying security' : ''}; ${x.method.replace('_', ' ')}`;
+  return `${x.year}; ${WHO.get(x.entity_type) ?? x.entity_type}${figures}; ${x.financial_benefits.length} financial benefits from ${longDay(x.start)} `
+    + `to ${longDay(x.end)} in ${x.interval_months}-month intervals${x.qualifying_security ? ', a qualifying security' : ''}; ${x.method.replace('_', ' ')}`;
 }
 
 /** The figures a worked example states: the command's amounts and rate, and the benefits provided and received in total.
@@ -396,20 +397,58 @@ export function tofaAmounts(call) {
     ...r.amounts, rate_of_return_per_interval: /** @type {string} */ (r.rates.rate_of_return_per_interval) };
 }
 
+/** A refusal of the financial benefits in the page's words, marking their field; any other as it stands. @param {Error & { code?: string }} error */
+function benefitsRefusal(error) {
+  const { code, message } = error;
+  const [, n] = /^financial benefit (\d+):/.exec(message) ?? [];
+  if (code === 'tofa_accruals.benefits_invalid') {
+    return fieldError(n ? `Write financial benefit ${n} as date | amount, with a date such as 2025-06-30 and an amount other than 0, to the cent and no more than $1,000,000,000,000: above 0 if you receive it and below 0 if you provide it.`
+      : `Enter 2 to ${MOST_BENEFITS} financial benefits, each on its own line.`, 'benefits');
+  }
+  if (code === 'tofa_accruals.benefit_within_interval') {
+    return fieldError(`Date financial benefit ${n} on the day you start to have the arrangement or the last day of an interval: this calculator does not work one that falls inside an interval (section 230-135(6)).`, 'benefits');
+  }
+  return /_(?:not_unique|out_of_range|gain_or_loss)$/.test(String(code)) ? fieldError(message, 'benefits') : error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function tofaResult(value, aud) {
   const input = tofaFormInput(value);
-  const r = tofaAccruals(input);
+  if (input.financial_benefits.length < 2) {
+    throw Object.assign(new Error('Enter at least 2 financial benefits, each on its own line as date | amount.'), { field: 'benefits' });
+  }
+  let r;
+  try {
+    r = tofaAccruals(input);
+  } catch (error) {
+    const { code } = /** @type {Error & { code?: string }} */ (error);
+    if (code === 'tofa_accruals.election_not_built') {
+      throw Object.assign(new Error(`The elective method you chose, ${value('elective').replaceAll('_', ' ')}, displaces or changes the accruals method (sections 230-40(4) and (5) and 230-150 and Subdivisions 230-C to 230-F), and this calculator does not apply it.`), { field: 'elective' });
+    }
+    if (code === 'tofa_accruals.term_invalid') {
+      const first = Number(input.year.slice(0, 4));
+      const outside = input.start < `${first}-07-01` || input.start > `${first + 1}-06-30`;
+      throw outside ? Object.assign(new Error(`The day you start to have the arrangement must be in ${input.year}.`), { field: 'start' })
+        : Object.assign(new Error(`The last day of its life must end a whole number of ${input.interval_months}-month intervals from the start, at most 360 of them: shorter first or last intervals (section 230-135(4)) are not worked.`), { field: 'end' });
+    }
+    if (code === 'input.decimal_unreadable') {
+      requireFields(value, [['turnover', 'the aggregated turnover for the tested year'], ['assets', 'the value of your assets for that year'],
+        ['financial', 'the value of your financial assets for that year']]);
+    }
+    if (code !== 'tofa_accruals.approximation_not_confirmed') throw benefitsRefusal(/** @type {Error & { code?: string }} */ (error));
+    throw Object.assign(new Error('A straight line is allowed only where its results approximate compounding accruals. Choose Yes once you have established that, or spread by compounding accruals.'), { field: 'approximation' });
+  }
   const inputs = tofaInputsText(input, aud);
-  if (!r.division_230_applies) return { inputs, rows: [['Division 230', 'Does not apply (section 230-455(1))']], principal: 0, note: r.reason };
+  if (!r.division_230_applies) return { inputs, rows: [['Division 230', 'Does not apply (section 230-455(1))']], principal: 0, note: r.reason, tables: {} };
   // A negative nil ('-0.00') shows as nil.
   const money = (/** @type {string} */ text) => aud(Number(text) || 0);
   const years = /** @type {NonNullable<TofaResult['income_years']>} */ (r.income_years);
   const key = r.method === 'straight_line' ? 'straight_line' : 'compounding';
   /** @type {[string, string][]} */
   const rows = [['Overall gain or loss', money(/** @type {string} */ (r.amounts.overall_gain_or_loss))],
-    ['Rate of return per interval', `${(Number(r.rates.rate_of_return_per_interval) * 100).toFixed(10)}%`],
+    ['Rate of return per interval', `${Number((Number(r.rates.rate_of_return_per_interval) * 100).toFixed(10)).toLocaleString('en-AU', { maximumFractionDigits: 10, useGrouping: false })}%`],
     ...years.map((y) => /** @type {[string, string]} */ ([`Gain or loss for ${y.income_year}`, money(/** @type {string} */ (y[key]))]))];
+  // The page's chart reads each interval's first day from its cell, so those dates stay as YYYY-MM-DD.
   return { inputs, rows, principal: 2,
     tables: { intervals: /** @type {NonNullable<TofaResult['intervals']>} */ (r.intervals).map((i) => [String(i.interval), `${i.start} to ${i.end}`, money(i.opening_balance), money(i.accrual),
       money(i.financial_benefits), money(i.closing_balance)]),

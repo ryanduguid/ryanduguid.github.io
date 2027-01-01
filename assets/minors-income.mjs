@@ -8,7 +8,7 @@
 // ITRA Compilation No. 66 (1 July 2026) on 22 November 2026. Whether a person is excepted, which
 // income is excepted and every amount the Act leaves to the Commissioner's opinion are stated
 // facts. Amounts are exact fractions of a cent until each result is rounded half up to the cent.
-import { commandCents } from './money.mjs';
+import { commandCents, fieldError } from './money.mjs';
 import { FOREIGN_SCALE, RESIDENT_SCALES } from './income-tax.mjs';
 import { refuse } from './private-health-rebate.mjs';
 
@@ -322,7 +322,7 @@ export function minorsIncomeResult(value, aud) {
   const excepted = [['employment', value('mi-employment')], ['business', value('mi-business')],
     [value('mi-other-ground'), value('mi-other-amount')]].filter(([, amount]) => Number(amount) !== 0);
   const share = [value('mi-trust'), value('mi-trust-part')];
-  const r = minorsIncome({
+  const input = {
     year: value('mi-year'), taxable_income: value('mi-taxable'), residency: value('mi-residency'),
     under_18_on_30_june: yes('mi-under-18'), excepted_person: ground,
     excepted_income: excepted.map(([g, amount]) => ({ ground: g, amount })),
@@ -334,7 +334,17 @@ export function minorsIncomeResult(value, aud) {
       ['engaged_on_last_day', 'three_months_in_year', 'intends_full_time_occupation_next_year',
         'intends_full_time_education_next_year'].map((key, i) => [key, yes(`mi-ft-${i + 1}`)])) } : {}),
     ...(DEPENDENCY_GROUNDS.includes(ground) ? { dependent_on_relatives: yes('mi-dependent') } : {}),
-  });
+  };
+  let r;
+  try {
+    r = minorsIncome(input);
+  } catch (error) {
+    if (/** @type {Error} */ (error).message.endsWith('division_6aa_part exceeds amount.')) {
+      throw fieldError('The part of the share of trust net income not from excepted trust income cannot exceed the share.', 'mi-trust-part');
+    }
+    if (!(error instanceof Error && error.message === 'taxable_income exceeds the assessable income given.')) throw error;
+    throw Object.assign(new Error('Taxable income is more than the assessable income entered. Enter all the assessable income, or a lower taxable income.'), { field: 'mi-taxable' });
+  }
   const cents = (/** @type {number} */ amount) => aud(amount / 100);
   const why = !r.under18 ? 'Not under 18 on 30 June, so not a prescribed person (ITAA 1936 s 102AC(1))'
     : r.person?.holds ? `An excepted person (ITAA 1936 ${r.person.citation}), so not a prescribed person`

@@ -130,7 +130,12 @@ html {
   font-weight: 600;
 }
 
-/* Browse: an industry opens to its sub-industries, each of which opens to its rows. */
+/* An empty line holds the space of the status until the script fills it. */
+.depreciation-page #finder-status:empty::before {
+  content: "\a0";
+}
+
+/* Browse: a table opens to its industries or letters, and an industry to its sub-industries. */
 .depreciation-page #browse-tables details,
 .depreciation-page #every-life details {
   border-bottom: var(--rule-thin) solid var(--colour-rule);
@@ -143,7 +148,11 @@ html {
   cursor: pointer;
 }
 
-.depreciation-page #browse-tables details details {
+.depreciation-page #browse-tables > details > summary {
+  font-weight: 600;
+}
+
+.depreciation-page #browse-tables details details details {
   margin-inline-start: var(--space-5);
 }
 

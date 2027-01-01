@@ -222,6 +222,8 @@ const INCOME_TESTS_DESCRIPTION = 'The income measures that the tax return of one
   + 'pensioners tax offset), repayment income (study and training loans), adjusted taxable income (dependant offsets) and '
   + 'the super co-contribution’s total income, with the reportable fringe benefits total, the adjusted fringe benefits '
   + 'total (section 57A amounts times 0.53, rounded down), total net investment loss and reportable super contributions. '
+  + 'Income for surcharge purposes leaves out exempt foreign employment income, as ITAA 1997 s 995-1 defines it; the '
+  + 'ATO\'s surcharge page adds it where taxable income is $1 or more. '
   + 'Every amount is whole dollars and 0 when omitted. It works the measures only; it does not decide the offsets, '
   + 'surcharge, repayment or co-contribution, a part-year or foreign resident, or the Services Australia income tests. '
   + `Sources on ${INDIVIDUAL}income-tests/.`;

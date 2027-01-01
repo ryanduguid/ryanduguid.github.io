@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { ratioCents } from './money.mjs';
+import { fieldError, ratioCents, requireFields } from './money.mjs';
 
 // Fuel tax credits for business fuel acquired from 1 July 2022, the `fuel-tax-credits` command of
 // ryanduguid/australian-accounting ported line for line: its inputs, rate periods, rounding and
@@ -389,15 +389,19 @@ export function fuelFormInput(value) {
   const lines = [];
   for (let i = 1; i <= FORM_LINES; i += 1) {
     const fuel = value(`fuel-${i}`);
-    if (fuel === '') continue;
     const [quantity, cost, price] = [`quantity-${i}`, `cost-${i}`, `price-${i}`].map(value);
+    if (fuel === '') {
+      // Line 2 opens filled, so 'No line' is how to leave it out; lines 3 and 4 open blank.
+      if (i > 2 && [quantity, cost, price].some((text) => Number(text) !== 0)) throw fieldError(`Line ${i}: choose the fuel, or clear its amounts.`, `fuel-${i}`);
+      continue;
+    }
     const line = { fuel, use: value(`use-${i}`), acquired: value(`acquired-${i}`) };
     if (!blank(quantity) && (!blank(cost) || !blank(price))) {
-      throw new Error(`Line ${i}: enter the ${FTC_FUELS[/** @type {keyof typeof FTC_FUELS} */ (fuel)]?.unit ?? 'quantity'}, or the cost and the average price, not both.`);
+      throw fieldError(`Line ${i}: enter the ${FTC_FUELS[/** @type {keyof typeof FTC_FUELS} */ (fuel)]?.unit ?? 'quantity'}, or the cost and the average price, not both.`, `quantity-${i}`); // eslint-disable-line security/detect-object-injection -- a fuel the table lacks gives the word 'quantity'
     }
     if (!blank(quantity)) lines.push({ ...line, quantity });
     else if (!blank(cost) || !blank(price)) lines.push({ method: 'litres_from_cost', ...line, cost, average_price_cents_per_litre: price });
-    else throw new Error(`Line ${i}: enter the quantity, or the cost and the average price.`);
+    else throw fieldError(`Line ${i}: enter the quantity, or the cost and the average price.`, `quantity-${i}`);
   }
   const vehicle = ['litres', 'public-km', 'total-km', 'weight', 'per-km'].map((name) => value(`basic-${name}`));
   if (vehicle.some((text) => !blank(text))) {
@@ -445,7 +449,27 @@ export function fuelInputsText(input, aud) {
  * @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function fuelTaxCreditsResult(value, aud) {
   const input = fuelFormInput(value);
-  const r = fuelTaxCredits(input);
+  let r;
+  try {
+    r = fuelTaxCredits(input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (message.includes('acquisition day as a date')) {
+      for (let i = 1; i <= FORM_LINES; i += 1) if (value(`fuel-${i}`) !== '') requireFields(value, [[`acquired-${i}`, `the day line ${i} was acquired`]]);
+      requireFields(value, [['basic-acquired', 'the day the heavy vehicle’s diesel was acquired']]);
+    }
+    if (/tax period.* day as a date/.test(message)) requireFields(value, [['period-start', 'the tax period’s first day'], ['period-end', 'the tax period’s last day']]);
+    if (message.includes('exactly one of public_road_km')) throw Object.assign(new Error('Enter either the heavy vehicle’s kilometres on public roads or its total kilometres.'), { field: 'basic-public-km' });
+    if (message.includes('exactly one of rigid_truck')) throw Object.assign(new Error('Enter either the rigid truck’s gross weight or its engine report’s litres a kilometre.'), { field: 'basic-weight' });
+    if (message.includes('enter the litres of diesel')) requireFields(value, [['basic-litres', 'the heavy vehicle’s litres of eligible diesel']]);
+    const [, place, rest] = /^Line (\d+)(.*)/.exec(message) ?? [];
+    if (!place) throw error;
+    // The command numbers the lines filled in, then the heavy vehicle.
+    const line = [1, 2, 3, 4].filter((i) => value(`fuel-${i}`) !== '').at(Number(place) - 1);
+    const acquired = line ? `acquired-${line}` : 'basic-acquired';
+    throw Object.assign(/** @type {Error} */ (error), { message: `${line ? `Line ${line}` : 'The heavy vehicle’s diesel'}${rest}`,
+      field: rest.includes('the return is given') ? 'return-date' : /^(?: was acquired outside|: no published rate is held)/.test(rest) ? acquired : undefined });
+  }
   const rows = [];
   // workLine sets every heavy vehicle figure on a basic line and the quantity on every other line.
   for (const l of r.lines) {

@@ -10,10 +10,12 @@
 // Assessment (1997 Act) Regulations 2021, compilation 16 (27 June 2026). Values, conditions and dates are the user's
 // established facts: the calculator never values a share.
 
+import { longDay } from './aa-command.mjs';
 import { add, cmp, dateText, incomeYear, int, lit, mul, refuse, shown, sub } from './ess-core.mjs';
 import { amountOf, interests as readInterests } from './ess-input.mjs';
 import { deferred } from './ess-deferral.mjs';
 import { formAmount } from './form-amount.mjs';
+import { fieldError } from './money.mjs';
 
 /** @typedef {import('./ess-core.mjs').Dec} Dec */
 /** @typedef {import('./ess-input.mjs').Interest} Interest */
@@ -296,7 +298,7 @@ function formDeferral(value, share, acquired) {
   const facts = { restrictions_lifted: dayOrNull('restrictions-lifted') };
   if (!share) Object.assign(facts, { exercised: dayOrNull('exercised'), share_restrictions_lifted: dayOrNull('share-lifted') });
   if (acquired < '2022-07-01') facts.employment_ended = dayOrNull('employment-ended');
-  return { ...facts, disposed: dayOrNull('disposed'), cost_base: formAmount(value('cost-base'), 'the cost base'),
+  return { ...facts, disposed: dayOrNull('disposed'), cost_base: formAmount(value('cost-base'), 'the cost base', 'cost-base'),
     taxing_point_value: text('tp-value') ? { date: text('tp-date'), market_value: text('tp-value') } : null };
 }
 
@@ -304,7 +306,7 @@ function formDeferral(value, share, acquired) {
 export function essDiscountFormInput(value) {
   const text = (/** @type {string} */ name) => value(name).trim();
   const share = value('kind') === 'share';
-  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label);
+  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label, name);
   /** @type {Record<string, unknown>} */
   const item = { kind: share ? 'share' : 'right', acquired: text('acquired'), consideration: amount('consideration', 'the amount you paid') };
   if (!share) {
@@ -328,20 +330,58 @@ export function essDiscountFormInput(value) {
 const TREATMENTS = new Map([['no_discount', 'No discount (s 83A-20)'], ['start_up', 'Start-up concession: nil included (s 83A-33)'],
   ['upfront_eligible', 'Taxed upfront, eligible for the reduction (s 83A-25)'], ['upfront', 'Taxed upfront (s 83A-25)']]);
 
+/** Refusals that name the command's inputs: how each starts after the interest's number, the page's words and the field to mark. */
+const ESS_REFUSALS = [
+  ['date must be', 'Enter the date of the deferred taxing point.', 'tp-date'],
+  ['last_exercise_day must be', 'Enter the last exercise day.', 'last-exercise-day'],
+  ['last_exercise_day is before', 'The last exercise day is before the day acquired.', 'last-exercise-day'],
+  ['every date must be', 'Each day entered for the deferred taxing point must be on or after the day acquired. For rights, the day the resulting shares’ restrictions ended needs a day exercised on or before it, and the rights are exercised by the last exercise day and before any disposal.'],
+  ['a right without a real risk', 'Choose No for ‘Acquired by salary sacrifice’: a right without a real risk of forfeiture cannot meet section 83A-105(4)(b)(ii).', 'salary-sacrifice'],
+  ['income_test is required', 'Enter your taxable income: an upfront discount eligible for the reduction needs the income test (section 83A-35(2)(b)).', 'taxable-income'],
+];
+
+/** A refusal in the page's words, with the field to mark. @param {Error} error @param {(name: string) => string} value */
+function essRefusal(error, value) {
+  // The form gives 1 interest, so its number says nothing.
+  const message = error.message.replace(/^interest 1(?: \w+)?: /, ''); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
+  if (message === 'restrictions_lifted is required') {
+    return fieldError('The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.', 'restrictions-lifted');
+  }
+  const [, point] = /^the deferred taxing point is (\S+) in this year; give taxing_point_value/.exec(message) ?? [];
+  if (point) return fieldError(`The deferred taxing point is ${longDay(point)}, in this income year. Enter that date and the market value then (section 83A-110(1)).`, 'tp-value');
+  const [, stated, due] = /^the value is stated on (\S+), but the deferred taxing point is (\S+)\.$/.exec(message) ?? [];
+  if (due) return fieldError(`The deferred taxing point is ${longDay(due)}, not ${longDay(stated)}: enter that date and the market value then.`, 'tp-date');
+  const [, base, rule] = /^disposed is before the taxing point (\S+) \((.+)\);/.exec(message) ?? [];
+  if (base) return fieldError(`The day disposed of is before the deferred taxing point, ${longDay(base)} (${rule}), and this calculator does not take a disposal before it.`, 'disposed');
+  if (message.includes('is not an input of an interest whose treatment is')) {
+    return Object.assign(new Error('Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.'),
+      { field: FORM_DEFERRAL.find((name) => value(name).trim() !== '') });
+  }
+  if (message.startsWith('The 2021 regulations')) return fieldError(message.replace(/\d{4}-\d{2}-\d{2}/g, (iso) => longDay(iso)), 'valuation');
+  const [, words, field] = ESS_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
+  return words ? Object.assign(new Error(words), field ? { field } : {}) : error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(n: number) => string} aud */
 export function essDiscountResult(value, aud) {
-  const r = essDiscount(essDiscountFormInput(value));
+  const input = essDiscountFormInput(value);
+  let r;
+  try {
+    r = essDiscount(input);
+  } catch (error) {
+    throw essRefusal(/** @type {Error} */ (error), value);
+  }
   const row = /** @type {Record<string, any>} */ (r.interests[0]);
   const money = (/** @type {string} */ key) => aud(Number(new Map(Object.entries(r.amounts)).get(key)));
   const rows = [['Discount on the interest', aud(Number(row.discount))],
     ['Treatment', TREATMENTS.get(row.treatment) ?? `Deferred (${row.rule})`]];
-  if (row.deferred_taxing_point) rows.push(['Deferred taxing point', `${row.deferred_taxing_point} (${row.taxing_point_rule})`]);
+  if (row.deferred_taxing_point) rows.push(['Deferred taxing point', `${longDay(row.deferred_taxing_point)} (${row.taxing_point_rule})`]);
   if (row.treatment === 'start_up') rows.push(['Start-up discount not included', money('start_up_discounts')]);
   rows.push(['Upfront discounts eligible for the reduction (label D)', money('upfront_eligible_discounts')],
     ['Other upfront discounts (label E)', money('upfront_other_discounts')], ['Deferred discounts (label F)', money('deferred_amounts')],
     ['Less the reduction (s 83A-35)', money('reduction')], [`Assessable discount for ${r.year} (label B)`, money('assessable_discount')]);
   const elsewhere = row.income_year !== null && row.income_year !== r.year;
   const note = elsewhere ? `The interest’s amount is included in ${row.income_year}, not ${r.year}` : 'Amounts are rounded to the cent';
-  return { inputs: `${r.year}; ${row.kind} acquired ${row.acquired} for ${aud(Number(row.consideration))}, worth `
+  return { inputs: `${r.year}; ${row.kind} acquired ${longDay(row.acquired)} for ${aud(Number(row.consideration))}, worth `
     + `${aud(Number(row.value_at_acquisition))}`, rows, principal: rows.length - 1, note };
 }

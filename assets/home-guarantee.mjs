@@ -4,10 +4,10 @@
 // First Home Guarantee and Family Home Guarantee, for a guarantee issued from 1 October 2025: the `home-guarantee`
 // command of ryanduguid/australian-accounting (main at 1c62498) ported line for line, with its inputs, conditions and
 // refusal codes in the order the command checks them. The command reads the Housing Australia Investment Mandate
-// Direction 2018 (F2018L00994, compilation 20 from 1 October 2025 and compilation 22 from 1 July 2026) s 4A and Part 5A ss
+// Direction 2018 (F2018L00994, compilation 20 of 7 February 2026 and compilation 22 of 18 July 2026) s 4A and Part 5A ss
 // 29C, 29D, 29F, 29I, 29IB, 44 and 46 on 26 November 2026. The command refuses a day after 26 November 2026, the day it
-// read them; on 2 December 2026 the Direction was unamended, so the page takes any day from 1 October 2025 to 30 June
-// 2027 within the financial year and states that check instead.
+// read them; compilations 23 and 24, from 27 and 28 November 2026, left section 4A and Part 5A unchanged (read 29 December
+// 2026), so the page takes any day from 1 October 2025 to 30 June 2027 within the financial year.
 
 import { field, longDay as day, money, parseDate, readFields, refuse, scope, shownCents } from './aa-command.mjs';
 
@@ -209,10 +209,24 @@ export function homeGuaranteeInputsText(x, aud) {
     + `${x.borrowers} ${x.borrowers === 1 ? 'borrower' : 'borrowers'}, issued ${day(x.issue_date)}`;
 }
 
+/** The refusals the form can reach, in the page's words with the field to mark. @param {{year: string, area: string}} input */
+const pageRefusals = ({ year, area }) => new Map([
+  ['home_guarantee.date_invalid', { field: 'date',
+    message: `Enter a day Housing Australia approved the guarantee in the ${year} financial year, or choose the financial year it is in.` }],
+  ['home_guarantee.area_invalid', { field: 'area', message: `${area === 'nt' ? 'Choose the Northern Territory’s capital city or other area for a guarantee approved from'
+    : 'Choose ‘Northern Territory (before 1 July 2026)’ for a guarantee approved before'} 1 July 2026 (s 29F(1) items 14 and 14A).` }],
+]);
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function homeGuaranteeResult(value, aud) {
   const input = homeGuaranteeFormInput(value);
-  const r = homeGuarantee(input);
+  let r;
+  try {
+    r = homeGuarantee(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw Object.assign(refused, pageRefusals(input).get(refused.code));
+  }
   /** @type {[string, string][]} */
   const rows = [
     ['Loan-to-value ratio', `${r.loan_to_value_ratio}%`],

@@ -229,6 +229,17 @@ const CONSEQUENCES = {
     + 'deductions to those the individual could claim, with the exceptions in sections 86-65 to 86-80',
 };
 
+/** A refusal with the field to mark. @param {Error} error @param {PsiPayer[]} payers @param {(name: string) => string} value */
+function pageRefusal(error, payers, value) {
+  const amounts = payers.map(({ amount }) => Number(amount));
+  const fields = [['Enter the PSI from at least one payer', 'amount-1'],
+    ['The PSI from all payers together', `amount-${amounts.indexOf(Math.max(...amounts)) + 1}`],
+    ['The market value of principal work by others', 'others'],
+    ['Enter the principal’s payments', Number(value('principal')) ? 'commission' : 'principal'],
+    ['Give every payer a client label', `client-${payers.findIndex(({ client }, i) => amounts.at(i) && client === undefined) + 1}`]];
+  return Object.assign(error, { field: fields.find(([start]) => error.message.startsWith(start))?.[1] });
+}
+
 /** The form's answers, the steps and the outcome as the page shows them.
  * @param {(name: string) => string} value a field's value @param {(name: string) => boolean} checked a checkbox's state
  * @param {(amount: number) => string} aud */
@@ -244,7 +255,8 @@ export function psiDeterminationResult(value, checked, aud) {
   const answers = { earner, mainly: value('mainly') === 'yes', determination: value('determination') === 'yes', payers,
     agent: value('agent') === 'yes', commission: value('commission'), principal: value('principal'), others: value('others'),
     apprentice: value('apprentice') === 'yes', premises };
-  const r = psiDetermination(answers);
+  let r;
+  try { r = psiDetermination(answers); } catch (error) { throw pageRefusal(/** @type {Error} */ (error), payers, value); }
   const money = (/** @type {string} */ text) => aud(cents(text) / 100);
   const listed = (/** @type {Array<[boolean, string]>} */ items) => items.filter(([on]) => on).map(([, text]) => text).join(', ')
     || 'none';

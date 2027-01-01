@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, ratioCents, ratioPercent } from './money.mjs';
+import { cents, fieldError, ratioCents, ratioPercent } from './money.mjs';
 
 // PCG 2021/4, Table 1 (paragraph 76): each risk assessment factor's bands, from score 1 to 5,
 // as a percentage and whether the band includes it; anything below the fifth band scores 6.
@@ -38,10 +38,10 @@ export function pcgRisk(arrangement) {
   if (typeof arrangement.factor3 !== 'boolean') throw new Error('Factor 3 must be true or false.');
   const entitlement = cents(arrangement.entitlement);
   const returned = cents(arrangement.returned);
-  if (entitlement === 0) throw new Error('Enter a profit entitlement above nil.');
+  if (entitlement === 0) throw fieldError('Enter a profit entitlement above nil.', 'entitlement');
   const tax = cents(arrangement.tax);
-  if (returned > entitlement) throw new Error('The amount returned cannot exceed the profit entitlement.');
-  if (tax > entitlement) throw new Error('The tax cannot exceed the firm income.');
+  if (returned > entitlement) throw fieldError('The amount returned cannot exceed the profit entitlement.', 'returned');
+  if (tax > entitlement) throw fieldError('The tax cannot exceed the firm income.', 'tax');
   if (returned === entitlement) {
     return { returned: 100, factor1: 1, taxRate: null, factor2: null, benchmarkShare: null, factor3: null,
       total: null, zone: 'green' };
@@ -54,7 +54,7 @@ export function pcgRisk(arrangement) {
   let factor3 = null;
   if (arrangement.factor3) {
     const benchmark = cents(arrangement.benchmark);
-    if (benchmark === 0) throw new Error('Enter a commercial benchmark above nil.');
+    if (benchmark === 0) throw fieldError('Enter a commercial benchmark above nil.', 'benchmark');
     const remuneration = cents(arrangement.remuneration);
     benchmarkShare = ratioPercent(remuneration, benchmark);
     factor3 = pcgScore(remuneration, benchmark, 2);
@@ -183,8 +183,19 @@ export function pcgAllocationResult(value, year, aud, percent) {
   const recipients = Array.from({ length: PCG_RECIPIENTS }, (_, i) => ({
     kind: /** @type {PcgKind} */ (i ? value(`kind-${i}`) : 'individual'),
     firm: value(`firm-${i}`), deductions: value(`deductions-${i}`), other: value(`other-${i}`) }));
-  const r = pcgAllocation({ gateway1: value('gateway1') === 'yes', gateway2: value('gateway2') === 'yes', factor3: all,
-    benchmark: value('benchmark'), recipients }, year);
+  let r;
+  try {
+    r = pcgAllocation({ gateway1: value('gateway1') === 'yes', gateway2: value('gateway2') === 'yes', factor3: all,
+      benchmark: value('benchmark'), recipients }, year);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    const [, unused] = /^Associate (\d) is marked not used/.exec(message) ?? [];
+    if (unused) throw fieldError(message, `kind-${unused}`);
+    if (message.startsWith('Enter a profit entitlement')) throw fieldError('Enter firm income above $0 for the IPP or an associate.', 'firm-0');
+    if (!message.startsWith('The firm income of all recipients')) throw error;
+    const firms = recipients.map(({ firm }) => Number(firm));
+    throw fieldError(message, `firm-${firms.indexOf(Math.max(...firms))}`);
+  }
   const name = (/** @type {number} */ i) => (i ? `Associate ${i}` : 'IPP');
   const used = recipients.flatMap((recipient, i) => (recipient.kind === 'none' ? [] : [{ ...recipient, i }]));
   const described = used.map(({ kind, firm, deductions, other, i }) => `${i ? `associate ${i}, ${PCG_WHO[
