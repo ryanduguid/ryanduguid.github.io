@@ -5382,7 +5382,7 @@ test('the SGC page opens on the result its calculation gives for the form’s in
   assert.deepEqual(exampleFields(result), example.slice(1, 5));
   for (const cited of ['(Compilation No. 78, 1 July 2026), read 18 November 2026', '(Compilation No. 8, 1 July 2026), read 18 November 2026',
     '(last updated 29 September 2026), read 18 November 2026', '(last updated 17 April 2026), read 18 November 2026',
-    '(last updated 4 September 2026), read 18 November 2026', '(Compilation No. 77)', '(Compilation No. 7)']) {
+    'GIC rates to March 2027', '(last updated 7 December 2026), read 12 December 2026', '(Compilation No. 77)', '(Compilation No. 7)']) {
     assert.ok(sgcHtml.includes(cited), cited);
   }
   // The quarterly form opens on one of the Imogen example's 30 employees.
