@@ -193,6 +193,10 @@ function workingText(form, { result, examples, address }) {
 const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule', 'loan', 'tofa-accruals', 'payday-cashflow', 'deferred-revenue']);
 
 const forms = [...document.querySelectorAll('form[data-calculator]')];
+// A share link opened over this page, or gone back to, only changes the fragment, and the forms read that as they start.
+// The scenario this page already holds needs no reload, which would lose the visitor's own figures.
+let heldScenario = location.hash;
+window.addEventListener('hashchange', () => { if (/[#&]calc=/.test(location.hash) && location.hash !== heldScenario) location.reload(); });
 function inputMessage(error) {
   if (!(error instanceof Error) || error.constructor !== Error) {
     return 'Check the inputs and try again. If the problem continues, reload this page.';
@@ -603,6 +607,11 @@ function initialiseCalculators({
         return;
       }
       if (focusResult) focusOutput();
+      // An address that came with a scenario follows the result, so a copy or bookmark of it opens these figures.
+      if (addressHoldsScenario()) {
+        history.replaceState(history.state, '', location.pathname + location.search + new URL(pageAddress()).hash);
+        heldScenario = location.hash;
+      }
     });
 
     const schema = extractFormSchema(form);
@@ -626,6 +635,10 @@ function initialiseCalculators({
         try { return shareAddress(); } catch { /* These inputs do not fit a share link, so the page's own address stands alone. */ }
       }
       return window.location.origin + window.location.pathname;
+    };
+    const addressHoldsScenario = () => {
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      return !embedded && fragment.has('v') && fragment.get('calc') === schema.calculator;
     };
     const recalculate = () => {
       if (!form.checkValidity()) return false;
@@ -655,17 +668,17 @@ function initialiseCalculators({
       button.className = 'calc-utility-btn';
       button.textContent = clear ? 'Clear all inputs' : 'Reload the example';
       button.addEventListener('click', () => {
-        const fragment = new URLSearchParams(location.hash.slice(1));
-        if (!embedded && fragment.has('v') && fragment.get('calc') === schema.calculator) {
-          history.replaceState(history.state, '', location.pathname + location.search);
-        }
+        if (addressHoldsScenario()) history.replaceState(history.state, '', location.pathname + location.search);
         delete form.dataset.scenarioYearLocked;
         form.reset();
         for (const control of form.elements) {
           if (control.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(control);
           if (!clear || !schema.fields.has(control.name)) continue;
           if (control.type === 'checkbox') control.checked = false;
-          else if (control.type !== 'radio' && control.type !== 'select-one') control.value = '';
+          else if (control.type !== 'radio' && control.type !== 'select-one') {
+            // A rate the page sets itself is not the visitor's to look up again.
+            if (control.dataset.clearKeeps === undefined) control.value = '';
+          }
           else if (form.dataset.clearKeeps && !form.dataset.clearKeeps.split(' ').includes(control.name)) {
             // These answers are facts, so the example's must not decide the result.
             control.required = true;
@@ -855,6 +868,9 @@ function initialiseCalculators({
               statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : `Shared scenario loaded. Check the inputs and calculate.${note}`;
             }
           } catch (error) {
+            // The example's result must not pass for the figures the link was to bring.
+            invalidate();
+            output.textContent = `This shared link could not be opened. ${inputMessage(error)}`;
             statusEl.textContent = inputMessage(error);
           }
         }

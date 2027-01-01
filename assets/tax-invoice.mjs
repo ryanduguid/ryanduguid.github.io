@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-// A tax invoice, or a recipient created tax invoice, from stated supplier, recipient and line details,
+// A tax invoice, a recipient created tax invoice or, from a supplier not registered for GST, an invoice, from stated supplier, recipient and line details,
 // checked against section 29-70(1) of the GST Act. Nothing is stored or sent. Read 26 November 2026:
 // - A New Tax System (Goods and Services Tax) Act 1999, Compilation No. 96 (1 January 2026), ss 9-70,
 //   9-75 (GST is 10% of the value, the price less one-eleventh) and 29-70(1) (the requirements).
@@ -10,6 +10,8 @@
 //   $1,000 rule, taxable and non-taxable sales, the rounding rules and recipient created tax invoices (RCTIs).
 // - GSTR 2013/1, paragraphs 17 to 38: headings, identity, price per line, the extent each supply is taxable.
 // - Recipient Created Tax Invoice Determination 2023 (F2023L00785), sections 6 to 8.
+// - business.gov.au, 'How to invoice' (read 29 December 2026): a business not registered for GST uses an invoice that
+//   shows no tax and must not call it a tax invoice.
 // The ABN check digit is ABN Lookup's published test ('Format of the ABN'), as `validate_abn` in
 // ryanduguid/australian-accounting (apps/aus-accounting-mcp/src/identifiers.rs) applies it.
 
@@ -29,7 +31,7 @@ const RULE_WORDS = { invoice: 'total invoice rule', supply: 'taxable supply rule
  * @typedef {{ issuer: string, supplier_name: string, supplier_business_number: string, supplier_address?: string,
  *   recipient_name?: string, recipient_business_number?: string, recipient_address?: string, invoice_number?: string, issued: string,
  *   prices: string, rounding: string, rcti_conditions_met?: boolean, lines: TaxInvoiceLineInput[] }} TaxInvoiceInput
- * @typedef {{ description: string, quantity: string, unitPrice: number, amount: number, treatment: string,
+ * @typedef {{ description: string, quantity: string, unitPrice: number, amount: number, treatment: string | null,
  *   gst: number | null, marked: boolean }} TaxInvoiceLine
  */
 
@@ -63,7 +65,7 @@ const money = (/** @type {bigint} */ value) => Number(value) / 100;
 
 /** Refuses an unknown setting or an issue date the calculator does not cover. @param {TaxInvoiceInput} x */
 function checkSettings(x) {
-  if (!['supplier', 'recipient'].includes(x.issuer)) throw new Error('Choose who issues the invoice.');
+  if (!['supplier', 'recipient', 'unregistered'].includes(x.issuer)) throw new Error('Choose who issues the invoice.');
   if (!['inclusive', 'exclusive'].includes(x.prices)) throw new Error('Choose whether prices include GST.');
   if (!['invoice', 'supply'].includes(x.rounding)) throw new Error('Choose a rounding rule.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(x.issued ?? '') || Number.isNaN(Date.parse(`${x.issued}T00:00:00Z`))
@@ -142,7 +144,8 @@ function checkParties(x, supplier, recipient, taxable, totalPrice) {
   } else if (recipientRequired && !recipient.name && !recipientAbn) {
     problems.push(['the recipient’s name or ABN, as the total price is $1,000 or more', 'recipient-name']);
   }
-  if (problems.length) throw fieldError(`To be a ${rcti ? 'recipient created tax invoice' : 'tax invoice'}, enter ${problems.map(([what]) => what).join('; ')}.`, problems[0][1]);
+  const aim = x.issuer === 'unregistered' ? 'To make the invoice' : `To be a ${rcti ? 'recipient created tax invoice' : 'tax invoice'}`;
+  if (problems.length) throw fieldError(`${aim}, enter ${problems.map(([what]) => what).join('; ')}.`, problems[0][1]);
   return { supplierAbn, recipientAbn, recipientRequired };
 }
 
@@ -194,6 +197,8 @@ function invoiceChecks(c) {
  */
 export function taxInvoice(x) {
   const rcti = x.issuer === 'recipient';
+  // A supplier not registered for GST charges none, whatever its lines and prices say of GST.
+  const registered = x.issuer !== 'unregistered';
   const inclusive = x.prices === 'inclusive';
   checkSettings(x);
   const supplier = { name: words(x.supplier_name, 'the supplier’s name', 200), address: words(x.supplier_address, 'the supplier’s address', 300) };
@@ -205,7 +210,7 @@ export function taxInvoice(x) {
   // or 10% of a GST-exclusive one. The total invoice rule rounds the total once; the taxable supply rule
   // rounds each line to the cent, half up, and adds them (the ATO's 'Rounding of GST').
   const divisor = inclusive ? 11n : 10n;
-  const taxable = lines.filter((line) => line.treatment === 'taxable');
+  const taxable = registered ? lines.filter((line) => line.treatment === 'taxable') : [];
   const lineGst = (/** @type {bigint} */ amount) => ratioCents(amount, divisor);
   const gst = x.rounding === 'invoice' || taxable.length < 2
     ? ratioCents(taxable.reduce((sum, line) => sum + line.amount, 0n), divisor)
@@ -218,23 +223,23 @@ export function taxInvoice(x) {
 
   const { supplierAbn, recipientAbn, recipientRequired } = checkParties(x, supplier, recipient, taxable, totalPrice);
   const heading = rcti ? 'Recipient created tax invoice' : taxable.length ? 'Tax invoice' : 'Invoice';
-  const statements = invoiceStatements(rcti, inclusive, taxable.length > 0, mixed, gst);
+  const statements = registered ? invoiceStatements(rcti, inclusive, taxable.length > 0, mixed, gst) : ['No GST has been charged.'];
 
   /** @type {TaxInvoiceLine[]} */
   const shown = lines.map((line) => ({
     description: line.description, quantity: line.quantity, unitPrice: money(line.unit), amount: money(line.amount),
-    treatment: line.treatment, marked: mixed && line.treatment === 'taxable',
-    gst: line.treatment !== 'taxable' ? 0 : showLineGst ? money(lineGst(line.amount)) : null,
+    treatment: registered ? line.treatment : null, marked: mixed && line.treatment === 'taxable',
+    gst: !registered || line.treatment !== 'taxable' ? 0 : showLineGst ? money(lineGst(line.amount)) : null,
   }));
 
   // checkParties refused a malformed supplier ABN, the only kind without a formatted form.
   const supplierShown = { ...supplier, abn: /** @type {string} */ (supplierAbn.formatted) };
   const recipientShown = { ...recipient, abn: recipientAbn?.formatted ?? '' };
-  const checks = invoiceChecks({ rcti, heading, issued: x.issued, rounding: x.rounding, supplier: supplierShown, recipient: recipientShown,
+  const checks = !registered ? [] : invoiceChecks({ rcti, heading, issued: x.issued, rounding: x.rounding, supplier: supplierShown, recipient: recipientShown,
     recipientRequired, lineCount: lines.length, taxableCount: taxable.length, mixed, statement: statements[0], gst, showLineGst });
 
   return {
-    heading, issued: x.issued, invoiceNumber, rcti, prices: x.prices, rounding: x.rounding, supplier: supplierShown,
+    heading, issued: x.issued, invoiceNumber, rcti, registered, prices: x.prices, rounding: x.rounding, supplier: supplierShown,
     recipient: recipientShown, recipientRequired, lines: shown,
     amount: money(amount), gst: money(gst), totalPrice: money(totalPrice), taxableAmount: money(taxableAmount), statements, checks,
   };
@@ -266,6 +271,7 @@ export function taxInvoiceFormInput(value, rows = 5) {
 /** How the page writes the input. @param {TaxInvoiceInput} x */
 export function taxInvoiceInputsText(x) {
   const n = x.lines.length;
+  if (x.issuer === 'unregistered') return `Issued by the supplier, not registered for GST, on ${x.issued}; ${n} ${n === 1 ? 'line' : 'lines'}`;
   return `${x.issuer === 'recipient' ? 'Issued by the recipient' : 'Issued by the supplier'} on ${x.issued}; ${n} ${n === 1 ? 'line' : 'lines'}, `
     + `prices ${x.prices === 'inclusive' ? 'including' : 'excluding'} GST, the ${RULE_WORDS[/** @type {'invoice' | 'supply'} */ (x.rounding)]}`;
 }
@@ -280,12 +286,12 @@ const escape = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`
 export function invoiceAsHtml(r, aud) {
   const partyAsHtml = (/** @type {string} */ title, /** @type {{name: string, abn: string, address: string}} */ p) => (p.name || p.abn
     ? `<section><h2>${title}</h2><p>${[p.name, p.abn && `ABN ${p.abn}`, p.address].filter(Boolean).map(escape).join('<br>')}</p></section>` : '');
-  const priceWord = r.prices === 'inclusive' ? 'including GST' : 'excluding GST';
+  const priceWord = !r.registered ? '' : r.prices === 'inclusive' ? ' (including GST)' : ' (excluding GST)';
   const rows = r.lines.map((l) => `<tr><td>${escape(`${l.marked ? '* ' : ''}${l.description}`)}</td><td class="n">${escape(l.quantity)}</td>`
-    + `<td class="n">${escape(aud(l.unitPrice))}</td><td class="n">${escape(aud(l.amount))}</td><td>${TREATMENT_WORDS[/** @type {'taxable'} */ (l.treatment)]}</td>`
-    + `<td class="n">${l.gst === null ? 'In total' : escape(aud(l.gst))}</td></tr>`).join('');
-  const totals = [r.prices === 'exclusive' && ['Total excluding GST', r.amount], ['GST', r.gst], ['Total price', r.totalPrice]]
-    .filter((row) => Array.isArray(row)).map((row) => `<tr><th colspan="5">${row[0]}</th><td class="n">${escape(aud(/** @type {number} */ (row[1])))}</td></tr>`).join('');
+    + `<td class="n">${escape(aud(l.unitPrice))}</td><td class="n">${escape(aud(l.amount))}</td>${!r.registered ? '' : `<td>${TREATMENT_WORDS[/** @type {'taxable'} */ (l.treatment)]}</td>`
+    + `<td class="n">${l.gst === null ? 'In total' : escape(aud(l.gst))}</td>`}</tr>`).join('');
+  const totals = [r.registered && r.prices === 'exclusive' && ['Total excluding GST', r.amount], r.registered && ['GST', r.gst], ['Total price', r.totalPrice]]
+    .filter((row) => Array.isArray(row)).map((row) => `<tr><th colspan="${r.registered ? 5 : 3}">${row[0]}</th><td class="n">${escape(aud(/** @type {number} */ (row[1])))}</td></tr>`).join('');
   return `<!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>${escape(`${r.heading}${r.invoiceNumber ? ` ${r.invoiceNumber}` : ''}`)}</title>
@@ -295,7 +301,7 @@ tfoot th{text-align:right}@page{margin:12mm}</style></head>
 <body><h1>${r.heading}</h1>
 <p>${r.invoiceNumber ? `Invoice number: ${escape(r.invoiceNumber)}<br>` : ''}Date issued: ${invoiceDate(r.issued)}</p>
 ${partyAsHtml('Supplier', r.supplier)}${partyAsHtml('Recipient', r.recipient)}
-<table><thead><tr><th>Description</th><th class="n">Quantity</th><th class="n">Unit price (${priceWord})</th><th class="n">Amount (${priceWord})</th><th>Supply</th><th class="n">GST</th></tr></thead>
+<table><thead><tr><th>Description</th><th class="n">Quantity</th><th class="n">Unit price${priceWord}</th><th class="n">Amount${priceWord}</th>${r.registered ? '<th>Supply</th><th class="n">GST</th>' : ''}</tr></thead>
 <tbody>${rows}</tbody><tfoot>${totals}</tfoot></table>
 ${r.statements.map((s) => `<p>${escape(s)}</p>`).join('')}
 </body></html>
@@ -306,12 +312,13 @@ ${r.statements.map((s) => `<p>${escape(s)}</p>`).join('')}
 export function taxInvoiceResult(value, aud) {
   const input = taxInvoiceFormInput(value);
   const r = taxInvoice(input);
-  const rows = [['Total price', aud(r.totalPrice)], ['GST', aud(r.gst)], ['Document', r.heading], ['Wording', r.statements.join(' ')]];
-  const tables = {
+  const rows = [['Total price', aud(r.totalPrice)], ...(r.registered ? [['GST', aud(r.gst)]] : []), ['Document', r.heading], ['Wording', r.statements.join(' ')]];
+  /** @type {Record<string, string[][]>} */
+  const tables = !r.registered ? { 'plain-lines': r.lines.map((l) => [l.description, l.quantity, aud(l.unitPrice), aud(l.amount)]) } : {
     lines: r.lines.map((l) => [`${l.marked ? '* ' : ''}${l.description}`, l.quantity, aud(l.unitPrice), aud(l.amount),
       TREATMENT_WORDS[/** @type {'taxable'} */ (l.treatment)], l.gst === null ? 'In total' : aud(l.gst)]),
     checks: r.checks,
   };
-  return { inputs: taxInvoiceInputsText(input), rows, principal: 1, tables, html: invoiceAsHtml(r, aud),
+  return { inputs: taxInvoiceInputsText(input), rows, principal: r.registered ? 1 : 0, tables, html: invoiceAsHtml(r, aud),
     note: 'Download the invoice to print it or save it as PDF. A valid check digit does not show an ABN is active or registered for GST' };
 }

@@ -55,7 +55,7 @@ export const CONFIRMED_HOLIDAYS = /** @type {[string, string, string[]][]} */ ([
   ['2027-03-27', 'Easter Saturday', EASTER_SAT_STATES],
   ['2027-03-28', 'Easter Sunday', ALL_STATES],
   ['2027-03-29', 'Easter Monday', ALL_STATES],
-  ['2027-04-25', 'ANZAC Day', ['NSW', 'SA', 'TAS', 'VIC', 'WA']],
+  ['2027-04-25', 'ANZAC Day', ['ACT', 'NSW', 'SA', 'TAS', 'VIC', 'WA']],
   ['2027-04-26', 'ANZAC Day; ANZAC Day (observed)', ['ACT', 'NSW', 'NT', 'QLD', 'WA']],
   ['2027-05-03', 'Labour Day; May Day', ['NT', 'QLD']],
   ['2027-05-31', 'Reconciliation Day', ['ACT']],

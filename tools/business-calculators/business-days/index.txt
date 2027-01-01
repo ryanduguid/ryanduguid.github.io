@@ -20,6 +20,23 @@ The count starts the day after the start date and includes the end date. Dates r
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, start 21 December 2026, end 4 January 2027. Business days after the start, to and including the end 7 Weekday public holidays skipped 25 December 2026 (Christmas Day), 28 December 2026 (Boxing Day / Boxing Day (observed) / Proclamation Day (observed)), 1 January 2027 (New Year's Day) Part-day and regional holidays count as business days; where a local day replaces Melbourne Cup Day or the WA King’s Birthday, the state date is still skipped. For ATO tax lodgment and payment due dates, check the ATO’s national list on the BAS due dates page, which counts whole-of-state holidays across Australia plus the 4 ATO-listed 2026 dates.
 
+## Sources applied
+
+- Public holidays: this site’s business days table, each public holiday that applies throughout a state or territory in 2026 and 2027, checked against each government’s page, read 18 November 2026.
+- Public holidays in New South Wales: the New South Wales Government, read 18 November 2026.
+- Public holidays in Victoria: Business Victoria, 2026 and 2027, read 18 November 2026.
+- Public holidays in Queensland: the Queensland Government, read 18 November 2026.
+- Public holidays in Western Australia: the Western Australian Government, read 18 November 2026.
+- Public holidays in South Australia: SafeWork SA, read 18 November 2026.
+- Public holidays in Tasmania: WorkSafe Tasmania, read 18 November 2026.
+- Public holidays in the Australian Capital Territory: the ACT Government, read 18 November 2026.
+- Public holidays in the Northern Territory: the Northern Territory Government, read 18 November 2026.
+- Victoria skips Melbourne Cup Day on 3 November 2026 and 2 November 2027. The count uses the main date even where a council or region observes another.
+- Western Australia skips the King’s Birthday on 28 September 2026 and 27 September 2027. The count uses the main date even where a council or region observes another.
+- Gazette S 229 of 19 August 2015 appoints the Friday before the AFL Grand Final as a public holiday across Victoria. The Victorian Government holiday list leaves the date to the AFL fixture, which sets the 2027 final for Saturday 2 October, making the holiday Friday 1 October. Gazette and fixture read 23 November 2026.
+- ATO tax lodgment and payment due dates: the ATO’s Lodgment and payment dates on weekends or public holidays tables (3 August 2026 to 14 June 2027), read 6 December 2026 alongside the BAS due dates holiday table: those tables count 28 September 2026 (WA King’s Birthday), 3 November 2026 (Melbourne Cup Day) and the part-day evenings of 24 December 2026 and 31 December 2026 as holidays.
+- Supplied by you: what to work out, the state or territory, the dates and the number of business days.
+
 ## How the business days calculator works
 
 The calculator skips Saturdays, Sundays and the public holidays of the state or territory you choose, using the dates confirmed for 2026 and 2027. Between 2 dates, it counts the business days after the start date up to and including the end date, so a Friday to the next Monday is 1. Forward or back, it finds the date that is that many business days after or before the start, and lists each weekday holiday it skipped.
@@ -84,8 +101,19 @@ Planning estimate. Confirm the dates and public holidays you count separately.
 
 ## Links
 
-- Payday Super business days table: https://duguid.com.au/tools/payday-super/business-days/
-- BAS due dates page: https://duguid.com.au/tools/bas-due-dates/#holiday-table
+- business days table: https://duguid.com.au/tools/payday-super/business-days/
+- New South Wales Government: https://www.nsw.gov.au/about-nsw/public-holidays
+- Business Victoria, 2026: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+- 2027: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+- Queensland Government: https://www.qld.gov.au/recreation/travel/holidays/public
+- Western Australian Government: https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia
+- SafeWork SA: https://safework.sa.gov.au/resources/public-holidays
+- WorkSafe Tasmania: https://worksafe.tas.gov.au/topics/laws-and-compliance/public-holidays
+- ACT Government: https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving
+- Northern Territory Government: https://nt.gov.au/nt-public-holidays
+- AFL fixture: https://www.afl.com.au/news/1636515/afl-2027-fixture-statement
+- Lodgment and payment dates on weekends or public holidays: https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays
+- BAS due dates holiday table: https://duguid.com.au/tools/bas-due-dates/#holiday-table
 - Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/business-days/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

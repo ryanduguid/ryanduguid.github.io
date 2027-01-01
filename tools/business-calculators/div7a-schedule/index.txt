@@ -20,6 +20,14 @@ Rates to 2026-27 are the ATO’s, also in the Division 7A benchmark rate table. 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: loan made 1 October 2022, in 2022-23, $100,000.00 not repaid at 30 June 2023, 7-year unsecured term, benchmark rate after 2026-27 assumed at 8.77%, repayments: the minimum each year, no funding dividend worked. Minimum yearly repayment for 2023-24 $19,384.96 Repaid from 2023-24 to 2029-30 $137,086.99 Interest at the benchmark rates $37,086.99 Not repaid at 30 June 2030 $0.00 Shortfall taken to be a dividend $0.00 Figures from 2027-28 on are a projection on your assumed benchmark rate of 8.77%, as the ATO has published rates only to 2026-27.
 
+## Sources applied
+
+- Minimum yearly repayment, term and dividend: sections 109E and 109N of the Income Tax Assessment Act 1936 (compilation 193, 1 October 2026), read 17 November 2026. Each year’s minimum is the loan not repaid at the end of the previous year times the year’s benchmark rate, divided by 1 minus (1 ÷ (1 + the rate)) raised to the remaining term (subsection 109E(6)). The remaining term is the loan’s term, here the 7 or 25 years subsection 109N(3) allows, less the years since the year the loan was made. A payment short of the minimum, with the loan not repaid by the end of the year, makes the shortfall a dividend at the end of that year (subsections 109E(1) and (2)), limited by section 109Y.
+- Interest and balance: the benchmark rate on the balance from time to time (subsection 109E(7)), as ATO: Loans by private companies (last updated 2 July 2026) works it, read 17 November 2026: interest runs on the daily balance in arrears, a repayment reduces the balance from the day it is made, and a repayment meets the year’s interest first and the rest repays the loan. The amount not repaid is the opening balance plus the interest less the repayments, so interest a repayment leaves unpaid adds to it and the principal shows as negative. With each repayment on 30 June, the year is the opening balance to 29 June and the reduced balance on 30 June, each period’s interest rounded half up to the cent, over 366 days in a year that holds 29 February. The Act prescribes no rounding or day count.
+- Rates: 4.52% for 2021-22, 4.77% for 2022-23, 8.27% for 2023-24, 8.77% for 2024-25, 8.37% for 2025-26 and 8.77% for 2026-27, from ATO: Division 7A benchmark interest rate (last updated 1 July 2026), read 17 November 2026. Later years use the rate you assume.
+- Funding dividend: arithmetic on the marginal rate you supply. An unfranked dividend D leaves D × (1 − the marginal rate); a fully franked one is grossed up by its franking credit, taxed at the marginal rate and the credit offset, which leaves D × (1 − the marginal rate) ÷ (1 − the corporate rate). Each is rounded up to the cent.
+- Supplied by you: the date, the amount, the term, the assumed rate, the repayments, the marginal rate and the answers on refinancing, interposed entities and early repayments. Whether the loan complies with subsection 109N(1) is not checked here.
+
 ## Loan balance and interest chart
 
 The interactive chart needs JavaScript. Use the calculator results for the figures.
@@ -99,6 +107,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
+- Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
+- ATO: Loans by private companies: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends/in-detail/division-7a-loans
+- ATO: Division 7A benchmark interest rate: https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate
 - Division 7A minimum yearly repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/div7a-schedule/

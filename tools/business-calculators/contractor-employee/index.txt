@@ -64,6 +64,13 @@ The contract is to produce a result and pays for that result No Yes
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; 38 hours a week; salary $100,000.00, 4 weeks annual leave, 0% loading, 0 weeks other leave; payroll tax 5.45% with super, workers compensation 1.5% without super; contractor $70.00 an hour, non-labour $0.00, expenses $2,000.00, own super $0.00, GST registered, credit claimed; with the person, no delegation, not for a result; contractor not in payroll tax, not in workers compensation, no small business offset; hospital cover, no study loan. Hours worked in the year, 48 weeks 1,824 Employee: salary, including paid leave $100,000.00 Employee: leave loading $0.00 Employee: super guarantee at 12% $12,000.00 Employee: payroll tax $6,104.00 Employee: workers compensation $1,500.00 Employee: cost to the business $119,604.00 Employee: cost for each hour worked $65.57 Contractor: fee, excluding GST $127,680.00 Contractor: GST, claimed back as a credit $12,768.00 Contractor: super guarantee under section 12(3), at 12% of the labour part $15,321.60 Contractor: payroll tax $0.00 Contractor: workers compensation $0.00 Contractor: cost to the business $143,001.60 Contractor: cost for each hour worked $78.40 Cost to the business: employee less contractor -$23,397.60 Employee: take-home pay after income tax and levies $77,800.00 Contractor: profit after business expenses $125,680.00 Contractor: take-home after income tax, levies and own super $94,942.40 Take-home: employee less contractor -$17,142.40 On these answers the section 12(3) screen indicates the super guarantee is owed on the labour part: the contract is with the person, gives no right to delegate, is not for a result and labour is more than half the fee. What counts is the value of what the contract is for, not how an invoice splits it.
 
+## Sources applied
+
+- The super guarantee for a contractor: sections 10A(1)(a) and (d), 12(3) and 12(11) of the Superannuation Guarantee (Administration) Act 1992 (Compilation No. 78, 1 July 2026), and Appendix 2, paragraphs 93 to 111, of the ATO’s TR 2023/4, which replaced SGR 2005/1 from 26 June 2024, both read 26 November 2026.
+- The super guarantee rate and annual maximum contributions base for each year: the super guarantee rates the take-home pay calculator uses, read 17 and 18 November 2026.
+- Whether someone is an employee: section 15AA of the Fair Work Act 2009 (Compilation No. 73, 7 July 2026), with sections 87 and 96 for the minimum paid leave, and the ATO’s Employee or independent contractor, both read 26 November 2026.
+- Income tax, the Medicare levy and the small business income tax offset: the take-home pay and sole trader calculators’ sources. GST at 10% and the $75,000 registration threshold: the sole trader calculator’s sources.
+
 ## How the contractor against employee calculator works
 
 The calculator takes one person doing the same work for the same hours for a full income year, as an employee and as a contractor. The employee is paid the salary, which includes paid leave. The leave loading is the stated rate on the annual leave pay, a 52nd of the salary for each week of leave. The super guarantee is the year’s rate on the salary and, when it is ordinary time earnings, the loading, up to the year’s maximum contributions base, which before 2026-27 applied each quarter: the page assumes even quarters. Payroll tax and the workers compensation premium are the rates you state on the salary and loading, with the super guarantee when you say it counts.
@@ -131,7 +138,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- sections 10A(1)(a) and (d), 12(3) and 12(11) of the Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
+- TR 2023/4: https://www.ato.gov.au/law/view/document?docid=TXR/TR20234/NAT/ATO/00001
+- super guarantee rates: https://duguid.com.au/rates/super-guarantee/
+- section 15AA of the Fair Work Act 2009: https://www.legislation.gov.au/C2009A00028/latest/text
 - Employee or independent contractor: https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/employee-or-independent-contractor
+- take-home pay: https://duguid.com.au/tools/individual-tax/take-home-pay/
+- sole trader: https://duguid.com.au/tools/individual-tax/sole-trader/
 - personal services income checker: https://duguid.com.au/tools/business-calculators/psi-determination/
 - payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - workers compensation calculator: https://duguid.com.au/tools/business-calculators/workers-compensation/

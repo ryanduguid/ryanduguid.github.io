@@ -547,7 +547,7 @@ fn band_over(band: Band) -> u64 {
     }
 }
 
-/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), as in force at 1 July 2025, in cents.
+/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), last amended 1 July 2017, in cents.
 fn nt_duty(dollars: u64) -> u64 {
     let d = u128::from(dollars);
     let cents = if dollars <= 525_000 {
@@ -6328,13 +6328,17 @@ fn sgc_payday_reading(
         .collect();
     let assumed_days = (due + 1..=to).filter(|day| *day > table_end).count();
     // Regulation 13C takes 20 points for a first offence; regulation 13D takes 40, 35, 30 or 15
-    // for a disclosure within the 30, 60 or 120-day period starting on the payday, or later.
-    let disclosed = p.lodged.map_or(0, |day| match day - p.payday {
-        k if k < 30 => 40,
-        k if k < 60 => 35,
-        k if k < 120 => 30,
-        _ => 15,
-    });
+    // for a disclosure within the 30, 60 or 120-day period starting on the payday, or later. There
+    // is nothing to disclose until the due date has passed.
+    let disclosed = p
+        .lodged
+        .filter(|day| *day > due)
+        .map_or(0, |day| match day - p.payday {
+            k if k < 30 => 40,
+            k if k < 60 => 35,
+            k if k < 120 => 30,
+            _ => 15,
+        });
     let percent = 60 - (if p.assessed { 0 } else { 20 }) - disclosed;
     shown_all(
         base,
@@ -6402,17 +6406,12 @@ fn sgc_payday_case(
         p.assessment = (due + 1 + i64::try_from(rng.below(span)).unwrap()).min(latest);
         if p.assessment - due >= 2 {
             let part = rng.below(base + 1);
+            let days_between = u64::try_from(p.assessment - due - 1).unwrap();
             p.late = rng.pick(&[0, base, base.saturating_sub(1), part, base + 1000]);
-            p.received = due
-                + 1
-                + i64::try_from(rng.below(u64::try_from(p.assessment - due - 1).unwrap())).unwrap();
-        }
-        if rng.pick(&[true, false]) {
-            p.lodged = Some(
-                payday
-                    + i64::try_from(rng.below(u64::try_from(p.assessment - payday).unwrap()))
-                        .unwrap(),
-            );
+            p.received = due + 1 + i64::try_from(rng.below(days_between)).unwrap();
+            if rng.pick(&[true, false]) {
+                p.lodged = Some(due + 1 + i64::try_from(rng.below(days_between)).unwrap());
+            }
         }
     }
     let inputs = json!({

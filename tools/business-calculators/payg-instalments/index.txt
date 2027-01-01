@@ -20,6 +20,14 @@ Each option reads only its own fields. For a varied amount, earlier credits are 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: instalment rate (option 2), instalment income $20,100.00 at T1, instalment rate 1.7% at T2. T1 × T2 $341.70 Instalment at T11 and 5A, whole dollars $341.00
 
+## Sources applied
+
+- Methods: sections 45-110 (instalment income times the instalment rate the Commissioner gave, or the rate chosen under section 45-205), 45-112 (the amount the Commissioner notifies, or one worked out from your estimate of benchmark tax), 45-215 (the credit when the varied rate is lower than the rate used for the previous quarter) and 45-410 (25%, 50%, 75% and 100% of the estimate, less earlier instalments, with credits you were entitled to claim added back from the third instalment) in Schedule 1 to the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026), read 15 November 2026; sections 45-110, 45-205, 45-215 and 45-410 read again 24 November 2026.
+- Steps and examples: ATO: How to vary your PAYG instalments (varied amount, and varied rate = estimated tax ÷ estimated instalment income × 100) and ATO: PAYG instalments, how to complete your activity statement (T1 × T2, and the credit steps), both read 15 November 2026.
+- Rounding: no step rounds, as neither the Act nor the ATO rounds one; amounts show cut to the cent, toward nil. Activity statement figures drop their cents, as ATO: Instructions for completing your BAS says (‘round down to whole dollars’), read 15 November 2026. A varied rate keeps 2 decimal places and drops the rest, as the ATO’s example 2 gives 12.27% for $10,125 ÷ $82,480; the Act prescribes no rounding.
+- GDP adjustment: 5% for the 2026-27 income year, already in the instalment amount the ATO notifies, and not applied to an instalment rate, from ATO: How we calculate your PAYG instalment amount or rate, read 15 November 2026. An income year that started on 1 January, 1 February or 1 March 2026 keeps 4%, from the ATO’s GDP adjustment for 2026-27, read 15 November 2026.
+- Supplied by you: the method, the figures from the activity statement or instalment notice, and your estimates. Instalment income, estimated tax and eligibility for each option are not worked out here.
+
 ## How the PAYG instalments calculator works
 
 The PAYG instalments calculator works out one quarterly pay as you go instalment by the method on the activity statement. Under option 1 the instalment is the amount the ATO notifies at T7. Varying it, the first instalment of the income year is 25% of the estimated tax for the year, the second 50%, the third 75% and the fourth 100%, each less the earlier instalments. The third and fourth add back any credits you were entitled to claim for earlier instalments, claimed or not; no credit can arise before the second, so the calculator refuses one entered for the first or second. A negative result is a credit to claim at 5B.
@@ -88,6 +96,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
+- ATO: How to vary your PAYG instalments: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/payg-instalments/how-to-vary-your-payg-instalments
+- ATO: PAYG instalments, how to complete your activity statement: https://www.ato.gov.au/forms-and-instructions/payg-instalments-how-to-complete-your-activity-statement
+- ATO: Instructions for completing your BAS: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/complete-your-bas
+- ATO: How we calculate your PAYG instalment amount or rate: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/payg-instalments/calculate-your-payg-instalments/how-we-calculate-your-payg-instalment-amount-or-rate
+- GDP adjustment for 2026-27: https://softwaredevelopers.ato.gov.au/GDPupliftfactor
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payg-instalments/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

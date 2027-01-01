@@ -1,4 +1,4 @@
-function,module,previous_name,signature,description
+﻿function,module,previous_name,signature,description
 oz.ATOBenchmarkRatioλ,Ratios,,"ATOBenchmarkRatioλ(Amount, Turnover)","ATO tax return benchmark ratio: an amount divided by turnover, as for rent or motor vehicle expenses to turnover"
 oz.ATOCostOfSalesRatioλ,Ratios,,"ATOCostOfSalesRatioλ(CostOfSales, Turnover, [IncludedWages])","ATO cost of sales to turnover, excluding salary and wages included in cost of sales"
 oz.ATOLabourRatioλ,Ratios,,"ATOLabourRatioλ(SalaryWages, Contractors, Turnover, [AssociatePayments], [W1])","ATO labour to turnover: salary and wages plus contractors less payments to associated persons, over turnover"

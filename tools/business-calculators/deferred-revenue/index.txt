@@ -44,6 +44,11 @@ Leave a day blank to leave that row out. Whether the obligation is satisfied ove
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; $12,000.00 from 1 July 2025 to 30 June 2026, daily; period ends 30 September 2025, 31 December 2025, 31 March 2026; billed $12,000.00 on 1 July 2025; received $12,000.00 on 1 July 2025. Revenue recognised to date $9,008.22 Contract liability $2,991.78 Contract asset $0.00 Receivable $0.00 Revenue not yet recognised $2,991.78
 
+## Sources applied
+
+- AASB 15 Revenue from Contracts with Customers: the compilation no. 8 of 31 December 2022 and compilation no. 9, paragraphs 39, 40, 43, 105 to 108, B14, B15 and B18, read 30 November 2026.
+- Supplied by you: the price, the performance period, the measure of progress, the period ends, each amount due and each payment.
+
 ## Revenue and liability chart
 
 The interactive chart needs JavaScript. Use the calculator results for the figures.
@@ -109,6 +114,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- compilation no. 8 of 31 December 2022: https://standards.aasb.gov.au/aasb-15-dec-2022
+- compilation no. 9: https://standards.aasb.gov.au/aasb-15-dec-2022-0
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/deferred-revenue/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
