@@ -3,7 +3,7 @@
 
 // Schedule 1 (Statement of formulas for calculating amounts to be withheld), all scales, with its tax
 // offsets, Medicare levy adjustment and the additional amount for 53 or 27 pays, as Schedules 6 and
-// 14 apply it; Schedule 8's study loan component as Schedule 9 adds it. Ported from
+// 14 apply it; Schedule 8's study loan component as Schedules 9 and 14 add it. Ported from
 // australian-accounting's payg-withholding worksheet (engine.rs, metadata.rs). Coefficients: the
 // Taxation Administration (Withholding Schedules) Instrument 2024 (F2024L00664), 2025 (F2025L00647)
 // and (No. 2) 2025 (F2025L01016) for 2024-25 and 2025-26, and 2026 (F2026L00716) for 2026-27, each as
@@ -75,6 +75,11 @@ const OFFSET_SHARE = /** @type {Record<string, string>} */ ({ weekly: '0.019', f
 export const SCHEDULE_8 = {
   '2025-26': [[1288, '0', '0'], [2403, '0.15', '193.2692'], [3447, '0.17', '241.3462'], [null, '0.10', '0']],
   '2026-27': [[1337, '0', '0'], [2494, '0.15', '200.5615'], [3577, '0.17', '250.4527'], [null, '0.10', '0']],
+};
+/** Schedule 8, no tax-free threshold claimed, for the same years and dates. @type {Record<string, Row[]>} */
+export const SCHEDULE_8_NO_THRESHOLD = {
+  '2025-26': [[938, '0', '0'], [2053, '0.15', '140.7692'], [2597, '0.17', '181.8462'], [null, '0.10', '0']],
+  '2026-27': [[987, '0', '0'], [2144, '0.15', '148.0615'], [2727, '0.17', '190.9527'], [null, '0.10', '0']],
 };
 /** The first pay date each year's Schedule 8 coefficients apply to. */
 export const SCHEDULE_8_FROM = /** @type {Record<string, string>} */ ({ '2025-26': '2025-09-24', '2026-27': '2026-07-01' });

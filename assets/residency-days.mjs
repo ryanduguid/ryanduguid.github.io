@@ -25,9 +25,10 @@ const SUPER = ['none', 'pss_member', 'css_eligible_employee', 'partner_of_member
 export const MAX_PERIODS = 400;
 const DAY = 86400000;
 
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
+/** A refusal with the command's code, and the form field to mark if one entry answers it.
+ * @param {string} code @param {string} message @param {string} [field] @returns {never} */
+function refuse(code, message, field) {
+  throw Object.assign(new Error(message), { code }, field && { field });
 }
 
 /** A strict YYYY-MM-DD date from 1900 to 2100 as days since 1970-01-01, or null. @param {unknown} text */
@@ -161,17 +162,18 @@ function checkOneDateRows(rows, first, last) {
   for (const { n, arrived, departed } of rows) {
     const [from, to] = [dayOf(arrived), dayOf(departed)];
     if (arrived === '' && to !== null && to < first) {
-      refuse('residency_tests.presence_invalid', `Period ${n}’s departure is before ${words(first)}: enter the arrival too, or choose the right year.`);
+      refuse('residency_tests.presence_invalid', `Period ${n}’s departure is before ${words(first)}: enter the arrival too, or choose the right year.`, `arrived-${n}`);
     }
     if (departed === '' && from !== null && from > last) {
-      refuse('residency_tests.presence_invalid', `Period ${n}’s arrival is after ${words(last)}: enter the departure too, or choose the right year.`);
+      refuse('residency_tests.presence_invalid', `Period ${n}’s arrival is after ${words(last)}: enter the departure too, or choose the right year.`, `departed-${n}`);
     }
   }
 }
 
-/** The distinct days entered outside the year; refuses a period with no day in it. Runs after the command has
- * accepted every date. @param {ReturnType<typeof formRows>} rows @param {number} first @param {number} last @param {string} year */
-function daysOutside(rows, first, last, year) {
+/** The distinct days entered outside the result's year; refuses a period with no day in it. Runs after the command has
+ * accepted every date. @param {{n: number, period: {from: string, to: string}}[]} rows @param {ReturnType<typeof residencyDays>} r */
+export function daysOutside(rows, { year, income_year: { first_day: firstDay, last_day: lastDay } }) {
+  const [first, last] = [/** @type {number} */ (dayOf(firstDay)), /** @type {number} */ (dayOf(lastDay))];
   const outside = new Set();
   for (const { n, period } of rows) {
     const [from, to] = [/** @type {number} */ (dayOf(period.from)), /** @type {number} */ (dayOf(period.to))];
@@ -200,13 +202,14 @@ export function residencyDaysResult(value) {
     const code = /** @type {{code?: string}} */ (error).code;
     const why = /** @type {Error} */ (error).message;
     if (code === 'residency_tests.presence_invalid' && why.endsWith('ends before it starts')) {
-      refuse(code, `Period ${rows[Number(why.match(/period (\d+)/)?.[1]) - 1]?.n} leaves before it arrives: enter the departure on or after the arrival.`);
+      const n = rows[Number(why.match(/period (\d+)/)?.[1]) - 1]?.n;
+      refuse(code, `Period ${n} leaves before it arrives: enter the departure on or after the arrival.`, `departed-${n}`);
     }
     if (code === 'residency_tests.presence_invalid') refuse(code, 'Enter each day as a date from 1900 to 2100.');
     throw error;
   }
   const [first, last] = [/** @type {number} */ (dayOf(r.income_year.first_day)), /** @type {number} */ (dayOf(r.income_year.last_day))];
-  const dropped = daysOutside(rows, first, last, year);
+  const dropped = daysOutside(rows, r);
   const t = r.tests;
   const reached = t.days_in_australia >= t.days_needed;
   const table = [['Days in Australia in the income year', `${t.days_in_australia} of ${r.income_year.days}`],

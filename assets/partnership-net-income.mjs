@@ -224,6 +224,9 @@ export function partnershipResult(value, aud) {
       requireFields(value, Array.from({ length: PARTNERSHIP_PAGE_PARTNERS }, (_, i) => i + 1).filter((n) => value(`partner-${n}-name`).trim() !== '')
         .map((n) => [`partner-${n}-interest`, `the interest of partner ${n}`]));
     }
+    // The engine writes a case it does not work as 'refused: a reason (the provision)'.
+    const [, first, reason] = /^refused: (.)(.*)$/.exec(/** @type {Error} */ (error).message) ?? [];
+    if (reason) throw Object.assign(/** @type {Error} */ (error), { message: `${first.toUpperCase()}${reason}.` });
     if (!(error instanceof Error && error.message.startsWith('excluded_deductions is part of deductions'))) throw error;
     throw Object.assign(new Error('The deductions under section 290-150 or Division 36 are part of all deductions, so they cannot be more than them.'), { field: 'excluded-deductions' });
   }

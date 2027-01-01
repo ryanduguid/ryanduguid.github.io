@@ -15,7 +15,7 @@
 // (last updated 13 August 2026) and 'Standard deduction for work-related expenses' (last updated
 // 2 November 2026). The income tax, offsets and Medicare levy are the site's income tax engine's;
 // the super guarantee rate and base and the Division 293 rule are the take-home pay engine's.
-import { cents, ratioCents } from './money.mjs';
+import { cents, fieldError, ratioCents } from './money.mjs';
 import { incomeTax, MEDICARE_THRESHOLDS, RESIDENT_SCALES } from './income-tax.mjs';
 import { SUPER_GUARANTEE, division293 } from './take-home-pay.mjs';
 
@@ -140,19 +140,16 @@ function candidates(profit, other, largest, y) {
 /** Cents as dollars. @param {number} value */
 const dollars = (value) => value / 100;
 
-/** The owner's split with the company profit paid out, against all salary, all dividends and the
- * split that keeps the most cash and super after tax, to the dollar of salary. Super counts at its
- * value after tax, though it is preserved until retirement.
- * @param {OwnerPay} pay */
-export function salaryDividend(pay) {
+/** The split, its refusals from the income tax calculator as that gives them. @param {OwnerPay} pay */
+function compared(pay) {
   const y = law(pay.year, pay.baseRate);
   const profit = cents(pay.profit);
   const salary = cents(pay.salary);
   const other = cents(pay.other);
   const largest = largestSalary(profit, y);
   if (salary > largest) {
-    throw new Error(`Enter a salary of no more than $${(largest / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}: `
-      + 'the profit also pays its super guarantee.');
+    throw fieldError(`Enter a salary of no more than $${(largest / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}: `
+      + 'the profit also pays its super guarantee.', 'salary');
   }
   const chosen = split(salary, profit, other, y);
   // Rounding to the cent and taxable income to the dollar move the total by cents from one dollar of
@@ -166,6 +163,22 @@ export function salaryDividend(pay) {
     .map(([key, value]) => [key, key === 'taxable' ? value : dollars(value)])));
   return { ...shown, largest: dollars(largest), allSalary: dollars(allSalary.kept), allDividends: dollars(allDividends.kept),
     bestSalary: dollars(best.salary), bestKept: dollars(best.kept), bestCash: dollars(best.cash), bestSuper: dollars(best.superNet) };
+}
+
+/** The owner's split with the company profit paid out, against all salary, all dividends and the
+ * split that keeps the most cash and super after tax, to the dollar of salary. Super counts at its
+ * value after tax, though it is preserved until retirement.
+ * @param {OwnerPay} pay */
+export function salaryDividend(pay) {
+  try {
+    return compared(pay);
+  } catch (error) {
+    // Each amount is within its own limit, so the owner's income is over the income tax calculator's. The split with
+    // no salary is always worked, and its taxable income is the profit and the other income.
+    if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
+    throw fieldError('Enter a profit and other taxable income that total less than $1,000,000,000.',
+      Number(pay.other) > Number(pay.profit) ? 'other' : 'profit');
+  }
 }
 
 /** The page's result: its inputs sentence, labelled rows and note.

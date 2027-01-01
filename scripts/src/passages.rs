@@ -16,6 +16,8 @@ use std::path::Path;
 pub const LEAD_WORDS: usize = 45;
 /// The most words of prose and list items under one heading.
 pub const SECTION_WORDS: usize = 400;
+/// A calculator's list of references. Like the link list, it holds no passage to quote.
+const REFERENCES: &str = "Sources applied";
 /// A paragraph needs this many words to count as a passage.
 const MIN_PASSAGE_WORDS: usize = 12;
 /// The lowest share of a page's passages that may open without a dangling reference.
@@ -246,7 +248,7 @@ pub fn page_failures(page: &str, entry: &str) -> Vec<String> {
     }
     let mut passages = 0;
     let mut dangling = 0;
-    for section in &sections {
+    for section in sections.iter().filter(|s| s.heading != REFERENCES) {
         if section.words > SECTION_WORDS {
             failures.push(format!(
                 "{page}: section {:?} has {} words, limit {SECTION_WORDS}",

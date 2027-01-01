@@ -38,6 +38,12 @@ Enter each fact as established. Percentages may have decimals; an optional perce
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2021-22 creditable purpose change; GST exclusive value $3,000.00, not business finance, full input tax credit $300.00, intended or former 90%, actual 60%, basis ‘Logbook of business use’, attributed to the period ending 31 March 2021, 3 month tax periods. Adjustment period 1 of 2 Increasing adjustment $90.00 Decreasing adjustment $0.00 The first adjustment period is the tax period ending 30 June 2022.
 
+## Sources applied
+
+- The A New Tax System (Goods and Services Tax) Act 1999, compilation 96 (C2026C00081, in force from 1 January 2026), volumes 1 and 2, whose Divisions 21, 66, 129, 131, 136 and 189, section 38-325 and section 195-1 definitions read the same as in compilation 82 (in force on 1 July 2020), volumes 1 and 2; and the GST Regulations 2019, which set no other amount for sections 131-5 and 189-5; all on the Federal Register of Legislation, read 22 November 2026.
+- The ATO’s GSTR 2000/24 (Division 129), GSTR 2003/9 (the financial acquisitions threshold), GSTR 2002/5 (going concerns), GSTD 2012/6 (second-hand goods leased before sale), GSTR 2000/2 (bad debts) and Annual private apportionment of GST: eligibility, read 22 November 2026.
+- Supplied by you: the year, each fact and amount as established, the percentages and the method they rest on.
+
 ## How the GST adjustments calculator works
 
 The calculator works one of 6 GST adjustments or tests for a tax period in a financial year from 2020-21 to 2026-27, with each condition and its authority. For a change in creditable purpose, it finds whether the tax period ending 30 June is an adjustment period: one starting at least 12 months after the tax period the acquisition is attributable to, counted to 1, 2, 5 or 10 periods by the GST exclusive value and whether it relates to business finance. Disposal or loss ends the count early (sections 129-20 and 129-25). No adjustment arises at or below $1,000, or $10,000 for business finance. The full input tax credit times the difference between the intended or former application and the actual application is an increasing or decreasing adjustment (sections 129-70 and 129-75).
@@ -105,6 +111,17 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- 1: https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html
+- 2: https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_2/document_2.html
+- 1: https://www.legislation.gov.au/C2004A00446/2020-04-01/2020-04-01/text/original/epub/OEBPS/document_1/document_1.html
+- 2: https://www.legislation.gov.au/C2004A00446/2020-04-01/2020-04-01/text/original/epub/OEBPS/document_2/document_2.html
+- GST Regulations 2019: https://www.legislation.gov.au/F2019L00417/latest/text
+- GSTR 2000/24: https://www.ato.gov.au/law/view/document?docid=GST/GSTR200024/NAT/ATO/00001
+- GSTR 2003/9: https://www.ato.gov.au/law/view/document?docid=GST/GSTR20039/NAT/ATO/00001
+- GSTR 2002/5: https://www.ato.gov.au/law/view/document?docid=GST/GSTR20025/NAT/ATO/00001
+- GSTD 2012/6: https://www.ato.gov.au/law/view/document?docid=GSD/GSTD20126/NAT/ATO/00001
+- GSTR 2000/2: https://www.ato.gov.au/law/view/document?docid=GST/GSTR20002/NAT/ATO/00001
+- Annual private apportionment of GST: eligibility: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/claiming-gst-credits/annual-private-apportionment-of-gst/eligibility
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/gst-adjustments/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

@@ -6,7 +6,7 @@
 // guarantee. It also works the PAYG amount withheld from each pay under the Commissioner's Schedules 1
 // and 8 for the year, which is a different figure from the year's tax spread evenly.
 import { daysInYear, incomeTax, medicareLevySurcharge } from './income-tax.mjs';
-import { cents as amountCents, ratioCents } from './money.mjs';
+import { cents as amountCents, fieldError, parseField, ratioCents } from './money.mjs';
 import { studyLoanRepayment } from './study-loan.mjs';
 import { PAYS, withholding } from './payg-withholding.mjs';
 
@@ -45,7 +45,7 @@ export function juneQuarterRelief(year, qualifying, contributions, proposed = 0)
       + 'Income Tax (Transitional Provisions) Act 1997).');
   }
   if (qualifying > contributions) {
-    throw new Error('Super for the June 2026 quarter paid in July 2026 is part of the concessional contributions, so it cannot be more than them.');
+    throw fieldError('Super for the June 2026 quarter paid in July 2026 is part of the concessional contributions, so it cannot be more than them.', 'june-quarter');
   }
   return Math.min(qualifying, Math.max(0, contributions + proposed - CONCESSIONAL_CAP['2026-27'] * 100));
 }
@@ -151,14 +151,14 @@ export function takeHomePay(pay) {
   const capCents = cap * 100;
   let superGuarantee;
   if (pay.datedPay !== undefined) {
-    if (pay.includesSuper) throw new Error('Enter dated payments only when super is paid on top.');
-    superGuarantee = datedSuperGuarantee(pay.datedPay, pay.year, entered, capCents, tenths);
+    if (pay.includesSuper) throw fieldError('Enter dated payments only when super is paid on top.', 'dated-pay');
+    superGuarantee = parseField('dated-pay', () => datedSuperGuarantee(/** @type {DatedPay[]} */ (pay.datedPay), pay.year, entered, capCents, tenths));
   } else if (!pay.includesSuper) superGuarantee = nearest(Math.min(entered, capCents) * tenths, 1000);
   else if (entered * 1000 <= capCents * (1000 + tenths)) superGuarantee = nearest(entered * tenths, 1000 + tenths);
   else superGuarantee = nearest(capCents * tenths, 1000);
   const salary = pay.includesSuper ? entered - superGuarantee : entered;
   const sacrifice = amountCents(pay.sacrifice) * pays;
-  if (sacrifice > salary) throw new Error('Enter salary sacrifice no more than the salary.');
+  if (sacrifice > salary) throw fieldError('Enter salary sacrifice no more than the salary.', 'sacrifice');
   const paid = salary - sacrifice;
   const resident = pay.residency === 'resident';
   const deduction = pay.year >= STANDARD_DEDUCTION_FROM && resident ? Math.min(100000, paid) : 0;

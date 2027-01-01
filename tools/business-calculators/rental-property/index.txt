@@ -76,6 +76,15 @@ The calculator does not cover a business of letting; a company, trust or other e
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; legal interest 1; held from 20 July 2025; 346 days let or available; rental income $9,300.00; expenses apportioned by days $4,070.00; expenses solely for renting $848.00; travel $436.00; loan 1: interest $14,108.00, $170,000.00 of $209,000.00 for the rental; borrowing expenses $259.62; capital works 1: $115,800.00, building begun 1 August 1991, first used 1 March 1992; asset 1: decline in value $796.00; other taxable income $90,000.00. Your share of the rent $9,300.00 Total deductions $20,193.33 Net rent, a loss if negative −$10,893.33 Tax on $90,000.00 without the rental $17,788.00 Tax on $79,107.00 with the net rent $14,520.10 Less tax because of the rental, more if negative $3,267.90 Travel of $436.00 at your interest is not deductible (ITAA 1997 s 26-31). The tax is at the resident scale only: the Medicare levy, the surcharge, offsets and study loan repayments are left out.
 
+## Sources applied
+
+- Income and expenses: section 6-5 and section 8-1 of the Income Tax Assessment Act 1997, and section 26-31 (travel), read on the ATO Legal Database 22 November 2026; TR 93/32 (co-owners share by legal interest) and TR 2000/2 paragraphs 15, 16 and 23 to 25 (interest on a mixed-use loan), read 22 November 2026.
+- Capital works: section 43-15, section 43-20, section 43-25, section 43-210, section 43-215, section 43-220, section 43-230, section 43-235 and section 43-240, read on the ATO Legal Database 22 November 2026.
+- Second-hand assets: section 40-27, and Schedule 2 item 13 of the Treasury Laws Amendment (Housing Tax Integrity) Act 2017 (from 7.30 pm on 9 May 2017), read 22 November 2026.
+- The ATO’s Rental properties guide 2026 (NAT 1729-06.2026): the time-based method, Tables 1 and 2 and Examples 12, 20, 21, 23, 29, 33 and 34, read 22 November 2026; its worked examples are among the tested cases.
+- The effect on tax: the resident rates of Schedule 7 Part I clause 1 of the Income Tax Rates Act 1986, as the income tax calculator holds them (Compilation No. 66, read 17 November 2026).
+- Supplied by you: your legal interest, the days held and available, the whole property’s income, expenses, construction expenditure and decline in value, your own loans and the year’s borrowing expenses deduction.
+
 ## How the rental property calculator works
 
 The rental property calculator works out one owner’s rental income and deductions for one residential property and one income year, on the lines of the ATO’s rental property worksheet (Rental properties guide 2026, Example 33). Rent and other rental income are assessable (section 6-5). Co-owners who are not in a business of letting share income and expenses by legal interest, whatever they agree between them (TR 93/32), so the calculator takes the whole property’s amounts and multiplies them by your interest. Your loans are entered as your own and are not divided.
@@ -151,6 +160,23 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - borrowing expenses calculator: https://duguid.com.au/tools/business-calculators/borrowing-expenses/
+- section 6-5: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/6-5
+- section 8-1: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/8-1
+- section 26-31: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/26-31
+- TR 93/32: https://www.ato.gov.au/law/view/document?docid=TXR/TR9332/NAT/ATO/00001
+- TR 2000/2: https://www.ato.gov.au/law/view/document?docid=TXR/TR20002/NAT/ATO/00001
+- section 43-15: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-15
+- section 43-20: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-20
+- section 43-25: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-25
+- section 43-210: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-210
+- section 43-215: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-215
+- section 43-220: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-220
+- section 43-230: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-230
+- section 43-235: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-235
+- section 43-240: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-240
+- section 40-27: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-27
+- Treasury Laws Amendment (Housing Tax Integrity) Act 2017: https://www.legislation.gov.au/C2017A00126/asmade/text
+- Rental properties guide 2026: https://www.ato.gov.au/forms-and-instructions/rental-properties-2026
 - ATO’s page on the change: https://www.ato.gov.au/individuals-and-families/investments-and-assets/property-and-land/residential-rental-properties/negative-gearing-changes-for-rental-properties
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/rental-property/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

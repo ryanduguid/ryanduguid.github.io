@@ -106,8 +106,15 @@ fn full_text_references() {
     <a hidden href="https://example.com/hidden">Hidden source</a>
     <template><a href="https://example.com/template">Template source</a></template>
     <a href="mailto:test@example.com">Email</a><a>Placeholder</a>
+    <div class="sources-applied" hidden>
+    <details><summary><h2>Sources applied</h2></summary>
+    <ul class="sources"><li><a href="https://www.legislation.gov.au/example">The Act</a> s 9-70</li></ul>
+    </details>
+    </div>
     </main>"##;
     let text = main_text(html, "https://duguid.com.au/rates/example/").unwrap();
+    assert!(text.contains("Sources applied") && text.contains("s 9-70"));
+    assert!(text.contains("The Act: https://www.legislation.gov.au/example"));
     assert!(text.contains("ATO guidance: https://www.ato.gov.au/example?a=1&b=2"));
     assert_eq!(
         text.matches("https://www.ato.gov.au/example?a=1&b=2")

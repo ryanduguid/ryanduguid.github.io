@@ -16,7 +16,7 @@
 <label class="field" for="study-loan-super">Reportable super contributions (whole dollars)<input enterkeyhint="next" id="study-loan-super" name="super" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="16500" required /></label>
 <label class="field" for="study-loan-foreign">Exempt foreign employment income (whole dollars)<input enterkeyhint="done" id="study-loan-foreign" name="foreign" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="2680" required /></label>
 </div>
-<p class="field-note" id="study-loan-input-help">Enter 0 for any part you do not have. Your income tax return or income statement shows each of them.</p>
+<p class="field-note" id="study-loan-input-help">Enter 0 for any part you do not have. Your income tax return or income statement shows each of them. With 2 jobs, enter the taxable income from both together: the repayment is <a href="https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/tax-free-threshold/paying-tax-on-multiple-sources-of-income">based on income from all jobs</a>, so one can be due even if neither job alone reaches the threshold.</p>
 <button type="submit" class="button">Calculate</button></fieldset>
 {% include calculator-example.html inputs="2026-27, taxable income $60,470.00, reportable fringe benefits $5,400.00, total net investment loss $1,330.00, reportable super contributions $16,500.00, exempt foreign employment income $2,680.00" rows="Repayment income|$86,380.00;Compulsory repayment|$2,527.80" principal="1" note="15% of repayment income over $69,528 up to $129,717, and 17% of any part above it" %}
 {% capture sources %}

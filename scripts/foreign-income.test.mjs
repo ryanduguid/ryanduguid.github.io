@@ -94,15 +94,17 @@ test('the foreign income conversion form opens on the spec’s US dollar income 
   assert.equal(row(r, 'Australian dollars'), '$8,843.04');
   assert.equal(r.rows[r.principal][0], 'Australian dollars');
   assert.equal(row(r, 'Rule'), 'Section 960-50(6) item 6(b)');
-  assert.match(r.inputs, /^2025-26, ordinary income of 6000 USD at 0\.6785 USD to A\$1 \(average for 2025-07-01 to 2026-06-30\)/);
+  assert.match(r.inputs, /^2025-26, ordinary income of 6000 USD at 0\.6785 USD to A\$1 \(average for 1 July 2025 to 30 June 2026\)/);
+  assert.match(r.note, /translated at the rate for 15 January 2026\. An average rate for 1 July 2025 to 30 June 2026, which/);
   // The ATO's rental expenses: NZ$1,000 paid when deductible at 1.10.
   const rent = conversion({ 'fx-kind': 'deduction', 'fx-currency': 'nzd', 'fx-amount': '1000', 'fx-deductible': '2025-08-10',
     'fx-paid': '2025-08-10', 'fx-basis': 'specific', 'fx-rate': '1.10', 'fx-rate-date': '2025-08-10', 'fx-source': 'ATO example' });
+  assert.match(rent.inputs, /\(rate for 10 August 2025\)/);
   assert.equal(row(rent, 'Australian dollars'), '$909.09');
   assert.equal(row(rent, 'Rule'), 'Section 960-50(6) item 8(a)');
   // Income received before it is derived is translated on receipt.
   const early = conversion({ 'fx-received': '2026-01-10' });
-  assert.equal(row(early, 'Translated on'), '2026-01-10');
+  assert.equal(row(early, 'Translated on'), '10 January 2026');
   assert.match(conversion({ 'fx-kind': 'cgt_event', 'fx-event': '2026-01-15' }).note, /large capital asset/);
 });
 };

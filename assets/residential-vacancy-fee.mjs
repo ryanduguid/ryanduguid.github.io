@@ -9,7 +9,8 @@
 // doubling for vacancy years from 9 April 2024, the tripled established dwelling fees and the cap floor. The command
 // read the compilations and the ATO and Treasury pages its source names on 24 November 2026.
 
-import { requireFields } from './money.mjs';
+import { longDay } from './aa-command.mjs';
+import { count, fieldError, requireFields } from './money.mjs';
 import { addMonths, cmp, decText, flag, formatDay, int, money, monthsEnd, mul, parseDay, parseDec, quantize, readCall, refuse,
   rendered, scopeYear, yearFirst } from './aa-port.mjs';
 
@@ -297,14 +298,14 @@ const BASIS_WORDS = { notifiable_action: 'notified', developer_exemption_certifi
 
 /** How a call reads on the page. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function rvfInputsText(x, aud) {
-  const parts = [`${x.year}; vacancy year from ${x.vacancy_year_start}; ${x.residentially_occupied_days} days occupied`];
+  const parts = [`${x.year}; vacancy year from ${longDay(x.vacancy_year_start)}; ${count(x.residentially_occupied_days, 'day')} occupied`];
   if (!x.held_full_vacancy_year) parts.push('not held all year');
   if (!x.return_lodged_on_time) parts.push('return late');
   if (x.exemption) parts.push(String(x.exemption).replace(/_/g, ' '));
   parts.push(`${BASIS_WORDS[/** @type {keyof typeof BASIS_WORDS} */ (x.acquisition_basis)]}, ${String(x.ownership).replace(/_/g, ' ')}`);
   if (x.application_fee_payable !== undefined) parts.push(`application fee ${aud(Number(x.application_fee_payable))}`);
   else parts.push(x.application_fee_waiver === 'full' ? 'application fee waived' : `consideration ${aud(Number(x.consideration))}`);
-  if (x.dwelling_kind) parts.push(`${x.dwelling_kind === 'established' ? 'established' : 'new or near-new'} dwelling notified ${x.application_date}`);
+  if (x.dwelling_kind) parts.push(`${x.dwelling_kind === 'established' ? 'established' : 'new or near-new'} dwelling notified ${longDay(x.application_date)}`);
   if (x.ownership_share !== undefined) parts.push(`share ${x.ownership_share}`);
   return parts.join('; ');
 }
@@ -319,11 +320,13 @@ const PAGE_REFUSALS = new Map([
   ['input.amount_invalid', 'Enter each amount from $0 to $1,000,000,000,000, to the cent.'],
   ['input.decimal_unreadable', 'Enter each amount as a number, such as 1250.50.'],
   ['input.date_invalid', 'Enter each date as a day from 1900 to 2100.'],
-  ['residential_vacancy_fee.days_invalid', 'Enter the days occupied as a whole number no more than the days in the vacancy year.'],
-  ['residential_vacancy_fee.date_outside_year', 'Choose the financial year the vacancy year starts in.'],
 ]);
 /** How a refusal that a field or choice answers starts, the page's words for it and the field to mark. */
 const FIELD_REFUSALS = [
+  ['vacancy_year_start must be in', 'Choose the financial year the vacancy year starts in.', 'year'],
+  ['residentially_occupied_days must be', 'Enter the days occupied as a whole number no more than the days in the vacancy year.', 'days'],
+  ['application_date must be a YYYY-MM-DD date', 'Enter the date the application or notice was given.', 'applied'],
+  ['application_date cannot be after', 'Enter a date the application or notice was given on or before the first day of the vacancy year: the dwelling was notified to the Treasurer or acquired under a developer’s exemption certificate.', 'applied'],
   ['Supply application_fee_payable for other_exemption_certificate', 'Choose ‘The fee paid, entered below’: under another exemption certificate, the application fee is the Division 7 fee payable for that certificate (Fees Regulations s 45(a)).', 'from'],
   ['Omit application_fee_payable for developer_exemption_certificate', 'Choose ‘The fee schedule, from the consideration’: under a developer’s exemption certificate, the application fee comes from the consideration, the dwelling and the date the application or notice was given (Fees Regulations s 44).', 'from'],
   ['application_fee_waiver cannot be full for developer_exemption_certificate', 'Choose No for ‘Application fee waived’: under a developer’s exemption certificate, the purchaser paid no application fee to waive (Fees Regulations s 44).', 'waiver'],
@@ -347,16 +350,23 @@ export function rvfResult(value, aud) {
     if (code === 'input.decimal_unreadable') {
       requireFields(value, ['application_fee_payable' in input ? ['fee', 'an application fee above $0'] : ['consideration', 'a consideration for the dwelling above $0']]);
     }
+    const [, fee, cap] = /^The uncapped vacancy fee \(\$(\S+)\) exceeds .* \(\$(\d+)\)\./.exec(message) ?? [];
+    if (cap) {
+      throw fieldError(`The vacancy fee before any cap, ${aud(Number(fee))}, is more than ${aud(Number(cap))}, the least the cap can be at the end of the vacancy year (Fees Imposition Act 2015 s 6(3)). The cap can rise with a later 1 July indexation before the notice of liability or the due date (s 7 and Fees Regulations s 61A), and this calculator takes no notice date, so it does not work out a fee above that amount.`, 'fee');
+    }
+    if (message.startsWith('The 30-day return window')) {
+      throw new Error(message.replace(/\d{4}-\d{2}-\d{2}/g, (iso) => longDay(iso)).replace(/\$(\d+)/g, (_, dollars) => aud(Number(dollars))));
+    }
     const [, words = PAGE_REFUSALS.get(String(code)), field] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
     if (!words) throw error;
     throw Object.assign(new Error(words), field ? { field } : {});
   }
   const a = r.amounts;
-  const rows = [['Vacancy year', `${r.vacancy_year_start} to ${r.vacancy_year_end}`],
+  const rows = [['Vacancy year', `${longDay(r.vacancy_year_start)} to ${longDay(r.vacancy_year_end)}`],
     ['Liability', STATUS_WORDS[/** @type {keyof typeof STATUS_WORDS} */ (r.liability_status)]],
     ['Application fee basis', aud(Number(a.application_fee_base))], ['Vacancy fee multiplier', r.rates.vacancy_fee_multiplier]];
   const principal = rows.push(['Vacancy fee payable', aud(Number(a.vacancy_fee_payable))]) - 1;
-  if (r.return_due_date) rows.push(['Return due', r.return_due_date], ['Keep records until', /** @type {string} */ (r.record_retention_until)]);
+  if (r.return_due_date) rows.push(['Return due', longDay(r.return_due_date)], ['Keep records until', longDay(/** @type {string} */ (r.record_retention_until))]);
   return { inputs: rvfInputsText(input, aud), rows, principal,
     note: 'The fee is the application fee for the dwelling, doubled for a vacancy year from 9 April 2024; it is payable on the date in the notice of liability' };
 }

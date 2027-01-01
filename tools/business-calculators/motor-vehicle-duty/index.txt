@@ -38,7 +38,18 @@ Calculate
 
 Enter the dutiable value the registration office uses: usually the market value or the price including GST and accessories, whichever is higher. Only the questions for the chosen state or territory are used.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: NSW; passenger vehicle; dutiable value $50,000.00; duty date 2026-09-01. Dutiable value $50,000.00 Motor vehicle duty $1,600.00 Revenue NSW and Service NSW: $3 for every $100, or part, to $44,999; $1,350 plus $5 for every $100, or part, over $45,000 (Duties Act 1997 (NSW) Chapter 9).
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: NSW; passenger vehicle; dutiable value $50,000.00; duty date 1 September 2026. Dutiable value $50,000.00 Motor vehicle duty $1,600.00 Revenue NSW and Service NSW: $3 for every $100, or part, to $44,999; $1,350 plus $5 for every $100, or part, over $45,000 (Duties Act 1997 (NSW) Chapter 9).
+
+## Sources applied
+
+- New South Wales: Revenue NSW, Motor vehicle duty, and Service NSW, Check motor vehicle stamp duty, read 24 November 2026 (Duties Act 1997 (NSW) Chapter 9).
+- Victoria: section 218 of the Duties Act 2000 (Vic) (authorised version 141), read 24 November 2026, with the 2026-27 luxury car tax threshold of $80,809.
+- Queensland: section 383 and Schedule 4C of the Duties Act 2001 (Qld), read 24 November 2026.
+- Western Australia: section 236 of the Duties Act 2008 (WA), read 24 November 2026.
+- South Australia: Schedule 2 clause 2 of the Stamp Duties Act 1923 (SA) (version 15.9.2026), read 24 November 2026.
+- Tasmania: section 197 of the Duties Act 2001 (Tas), read 24 November 2026.
+- ACT: section 208 of the Duties Act 1999 (ACT) and the motor vehicle duty determinations DI2025-152 and DI2026-154 (from 1 February 2027), read 24 November 2026.
+- Northern Territory: section 92A and Schedule 1 of the Stamp Duty Act 1978 (NT), read 24 November 2026.
 
 ## How the motor vehicle duty calculator works
 
@@ -65,9 +76,9 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Motor vehicle duty calculator
 
 Case | Inputs | Result
-New South Wales, $50,000: $1,350 plus $5 for every $100 over $45,000 | NSW; passenger vehicle; dutiable value $50,000.00; duty date 2026-09-01 | Duty $1,600.00
-Victoria, $85,000 above the luxury car threshold: $10.40 for every $200 | VIC; passenger vehicle; dutiable value $85,000.00; duty date 2026-09-01 | Duty $4,420.00
-Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; dutiable value $40,000.00; duty date 2026-09-01 | Duty $2,000.00
+New South Wales, $50,000: $1,350 plus $5 for every $100 over $45,000 | NSW; passenger vehicle; dutiable value $50,000.00; duty date 1 September 2026 | Duty $1,600.00
+Victoria, $85,000 above the luxury car threshold: $10.40 for every $200 | VIC; passenger vehicle; dutiable value $85,000.00; duty date 1 September 2026 | Duty $4,420.00
+Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; dutiable value $40,000.00; duty date 1 September 2026 | Duty $2,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -91,6 +102,17 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Motor vehicle duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/motor-vehicle-duty
+- Check motor vehicle stamp duty: https://www.service.nsw.gov.au/transaction/check-motor-vehicle-stamp-duty
+- Duties Act 2000 (Vic): https://www.legislation.vic.gov.au/in-force/acts/duties-act-2000
+- Duties Act 2001 (Qld): https://www.legislation.qld.gov.au/view/html/inforce/current/act-2001-071
+- Duties Act 2008 (WA): https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a147233.html
+- Stamp Duties Act 1923 (SA): https://www.legislation.sa.gov.au/lz?path=/c/a/stamp%20duties%20act%201923
+- Duties Act 2001 (Tas): https://www.legislation.tas.gov.au/view/html/inforce/current/act-2001-015
+- Duties Act 1999 (ACT): https://www.legislation.act.gov.au/a/1999-7/
+- DI2025-152: https://www.legislation.act.gov.au/di/2025-152/
+- DI2026-154: https://www.legislation.act.gov.au/di/2026-154/
+- Stamp Duty Act 1978 (NT): https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/motor-vehicle-duty/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

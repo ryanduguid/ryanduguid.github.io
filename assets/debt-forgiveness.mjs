@@ -12,6 +12,7 @@
 // amount is whole cents, so the command's decimal arithmetic is exact here in BigInt cents.
 
 import { field, flag, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const DEBT_FORGIVENESS_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const MOST = 200;
@@ -126,14 +127,15 @@ function items(given, name, tag) {
   });
 }
 
-/** One debt's gross forgiven amount, its share for this debtor and its net forgiven amount, in cents. @param {Debt} x */
-function netOf(x) {
+/** One debt's gross forgiven amount, its share for this debtor and its net forgiven amount, in cents. @param {Debt} x @param {number} i */
+function netOf(x, i) {
   const gross = x.applies && x.value.cents > x.offset.cents ? x.value.cents - x.offset.cents : 0n;
   const share = (2n * gross + BigInt(x.debtors)) / (2n * BigInt(x.debtors));
   const provisional = share > x.brought ? share - x.brought : 0n;
   if (x.forgone.cents > provisional) {
-    refuse('debt_forgiveness.forgone_exceeds_provisional', `${x.label}: forgone_by_creditor ${x.forgoneText} is more than the provisional net `
-      + `forgiven amount ${shownCents(provisional)}; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it.`);
+    throw Object.assign(new Error(`${x.label}: forgone_by_creditor ${x.forgoneText} is more than the provisional net forgiven amount ${
+      shownCents(provisional)}; s 245-90(2)(a) and (3)(a) cap the amount a creditor may agree to forgo at it.`),
+    { code: 'debt_forgiveness.forgone_exceeds_provisional', field: `forgone-${i + 1}` });
   }
   return { gross, share, net: provisional - x.forgone.cents };
 }
@@ -175,7 +177,7 @@ export function debtForgiveness(call) {
   const capital = items(field(fields, 'net_capital_losses').value, 'net_capital_losses', null);
   const spend = items(field(fields, 'expenditures').value, 'expenditures', 'item');
   const bases = items(field(fields, 'cost_bases').value, 'cost_bases', 'associate');
-  const worked = debts.map(netOf);
+  const worked = debts.map((x, i) => netOf(x, i));
   // Section 245-185: investments in associates after the other assets.
   const ordered = [...bases.filter((x) => x.tag === 0), ...bases.filter((x) => x.tag === 1)];
   const sum = (/** @type {bigint[]} */ terms) => terms.reduce((total, t) => total + t, 0n);
@@ -260,7 +262,21 @@ export function debtForgivenessInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function debtForgivenessResult(value, aud) {
   const input = debtForgivenessFormInput(value);
-  const r = debtForgiveness(input);
+  let r;
+  try {
+    r = debtForgiveness(input);
+  } catch (error) {
+    const { code, field = '', message } = /** @type {Error & { code?: string, field?: string }} */ (error);
+    if (code === 'debt_forgiveness.forgone_exceeds_provisional') {
+      throw fieldError(message.replace(/forgone_by_creditor \S+/, 'the capital loss or deduction forgone'), field);
+    }
+    if (code !== 'debt_forgiveness.forgone_not_eligible') throw error;
+    const n = message.charAt('debt '.length);
+    throw fieldError(`Choose Yes for ‘The agreement meets s 245-90’ for debt ${n}, or clear the capital loss or deduction forgone: it counts only where `
+      + 'debtor and creditor are companies under common ownership from when the debt was incurred until it was forgiven (s 245-90(1)), the '
+      + 'creditor would otherwise have a capital loss or a deduction under s 8-1 or s 25-35 of at least the agreed amount (s 245-90(2) and (3)) '
+      + 'and the agreement meets s 245-90(4).', `agreement-${n}`);
+  }
   const money = (/** @type {string | number | boolean | undefined} */ v) => aud(Number(v));
   const a = r.amounts;
   const reductions = [['Tax loss', r.tax_losses], ['Net capital loss', r.net_capital_losses], ['Expenditure', r.expenditures], ['Cost base', r.cost_bases]]

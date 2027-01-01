@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, ratioCents } from './money.mjs';
+import { number, cents, fieldError, ratioCents } from './money.mjs';
 
 /** @typedef {'passenger' | 'single-cab' | 'dual-cab' | 'van' | 'other' | 'motorcycle'} VehicleBody
  * @typedef {{body: VehicleBody, seats: string, gvm: string, kerb: string, payload: string, accessories: string,
@@ -22,10 +22,12 @@ function designedLoad(vehicle) {
   const gvm = number(vehicle.gvm, { min: 1, max: 100000, integer: true });
   const kerb = number(vehicle.kerb, { max: 100000, integer: true });
   const payload = number(vehicle.payload, { max: 100000, integer: true });
-  if (!kerb && !payload) throw new Error('Enter the kerb weight or the payload.');
-  if (kerb >= gvm || payload >= gvm) throw new Error('The kerb weight and the payload must each be less than the gross vehicle mass.');
+  if (!kerb && !payload) throw fieldError('Enter the kerb weight or the payload.', 'kerb');
+  if (kerb >= gvm || payload >= gvm) {
+    throw fieldError('The kerb weight and the payload must each be less than the gross vehicle mass.', kerb >= gvm ? 'kerb' : 'payload');
+  }
   if (kerb && payload && gvm - kerb !== payload) {
-    throw new Error('The payload is not the gross vehicle mass less the kerb weight: check the specification.');
+    throw fieldError('The payload is not the gross vehicle mass less the kerb weight: check the specification.', 'payload');
   }
   return payload || gvm - kerb;
 }
@@ -89,9 +91,9 @@ export function vehicleClass(vehicle, year) {
   const seats = number(vehicle.seats, { min: 1, max: 99, integer: true });
   const load = designedLoad(vehicle);
   const accessories = number(vehicle.accessories, { max: 100000, integer: true });
-  if (accessories >= load) throw new Error('The accessories fitted at supply must weigh less than the designed load.');
+  if (accessories >= load) throw fieldError('The accessories fitted at supply must weigh less than the designed load.', 'accessories');
   const price = cents(vehicle.cost);
-  if (price === 0) throw new Error('Enter a price above nil.');
+  if (price === 0) throw fieldError('Enter a price above nil.', 'cost');
   const limit = cents(year.carLimit);
   const threshold = cents(vehicle.fuel === 'efficient' ? year.fuelEfficientThreshold : year.otherThreshold);
   const motor = vehicle.body !== 'motorcycle';

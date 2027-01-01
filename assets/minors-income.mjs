@@ -8,7 +8,7 @@
 // ITRA Compilation No. 66 (1 July 2026) on 22 November 2026. Whether a person is excepted, which
 // income is excepted and every amount the Act leaves to the Commissioner's opinion are stated
 // facts. Amounts are exact fractions of a cent until each result is rounded half up to the cent.
-import { commandCents } from './money.mjs';
+import { commandCents, fieldError } from './money.mjs';
 import { FOREIGN_SCALE, RESIDENT_SCALES } from './income-tax.mjs';
 import { refuse } from './private-health-rebate.mjs';
 
@@ -339,6 +339,9 @@ export function minorsIncomeResult(value, aud) {
   try {
     r = minorsIncome(input);
   } catch (error) {
+    if (/** @type {Error} */ (error).message.endsWith('division_6aa_part exceeds amount.')) {
+      throw fieldError('The part of the share of trust net income not from excepted trust income cannot exceed the share.', 'mi-trust-part');
+    }
     if (!(error instanceof Error && error.message === 'taxable_income exceeds the assessable income given.')) throw error;
     throw Object.assign(new Error('Taxable income is more than the assessable income entered. Enter all the assessable income, or a lower taxable income.'), { field: 'mi-taxable' });
   }

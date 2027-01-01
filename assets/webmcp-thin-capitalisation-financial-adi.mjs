@@ -47,7 +47,7 @@ function commonProperties(kit, years, w) {
     outwardInvestorOnly: flag('An outward investor only, not an inward investing entity or an inward investment vehicle (financial) at any time in the year (ss 820-37(1)(b), 820-185(2)); refused with inwardInvestmentVehicle true.'),
     averageAustralianAssets: amount("Outward investors using s 820-37 only: average Australian assets, associates' included"),
     averageTotalAssets: amount("Outward investors using s 820-37 only: average total assets, associates' included"),
-    associateInclusiveDebtDeductions: amount('Debt deductions of the entity and all its associate entities, at least its own total'),
+    associateInclusiveDebtDeductions: amount('Debt deductions of the entity and all its associate entities, before any disallowance under Subdivision 820-EAA (s 820-35), at least its own total'),
     debtDeductions: {
       type: /** @type {const} */ ('array'),
       minItems: 1,

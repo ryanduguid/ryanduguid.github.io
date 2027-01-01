@@ -7,7 +7,8 @@
 // attributes in _includes/calculators/fbt-*.html (verified by parity tests).
 // Imported by assets/webmcp-business-d.mjs.
 
-import { checkModeFields, requireWhen } from './webmcp-business-c-workforce.mjs';
+import { checkDaysFromFirstUse } from './fbt-ev-exemption.mjs';
+import { checkModeFields, requireAboveNil, requireWhen } from './webmcp-business-c-workforce.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
@@ -40,6 +41,12 @@ const PARKING_REQUIRED = new Map([
   ['average', ['benefits', 'firstDayFee', 'lastDayFee']],
   ['register', ['registerValue', 'availabilityDays', 'registerFirstValidYear']],
   ['spaces', ['dailyRate', 'availabilityDays', 'spaces', 'employeesStart', 'employeesEnd', 'spacesStart', 'spacesEnd']],
+]);
+// s 39FB(5): the parking period starts and ends on days a space gave a covered employee a benefit.
+const PARKING_ABOVE_NIL = new Map([
+  ['average', ['firstDayFee', 'lastDayFee']],
+  ['register', ['availabilityDays']],
+  ['spaces', ['employeesStart', 'employeesEnd', 'spacesStart', 'spacesEnd', 'dailyRate']],
 ]);
 
 const MEAL_COMMON = new Set(['method', 'expenses']);
@@ -164,6 +171,8 @@ export function fbtCarTool(kit, calculate) {
       const operating = method === 'operating';
       requireWhen(operating, operatingCosts, 'operatingCosts', 'when method is "operating"');
       requireWhen(operating, businessUsePercent, 'businessUsePercent', 'when method is "operating"');
+      // A nil cost price makes the statutory value nil, so it would always seem to win the comparison.
+      if (operating) requireAboveNil(input, ['costPrice']);
       const isEv = vehicleKind !== 'other';
       requireWhen(isEv, electricCar, 'electricCar', 'when vehicleKind is an electric or plug-in hybrid car');
       const grossUp = gstCreditEntitled ? FBT_CAR_YEAR.type1GrossUp : FBT_CAR_YEAR.type2GrossUp;
@@ -176,6 +185,7 @@ export function fbtCarTool(kit, calculate) {
         { days: FBT_CAR_YEAR.days, type: gstCreditEntitled ? '1' : '2', fbtRate: FBT_CAR_YEAR.fbtRate },
       );
       const ev = isEv ? calculate.fbtEvExemption(buildEvFacts(vehicleKind, electricCar), { ended: FBT_CAR_YEAR.ended }) : null;
+      if (isEv) checkDaysFromFirstUse(daysAvailable, electricCar.firstHeldAndUsed, Number(FBT_CAR_YEAR.ended));
       return formatCarResult(r, ev, { method, operating, gstCreditEntitled, grossUp }, dollars, `${CALCULATORS}fbt-car/`);
     },
   });
@@ -223,7 +233,10 @@ export function fbtCarParkingTool(kit, fbtCarParking) {
       + 'Division 10A methods: commercial parking station (s 39C), market value (s 39D), average cost (s 39DA), '
       + '12-week register (s 39GB, valid up to 5 years from 2023 to 2027) or spaces (ss 39FA-39FB). Refuses fields '
       + 'belonging to another method and spaces calculations when the first business day fee does not exceed the '
-      + 'threshold. Stops at taxable value without gross-up, FBT or exemptions such as s 58GA.',
+      + 'threshold. Stops at taxable value without gross-up, FBT or exemptions such as s 58GA. Does not check that a '
+      + 'register stayed valid (a rise of more than 10% in car parking benefits ends it, s 39GF(3)) or that the numbers of '
+      + 'employees and spaces are representative (s 39FB(6)). Contributions come off in total, so value separately a '
+      + 'benefit whose contribution is more than its value.',
     inputSchema: record({
       method: choice(['station', 'market', 'average', 'register', 'spaces'], 'Car parking valuation method under Division 10A.'),
       firstBusinessDayFee: text('cost', 'Highest of the lowest all-day fees of commercial parking stations within 1 km on 1 April 2026, in AUD.'),
@@ -256,6 +269,7 @@ export function fbtCarParkingTool(kit, fbtCarParking) {
         spaces: String(spaces), employeesStart: String(employeesStart), employeesEnd: String(employeesEnd),
         spacesStart: String(spacesStart), spacesEnd: String(spacesEnd), contribution: employeeContribution,
       }, FBT_PARKING_YEAR);
+      if (r.benefit) requireAboveNil(input, PARKING_ABOVE_NIL.get(method) ?? []);
       return formatParkingResult(r, method, dollars, `${CALCULATORS}fbt-car-parking/`);
     },
   });

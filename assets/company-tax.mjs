@@ -81,7 +81,14 @@ export function companyTax(input, law = COMPANY_TAX_LAW) {
 /** The page's result: its inputs sentence, labelled rows and note.
  * @param {CompanyTaxInput} input @param {(value: number) => string} aud */
 export function companyTaxResult(input, aud) {
-  const r = companyTax(input);
+  let r;
+  try {
+    r = companyTax(input);
+  } catch (error) {
+    const refused = /** @type {Error & { field?: string }} */ (error);
+    if (refused.message.startsWith('Base rate entity passive income cannot')) refused.field = Number(input.passive) > Number(input.assessable) ? 'passive' : 'prior-passive';
+    throw refused;
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   const year = (/** @type {CompanyYear} */ y) => `aggregated turnover ${money(y.turnover)}, assessable income `
     + `${money(y.assessable)}, base rate entity passive income ${money(y.passive)}`;

@@ -20,6 +20,14 @@ The rate for each day up to 31 March 2027 comes from the quarterly GIC rate tabl
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: debt $20,000.00, first instalment 1 Oct 2026, 6 monthly instalments. Paid in full now $20,000.00 Each instalment but the last $3,414.65 Final instalment, 1 Mar 2027 $3,414.66 Total paid on the plan $20,487.91 GIC on the plan, over paying now $487.91
 
+## Sources applied
+
+- Daily compounding: GIC for a day is the GIC rate for that day times the unpaid amount of the debt and the GIC from earlier days still unpaid at the end of that day, from section 8AAC of the Taxation Administration Act 1953 (Compilation No. 227, 1 October 2026), read 15 November 2026.
+- Rate for a day: the base interest rate plus 7 percentage points, divided by the number of days in the calendar year, from section 8AAD(1) of the same Act, read the same day.
+- Quarterly rates: the annual rate for each quarter from July 1999 to March 2027, from the ATO’s General interest charge (GIC) rates (last updated 7 December 2026), read 12 December 2026, as the site’s rate table CSV records them.
+- Plans: a payment plan’s instalments fall weekly, fortnightly or monthly, and the debt on it keeps accruing GIC, which compounds daily, from the ATO’s Payment plans page (last updated 6 November 2026), read 15 November 2026.
+- Supplied by you: the debt, the first instalment date, the number of instalments, how often they fall and the rate after March 2027. The calculator takes the first instalment on the first day of the plan, and a monthly instalment on the same day of each month, or the month’s last day when it is shorter.
+
 ## How the ATO payment plan calculator works
 
 The calculator compares paying a tax debt in full today with paying it by equal instalments. It works day by day from the first instalment to the last. Each day, the unpaid debt and any unpaid GIC grow by that day’s rate: the quarter’s annual GIC rate divided by 365, or 366 in a leap year, as sections 8AAC and 8AAD of the Taxation Administration Act 1953 set out. It finds the equal instalment that clears the debt and its GIC on the last instalment day, rounds it down to the cent, and lets the final instalment pay what is left. The GIC is the total paid on the plan less the debt.
@@ -28,7 +36,7 @@ In the example the page opens with, a $20,000 debt is paid in 6 monthly instalme
 
 ## What the ATO payment plan calculator does not cover
 
-The calculator does not work out the debt, its due date or any GIC that accrued before the plan starts; enter the debt as it stands on the first instalment day. It does not model a missed or late instalment, a plan the ATO varies, a GIC remission, a refund offset against the debt or the deductibility of GIC. Rates after March 2027 are your assumption until the ATO publishes them. The ATO sets the instalments of an actual plan, and its figures may differ by cents from these. Confirm the amount payable with the ATO or a registered tax agent.
+The calculator does not work out the debt, its due date or any GIC that accrued before the plan starts; enter the debt as it stands on the first instalment day. It does not model a missed or late instalment, a plan the ATO varies, a GIC remission or a refund offset against the debt. GIC incurred on or after 1 July 2025 is not tax deductible, even on a debt from an earlier year (the change starts later for a substituted accounting period). Rates after March 2027 are your assumption until the ATO publishes them. The ATO sets the instalments of an actual plan, and its figures may differ by cents from these. Confirm the amount payable with the ATO or a registered tax agent.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -47,18 +55,18 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: ATO payment plan calculator
 
 Case | Inputs | Result
-$20,000 by 6 monthly instalments across the 1 January 2027 rate change | $20,000.00 from 2026-10-01, 6 monthly instalments, 11.93% assumed after the table | Instalment $3,414.65, final instalment $3,414.66, total paid $20,487.91, GIC $487.91, last instalment 2027-03-01, 0 days at the assumed rate
-Hand-worked: $1,000 by 3 monthly instalments inside one quarter | $1,000.00 from 2026-10-01, 3 monthly instalments, 11.93% assumed after the table | Instalment $336.56, final instalment $336.56, total paid $1,009.68, GIC $9.68, last instalment 2026-12-01, 0 days at the assumed rate
-One instalment pays the debt on the first day, with no GIC | $2,500.00 from 2026-08-20, 1 weekly instalment, 11.93% assumed after the table | Instalment $2,500.00, final instalment $2,500.00, total paid $2,500.00, GIC $0.00, last instalment 2026-08-20, 0 days at the assumed rate
-Weekly instalments across the 1 October 2026 rate change | $5,000.00 from 2026-09-17, 4 weekly instalments, 11.93% assumed after the table | Instalment $1,254.11, final instalment $1,254.14, total paid $5,016.47, GIC $16.47, last instalment 2026-10-08, 0 days at the assumed rate
-A leap year divides by 366, and 31 January falls back to 29 February | $10,000.00 from 2024-01-31, 3 monthly instalments, 11.93% assumed after the table | Instalment $3,364.12, final instalment $3,364.12, total paid $10,092.36, GIC $92.36, last instalment 2024-03-31, 0 days at the assumed rate
-Fortnightly instalments across a year end and a rate change | $3,000.00 from 2025-12-18, 3 fortnightly instalments, 11.93% assumed after the table | Instalment $1,004.07, final instalment $1,004.09, total paid $3,012.23, GIC $12.23, last instalment 2026-01-15, 0 days at the assumed rate
-A plan past March 2027 uses the assumed rate for 197 days | $20,000.00 from 2026-11-15, 12 monthly instalments, 11.93% assumed after the table | Instalment $1,758.09, final instalment $1,758.12, total paid $21,097.11, GIC $1,097.11, last instalment 2027-10-15, 197 days at the assumed rate
-An assumed 9% after March 2027 lowers the GIC on the same plan | $20,000.00 from 2026-11-15, 12 monthly instalments, 9% assumed after the table | Instalment $1,749.72, final instalment $1,749.74, total paid $20,996.66, GIC $996.66, last instalment 2027-10-15, 197 days at the assumed rate
-$1,000,000 for 7 days, one of them at the July to September 2026 rate | $1,000,000.00 from 2026-09-30, 2 weekly instalments, 11.93% assumed after the table | Instalment $500,551.21, final instalment $500,551.22, total paid $1,001,102.43, GIC $1,102.43, last instalment 2026-10-07, 0 days at the assumed rate
-A start before July 1999 has no published rate | $1,000.00 from 1999-06-30, 3 monthly instalments, 11.93% assumed after the table | Refused: enter a start date from 1999-07-01 to 2099-12-31
-A nil debt has nothing to pay by instalments | $0.00 from 2026-10-01, 3 monthly instalments, 11.93% assumed after the table | Refused: enter a debt above nil
-More than 120 instalments | $1,000.00 from 2026-10-01, 121 weekly instalments, 11.93% assumed after the table | Refused: enter a whole number between 1 and 120
+$20,000 by 6 monthly instalments across the 1 January 2027 rate change | $20,000.00 from 1 October 2026, 6 monthly instalments, 11.93% assumed after the table | Instalment $3,414.65, final instalment $3,414.66, total paid $20,487.91, GIC $487.91, last instalment 1 March 2027, 0 days at the assumed rate
+Hand-worked: $1,000 by 3 monthly instalments inside one quarter | $1,000.00 from 1 October 2026, 3 monthly instalments, 11.93% assumed after the table | Instalment $336.56, final instalment $336.56, total paid $1,009.68, GIC $9.68, last instalment 1 December 2026, 0 days at the assumed rate
+One instalment pays the debt on the first day, with no GIC | $2,500.00 from 20 August 2026, 1 weekly instalment, 11.93% assumed after the table | Instalment $2,500.00, final instalment $2,500.00, total paid $2,500.00, GIC $0.00, last instalment 20 August 2026, 0 days at the assumed rate
+Weekly instalments across the 1 October 2026 rate change | $5,000.00 from 17 September 2026, 4 weekly instalments, 11.93% assumed after the table | Instalment $1,254.11, final instalment $1,254.14, total paid $5,016.47, GIC $16.47, last instalment 8 October 2026, 0 days at the assumed rate
+A leap year divides by 366, and 31 January falls back to 29 February | $10,000.00 from 31 January 2024, 3 monthly instalments, 11.93% assumed after the table | Instalment $3,364.12, final instalment $3,364.12, total paid $10,092.36, GIC $92.36, last instalment 31 March 2024, 0 days at the assumed rate
+Fortnightly instalments across a year end and a rate change | $3,000.00 from 18 December 2025, 3 fortnightly instalments, 11.93% assumed after the table | Instalment $1,004.07, final instalment $1,004.09, total paid $3,012.23, GIC $12.23, last instalment 15 January 2026, 0 days at the assumed rate
+A plan past March 2027 uses the assumed rate for 197 days | $20,000.00 from 15 November 2026, 12 monthly instalments, 11.93% assumed after the table | Instalment $1,758.09, final instalment $1,758.12, total paid $21,097.11, GIC $1,097.11, last instalment 15 October 2027, 197 days at the assumed rate
+An assumed 9% after March 2027 lowers the GIC on the same plan | $20,000.00 from 15 November 2026, 12 monthly instalments, 9% assumed after the table | Instalment $1,749.72, final instalment $1,749.74, total paid $20,996.66, GIC $996.66, last instalment 15 October 2027, 197 days at the assumed rate
+$1,000,000 for 7 days, one of them at the July to September 2026 rate | $1,000,000.00 from 30 September 2026, 2 weekly instalments, 11.93% assumed after the table | Instalment $500,551.21, final instalment $500,551.22, total paid $1,001,102.43, GIC $1,102.43, last instalment 7 October 2026, 0 days at the assumed rate
+A start before July 1999 has no published rate | $1,000.00 from 30 June 1999, 3 monthly instalments, 11.93% assumed after the table | Refused: enter a start date from 1 July 1999 to 31 December 2099
+A nil debt has nothing to pay by instalments | $0.00 from 1 October 2026, 3 monthly instalments, 11.93% assumed after the table | Refused: enter a debt above nil
+More than 120 instalments | $1,000.00 from 1 October 2026, 121 weekly instalments, 11.93% assumed after the table | Refused: enter a whole number between 1 and 120
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -84,6 +92,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - quarterly GIC rate table: https://duguid.com.au/rates/general-interest-charge/
+- Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
+- General interest charge (GIC) rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
+- rate table CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
+- Payment plans: https://www.ato.gov.au/individuals-and-families/paying-the-ato/help-with-paying/payment-plans
+- not tax deductible: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/deny-deductions-for-ato-interest-charges
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

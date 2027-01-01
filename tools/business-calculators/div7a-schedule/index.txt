@@ -20,6 +20,14 @@ Rates to 2026-27 are the ATO’s, also in the Division 7A benchmark rate table. 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: loan made 1 October 2022, in 2022-23, $100,000.00 not repaid at 30 June 2023, 7-year unsecured term, benchmark rate after 2026-27 assumed at 8.77%, repayments: the minimum each year, no funding dividend worked. Minimum yearly repayment for 2023-24 $19,384.96 Repaid from 2023-24 to 2029-30 $137,086.99 Interest at the benchmark rates $37,086.99 Not repaid at 30 June 2030 $0.00 Shortfall taken to be a dividend $0.00 Figures from 2027-28 on are a projection on your assumed benchmark rate of 8.77%, as the ATO has published rates only to 2026-27.
 
+## Sources applied
+
+- Minimum yearly repayment, term and dividend: sections 109E and 109N of the Income Tax Assessment Act 1936 (compilation 193, 1 October 2026), read 17 November 2026. Each year’s minimum is the loan not repaid at the end of the previous year times the year’s benchmark rate, divided by 1 minus (1 ÷ (1 + the rate)) raised to the remaining term (subsection 109E(6)). The remaining term is the loan’s term, here the 7 or 25 years subsection 109N(3) allows, less the years since the year the loan was made. A payment short of the minimum, with the loan not repaid by the end of the year, makes the shortfall a dividend at the end of that year (subsections 109E(1) and (2)), limited by section 109Y.
+- Interest and balance: the benchmark rate on the balance from time to time (subsection 109E(7)), as ATO: Loans by private companies (last updated 2 July 2026) works it, read 17 November 2026: interest runs on the daily balance in arrears, a repayment reduces the balance from the day it is made, and a repayment meets the year’s interest first and the rest repays the loan. The amount not repaid is the opening balance plus the interest less the repayments, so interest a repayment leaves unpaid adds to it and the principal shows as negative. With each repayment on 30 June, the year is the opening balance to 29 June and the reduced balance on 30 June, each period’s interest rounded half up to the cent, over 366 days in a year that holds 29 February. The Act prescribes no rounding or day count.
+- Rates: 4.52% for 2021-22, 4.77% for 2022-23, 8.27% for 2023-24, 8.77% for 2024-25, 8.37% for 2025-26 and 8.77% for 2026-27, from ATO: Division 7A benchmark interest rate (last updated 1 July 2026), read 17 November 2026. Later years use the rate you assume.
+- Funding dividend: arithmetic on the marginal rate you supply. An unfranked dividend D leaves D × (1 − the marginal rate); a fully franked one is grossed up by its franking credit, taxed at the marginal rate and the credit offset, which leaves D × (1 − the marginal rate) ÷ (1 − the corporate rate). Each is rounded up to the cent.
+- Supplied by you: the date, the amount, the term, the assumed rate, the repayments, the marginal rate and the answers on refinancing, interposed entities and early repayments. Whether the loan complies with subsection 109N(1) is not checked here.
+
 ## Loan balance and interest chart
 
 The interactive chart needs JavaScript. Use the calculator results for the figures.
@@ -61,19 +69,19 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Division 7A loan schedule calculator
 
 Case | Inputs | Result
-Minimum repayments over 7 years, projected from 2027-28 | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '' | first minimum $19,384.96, repaid $137,086.99, interest $37,086.99, last year 2029-30, not repaid $0.00, shortfall $0.00, projected from 2027-28
-A larger first repayment lowers every later minimum | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '40000' | first minimum $19,384.96, repaid $130,395.95, interest $30,395.95, last year 2029-30, not repaid $0.00, shortfall $0.00, projected from 2027-28
-A second-year repayment short of the minimum is a dividend, and the schedule stops | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '; 10000' | first minimum $19,384.96, repaid $29,384.96, interest $16,058.05, last year 2024-25, not repaid $86,673.09, shortfall $9,677.59, no projected year
-Repaying the balance and interest to 29 June ends the loan early | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '50000; 63353.99' | first minimum $19,384.96, repaid $113,353.99, interest $13,353.99, last year 2024-25, not repaid $0.00, shortfall $0.00, no projected year
-A 25-year secured loan made in 2026-27 is projected throughout | Made 2027-01-15, $500,000.00, 25 years, 8.77% assumed, repayments '' | first minimum $49,957.64, repaid $1,248,437.49, interest $748,437.49, last year 2051-52, not repaid $0.00, shortfall $0.00, projected from 2027-28
-A higher assumed rate raises only the projected years | Made 2022-10-01, $100,000.00, 7 years, 10% assumed, repayments '' | first minimum $19,384.96, repaid $138,384.15, interest $38,384.15, last year 2029-30, not repaid $0.00, shortfall $0.00, projected from 2027-28
-A loan made on 1 July 2020 starts at the 2021-22 rate | Made 2020-07-01, $1,000.00, 7 years, 8.77% assumed, repayments '' | first minimum $169.83, repaid $1,287.84, interest $287.84, last year 2027-28, not repaid $0.00, shortfall $0.00, projected from 2027-28
-A loan made before 4 December 1997 | Made 1997-12-03, $100,000.00, 7 years, 8.77% assumed, repayments '' | Refused: division 7A reaches a loan made before 4 December 1997 only once its term or amount is varied (subsection 109D(5)); this page does not work one
-A loan made on 4 December 1997, before the published rates | Made 1997-12-04, $100,000.00, 7 years, 8.77% assumed, repayments '' | Refused: enter a loan made from 1 July 2020 to 30 June 2027: the ATO’s published rates start with 2021-22
-A loan made through an interposed entity | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '', interposed | Refused: this page does not work a loan made through an interposed entity (Subdivision E of Division 7A)
-A repayment above the amount that repays the loan on 30 June | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '108247.41' | Refused: the 2023-24 repayment is more than $108,247.40, which repays the loan on 30 June
-Repayments after the loan is repaid | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '50000; 63353.99; 1' | Refused: the loan is repaid in 2024-25; leave out the repayments after it
-More repayments than years of the term | Made 2022-10-01, $100,000.00, 7 years, 8.77% assumed, repayments '1;1;1;1;1;1;1;1' | Refused: enter no more than 7 repayments, one for each year of the term
+Minimum repayments over 7 years, projected from 2027-28 | Made 1 October 2022, $100,000.00, 7 years, 8.77% assumed, repayments '' | first minimum $19,384.96, repaid $137,086.99, interest $37,086.99, last year 2029-30, not repaid $0.00, shortfall $0.00, projected from 2027-28
+A larger first repayment lowers every later minimum | Made 1 October 2022, $100,000.00, 7 years, 8.77% assumed, repayments '40000' | first minimum $19,384.96, repaid $130,395.95, interest $30,395.95, last year 2029-30, not repaid $0.00, shortfall $0.00, projected from 2027-28
+A second-year repayment short of the minimum is a dividend, and the schedule stops | Made 1 October 2022, $100,000.00, 7 years, 8.77% assumed, repayments '; 10000' | first minimum $19,384.96, repaid $29,384.96, interest $16,058.05, last year 2024-25, not repaid $86,673.09, shortfall $9,677.59, no projected year
+Repaying the balance and interest to 29 June ends the loan early | Made 1 October 2022, $100,000.00, 7 years, 8.77% assumed, repayments '50000; 63353.99' | first minimum $19,384.96, repaid $113,353.99, interest $13,353.99, last year 2024-25, not repaid $0.00, shortfall $0.00, no projected year
+A 25-year secured loan made in 2026-27 is projected throughout | Made 15 January 2027, $500,000.00, 25 years, 8.77% assumed, repayments '' | first minimum $49,957.64, repaid $1,248,437.49, interest $748,437.49, last year 2051-52, not repaid $0.00, shortfall $0.00, projected from 2027-28
+A higher assumed rate raises only the projected years | Made 1 October 2022, $100,000.00, 7 years, 10% assumed, repayments '' | first minimum $19,384.96, repaid $138,384.15, interest $38,384.15, last year 2029-30, not repaid $0.00, shortfall $0.00, projected from 2027-28
+A loan made on 1 July 2020 starts at the 2021-22 rate | Made 1 July 2020, $1,000.00, 7 years, 8.77% assumed, repayments '' | first minimum $169.83, repaid $1,287.84, interest $287.84, last year 2027-28, not repaid $0.00, shortfall $0.00, projected from 2027-28
+A loan made before 4 December 1997 | Made 3 December 1997, $100,000.00, 7 years, 8.77% assumed, repayments '' | Refused: division 7A reaches a loan made before 4 December 1997 only once its term or amount is varied (subsection 109D(5)); this page does not work one
+A loan made on 4 December 1997, before the published rates | Made 4 December 1997, $100,000.00, 7 years, 8.77% assumed, repayments '' | Refused: enter a loan made from 1 July 2020 to 30 June 2027: the ATO’s published rates start with 2021-22
+A loan made through an interposed entity | Made 1 October 2022, $100,000.00, 7 years, 8.77% assumed, repayments '', interposed | Refused: this page does not work a loan made through an interposed entity (Subdivision E of Division 7A)
+A repayment above the amount that repays the loan on 30 June | Made 1 October 2022, $100,000.00, 7 years, 8.77% assumed, repayments '108247.41' | Refused: the 2023-24 repayment is more than $108,247.40, which repays the loan on 30 June
+Repayments after the loan is repaid | Made 1 October 2022, $100,000.00, 7 years, 8.77% assumed, repayments '50000; 63353.99; 1' | Refused: the loan is repaid in 2024-25; leave out the repayments after it
+More repayments than years of the term | Made 1 October 2022, $100,000.00, 7 years, 8.77% assumed, repayments '1;1;1;1;1;1;1;1' | Refused: enter no more than 7 repayments, one for each year of the term
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -99,6 +107,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - Division 7A benchmark rate table: https://duguid.com.au/rates/div7a-benchmark-rate/
+- Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
+- ATO: Loans by private companies: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/private-company-benefits-division-7a-dividends/in-detail/division-7a-loans
+- ATO: Division 7A benchmark interest rate: https://www.ato.gov.au/tax-rates-and-codes/division-7a-benchmark-interest-rate
 - Division 7A minimum yearly repayment calculator: https://duguid.com.au/tools/business-calculators/div7a/
 - ATO Division 7A calculator and decision tool: https://www.ato.gov.au/calculators-and-tools/division-7a-calculator-and-decision-tool
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/div7a-schedule/

@@ -66,11 +66,13 @@ function terms(text) {
   return words(text).map((word) => ({ word, one: singular(word), stem: stem(word) }));
 }
 
-/** Everyday words and the instrument's words for the same thing. Plain synonyms only: a
- * word that needs a tax judgement to place, such as 'ute', is left out.
+/** Everyday words and the instrument's words for the same thing. Plain synonyms only:
+ * where a tax judgement places the asset, as the load a ute carries does, the word finds every
+ * candidate and the reader chooses.
  * @type {Record<string, string>} */
 export const SYNONYMS = {
   aircon: 'air conditioning',
+  airconditioner: 'air conditioner',
   coolroom: 'cool room',
   copier: 'photo copying',
   couch: 'sofa',
@@ -78,7 +80,10 @@ export const SYNONYMS = {
   lawnmower: 'lawn mower',
   motorbike: 'motorcycle',
   photocopier: 'photo copying',
+  smartphone: 'mobile phone',
   tv: 'television',
+  ute: 'load one tonne',
+  xray: 'x ray',
 };
 
 /** The text with each stretch from a '(' to the next ')' replaced by a space. @param {string} text */

@@ -10,6 +10,7 @@
 // read in the AustLII consolidation of Schedule 1 on 27 November 2026. Shares are worked in the command's 40-digit context.
 
 import { add, cents, cmp, d, div, isFiniteDec, isPlainDecimal, isZero, mul, parse, quantize, str, sub } from './exact-decimal.mjs';
+import { longDay } from './aa-command.mjs';
 import { formAmount } from './form-amount.mjs';
 import { fieldError, requireFields } from './money.mjs';
 
@@ -302,7 +303,7 @@ const percent = (rate) => String(Number((Number(rate) * 100).toPrecision(12)));
 export function frcgwInputsText(x, aud) {
   const vendors = x.vendors.map((/** @type {Record<string, string>} */ v, /** @type {number} */ i) => `vendor ${i + 1}: interest ${v.interest}, ${DOCUMENT_WORDS[/** @type {keyof typeof DOCUMENT_WORDS} */ (v.document)] ?? v.document}`
     + `${v.document === 'variation' ? ` at ${percent(v.rate)}% up to ${aud(Number(v.maximum_price))}` : ''}`);
-  return `Contract ${x.acquisition_date}; ${ASSET_WORDS[/** @type {keyof typeof ASSET_WORDS} */ (x.asset)] ?? x.asset}, market value ${aud(Number(x.market_value))}, `
+  return `Contract ${longDay(x.acquisition_date)}; ${ASSET_WORDS[/** @type {keyof typeof ASSET_WORDS} */ (x.asset)] ?? x.asset}, market value ${aud(Number(x.market_value))}, `
     + `purchase price ${aud(Number(x.cost_base_first_element))}${Number(x.option_payments) ? `, option fee ${aud(Number(x.option_payments))}` : ''}; ${vendors.join('; ')}`;
 }
 
@@ -332,11 +333,18 @@ export function frcgwResult(value, aud) {
       const n = [1, 2, 3].filter((row) => value(`vendor-${row}-interest`).trim() !== '')[Number(refused[1]) - 1];
       throw fieldError(`Enter the varied rate for vendor ${n} from 0 to 1, such as 0.05 for 5%.`, `vendor-${n}-rate`);
     }
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    const [, full] = /^A varied rate cannot exceed the full rate of (\S+) for/.exec(message) ?? [];
+    if (full) {
+      const n = [1, 2, 3].find((row) => value(`vendor-${row}-interest`).trim() !== '' && value(`vendor-${row}-document`) === 'variation' && Number(value(`vendor-${row}-rate`)) > Number(full));
+      throw fieldError(message, `vendor-${n}-rate`);
+    }
+    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)]; // eslint-disable-line security/detect-object-injection -- the code is the engine's own
+    if (code === 'foreign_resident_withholding.option_exceeds_price') throw fieldError(words, 'option');
     throw words ? new Error(words) : error;
   }
   const rows = [['Withholding base (first element of the cost base less any option fee)', aud(Number(r.amounts.withholding_base))],
-    [`Rate for a contract on ${r.acquisition_date}`, `${percent(r.rates.rate)}%`]];
+    [`Rate for a contract on ${longDay(r.acquisition_date)}`, `${percent(r.rates.rate)}%`]];
   r.vendors.forEach((v, i) => rows.push([`Vendor ${i + 1}: ${v.basis}`, aud(Number(v.amount))]));
   const principal = rows.push(['Amount to pay the ATO at settlement', aud(Number(r.amounts.amount_payable))]) - 1;
   return { inputs: frcgwInputsText(input, aud), rows, principal,

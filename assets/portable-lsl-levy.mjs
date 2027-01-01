@@ -340,7 +340,8 @@ export function plslFormInput(value) {
 export function plslInputsText(x, aud) {
   const place = PLACES[/** @type {keyof typeof PLACES} */ (x.jurisdiction)];
   const industry = INDUSTRIES[/** @type {keyof typeof INDUSTRIES} */ (x.scheme)];
-  const basis = 'project_cost' in x ? `project cost ${aud(Number(x.project_cost))}` : `ordinary wages ${aud(Number(x.ordinary_wages))}`;
+  const wages = x.jurisdiction === 'sa' ? 'gross remuneration' : 'ordinary wages';
+  const basis = 'project_cost' in x ? `project cost ${aud(Number(x.project_cost))}` : `${wages} ${aud(Number(x.ordinary_wages))}`;
   const extra = 'paid_on_time' in x ? `; ${x.paid_on_time ? 'paid on time' : 'not paid on time'}` : '';
   return `${x.year}; ${place} ${industry}; ${basis}${extra}${x.partial_exemption ? '; partial exemption' : ''}`;
 }
@@ -366,7 +367,8 @@ export function plslResult(value, aud) {
     throw Object.assign(new Error('There is no portable long service leave scheme for that industry in that state or territory here: choose another industry.'), { field: 'scheme' });
   }
   const percent = (/** @type {string} */ rate) => `${String(Number((Number(rate) * 100).toFixed(4)))}%`;
-  const rows = [['Board', r.authority_board], ['Levied on', r.basis === 'project_cost' ? 'The cost of the building or construction work' : 'Ordinary wages']];
+  const wages = r.jurisdiction === 'sa' ? 'Gross remuneration, as the scheme defines it' : 'Ordinary wages';
+  const rows = [['Board', r.authority_board], ['Levied on', r.basis === 'project_cost' ? 'The cost of the building or construction work' : wages]];
   if (r.rates.rate) rows.push(['Rate', percent(r.rates.rate)]);
   else rows.push(['Rate', `${percent(r.rates.combined_rate)} in 3 parts`]);
   if (r.rates.threshold) rows.push(['No levy below', aud(Number(r.rates.threshold))]);

@@ -28,9 +28,16 @@ A small business entity has aggregated turnover under $10 million and has chosen
 
 The limits turn on the dates: the asset is written off in the income year it is first used or installed ready for use, and some limits apply only to an asset first acquired after a budget’s 7.30 pm announcement. Where the limit turns on acquisition after a budget, an asset acquired on that budget day itself (12 May 2015, 2 April 2019 or 6 October 2020) is refused, as the calculator takes dates, not times.
 
-The cost is the asset’s whole cost; it must be less than the limit. The deduction is the cost times the share of use for a taxable purpose. An asset at or above the limit goes into the small business pool, or for other entities is depreciated under Division 40.
+The cost is the asset’s whole cost; it must be less than the limit. Leave out any GST you can claim as a credit; include GST you cannot claim. The deduction is the cost times the share of use for a taxable purpose. An asset at or above the limit goes into the small business pool, or for other entities is depreciated under Division 40.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; a small business entity using simplified depreciation; first acquired 18 November 2025, first used 18 November 2025; cost $6,800.00, taxable use 80%. Taxable purpose proportion of the cost $5,440.00 Instant asset write-off deduction $5,440.00 Cost limit less than $20,000.00 IT(TP)A 1997 s 328-180(4)(d): less than $20,000 for an asset first acquired from 7.30 pm on 12 May 2015 and first used or installed ready for use from 1 July 2023 to 30 June 2026.
+
+## Sources applied
+
+- Small business entities: section 328-180 of the Income Tax Assessment Act 1997, sections 328-180 and 328-181 of the Income Tax (Transitional Provisions) Act 1997 on the ATO’s legal database, and Schedule 2 items 3 and 15 of the Treasury Laws Amendment (Tax Reform No. 2) Act 2026, read for the command on 23 November 2026. The limit is $20,000 for an asset first used from 1 July 2026; $20,000 from 1 July 2023 to 30 June 2026 and $150,000 from 12 March 2020 to 30 June 2021, each for an asset first acquired after 7.30 pm on 12 May 2015; no limit for an asset held and first used from 7.30 pm on 6 October 2020 to 30 June 2023; otherwise $1,000.
+- Medium sized businesses: section 40-82 of the Income Tax Assessment Act 1997, read for the command on 23 November 2026: less than $150,000 for an asset first acquired from 7.30 pm on 2 April 2019 to 31 December 2020 and first used from 12 March 2020 to 30 June 2021. Temporary full expensing, sections 40-145 to 40-190 of the Income Tax (Transitional Provisions) Act 1997, displaces it from 6 October 2020.
+- Examples: the ATO’s Instant asset write-off for eligible businesses (last updated 28 August 2026), read 26 November 2026: Fiona’s $6,800 computer used 80% for business ($5,440 written off) and Daryl’s $40,000 ute used 40% for business ($16,000 to the pool).
+- Supplied by you: the entity and its choice of simplified depreciation, the dates first acquired and first used, the cost and the taxable use.
 
 ## How the instant asset write-off calculator works
 
@@ -90,6 +97,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- section 328-180 of the Income Tax Assessment Act 1997: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/328-180
+- 328-180: https://www.ato.gov.au/law/view/document?docid=PAC/19970040/328-180
+- 328-181: https://www.ato.gov.au/law/view/document?docid=PAC/19970040/328-181
+- Treasury Laws Amendment (Tax Reform No. 2) Act 2026: https://www.legislation.gov.au/C2026A00071/asmade/text
+- 40-82: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-82
+- Instant asset write-off for eligible businesses: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/simpler-depreciation-for-small-business/instant-asset-write-off
 - australian-accounting: https://github.com/ryanduguid/australian-accounting
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/instant-asset-write-off/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

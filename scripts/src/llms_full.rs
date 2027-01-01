@@ -155,6 +155,11 @@ pub(crate) fn visible_main(html: &str) -> Result<String, String> {
     }
     let stripped = re(WAYFINDING_NAV_PATTERN, S | I).sub(" ", &matches[0]);
     let stripped = re(CALC_YEAR_NOTE_PATTERN, S | I).sub(" ", &stripped);
+    // A calculator page shows its sources only once its script runs; a text copy has no script.
+    let stripped = stripped.replace(
+        r#"<div class="sources-applied" hidden>"#,
+        r#"<div class="sources-applied">"#,
+    );
     Ok(core::visible_html(&stripped))
 }
 

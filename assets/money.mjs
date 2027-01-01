@@ -27,6 +27,9 @@ export function number(value, { min = 0, max = 1e9, places = 2, integer = false,
 /** A refusal that names the form field to mark. @param {string} message @param {string} field */
 export const fieldError = (message, field) => Object.assign(new Error(message), { field });
 
+/** A count with its unit: '1 day', '365 days'. @param {string | number} n @param {string} unit */
+export const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
+
 /** A command's text for a page, which is a calculator to its reader. @param {string} text */
 export const pageWords = (text) => text.replace(/\bth(?:is|e) command\b/g, 'this calculator');
 
@@ -102,6 +105,10 @@ export const ratioCents = (numerator, denominator) => {
   }
   return (2n * numerator + denominator) / (2n * denominator);
 };
+/** A Northern Territory tax liability of numerator / denominator cents, down to a multiple of 5 cents: Taxation Administration
+ * Act 2007 (NT) s 27, for stamp duty and payroll tax (s 3A(1)). Apply it once, to the exact liability and to no part of it.
+ * @param {bigint} numerator @param {bigint} denominator @returns {bigint} cents */
+export const fiveCentsDown = (numerator, denominator) => numerator / (5n * denominator) * 5n;
 /** @param {bigint} numerator @param {bigint} denominator */
 export const ratioMoney = (numerator, denominator) => Number(ratioCents(numerator, denominator)) / 100;
 // Percentages round half away from zero to 0.01, as Excel's ROUND does, from the

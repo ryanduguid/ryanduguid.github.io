@@ -18,7 +18,8 @@ function taxInvoiceSchema(kit, treatments, maxLines) {
     treatment: choice([...treatments], '"taxable", "gst-free" or "input-taxed".'),
   }, ['description', 'quantity', 'unitPrice', 'treatment']);
   return record({
-    issuedBy: choice(['supplier', 'recipient'], '"supplier" for a tax invoice; "recipient" for a recipient created tax invoice (RCTI). "supplier" when omitted.'),
+    issuedBy: choice(['supplier', 'recipient', 'unregistered'], '"supplier" for a tax invoice; "recipient" for a recipient created tax invoice (RCTI); '
+      + '"unregistered" for an invoice with no GST from a supplier not registered for GST, whatever the lines say of GST. "supplier" when omitted.'),
     supplierName: words('Supplier’s legal or registered business name (at most 200 characters).'),
     supplierAbn: words('Supplier’s ABN: 11 digits, optionally separated by spaces.'),
     supplierAddress: words('Supplier’s address; optional.'),

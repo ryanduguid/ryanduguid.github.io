@@ -20,6 +20,13 @@ const result = (page, changes) => individualResult(page, formReader(FORMS.get(pa
 const row = (r, label) => r.rows.find(([name]) => name === label)?.[1];
 const money = (text) => Number(text.replace(/[$,]/g, ''));
 
+test('2 jobs are entered as 1 yearly total, which shows a study loan repayment neither job shows alone', () => {
+  const repayment = (salary) => row(result('take-home-pay', { year: '2026-27', period: 'year', salary, 'study-loan': 'yes' }), 'Study and training loan repayment');
+  assert.deepEqual(['55000', '25000', '80000'].map(repayment), ['$0.00', '$0.00', '$1,420.80']);
+  assert.match(FORMS.get('take-home-pay'), /With 2 jobs, enter the total of both as a yearly salary/);
+  assert.match(FORMS.get('study-loan'), /With 2 jobs, enter the taxable income from both together/);
+});
+
 test('a fortnightly take-home pay shows the PAYG withheld each pay and the year’s difference', () => {
   const r = result('take-home-pay', { year: '2025-26', period: 'fortnight', salary: '3000', 'study-loan': 'yes' });
   const each = money(row(r, 'PAYG withheld each fortnight, with the study loan component'));
@@ -236,7 +243,7 @@ test('a novated electric car with costs above its taxable value also shows the c
 test('a car that is not exempt is worked by the employee contribution method alone', () => {
   // Held over 4 years, the base value falls by a third: 20% of $40,000 is $8,000.
   const r = result('novated-lease', { kind: 'other', residency: 'foreign', 'gst-costs': '0', 'other-costs': '12000',
-    'other-supply': 'yes', reduced: 'yes', 'study-loan': 'yes', cover: 'no' });
+    'other-supply': 'yes', reduced: 'yes', 'first-used': '2022-03-01', 'study-loan': 'yes', cover: 'no' });
   assert.equal(row(r, 'Electric car exemption'), 'does not apply: it is not a battery electric or hydrogen fuel cell car');
   assert.equal(row(r, 'Employee contribution method: after-tax contribution'), '$8,000.00');
   assert.equal(row(r, 'Employee contribution method: from pre-tax salary'), '$4,727.27');
