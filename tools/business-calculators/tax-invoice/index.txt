@@ -60,7 +60,7 @@ Only an ABN’s check digits are tested: confirm on ABN Lookup that it is active
 
 A recipient may issue an RCTI only when the Determination allows it: check sections 6 to 8 before choosing Yes.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Issued by the supplier on 2026-11-26; 3 lines, prices including GST, the total invoice rule. Total price $187.00 GST $17.00 Document Tax invoice Wording Each supply is taxable. Total price includes GST. Download the invoice to print it or save it as PDF. A valid check digit does not show an ABN is active or registered for GST.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Issued by the supplier on 26 November 2026; 3 lines, prices including GST, the total invoice rule. Total price $187.00 GST $17.00 Document Tax invoice Wording Each supply is taxable. Total price includes GST. Download the invoice to print it or save it as PDF. A valid check digit does not show an ABN is active or registered for GST.
 
 Download the invoice to print
 
@@ -102,18 +102,18 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Tax invoice generator
 
 Case | Inputs | Result
-GSTR 2013/1 example 2: 20 pens, 10 boxes of staples and 4 staplers, $187.00 with $17.00 GST, one-eleventh exactly | Issued by the supplier on 2026-11-26; 3 lines, prices including GST, the total invoice rule | Tax invoice, total price $187.00, GST $17.00
-Total invoice rule: 3 lines of $10.06 have $2.7436 GST, rounded once to $2.74 | Issued by the supplier on 2026-11-26; 3 lines, prices including GST, the total invoice rule | Tax invoice, total price $30.18, GST $2.74
-Taxable supply rule: each $10.06 line’s $0.9145 GST rounds to $0.91, so $2.73 | Issued by the supplier on 2026-11-26; 3 lines, prices including GST, the taxable supply rule | Tax invoice, total price $30.18, GST $2.73
-Prices excluding GST, total invoice rule: 10% of $100.10 is $10.01, total $110.11 | Issued by the supplier on 2026-11-26; 2 lines, prices excluding GST, the total invoice rule | Tax invoice, total price $110.11, GST $10.01
-Prices excluding GST, taxable supply rule: $10.005 and $0.005 each round up, $10.02 | Issued by the supplier on 2026-11-26; 2 lines, prices excluding GST, the taxable supply rule | Tax invoice, total price $110.12, GST $10.02
-Mixed: $55.00 taxable with $5.00 GST and $20.00 GST-free | Issued by the supplier on 2026-11-26; 2 lines, prices including GST, the total invoice rule | Tax invoice, total price $75.00, GST $5.00
-No taxable supply: headed Invoice, no GST | Issued by the supplier on 2026-11-26; 1 line, prices including GST, the total invoice rule | Invoice, total price $50.00, GST $0.00
-$999.99 without the recipient: under $1,000, so not required | Issued by the supplier on 2026-11-26; 1 line, prices including GST, the total invoice rule | Tax invoice, total price $999.99, GST $90.91
-$1,000.00 without the recipient’s name or ABN is refused | Issued by the supplier on 2026-11-26; 1 line, prices including GST, the total invoice rule | Refused: to be a tax invoice, enter the recipient’s name or ABN, as the total price is $1,000 or more
-A supplier ABN with a wrong digit is refused | Issued by the supplier on 2026-11-26; 3 lines, prices including GST, the total invoice rule | Refused: to be a tax invoice, enter a supplier ABN that passes the check digit test (51 824 753 557 fails it)
-RCTI: both ABNs (the recipient’s from ASIC’s worked example ACN), GST payable by the supplier | Issued by the recipient on 2026-11-26; 1 line, prices including GST, the total invoice rule | Recipient created tax invoice, total price $1,100.00, GST $100.00
-RCTI without confirming the Determination allows it is refused | Issued by the recipient on 2026-11-26; 1 line, prices including GST, the total invoice rule | Refused: to be a recipient created tax invoice, enter confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI
+GSTR 2013/1 example 2: 20 pens, 10 boxes of staples and 4 staplers, $187.00 with $17.00 GST, one-eleventh exactly | Issued by the supplier on 26 November 2026; 3 lines, prices including GST, the total invoice rule | Tax invoice, total price $187.00, GST $17.00
+Total invoice rule: 3 lines of $10.06 have $2.7436 GST, rounded once to $2.74 | Issued by the supplier on 26 November 2026; 3 lines, prices including GST, the total invoice rule | Tax invoice, total price $30.18, GST $2.74
+Taxable supply rule: each $10.06 line’s $0.9145 GST rounds to $0.91, so $2.73 | Issued by the supplier on 26 November 2026; 3 lines, prices including GST, the taxable supply rule | Tax invoice, total price $30.18, GST $2.73
+Prices excluding GST, total invoice rule: 10% of $100.10 is $10.01, total $110.11 | Issued by the supplier on 26 November 2026; 2 lines, prices excluding GST, the total invoice rule | Tax invoice, total price $110.11, GST $10.01
+Prices excluding GST, taxable supply rule: $10.005 and $0.005 each round up, $10.02 | Issued by the supplier on 26 November 2026; 2 lines, prices excluding GST, the taxable supply rule | Tax invoice, total price $110.12, GST $10.02
+Mixed: $55.00 taxable with $5.00 GST and $20.00 GST-free | Issued by the supplier on 26 November 2026; 2 lines, prices including GST, the total invoice rule | Tax invoice, total price $75.00, GST $5.00
+No taxable supply: headed Invoice, no GST | Issued by the supplier on 26 November 2026; 1 line, prices including GST, the total invoice rule | Invoice, total price $50.00, GST $0.00
+$999.99 without the recipient: under $1,000, so not required | Issued by the supplier on 26 November 2026; 1 line, prices including GST, the total invoice rule | Tax invoice, total price $999.99, GST $90.91
+$1,000.00 without the recipient’s name or ABN is refused | Issued by the supplier on 26 November 2026; 1 line, prices including GST, the total invoice rule | Refused: to be a tax invoice, enter the recipient’s name or ABN, as the total price is $1,000 or more
+A supplier ABN with a wrong digit is refused | Issued by the supplier on 26 November 2026; 3 lines, prices including GST, the total invoice rule | Refused: to be a tax invoice, enter a supplier ABN that passes the check digit test (51 824 753 557 fails it)
+RCTI: both ABNs (the recipient’s from ASIC’s worked example ACN), GST payable by the supplier | Issued by the recipient on 26 November 2026; 1 line, prices including GST, the total invoice rule | Recipient created tax invoice, total price $1,100.00, GST $100.00
+RCTI without confirming the Determination allows it is refused | Issued by the recipient on 26 November 2026; 1 line, prices including GST, the total invoice rule | Refused: to be a recipient created tax invoice, enter confirmation that the Recipient Created Tax Invoice Determination 2023 allows this RCTI
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

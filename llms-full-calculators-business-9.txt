@@ -162,7 +162,7 @@ South Australian trust rates, worked by hand | South Australia, trust rates, $50
 Tasmania’s foreign investor land tax surcharge guideline, example 1 | Tasmania, foreign or absentee owner, $400,000.00, surcharge value $400,000.00 | Land tax $1,287.50, surcharge $8,000.00, total $9,287.50
 The ACT’s foreign ownership surcharge, worked by hand | Australian Capital Territory, foreign or absentee owner, $600,000.00 | Land tax $7,418.00, surcharge $4,500.00, total $11,918.00
 Western Australia has no trust rates here | Western Australia, trust rates, $1,500,000.00 | Refused: this calculator has no trust rates for Western Australia
-Cents are refused | New South Wales, $1,100,000.50 | Refused: enter a whole number between 0 and 1000000000
+Cents are refused | New South Wales, $1,100,000.50 | Refused: enter a whole number between 0 and 1,000,000,000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -398,7 +398,7 @@ South Australia’s general rate on primary production land, worked by hand | So
 The top of the ACT’s nil band for commercial land (DI2026-155, Table 3) | Australian Capital Territory, $2,100,000.00, commercial or other land | Duty $0.00
 The ACT’s 5% on the whole value of commercial land, worked by hand | Australian Capital Territory, $3,000,000.00, commercial or other land | Duty $150,000.00
 NSW land over the premium threshold that is not residential is refused | New South Wales, $5,000,000.00, commercial or other land | Refused: not computed: NSW land worth more than $3,870,000 may pay premium duty on a residential part, or on 2 hectares of a larger residential parcel (Duties Act 1997 (NSW) ss 32A, 32B and 32C). If no part is residential land under section 32A, duty is $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
-Cents are refused | New South Wales, $1,350,000.50 | Refused: enter a whole number between 1 and 1000000000
+Cents are refused | New South Wales, $1,350,000.50 | Refused: enter a whole number between 1 and 1,000,000,000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

@@ -271,8 +271,8 @@ export function taxInvoiceFormInput(value, rows = 5) {
 /** How the page writes the input. @param {TaxInvoiceInput} x */
 export function taxInvoiceInputsText(x) {
   const n = x.lines.length;
-  if (x.issuer === 'unregistered') return `Issued by the supplier, not registered for GST, on ${x.issued}; ${n} ${n === 1 ? 'line' : 'lines'}`;
-  return `${x.issuer === 'recipient' ? 'Issued by the recipient' : 'Issued by the supplier'} on ${x.issued}; ${n} ${n === 1 ? 'line' : 'lines'}, `
+  if (x.issuer === 'unregistered') return `Issued by the supplier, not registered for GST, on ${invoiceDate(x.issued)}; ${n} ${n === 1 ? 'line' : 'lines'}`;
+  return `${x.issuer === 'recipient' ? 'Issued by the recipient' : 'Issued by the supplier'} on ${invoiceDate(x.issued)}; ${n} ${n === 1 ? 'line' : 'lines'}, `
     + `prices ${x.prices === 'inclusive' ? 'including' : 'excluding'} GST, the ${RULE_WORDS[/** @type {'invoice' | 'supply'} */ (x.rounding)]}`;
 }
 

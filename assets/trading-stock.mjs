@@ -10,7 +10,7 @@
 // applies to income years starting on or after 1 July 2021 (Act No. 92 of 2020 Sch 3 item 40(8)).
 
 import { field, flag, itemMoney, money, readFields, refuse, scope, shownCents } from './aa-command.mjs';
-import { requireFields } from './money.mjs';
+import { fieldError, requireFields } from './money.mjs';
 
 export const TRADING_STOCK_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const PARAMS = /** @type {const} */ ([['entity', 'raw'], ['opening_value', 'dec'], ['items', 'raw'], ['estimated_closing_value', 'dec'],
@@ -184,7 +184,17 @@ export function tradingStockInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function tradingStockResult(value, aud) {
   const input = tradingStockFormInput(value);
-  const r = tradingStock(input);
+  let r;
+  try {
+    r = tradingStock(input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    const item = /^item (\d+): an obsolescence value must be below/.exec(message);
+    if (!item) throw error;
+    // The command numbers only the items with a cost.
+    const n = [1, 2, 3, 4].filter((i) => value(`cost-${i}`).trim() !== '').at(Number(item[1]) - 1);
+    throw fieldError(message.replace(/^item \d+/, `Item ${n}`), `obsolete-${n}`);
+  }
   const a = (/** @type {string} */ text) => aud(Number(text));
   /** @type {[string, string][]} */
   const rows = r.items.map((item) => [`Item ${item.item} at its ${METHOD_WORDS.get(item.method)}`, a(item.value)]);

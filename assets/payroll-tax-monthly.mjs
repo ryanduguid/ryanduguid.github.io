@@ -8,6 +8,7 @@
 // rounded half up to cents, where the command's 40-digit decimals can take an exact half cent under it.
 
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 import { CENTS_CLAUSES } from './payroll-tax.mjs';
 import { saPhased } from './payroll-tax-group.mjs';
 import { cents, cmp, dec, down, exact, int, max, q } from './withholding-decimal.mjs';
@@ -510,7 +511,7 @@ function monthlyInPageWords(input) {
   } catch (error) {
     const { message } = /** @type {Error} */ (error);
     if (!message.startsWith('stated_deduction ')) throw error;
-    throw Object.assign(new Error(message.replace('stated_deduction', 'The monthly deduction')), { field: 'stated-deduction' });
+    throw fieldError(message.replace('stated_deduction', 'The monthly deduction'), 'stated-deduction');
   }
 }
 

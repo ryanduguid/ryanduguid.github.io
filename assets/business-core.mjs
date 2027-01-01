@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, ratioCents, ratioMoney, ratioPercent } from './money.mjs';
+import { number, cents, fieldError, ratioCents, ratioMoney, ratioPercent } from './money.mjs';
 import { fbtGrossUp } from './fbt-benefits.mjs';
 import { assertRawJsonSafe, assertSafeJsonTree } from './calculator-state-validate.mjs';
 
@@ -42,7 +42,7 @@ export function breakEven(fixed, price, variable) {
   const cost = cents(fixed);
   const selling = cents(price);
   const contribution = selling - cents(variable);
-  if (contribution <= 0) throw new Error('Price must exceed variable cost per unit to reach break-even.');
+  if (contribution <= 0) throw fieldError('Price must exceed variable cost per unit to reach break-even.', 'price');
   const units = Math.ceil(cost / contribution);
   if (!Number.isSafeInteger(units * selling)) throw new Error('Required sales exceed the supported range. Use smaller amounts.');
   return { contribution: contribution / 100, units, sales: units * selling / 100 };
@@ -361,7 +361,7 @@ export function fbtCar(car, year) {
     : null;
   // Operating costs always include the car's deemed depreciation and interest or its lease
   // charges, so nil means none were entered, not a car that cost nothing to run.
-  if (operating !== null && cents(car.costs) === 0) throw new Error('Enter the car’s operating costs for the year to use the operating cost method.');
+  if (operating !== null && cents(car.costs) === 0) throw fieldError('Enter the car’s operating costs for the year to use the operating cost method.', 'costs');
   const taxable = Math.min(statutory, operating ?? statutory);
   const { grossedUp, fbt } = fbtGrossUp(BigInt(taxable), year.type, year.fbtRate);
   return { baseValue: ratioMoney(base, 3n), statutory: statutory / 100, operating: operating === null ? null : operating / 100,
@@ -444,7 +444,7 @@ export function cashForecast(opening, weeks, buffer, scenario = NO_DEFERRAL) {
   const delay = number(String(scenario.delay), { max: 13, integer: true });
   const delayed = cents(scenario.amount);
   const { [week]: scheduled } = rows;
-  if (delayed > scheduled.receipts) throw new Error('The delayed receipt cannot exceed that week\'s receipts.');
+  if (delayed > scheduled.receipts) throw fieldError('The delayed receipt cannot exceed that week\'s receipts.', 'amount');
   scheduled.receipts -= delayed;
   const deferred = week + delay >= rows.length ? delayed : 0;
   if (week + delay < rows.length) rows[week + delay].receipts += delayed;
@@ -514,8 +514,8 @@ export function objectionDeadline(decision, group, notice, first, amended = '') 
     // assessment's notice where the assessment had been amended before; it does not reach (1BA).
     const amendedDay = noticeDay(amended);
     const firstDay = noticeDay(first);
-    if (amendedDay.getTime() > day.getTime()) throw new Error('The notice of the assessment amended cannot be later than the amended assessment’s.');
-    if (firstDay.getTime() > amendedDay.getTime()) throw new Error('The first assessment’s notice cannot be later than the notice of the assessment amended.');
+    if (amendedDay.getTime() > day.getTime()) throw fieldError('The notice of the assessment amended cannot be later than the amended assessment’s.', 'amended');
+    if (firstDay.getTime() > amendedDay.getTime()) throw fieldError('The first assessment’s notice cannot be later than the notice of the assessment amended.', 'first');
     const sixty = sixtyDaysAfter(day);
     const original = yearsAfter(years === 2 ? amendedDay : firstDay, years);
     amendedEnds = isoDay(sixty);
@@ -557,7 +557,7 @@ export function paygInstalment(inputs) {
   }
   const earlierLessCredits = () => {
     const [earlier, credits] = [cents(inputs.earlier), cents(inputs.credits)];
-    if (credits > earlier) throw new Error('Earlier credits cannot exceed the earlier instalments.');
+    if (credits > earlier) throw fieldError('Earlier credits cannot exceed the earlier instalments.', 'credits');
     return BigInt(earlier - credits);
   };
   if (method === 'varied-amount') {
@@ -565,9 +565,9 @@ export function paygInstalment(inputs) {
     // 25%, 50%, 75% or 100% of estimated tax, less earlier instalments net of credits claimed. Only the
     // third and fourth add back credits (s 45-410(4) and (5)); none can exist before the second.
     const share = BigInt(cents(inputs.estimatedTax)) * BigInt(instalment);
-    if (instalment === 1 && cents(inputs.earlier)) throw new Error('The first instalment of the year has no earlier instalments.');
+    if (instalment === 1 && cents(inputs.earlier)) throw fieldError('The first instalment of the year has no earlier instalments.', 'earlier');
     const net = earlierLessCredits();
-    if (instalment < 3 && cents(inputs.credits)) throw new Error('The first and second instalments of the year add back no credits.');
+    if (instalment < 3 && cents(inputs.credits)) throw fieldError('The first and second instalments of the year add back no credits.', 'credits');
     // In quarter cents; BigInt division drops the rest toward nil.
     const amount = share - 4n * net;
     return { amount: shownCents(amount, 4n), instalment: Number(amount > 0n ? amount / 400n : 0n),

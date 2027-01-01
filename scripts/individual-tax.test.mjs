@@ -56,6 +56,7 @@ import './scholarship-exemption.test.mjs';
 import './super-crystallisation.test.mjs';
 import { helpIndexation, helpIndexationFormInput, helpIndexationResult } from '../assets/help-indexation.mjs';
 import './help-indexation.test.mjs';
+import { longDay } from '../assets/aa-command.mjs';
 import { essDiscount, essDiscountFormInput, essDiscountResult } from '../assets/ess-discount.mjs';
 import './ess-discount.test.mjs';
 import { foreignIncomeFixture, foreignIncomeFormTests } from './foreign-income.test.mjs';
@@ -133,6 +134,8 @@ const signed = (value) => (value < 0 ? `-${whole(-value)}` : whole(value));
 // How each row's call reads on the page and how its result reads, so neither can drift from the engine.
 const CONNECTION = { maintains_or_improves_skills: 'skills for current work', increases_income: 'likely to increase income',
   general_only: 'general only', new_employment: 'new employment' };
+// The label on the page's form for each trigger a row states.
+const TRIGGERS = { payg_withheld: 'tax withheld from a payment, other than an excluded one' };
 const HOME_INPUT = { energy: 'energy', phone: 'phone', internet: 'internet', stationery: 'stationery', cleaning: 'cleaning',
   furniture_decline: 'furniture decline', asset_decline: 'other assets’ decline', repairs: 'repairs' };
 const HOME_OUTPUT = { fixed_rate: 'fixed rate', shortcut: 'shortcut', actual_cost: 'actual cost' };
@@ -149,21 +152,21 @@ const INPUTS = {
       + `${f.prescribed_course === undefined ? '' : f.prescribed_course ? `, prescribed course, E ${dollars(f.category_e)}` : ', not a prescribed course'}`,
   })[f.method](),
   transferBalanceCases: (command, f) => (command === 'transfer-balance'
-    ? `${f.events.map((e) => `${e.date} ${e.kind.replaceAll('_', ' ')} ${dollars(e.amount)}`).join(', ')}; to ${f.to}${f.previously_liable ? ', previously liable' : ''}`
-    : f.question === 'concessional_charge' ? `${f.year} charge on ${dollars(f.additional_tax)}, tax due ${f.tax_due_date}`
-      : `${f.year} release of ${dollars(f.excess)}, determination ${f.determination_date}`),
-  essDiscountAmounts: (f) => `${f.year}, ${f.interests.map((i) => `${i.kind} acquired ${i.acquired} worth `
+    ? `${f.events.map((e) => `${longDay(e.date)} ${e.kind.replaceAll('_', ' ')} ${dollars(e.amount)}`).join(', ')}; to ${longDay(f.to)}${f.previously_liable ? ', previously liable' : ''}`
+    : f.question === 'concessional_charge' ? `${f.year} charge on ${dollars(f.additional_tax)}, tax due ${longDay(f.tax_due_date)}`
+      : `${f.year} release of ${dollars(f.excess)}, determination ${longDay(f.determination_date)}`),
+  essDiscountAmounts: (f) => `${f.year}, ${f.interests.map((i) => `${i.kind} acquired ${longDay(i.acquired)} worth `
     + `${dollars(i.market_value ?? i.share_market_value)}`).join(', ')}`,
   pensionMinimumAmounts: (f) => `${f.year}, balance ${dollars(f.account_balance)}, age ${f.age}, ${f.days} days`,
   helpIndexationAmounts: (f) => `${f.year}, debt ${dollars(f.previous_accumulated_debt)}`
-    + `${(f.earlier_debts ?? []).map((d) => `, earlier debt ${dollars(d.amount)} on ${d.incurred}`).join('')}`
-    + `${(f.current_debts ?? []).map((d) => `, current debt ${dollars(d.amount)} on ${d.incurred}`).join('')}`
-    + `${(f.voluntary_repayments ?? []).map((d) => `, repaid ${dollars(d.amount)} on ${d.date}`).join('')}`
+    + `${(f.earlier_debts ?? []).map((d) => `, earlier debt ${dollars(d.amount)} on ${longDay(d.incurred)}`).join('')}`
+    + `${(f.current_debts ?? []).map((d) => `, current debt ${dollars(d.amount)} on ${longDay(d.incurred)}`).join('')}`
+    + `${(f.voluntary_repayments ?? []).map((d) => `, repaid ${dollars(d.amount)} on ${longDay(d.date)}`).join('')}`
     + `${f.proposed_repayment ? `, proposed ${dollars(f.proposed_repayment)}` : ''}`,
-  residencyDaysCases: (year, presence, outside, intends) => `${year}, ${presence.map((p) => `${p.from} to ${p.to}`).join(', ')}`
+  residencyDaysCases: (year, presence, outside, intends) => `${year}, ${presence.map((p) => `${longDay(p.from)} to ${longDay(p.to)}`).join(', ')}`
     + `${outside ? ', usual abode outside Australia' : ''}${intends ? ', intends to take up residence' : ''}`,
   lodgmentRequiredCases: (f) => `${f.year}, ${f.residency.status === 'part_year' ? `resident ${f.residency.months} months` : f.residency.status === 'none' ? 'not resident' : 'resident all year'}, `
-    + `taxable income ${dollars(f.taxable_income)}${f.triggers.length ? `, ${f.triggers.join(', ')}` : ''}`
+    + `taxable income ${dollars(f.taxable_income)}${f.triggers.length ? `, ${f.triggers.map((key) => TRIGGERS[key]).join(', ')}` : ''}` // eslint-disable-line security/detect-object-injection -- the keys come from the case file
     + `${f.under_18 ? `, under 18 with ${dollars(f.under_18.income_excluding_work)} not from work` : ''}`
     + `${f.listed_payment ? `, listed payment${f.listed_payment.other_assessable_income ? ' and other income' : ''}` : ''}`
     + `${f.sapto ? `, SAPTO ${f.sapto.category} rebate income ${dollars(f.sapto.rebate_income)}` : ''}`,
@@ -175,7 +178,7 @@ const INPUTS = {
     + ('spouse_contributions' in f ? `, spouse income ${dollars(f.spouse_assessable_income)}, spouse contributions `
       + `${dollars(f.spouse_contributions)}` : ''),
   fhssAmounts: (f) => `ATO determination: concessional ${dollars(f.concessional)}, non-concessional ${dollars(f.nonConcessional)}, earnings ${dollars(f.associatedEarnings)}`
-    + (f.actualRelease ? `, requested ${dollars(f.requestedAmount)} on ${f.releaseRequestDate}, gross released ${dollars(f.actualRelease)}` : ''),
+    + (f.actualRelease ? `, requested ${dollars(f.requestedAmount)} on ${longDay(f.releaseRequestDate)}, gross released ${dollars(f.actualRelease)}` : ''),
   taxEstimate: (r) => `${r.year}, ${RESIDENCY[r.residency]}, ${parts(r)}${r.netLabour === undefined ? '' : `, net labour income ${signed(r.netLabour)}`}`
     + `${r.studyLoan ? ', study loan' : ''}`
     + `${r.uncoveredDays === '0' ? '' : `, ${r.uncoveredDays} days without hospital cover`}`
@@ -195,13 +198,13 @@ const INPUTS = {
   salaryPackaging: (p) => `${p.year}, ${p.employer}, ${p.residency}, salary ${whole(p.salary)}, Type 2 ${dollars(p.typeTwo)}`
     + `${p.typeOne === '0' ? '' : `, Type 1 ${dollars(p.typeOne)}`}`
     + `${p.meals === '0' ? '' : `, meal entertainment ${dollars(p.meals)} (Type ${p.mealsTypeOne ? 1 : 2})`}${flags(p)}`,
-  novatedLease: (n) => `${n.year}, ${n.kind}, first held and used on ${n.firstUsed}`
+  novatedLease: (n) => `${n.year}, ${n.kind}, first held and used on ${longDay(n.firstUsed)}`
     + `${n.commitment ? ', earlier commitment' : ''}, sold ${n.saleYear} at ${dollars(n.price)}${n.otherSupply ? ', luxury car tax at another supply' : ''}`
     + `${n.reduced ? ', held over 4 years' : ''}, `
     + `${n.days} days, costs ${dollars(n.gstCosts)} with GST and ${dollars(n.otherCosts)} without, salary ${whole(n.salary)}${flags(n)}`,
   bonusWithholding: (b) => `${PAY_NAME[b.period]}, scale ${b.residency === 'resident' ? 2 : 3}${b.studyLoan ? ', study loan' : ''}, `
     + `${dollars(b.earnings)} this pay; ` + (b.method === 'A' ? `Method A: ${dollars(b.additional)} over ${b.spread} pays`
-    : [b.backPays !== '0' ? `B(i): ${dollars(b.backEach)} for each of ${b.backPays} pays of ${dollars(b.backEarnings)} that had `
+    : [b.backPays !== '0' ? `B(i): ${dollars(b.backEach)} for ${b.backPays === '1' ? '1 pay' : `each of ${b.backPays} pays`} of ${dollars(b.backEarnings)} that had `
       + `${dollars(b.backWithheld)} withheld` : '', b.additional !== '0' ? `B(ii): ${dollars(b.additional)}, ${dollars(b.yearToDate)} `
       + `over ${b.paysToDate} pays to date${b.earlierAdditional === '0' ? '' : `, earlier ${dollars(b.earlierAdditional)} with `
       + `${dollars(b.earlierWithheld)} withheld`}` : ''].filter(Boolean).join('; ')),
@@ -251,7 +254,7 @@ const OUTPUTS = {
     + `${r.proposed_repayment ? `; paid before 1 June ${dollars(r.accumulated_debt_if_paid_before_1_june)}, `
       + `after ${dollars(r.accumulated_debt_if_paid_on_or_after_1_june)}` : ''}`,
   residencyDaysCases: (r) => `${r.days_in_australia} days, ${r.days_needed} needed${r.exception_applies ? ', exception applies' : ''}: ${r.days_183 ? 'met' : 'not met'}`,
-  lodgmentRequiredCases: (r) => (r.lodgment_required ? `Required by ${r.required_by.join(', ')}, due ${r.due_date}`
+  lodgmentRequiredCases: (r) => (r.lodgment_required ? `Required by ${r.required_by.join(', ')}, due ${longDay(r.due_date)}`
     : `Not required${r.exceptions_applied.length ? `: ${r.exceptions_applied.join(', ')} applies` : ''}`),
   governmentSuperAmounts: (r) => `Co-contribution ${dollars(r.amounts.co_contribution_paid)}, LISTO ${dollars(r.amounts.listo_paid)}`
     + (r.amounts.spouse_contribution_offset === undefined ? '' : `, spouse offset ${dollars(r.amounts.spouse_contribution_offset)}`),
@@ -929,6 +932,27 @@ test('the take-home and salary packaging results word a study loan, no cover and
   // Type 1 benefits gross up at 2.0802 under s 5B(1F) of the FBTAA: $1,000 is $2,080 to the dollar.
   const packaged = individualResult('salary-packaging', reader('salary-packaging', { 'type-one': '1000' }), aud);
   assert.deepEqual(packaged.rows.find(([label]) => label.startsWith('Type 1')), ['Type 1 benefits grossed up under s 5B(1F), to the dollar', '$2,080.00']);
+});
+
+// Fringe Benefits Tax Assessment Act 1986 s 9(2)(a), 'held by the provider or an associate of the provider': the lessor's years do not count.
+test('the novated lease form asks how long the employer has held the car', () => {
+  const html = readInclude('novated-lease');
+  assert.match(html, /<legend>Has your employer, or its associate, owned or leased this car for more than 4 years before this FBT year\?<\/legend>/);
+  assert.match(html, /id="novated-lease-input-help">[^<]*new, unrelated employer, the 4 years start again and the price to enter is the car’s market value at the transfer\. [^<]*above that year’s threshold, answer Yes to luxury car tax on another supply/);
+});
+
+// s 9(2)(a): the FBT year must start after the fourth anniversary of the employer first holding the car.
+test('the novated lease result questions 4 years held for a car first used within them', async () => {
+  const { result } = await import('../assets/individual-novated-lease-result.mjs');
+  const fields = { year: '2026-27', residency: 'resident', salary: '120000', 'study-loan': 'no', cover: 'yes', kind: 'other', 'first-used': '2024-01-01',
+    commitment: 'no', 'sale-year': '2023-24', price: '60000', 'other-supply': 'no', 'lct-timing': 'mixed-or-unknown', reduced: 'yes', days: '365',
+    'gst-costs': '12000', 'other-costs': '0' };
+  const note = (/** @type {Record<string, string>} */ change) => result((/** @type {string} */ name) => ({ ...fields, ...change })[name] ?? '', String).note; // eslint-disable-line security/detect-object-injection -- the form's own field names
+  assert.equal(note({}), 'Your employer can have held a car first used on 1 January 2024 for more than 4 years before 1 April 2026 only if it held the car unused first, so check that answer');
+  assert.match(note({ 'first-used': '2022-04-01' }), /first used on 1 April 2022 /);
+  assert.equal(note({ 'first-used': '2022-03-31' }), undefined);
+  assert.equal(note({ reduced: 'no' }), undefined);
+  assert.match(note({ kind: 'bev' }), /other income tests\. Your employer can have held /);
 });
 
 test('a form that is not an individual tax calculator gets no result, whatever its name', () => {

@@ -133,7 +133,7 @@ export function paydaySuperDue({ payday, timing, nextPayday, determination }) {
       ['first', () => [after(qe, 20), '20 business days after payday, subsection 18C(2) item 1']],
       ['out-of-cycle', () => {
         const next = dateField(nextPayday, 'the next regular payday', '2026-07-01', CALENDAR_END);
-        if (next <= qe) throw new Error('The next regular payday must be after the out-of-cycle payday.');
+        if (next <= qe) throw fieldError('The next regular payday must be after the out-of-cycle payday.', 'next-payday');
         return [after(next, 7), '7 business days after the next regular payday, subsection 18C(2) item 2'];
       }],
       ['exceptional', () => {
@@ -244,7 +244,7 @@ export function paydaySuperCharge(inputs) {
       + `or enter a late receipt date from ${plainDay(latest + 1)}`
       + (assessment <= latest + 1 ? ` and an assessment date from ${plainDay(latest + 2)}` : '');
   } else if (received !== null && assessment > latest && received >= assessment) {
-    throw new Error('A contribution the fund receives on or after the assessment day does not count for it: leave it out.');
+    throw fieldError('A contribution the fund receives on or after the assessment day does not count for it: leave it out.', 'late');
   } else if (assessment < assessableFrom) {
     // A disclosure needs a day of its own between the due date and the assessment.
     advice = `enter an assessment date from ${plainDay(inputs.disclosure === 'lodged' ? Math.max(assessableFrom, earliest + 2) : assessableFrom)}`;

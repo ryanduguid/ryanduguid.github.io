@@ -20,7 +20,7 @@
 // Income tax on each side is the take-home pay and sole trader engines' (resident, full year, no other
 // income). Amounts are in cents; every rate product is exact and rounds half up to the cent once.
 
-import { ratioCents, ratioPercent, number } from './money.mjs';
+import { count, fieldError, ratioCents, ratioPercent, number } from './money.mjs';
 import { CONCESSIONAL_CAP, SUPER_GUARANTEE, takeHomePay } from './take-home-pay.mjs';
 import { soleTraderSetAside } from './sole-trader.mjs';
 
@@ -130,7 +130,7 @@ function employeeSide(e, { sg, annual, payrollRate, wcRate }) {
 function contractorSide(e, { sg, hours, worked, payrollRate, wcRate }) {
   const fee = nearest(BigInt(money(e.rate)) * BigInt(hours) * BigInt(worked), 10000n);
   const nonLabour = money(e.nonLabour);
-  if (nonLabour > fee) throw new Error('Enter a non-labour part no more than the contractor’s fee.');
+  if (nonLabour > fee) throw fieldError('Enter a non-labour part no more than the contractor’s fee.', 'non-labour');
   const labour = fee - nonLabour;
   const principally = 2 * labour > fee;
   const elements = { individual: e.individual, personal: !e.delegate, notResult: !e.result, principally };
@@ -143,8 +143,8 @@ function contractorSide(e, { sg, hours, worked, payrollRate, wcRate }) {
   const [expenses, ownSuper] = [money(e.expenses), money(e.ownSuper)];
   const cap = CONCESSIONAL_CAP[e.year];
   if (ownSuper && contractorSg + ownSuper > cap * 100) {
-    throw new Error(`Enter the contractor’s own super so that it and any super guarantee total no more than the ${e.year} `
-      + `concessional contributions cap of $${cap.toLocaleString('en-AU')}: excess contributions are not worked here.`);
+    throw fieldError(`Enter the contractor’s own super so that it and any super guarantee total no more than the ${e.year} `
+      + `concessional contributions cap of $${cap.toLocaleString('en-AU')}: excess contributions are not worked here.`, 'own-super');
   }
   const business = soleTraderSetAside({ year: e.year, income: (fee / 100).toFixed(2), expenses: (expenses / 100).toFixed(2),
     wages: '0', deductions: '0', super: (ownSuper / 100).toFixed(2), offset: e.smallBusinessOffset, studyLoan: e.studyLoan,
@@ -186,16 +186,43 @@ export function section12Note(r) {
     + 'The super guarantee is still owed if the person is an employee in the ordinary meaning';
 }
 
+/** How a sole trader engine's refusal starts, the field to mark and the page's words, as the engine's name another form's entries. */
+const FIELD_REFUSALS = [
+  ['Enter business expenses', 'expenses', 'Enter business expenses no more than the contractor’s fee for the year: a loss is not worked here.'],
+  ['Enter other deductions and super', 'own-super', 'Enter the contractor’s own super no more than the fee less the business expenses.'],
+];
+
+/** A refusal with the field to mark. @param {Error} error @param {Engagement} input */
+function pageRefusal(error, input) {
+  const { message } = error;
+  if (message.startsWith('Enter leave of fewer')) {
+    return fieldError(message, Number(input.otherLeave) > Number(input.annualLeave) ? 'other-leave' : 'annual-leave');
+  }
+  // Each amount is within its field's limit, so only the wages or the fee they give is over an engine's.
+  if (message.startsWith('Enter an amount between')) {
+    const wages = Number(input.salary) * (1 + Number(input.annualLeave) * Number(input.loading) / (WEEKS * 100));
+    return wages > 1e9 ? fieldError('Enter a salary that is no more than $1,000,000,000 a year with the leave loading.', 'salary')
+      : fieldError('Enter a rate an hour that gives a fee of no more than $1,000,000,000 for the year.', 'rate');
+  }
+  const [, field, words] = FIELD_REFUSALS.find(([start]) => message.startsWith(start)) ?? [];
+  return field ? fieldError(words, field) : error;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function contractorEmployeeResult(value, aud) {
   const input = contractorFormInput(value);
-  const r = contractorEmployee(input);
+  let r;
+  try {
+    r = contractorEmployee(input);
+  } catch (error) {
+    throw pageRefusal(/** @type {Error} */ (error), input);
+  }
   const hours = r.hoursWorked.toLocaleString('en-AU', { maximumFractionDigits: 2 });
   const signed = (/** @type {number} */ n) => (n < 0 ? `-${aud(-n)}` : aud(n));
   const gstLabel = { none: 'Contractor: GST, none as not registered', cost: 'Contractor: GST, not claimable',
     credit: 'Contractor: GST, claimed back as a credit' }[input.gst ? (r.gstCost ? 'cost' : 'credit') : 'none'];
   const rows = [
-    [`Hours worked in the year, ${r.weeksWorked.toLocaleString('en-AU')} weeks`, hours],
+    [`Hours worked in the year, ${count(r.weeksWorked.toLocaleString('en-AU'), 'week')}`, hours],
     ['Employee: salary, including paid leave', aud(r.salary)],
     ['Employee: leave loading', aud(r.loading)],
     [`Employee: super guarantee at ${r.sgRate}%`, aud(r.employeeSuperGuarantee)],
@@ -229,8 +256,8 @@ export function contractorEmployeeResult(value, aud) {
 export function contractorInputsText(x, aud) {
   const pick = (/** @type {boolean} */ flag, /** @type {string} */ yes, /** @type {string} */ no) => (flag ? yes : no);
   const gst = x.gst ? pick(x.credits, 'GST registered, credit claimed', 'GST registered, no credit') : 'not GST registered';
-  return `${x.year}; ${x.hours} hours a week; salary ${aud(Number(x.salary))}, ${x.annualLeave} weeks annual leave, `
-    + `${x.loading}% loading${pick(x.loadingQualifying, '', ' (not ordinary time earnings)')}, ${x.otherLeave} weeks other leave; `
+  return `${x.year}; ${count(x.hours, 'hour')} a week; salary ${aud(Number(x.salary))}, ${count(x.annualLeave, 'week')} annual leave, `
+    + `${x.loading}% loading${pick(x.loadingQualifying, '', ' (not ordinary time earnings)')}, ${count(x.otherLeave, 'week')} other leave; `
     + `payroll tax ${x.payrollRate}% ${pick(x.payrollSuper, 'with', 'without')} super, workers compensation ${x.wcRate}% `
     + `${pick(x.wcSuper, 'with', 'without')} super; contractor ${aud(Number(x.rate))} an hour, non-labour ${aud(Number(x.nonLabour))}, `
     + `expenses ${aud(Number(x.expenses))}, own super ${aud(Number(x.ownSuper))}, ${gst}; `

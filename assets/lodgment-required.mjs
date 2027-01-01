@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { flag, refuse } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 // Whether one individual must lodge their own income tax return for an income year from 2020-21 to
 // 2025-26, from the `lodgment-required` command of ryanduguid/australian-accounting: the same input,
@@ -391,12 +392,12 @@ export function lodgmentRequiredResult(value, checked) {
   const used = ['taxable-income', 'dividends', ...(input.under_18 ? ['under-18-income'] : []), ...(input.study_loan ? ['study-loan-income'] : []),
     ...(input.working_holiday_maker ? ['whm-taxable'] : []), ...(input.sapto ? ['sapto-rebate'] : [])];
   for (const name of used) {
-    if (value(name).trim() === '') refuse('input.missing_field', `Enter ${AMOUNT_LABELS.get(name)}.`);
+    if (value(name).trim() === '') throw Object.assign(fieldError(`Enter ${AMOUNT_LABELS.get(name)}.`, name), { code: 'input.missing_field' });
   }
   const status = value('residency');
   const months = Number(value('months'));
   if (status === 'part_year' && !(Number.isInteger(months) && months >= 1 && months <= 12)) {
-    refuse('lodgment_required.residency_invalid', 'Enter the months you were a resident as a whole number from 1 to 12.');
+    throw Object.assign(fieldError('Enter the months you were a resident as a whole number from 1 to 12.', 'months'), { code: 'lodgment_required.residency_invalid' });
   }
   let r;
   try {
@@ -407,7 +408,7 @@ export function lodgmentRequiredResult(value, checked) {
       refuse(code, 'Enter each amount in dollars and cents, from 0 to 1,000,000,000,000.');
     }
     if (code === 'lodgment_required.instrument_not_made') {
-      refuse(code, 'No instrument requiring returns for 2026-27 was on the Federal Register of Legislation on 22 November 2026: choose an earlier year.');
+      throw Object.assign(fieldError('No instrument requiring returns for 2026-27 was on the Federal Register of Legislation on 22 November 2026: choose an earlier year.', 'year'), { code });
     }
     if (code === 'lodgment_required.child_support_parent') {
       refuse(code, 'This instrument does not require you to lodge, but as a parent liable for or entitled to child support you may have to lodge under the separate instrument for parents; this calculator does not apply it.');

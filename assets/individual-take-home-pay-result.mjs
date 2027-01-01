@@ -5,13 +5,14 @@ import { SUPER_GUARANTEE, takeHomePay } from './take-home-pay.mjs';
 import { scheduleResult } from './take-home-schedules.mjs';
 import { WITHHOLDING_COMMANDS, withholdingSchedule } from './withholding-schedules.mjs';
 import { RESIDENCY, PERIOD, cents, settle } from './individual-format.mjs';
+import { fieldError } from './money.mjs';
 
 /** @param {string} text */
 function datedPayments(text) {
   if (!text.trim()) return undefined;
   return text.trim().split(/\r?\n/).filter((line) => line.trim()).map((line) => {
     const [payday, grossSalary, superEarnings, extra] = line.trim().split(/\s+/);
-    if (!superEarnings || extra) throw new Error('Enter one payday, gross salary and earnings for super per line.');
+    if (!superEarnings || extra) throw fieldError('Enter one payday, gross salary and earnings for super per line.', 'dated-pay');
     return { payday, grossSalary, superEarnings };
   });
 }
@@ -52,6 +53,22 @@ function withholdingDetails(r, pay, aud, rows, notes) {
   }
 }
 
+/** The salary is within its field's limit, so the year's taxable income is over the income tax calculator's, or the
+ * year's sacrifice is over the study loan repayment's. @type {typeof takeHomePay} */
+function pagePay(pay) {
+  try {
+    return takeHomePay(pay);
+  } catch (error) {
+    if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
+    try {
+      takeHomePay({ ...pay, studyLoan: false });
+    } catch {
+      throw fieldError('Enter a salary that gives a taxable income of no more than $1,000,000,000 for the year.', 'salary');
+    }
+    throw fieldError('Enter a salary sacrifice of no more than $1,000,000,000 for the year.', 'sacrifice');
+  }
+}
+
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const included = value('super') === 'included';
@@ -63,7 +80,7 @@ export function result(value, aud) {
   const payslipWithheld = value('payslip-withheld').trim() || undefined;
   const pay = { year, residency: value('residency'), salary: value('salary'), period,
     includesSuper: included, sacrifice: value('sacrifice'), studyLoan: loan, hospitalCover: covered, datedPay, payslipWithheld };
-  const r = takeHomePay(pay);
+  const r = pagePay(pay);
   const superLabel = datedPay ? 'Employer super guarantee from dated earnings' : 'Estimated employer super guarantee';
   const rows = [['Salary for the year', aud(r.salary)], ['Salary sacrificed to super', aud(r.sacrifice)],
     [superLabel, aud(r.superGuarantee)], ['Standard deduction for work-related expenses', aud(r.deduction)],

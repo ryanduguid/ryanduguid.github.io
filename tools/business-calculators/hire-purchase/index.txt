@@ -63,11 +63,11 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Hire purchase and chattel mortgage schedule
 
 Case | Inputs | Result
-A 30% balloon on a 5-year vehicle loan | $60,000.00 financed, 7.5% a year, 60 monthly payments, balloon $18,000.00, from 2026-07-01; working out the payment | Payment $954.09, last payment $954.35, total interest $15,245.66
-A month across 30 June is shared by its days in each income year | $1,000.00 financed, 12% a year, 3 monthly payments, from 2027-06-15; working out the payment | 2026-27 $5.33, 2027-28 $14.74
-The implicit rate of a hire purchase agreement with a residual | $50,000.00 financed, 60 monthly payments, $850.00 each, balloon $10,000.00, from 2025-09-15; working out the rate | Rate 6.9860%, last payment $849.95, total interest $10,999.95
-A residual equal to the amount financed leaves interest only | $1,000.00 financed, 12% a year, 12 monthly payments, balloon $1,000.00, from 2026-07-01; working out the payment | Payment $10.00, last payment $10.00, total interest $120.00
-A payment that does not cover the interest never reaches the residual | $60,000.00 financed, 7.5% a year, monthly payments, $375.00 each, balloon $18,000.00, from 2026-07-01; working out the number of payments | Refused: the payment does not cover a period’s interest, so the balance never falls to the balloon
+A 30% balloon on a 5-year vehicle loan | $60,000.00 financed, 7.5% a year, 60 monthly payments, balloon $18,000.00, from 1 July 2026; working out the payment | Payment $954.09, last payment $954.35, total interest $15,245.66
+A month across 30 June is shared by its days in each income year | $1,000.00 financed, 12% a year, 3 monthly payments, from 15 June 2027; working out the payment | 2026-27 $5.33, 2027-28 $14.74
+The implicit rate of a hire purchase agreement with a residual | $50,000.00 financed, 60 monthly payments, $850.00 each, balloon $10,000.00, from 15 September 2025; working out the rate | Rate 6.9860%, last payment $849.95, total interest $10,999.95
+A residual equal to the amount financed leaves interest only | $1,000.00 financed, 12% a year, 12 monthly payments, balloon $1,000.00, from 1 July 2026; working out the payment | Payment $10.00, last payment $10.00, total interest $120.00
+A payment that does not cover the interest never reaches the residual | $60,000.00 financed, 7.5% a year, monthly payments, $375.00 each, balloon $18,000.00, from 1 July 2026; working out the number of payments | Refused: the payment does not cover a period’s interest, so the balance never falls to the balloon
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

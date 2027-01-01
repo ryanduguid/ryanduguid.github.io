@@ -204,6 +204,8 @@ test('the borrowing page gives nil for a year after the loans end, and no note b
   const rows = new Map(after.rows);
   assert.deepEqual([rows.get('Section 25-25 amount for 2024-25'), rows.get('Accounting borrowing costs for 2024-25'),
     rows.get('Section 25-25 amount less accounting costs, 2024-25')], ['$0.00', '$0.00', '$0.00']);
+  // The accounting note writes its own dates in words too.
+  assert.doesNotMatch(borrowingResult(borrowingField({ 'repaid-1': '2037-04-15', accounting: 'yes' }), aud).note, /\d{4}-\d{2}-\d{2}/);
   const early = borrowingResult(borrowingField({ year: '2017-18', 'start-1': '2017-07-01', 'term-end-1': '2018-06-30' }), aud);
   assert.equal(early.note, undefined);
   assert.equal(borrowingInputsText({ year: '2017-18', loans: [loan({ loan_start: '2017-07-01' })], accounting: [

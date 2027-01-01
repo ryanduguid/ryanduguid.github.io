@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number } from './money.mjs';
+import { fieldError, number } from './money.mjs';
 
 // One corporate tax entity's franking account for an income year from 1 July to 30 June, 2025-26
 // or 2026-27, as the franking-account command of australian-tax-calculators keeps it. Read on the
@@ -489,27 +489,24 @@ const ENTITY_TEXT = { private: 'a private company', public: 'a company that is n
 export const FRANKING_EVENT_ROWS = 8;
 export const FRANKING_DISTRIBUTION_ROWS = 4;
 
+/** The numbers of the rows with anything entered. @param {(name: string) => string} value
+ * @param {string} kind @param {number} rows @param {string[]} parts */
+const enteredRows = (value, kind, rows, parts) => Array.from({ length: rows }, (_, i) => i + 1)
+  .filter((n) => parts.some((part) => value(`${kind}-${n}-${part}`).trim() !== ''));
+/** @param {(name: string) => string} value */
+const eventRows = (value) => enteredRows(value, 'event', FRANKING_EVENT_ROWS, ['date', 'amount', 'rd']);
+/** @param {(name: string) => string} value */
+const distributionRowsEntered = (value) => enteredRows(value, 'distribution', FRANKING_DISTRIBUTION_ROWS, ['date', 'amount', 'credit', 'permitted']);
+
 /** The engine's input from the form's fields: the rows with anything entered, in order.
  * @param {(name: string) => string | undefined} field the form's value for a field
  * @returns {FrankingInput} */
 export function frankingInput(field) {
   const value = (/** @type {string} */ name) => field(name) ?? '';
-  const filled = (/** @type {string[]} */ names) => names.some((name) => value(name).trim() !== '');
-  /** @type {FrankingEvent[]} */
-  const events = [];
-  for (let i = 1; i <= FRANKING_EVENT_ROWS; i += 1) {
-    if (filled([`event-${i}-date`, `event-${i}-amount`, `event-${i}-rd`])) {
-      events.push({ date: value(`event-${i}-date`), type: value(`event-${i}-type`), amount: value(`event-${i}-amount`), rdPart: value(`event-${i}-rd`) });
-    }
-  }
-  /** @type {FrankingDistribution[]} */
-  const distributions = [];
-  for (let i = 1; i <= FRANKING_DISTRIBUTION_ROWS; i += 1) {
-    if (filled([`distribution-${i}-date`, `distribution-${i}-amount`, `distribution-${i}-credit`, `distribution-${i}-permitted`])) {
-      distributions.push({ date: value(`distribution-${i}-date`), amount: value(`distribution-${i}-amount`),
-        credit: value(`distribution-${i}-credit`), permitted: value(`distribution-${i}-permitted`) });
-    }
-  }
+  const events = eventRows(value).map((n) => ({ date: value(`event-${n}-date`), type: value(`event-${n}-type`),
+    amount: value(`event-${n}-amount`), rdPart: value(`event-${n}-rd`) }));
+  const distributions = distributionRowsEntered(value).map((n) => ({ date: value(`distribution-${n}-date`),
+    amount: value(`distribution-${n}-amount`), credit: value(`distribution-${n}-credit`), permitted: value(`distribution-${n}-permitted`) }));
   return /** @type {FrankingInput} */ ({ year: value('year'), entity: value('entity'), rate: value('rate'), opening: value('opening'),
     rdForward: value('rd-forward'), lastBenchmark: value('last-benchmark'), periodsSince: value('periods-since'),
     determination: value('determination') === 'yes', taxBefore: value('tax-before'), offsetForward: value('offset-forward'),
@@ -525,13 +522,38 @@ function refundLabel(refund) {
   return `Of it, from the refund received ${plainDay(refund.date)}, due ${withReturn}${separate} if no return is outstanding${further} (s 214-150(4))`;
 }
 
+/** What a refusal of an event or distribution holds, and the part of the row to mark: the first that matches. */
+const ROW_PARTS = [['R&D part', 'rd'], ['franking credit', 'credit'], ['permitted percentage', 'permitted'], ['date', 'date'], ['', 'amount']];
+/** How a refusal of a fact outside those rows starts, and the field to mark. */
+const FACT_REFUSALS = [['Enter the franking periods', 'periods-since'], ['Enter the last benchmark', 'last-benchmark'],
+  ['Income tax before this offset: ', 'tax-before'], ['Enter the income tax before this offset', 'tax-before'],
+  ['Offset brought forward: ', 'offset-forward'], ['Say whether the private company', 'earlier-liability']];
+
+/** A refusal with the field to mark, an event or distribution numbered by its row on the page rather than its place
+ * among those entered. @param {unknown} error @param {(name: string) => string} value @returns {never} */
+function frankingRefusal(error, value) {
+  const refused = /** @type {Error} */ (error);
+  const [, kind, place, why] = /^(Event|Distribution) (\d)(.*)$/.exec(refused.message) ?? [];
+  if (kind) {
+    const n = (kind === 'Event' ? eventRows : distributionRowsEntered)(value)[Number(place) - 1];
+    const [, part] = /** @type {string[]} */ (ROW_PARTS.find(([words]) => why.includes(words)));
+    throw fieldError(`${kind} ${n}${why}`, `${kind.toLowerCase()}-${n}-${part}`);
+  }
+  throw Object.assign(refused, { field: FACT_REFUSALS.find(([start]) => refused.message.startsWith(start))?.[1] });
+}
+
 /** The page's inputs, rows, note and tables.
  * @param {(name: string) => string | undefined} value the form's value for a field
  * @param {(amount: string) => string} audText exact decimal AUD as the page writes it */
 export function frankingAccountResult(value, audText) {
   const input = frankingInput(value);
   const { events, distributions } = input;
-  const r = calculateFrankingAccount(input, twoPlaces);
+  let r;
+  try {
+    r = calculateFrankingAccount(input, twoPlaces);
+  } catch (error) {
+    return frankingRefusal(error, (name) => value(name) ?? '');
+  }
   const count = (/** @type {number} */ n, /** @type {string} */ noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
   const inputs = `${input.year}, ${ENTITY_TEXT[input.entity]}, ${input.rate}% corporate tax rate for imputation purposes, opening balance `
     + `${audText(twoPlaces(exact(input.opening)))}, ${count(events.length, 'event')}, ${count(distributions.length, 'distribution')}`;

@@ -262,7 +262,13 @@ export function agePensionInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function agePensionResult(value, aud) {
   const input = agePensionFormInput(value);
-  const r = agePension(input);
+  let r;
+  try {
+    r = agePension(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw Object.assign(refused, refused.code === 'age_pension.assets_inconsistent' ? { field: 'financial' } : {});
+  }
   const money = (/** @type {string | undefined} */ text) => aud(Number(text));
   /** @type {[string, string][]} */
   const rows = [[r.relationship === 'couple' ? 'Age pension a fortnight, each member' : 'Age pension a fortnight', money(r.rate)],

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, POSITIVE_FRACTION, ratioCents } from './money.mjs';
+import { fieldError, number, POSITIVE_FRACTION, ratioCents } from './money.mjs';
 import { landTaxCents } from './land-tax.mjs';
 
 // Foreign purchaser duty surcharges and foreign owner land tax surcharges, with each jurisdiction's
@@ -195,7 +195,7 @@ function checkBuyer(b) {
   for (const days of [b.daysBefore, b.daysDecember]) number(days, { max: 366, integer: true });
   for (const held of [b.capital, b.defaults, b.absentee]) hundredths(held);
   if (hundredths(b.largest) > hundredths(b.combined)) {
-    throw new Error('The largest foreign interest cannot be more than all foreign interests together.');
+    throw fieldError('The largest foreign interest cannot be more than all foreign interests together.', 'largest');
   }
 }
 
@@ -250,7 +250,7 @@ export function foreignSurcharge(buyer, purchase) {
   checkBuyer(buyer);
   const whole = { min: 1, max: 1e9, integer: true, money: true };
   const share = number(purchase.share, whole);
-  if (share > number(purchase.value, whole)) throw new Error('The buyer’s share cannot be worth more than the whole property.');
+  if (share > number(purchase.value, whole)) throw fieldError('The buyer’s share cannot be worth more than the whole property.', 'share');
   const land = number(purchase.land, { max: 1e9, integer: true, money: true });
   const tests = /** @type {{duty?: (b: ForeignBuyer) => Verdict, land?: (b: ForeignBuyer) => Verdict}} */ (
     TESTS[/** @type {keyof typeof TESTS} */ (purchase.place)]);
@@ -326,7 +326,7 @@ function firbOwnershipFraction(ownership, interest) {
   }
   const fraction = POSITIVE_FRACTION.exec(interest ?? '');
   if (!fraction || BigInt(fraction[1]) >= BigInt(fraction[2])) {
-    throw new Error('Enter the FIRB ownership share as a fraction above 0 and below 1, such as 1/2.');
+    throw fieldError('Enter the FIRB ownership share as a fraction above 0 and below 1, such as 1/2.', 'firb-interest');
   }
   return [BigInt(fraction[1]), BigInt(fraction[2])];
 }
@@ -340,7 +340,7 @@ export function firbApplicationFee({ kind, consideration, ownership, interest },
   if (use !== 'residential') {
     throw new Error('The FIRB fee here is for residential land; agricultural and commercial land have their own fee steps.');
   }
-  if (!consideration) throw new Error('Enter the consideration for the whole acquisition for FIRB.');
+  if (!consideration) throw fieldError('Enter the consideration for the whole acquisition for FIRB.', 'firb-consideration');
   const [numerator, denominator] = firbOwnershipFraction(ownership, interest);
   const whole = firbFee(kind, consideration).fee;
   const fee = Number(ratioCents(BigInt(whole) * 100n * numerator, denominator)) / 100;

@@ -17,7 +17,7 @@
 // franked distributions' pages (last updated 27 June 2024, 'Rateable reduction' 19 December 2024), on
 // 26 November 2026. Amounts are exact fractions of cents; each figure is rounded half up to the cent once.
 
-import { cents } from './money.mjs';
+import { cents, fieldError } from './money.mjs';
 
 export const TRUST_STREAMING_ROWS = 4;
 export const CONCESSIONS = /** @type {const} */ (['none', 'discount', 'small_business', 'both']);
@@ -183,12 +183,12 @@ function trustAmounts(input) {
   const rows = Array.isArray(input.beneficiaries) ? input.beneficiaries : [];
   if (rows.length > TRUST_STREAMING_ROWS) throw new Error(`Enter at most ${TRUST_STREAMING_ROWS} beneficiaries.`);
 
-  if (frankedDeductions > franked) throw new Error('Deductions directly relevant to the franked distributions cannot exceed them.');
+  if (frankedDeductions > franked) throw fieldError('Deductions directly relevant to the franked distributions cannot exceed them.', 'franked-deductions');
   // A franking credit is at most 30/70 of the distribution (s 202-60), allowing that limit rounded to the nearest cent.
-  if (14n * credits > 6n * franked + 7n) throw new Error('Franking credits cannot exceed 30/70 of the franked distributions.');
-  if (gain === 0n && (remaining > 0n || gainIncome > 0n)) throw new Error('Enter the capital gain before losses and concessions, or nil for all 3 capital gain amounts.');
+  if (14n * credits > 6n * franked + 7n) throw fieldError('Franking credits cannot exceed 30/70 of the franked distributions.', 'credits');
+  if (gain === 0n && (remaining > 0n || gainIncome > 0n)) throw fieldError('Enter the capital gain before losses and concessions, or nil for all 3 capital gain amounts.', 'gain');
   if (gain > 0n && (remaining === 0n || remaining > gain)) {
-    throw new Error('The capital gain remaining after losses and concessions must be above nil and no more than the capital gain.');
+    throw fieldError('The capital gain remaining after losses and concessions must be above nil and no more than the capital gain.', 'gain-remaining');
   }
   const netFranked = franked - frankedDeductions;
   const netIncome = otherNet + remaining + netFranked + credits;
@@ -274,7 +274,8 @@ export function trustStreamingFormInput(value) {
     const name = value(`b${n}-name`);
     const figures = ['entitlement', 'gain', 'franked'].map((f) => value(`b${n}-${f}`));
     if (!name.trim() && figures.every((f) => !f.trim() || Number(f) === 0)) continue;
-    beneficiaries.push({ name, kind: value(`b${n}-kind`), present_entitlement: figures[0] || '0', capital_gain_entitled: figures[1] || '0',
+    // An unnamed beneficiary takes its row's number, which the engine cannot see.
+    beneficiaries.push({ name: name.trim() ? name : `Beneficiary ${n}`, kind: value(`b${n}-kind`), present_entitlement: figures[0] || '0', capital_gain_entitled: figures[1] || '0',
       franked_entitled: figures[2] || '0' });
   }
   return { other_trust_income: value('other-income'), other_net_income: value('other-net'), franked_distributions: value('franked'),
@@ -302,10 +303,24 @@ export function trustStreamingInputsText(x, aud) {
   return parts.join('; ');
 }
 
+/** A refusal of a beneficiary's amounts with the field to mark; an unnamed beneficiary is numbered by its row on the page.
+ * @param {Error} error @param {(name: string) => string} value */
+function pageRefusal(error, value) {
+  if (!error.message.includes(': the amounts specifically entitled to are part of')) return error;
+  const held = (/** @type {number} */ n, /** @type {string} */ part) => cents(value(`b${n}-${part}`) || '0');
+  const row = [1, 2, 3, 4].find((n) => held(n, 'gain') + held(n, 'franked') > held(n, 'entitlement'));
+  return fieldError(error.message, `b${row}-${held(Number(row), 'gain') > held(Number(row), 'entitlement') ? 'gain' : 'franked'}`);
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function trustStreamingResult(value, aud) {
   const input = trustStreamingFormInput(value);
-  const r = trustStreaming(input);
+  let r;
+  try {
+    r = trustStreaming(input);
+  } catch (error) {
+    throw pageRefusal(/** @type {Error} */ (error), value);
+  }
   const t = r.trustee;
   const pct = (/** @type {number | null} */ p) => (p === null ? 'not needed' : `${p.toLocaleString('en-AU', { maximumFractionDigits: 2 })}%`);
   const rows = [['Net income of the trust', aud(r.amounts.netIncome)], ['Division 6E net income, shared by present entitlement', aud(r.amounts.division6ENetIncome)],

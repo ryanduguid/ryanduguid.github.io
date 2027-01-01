@@ -16,12 +16,22 @@ const INCOME_TEST_FIELDS = /** @type {const} */ ([['taxable', 'taxable', 'taxabl
   ['exemptForeign', 'exempt-foreign', 'exempt foreign employment income'], ['childSupport', 'child-support', 'child support paid'],
   ['assessable', 'assessable', 'assessable income'], ['businessDeductions', 'business-deductions', 'business deductions']]);
 
+/** How a refusal of a part larger than its whole starts, and the field to mark. */
+const PART_REFUSALS = [['Taxable income cannot', 'taxable'], ['The assessable FHSS released amount cannot', 'fhss'],
+  ['Excess concessional contributions cannot', 'excess-concessional'], ['Exempt foreign employment income cannot', 'exempt-foreign']];
+
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const inputs = INCOME_TEST_FIELDS.map(([key, field, label]) => ({ key, amount: value(field), label }));
   const parts = /** @type {import('./income-tests.mjs').IncomeTestParts} */ (Object.fromEntries([
     ...inputs.map(({ key, amount }) => [key, amount]), ['resident', value('resident') === 'yes']]));
-  const r = incomeTests(parts);
+  let r;
+  try {
+    r = incomeTests(parts);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    throw Object.assign(refused, { field: PART_REFUSALS.find(([start]) => refused.message.startsWith(start))?.[1] });
+  }
   const given = inputs.filter(({ key, amount }) => key === 'taxable' || Number(amount) !== 0)
     .map(({ amount, label }) => `${label} ${aud(Number(amount))}`);
   return { inputs: `resident all year, ${given.join(', ')}`, principal: 8,

@@ -15,7 +15,7 @@
 // (last updated 13 August 2026) and 'Standard deduction for work-related expenses' (last updated
 // 2 November 2026). The income tax, offsets and Medicare levy are the site's income tax engine's;
 // the super guarantee rate and base and the Division 293 rule are the take-home pay engine's.
-import { cents, ratioCents } from './money.mjs';
+import { cents, fieldError, ratioCents } from './money.mjs';
 import { incomeTax, MEDICARE_THRESHOLDS, RESIDENT_SCALES } from './income-tax.mjs';
 import { SUPER_GUARANTEE, division293 } from './take-home-pay.mjs';
 
@@ -151,8 +151,8 @@ export function salaryDividend(pay) {
   const other = cents(pay.other);
   const largest = largestSalary(profit, y);
   if (salary > largest) {
-    throw new Error(`Enter a salary of no more than $${(largest / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}: `
-      + 'the profit also pays its super guarantee.');
+    throw fieldError(`Enter a salary of no more than $${(largest / 100).toLocaleString('en-AU', { minimumFractionDigits: 2 })}: `
+      + 'the profit also pays its super guarantee.', 'salary');
   }
   const chosen = split(salary, profit, other, y);
   // Rounding to the cent and taxable income to the dollar move the total by cents from one dollar of
@@ -168,10 +168,20 @@ export function salaryDividend(pay) {
     bestSalary: dollars(best.salary), bestKept: dollars(best.kept), bestCash: dollars(best.cash), bestSuper: dollars(best.superNet) };
 }
 
+/** Each amount is within its field's limit, so the owner's income is over the income tax calculator's. The split with
+ * no salary is always worked, and its taxable income is the profit and the other income.
+ * @param {unknown} error @param {OwnerPay} pay @returns {never} */
+function pageRefusal(error, pay) {
+  if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
+  throw fieldError('Enter a profit and other taxable income that total less than $1,000,000,000.',
+    Number(pay.other) > Number(pay.profit) ? 'other' : 'profit');
+}
+
 /** The page's result: its inputs sentence, labelled rows and note.
  * @param {OwnerPay} pay @param {(value: number) => string} aud */
 export function salaryDividendResult(pay, aud) {
-  const r = salaryDividend(pay);
+  let r;
+  try { r = salaryDividend(pay); } catch (error) { return pageRefusal(error, pay); }
   const { rate } = SUPER_GUARANTEE[pay.year];
   const notes = ['The split that keeps the most counts super after tax, though it stays in the fund until retirement'];
   if (r.division293) notes.push('Division 293 tax is counted against the super');

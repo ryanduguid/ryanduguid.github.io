@@ -134,7 +134,7 @@ export function pensionMinimumResult(value, aud) {
     const first = Number(input.year.slice(0, 4));
     const code = /** @type {{code?: string}} */ (error).code;
     if (code === 'input.day_count_invalid' && started !== '') {
-      refuse(code, `Enter a start day from 1 July ${first} to 30 June ${first + 1}, or leave it blank.`);
+      throw Object.assign(new Error(`Enter a start day from 1 July ${first} to 30 June ${first + 1}, or leave it blank.`), { code, field: 'started' });
     }
     throw error;
   }

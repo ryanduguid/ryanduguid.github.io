@@ -8,7 +8,7 @@
 // Income Tax Assessment (1997 Act) Regulations 2021 (from 2021-22). Ported from the
 // australian-accounting command foreign-income-conversion, with its refusal codes. Sources read 22
 // November 2026.
-import { addMonths, formatDay as iso } from './aa-command.mjs';
+import { addMonths, formatDay as iso, longDay } from './aa-command.mjs';
 import { decimalParts, fieldError, ratioCents } from './money.mjs';
 import { parseDate } from './foreign-income-tax-offset.mjs';
 import { refuse, supportedYear } from './private-health-rebate.mjs';
@@ -61,7 +61,8 @@ const required = (fields, name, key) => date(fields, name, key) ?? refuse('input
 
 /** The rate's basis: a specific day's rate, which must be for the day the amount is translated on,
  * or an average over a period of at most 12 months that contains it.
- * @param {Map<string, unknown>} fields @param {string} name @param {string} kind @param {number} on */
+ * @param {Map<string, unknown>} fields @param {string} name @param {string} kind @param {number} on
+ * @returns {{basis: 'specific', date: string} | {basis: 'average', from: string, to: string}} */
 function readBasis(fields, name, kind, on) {
   const basis = fields.get('basis');
   if (basis === 'specific') {
@@ -188,14 +189,14 @@ export function foreignIncomeConversionResult(value, aud) {
   else item.rate_date = value('fx-rate-date');
   const r = converted(value('fx-year'), item);
   const [i] = r.items;
-  const notes = [`Section 960-50(6) ${i.item}: translated at the rate for ${i.translatedOn}`];
-  if (i.basis === 'average') notes.push(`An average rate for ${i.from} to ${i.to}, which item 12 allows only where it reasonably approximates that day’s rate`);
+  const notes = [`Section 960-50(6) ${i.item}: translated at the rate for ${longDay(i.translatedOn)}`];
+  if (i.basis === 'average') notes.push(`An average rate for ${longDay(i.from)} to ${longDay(i.to)}, which item 12 allows only where it reasonably approximates that day’s rate`);
   if (i.averageCapital) notes.push('The ATO says an average rate would not reasonably approximate the rate for a one-off purchase or sale of a large capital asset');
   return {
     inputs: `${value('fx-year')}, ${KIND_NAMES.get(kind)} of ${item.amount} ${i.currency} at ${item.rate} ${i.currency} to A$1 `
-      + `(${i.basis === 'average' ? `average for ${i.from} to ${i.to}` : `rate for ${i.date}`}), from ${item.rate_source.trim()}`,
+      + `(${i.basis === 'average' ? `average for ${longDay(i.from)} to ${longDay(i.to)}` : `rate for ${longDay(i.date)}`}), from ${item.rate_source.trim()}`,
     principal: 3,
-    rows: [['Translated on', i.translatedOn], ['Rule', `Section 960-50(6) ${i.item}`],
+    rows: [['Translated on', longDay(i.translatedOn)], ['Rule', `Section 960-50(6) ${i.item}`],
       ['Rate', `${item.rate} ${i.currency} to A$1`], ['Australian dollars', aud(i.aud)]],
     note: notes.join('. '),
   };

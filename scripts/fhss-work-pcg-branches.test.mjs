@@ -80,8 +80,8 @@ test('the FHSS estimate form lists each contribution and the eligible contributi
   assert.equal(rows.get('Total eligible contribution limit'), '$50,000.00');
   assert.equal(rows.get('Concessional component (85%)'), '$1,275.00');
   assert.deepEqual(r.tables['fhss-contributions'].map((row) => row.slice(0, 4)), [
-    ['2020-07-15 · Salary sacrifice', 'Concessional', '$1,500.00', '$1,500.00'],
-    ['2021-08-15 · Personal', 'Non-concessional', '$2,000.00', '$2,000.00']]);
+    ['15 July 2020 · Salary sacrifice', 'Concessional', '$1,500.00', '$1,500.00'],
+    ['15 August 2021 · Personal', 'Non-concessional', '$2,000.00', '$2,000.00']]);
 });
 
 test('the FHSS estimate form refuses a line without a date, amount and kind, and an oversized list', () => {
@@ -100,13 +100,13 @@ test('the FHSS estimate table orders capped, split and same-day contributions', 
   // The 2017-18 cap leaves nothing for the second same-day payment; the partly deducted personal
   // contribution splits, with its earnings shown once; a same-day personal payment counts first.
   assert.deepEqual(table.map((row) => row.slice(0, 5)), [
-    ['2017-08-01 · Salary sacrifice', 'Concessional', '$15,000.00', '$15,000.00', '2017-07-01'],
-    ['2017-08-01 · Salary sacrifice', 'Concessional', '$100.00', '$0.00', ''],
-    ['2020-07-15 · Personal', 'Non-concessional', '$600.00', '$600.00', '2020-07-01'],
-    ['2020-07-15 · Personal', 'Concessional', '$400.00', '$400.00', '2020-07-01'],
-    ['2020-07-15 · Salary sacrifice', 'Concessional', '$200.00', '$200.00', '2020-07-01'],
-    ['2021-08-01 · Personal', 'Non-concessional', '$500.00', '$500.00', '2021-08-01'],
-    ['2021-08-01 · Salary sacrifice', 'Concessional', '$300.00', '$300.00', '2021-08-01']]);
+    ['1 August 2017 · Salary sacrifice', 'Concessional', '$15,000.00', '$15,000.00', '1 July 2017'],
+    ['1 August 2017 · Salary sacrifice', 'Concessional', '$100.00', '$0.00', ''],
+    ['15 July 2020 · Personal', 'Non-concessional', '$600.00', '$600.00', '1 July 2020'],
+    ['15 July 2020 · Personal', 'Concessional', '$400.00', '$400.00', '1 July 2020'],
+    ['15 July 2020 · Salary sacrifice', 'Concessional', '$200.00', '$200.00', '1 July 2020'],
+    ['1 August 2021 · Personal', 'Non-concessional', '$500.00', '$500.00', '1 August 2021'],
+    ['1 August 2021 · Salary sacrifice', 'Concessional', '$300.00', '$300.00', '1 August 2021']]);
   assert.equal(table[1][5], '$0.00');
   assert.equal(table[3][5], '');
   assert.notEqual(table[2][5], '');
@@ -147,7 +147,7 @@ test('the FHSS determination form reports an actual release and the actual amoun
   assert.equal(rows.get('PAYG withheld'), '$1,000.00');
   assert.equal(rows.get('Amount paid to you'), '$9,000.00');
   assert.equal(rows.has('Total eligible contribution limit'), false);
-  assert.equal(r.inputs, 'Amounts from the ATO determination, determination 2025-06-20 (2024-25), release request 2025-07-01, actual PAYG withholding entered');
+  assert.equal(r.inputs, 'Amounts from the ATO determination, determination 20 June 2025 (2024-25), release request 1 July 2025, actual PAYG withholding entered');
   assert.equal(r.note, '');
   assert.deepEqual(r.tables, {});
 });

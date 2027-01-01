@@ -243,7 +243,7 @@ test('a novated electric car with costs above its taxable value also shows the c
 test('a car that is not exempt is worked by the employee contribution method alone', () => {
   // Held over 4 years, the base value falls by a third: 20% of $40,000 is $8,000.
   const r = result('novated-lease', { kind: 'other', residency: 'foreign', 'gst-costs': '0', 'other-costs': '12000',
-    'other-supply': 'yes', reduced: 'yes', 'study-loan': 'yes', cover: 'no' });
+    'other-supply': 'yes', reduced: 'yes', 'first-used': '2022-03-01', 'study-loan': 'yes', cover: 'no' });
   assert.equal(row(r, 'Electric car exemption'), 'does not apply: it is not a battery electric or hydrogen fuel cell car');
   assert.equal(row(r, 'Employee contribution method: after-tax contribution'), '$8,000.00');
   assert.equal(row(r, 'Employee contribution method: from pre-tax salary'), '$4,727.27');

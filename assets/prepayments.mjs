@@ -10,8 +10,9 @@
 // Acts Interpretation Act 1901 s 2G(2). Apportioned amounts are worked on the running total of days and
 // rounded half up to the cent there, so the years add up to the expenditure.
 
-import { dateArg, field, flag, formatDay, money, monthsEnd, parseDate, readFields, refuse, scope, shownCents, yearStart }
+import { dateArg, field, flag, formatDay, longDay, money, monthsEnd, parseDate, readFields, refuse, scope, shownCents, yearStart }
   from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const PREPAYMENT_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const PARAMS = /** @type {const} */ ([['taxpayer', 'raw'], ['individual', 'raw'], ['business_expenditure', 'raw'], ['chose_82kzmd', 'raw'],
@@ -166,8 +167,8 @@ export function prepaymentsFormInput(value) {
 export function prepaymentsInputsText(x, aud) {
   const who = new Map([['small_business_entity', 'a small business entity'], ['medium_business_entity', 'an entity with turnover under $50 million'],
     ['other', x.individual ? 'an individual' : 'another taxpayer']]).get(x.taxpayer) ?? x.taxpayer;
-  return `${x.year}; ${who}; ${aud(Number(x.expenditure))} ${x.business_expenditure ? 'business' : 'non-business'} expenditure incurred ${x.incurred} `
-    + `for services from ${x.service_start} to ${x.service_end}${x.chose_82kzmd ? '; choosing section 82KZMD' : ''}`
+  return `${x.year}; ${who}; ${aud(Number(x.expenditure))} ${x.business_expenditure ? 'business' : 'non-business'} expenditure incurred ${longDay(x.incurred)} `
+    + `for services from ${longDay(x.service_start)} to ${longDay(x.service_end)}${x.chose_82kzmd ? '; choosing section 82KZMD' : ''}`
     + `${x.tax_shelter ? '; a tax shelter arrangement' : ''}`;
 }
 
@@ -179,17 +180,35 @@ const TREATMENT_NOTES = new Map([['excluded_expenditure', 'Excluded expenditure:
   ['apportioned_82kzmd', 'Apportioned by days of the service period in each year (sections 82KZMA and 82KZMD)'],
   ['apportioned_82kzmf', 'A tax shelter arrangement: apportioned by days (sections 82KZME and 82KZMF)']]);
 
+/** How a refusal that 1 entry answers starts, and that entry's form field. */
+const REFUSAL_FIELDS = [['The day incurred must', 'incurred'], ['The last service day must', 'end'], ['The agreement date must', 'agreement'],
+  ['An agreement entered into on or before', 'agreement'],
+  ['Only a small business entity', 'chose'], ['A s 82KZMD choice applies only', 'chose']];
+
+/** @param {number} n */
+const dayCount = (n) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'day' : 'days'}`;
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function prepaymentsResult(value, aud) {
   const input = prepaymentsFormInput(value);
-  const r = prepayments(input);
+  let r;
+  try {
+    r = prepayments(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    if (refused.code === 'prepayments.tax_shelter_conflict') {
+      throw fieldError('Choose No for ‘Section 82KZME applies to the agreement’: it cannot apply to excluded expenditure (section 82KZME(7)) or to '
+        + 'expenditure for a thing done by the end of the expenditure year (section 82KZME(2)(b)).', 'shelter');
+    }
+    throw Object.assign(refused, { field: REFUSAL_FIELDS.find(([start]) => refused.message.startsWith(start))?.[1] });
+  }
   /** @type {[string, string][]} */
   const rows = [['Expenditure', aud(Number(r.amounts.expenditure))]];
   if (r.eligible_service_period) {
-    rows.push([`Eligible service period, ${r.eligible_service_period.start} to ${r.eligible_service_period.end}`,
-      `${r.eligible_service_period.days.toLocaleString('en-AU')} days`]);
+    rows.push([`Eligible service period, ${longDay(r.eligible_service_period.start)} to ${longDay(r.eligible_service_period.end)}`,
+      dayCount(r.eligible_service_period.days)]);
   }
   const principal = rows.push([`Deduction in ${r.year}`, aud(Number(r.amounts.deduction_expenditure_year))]) - 1;
-  for (const row of r.schedule.slice(1)) rows.push([`Deduction in ${row.year} (${row.days} days)`, aud(Number(row.deduction))]);
+  for (const row of r.schedule.slice(1)) rows.push([`Deduction in ${row.year} (${dayCount(Number(row.days))})`, aud(Number(row.deduction))]);
   return { inputs: prepaymentsInputsText(input, aud), rows, principal, note: /** @type {string} */ (TREATMENT_NOTES.get(r.treatment)) };
 }

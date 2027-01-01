@@ -3,7 +3,7 @@
 
 // The income tax calculator's optional offsets: reading them from the form, and the rows, notes
 // and input summary they add to its result. tax-estimate.mjs works them out.
-import { number } from './money.mjs';
+import { fieldError, number } from './money.mjs';
 import { CARER_CASES, ZONE_SHARED } from './individual-offsets.mjs';
 import { LHC_LOADING, refuse } from './private-health-rebate.mjs';
 
@@ -34,8 +34,8 @@ function statementLines(text) {
 function zoneDependants(text) {
   return rows(text).map((entries) => {
     if (entries.length < 2 || entries.length > 3 || !['student', 'child'].includes(entries[0].toLowerCase())) {
-      refuse('zone_tax_offset.dependants_invalid', 'Enter each dependant as student or child, their adjusted taxable '
-        + 'income and, for part of the year, the days, separated by spaces.');
+      throw Object.assign(fieldError('Enter each dependant as student or child, their adjusted taxable '
+        + 'income and, for part of the year, the days, separated by spaces.', 'zone-dependants'), { code: 'zone_tax_offset.dependants_invalid' });
     }
     const [kind, income] = entries;
     return { kind: kind.toLowerCase(), adjusted_taxable_income: income,

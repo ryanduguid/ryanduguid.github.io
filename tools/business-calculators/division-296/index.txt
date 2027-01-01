@@ -64,7 +64,7 @@ $150 over $3,000,000 rounds to 0.00%: liable, but no tax | Balance $3,000,150.00
 Negative earnings above $10,000,000 give no tax and a negative very large component | Balance $12,000,000.00, earnings -$50,000.00 | Not liable: earnings not above nil, 75.00% above $3,000,000, 16.67% above $10,000,000, taxable earnings $0.00, very large component -$8,335.00, 15% tax $0.00, 10% tax $0.00, Division 296 tax $0.00
 A child recipient has taxable earnings but no liability | Balance $4,000,000.00, earnings $100,000.00, child recipient | Not liable: child recipient, 25.00% above $3,000,000, 0.00% above $10,000,000, taxable earnings $25,000.00, very large component $0.00, 15% tax $0.00, 10% tax $0.00, Division 296 tax $0.00
 Death by 30 June 2027 makes the balance nil | Balance $12,000,000.00, earnings $500,000.00, died by 30 June 2027 | Not liable: died, 0.00% above $3,000,000, 0.00% above $10,000,000, taxable earnings $0.00, very large component $0.00, 15% tax $0.00, 10% tax $0.00, Division 296 tax $0.00
-A negative balance is refused | Balance -$1.00, earnings $100,000.00 | Refused: enter an amount between 0 and 1000000000
+A negative balance is refused | Balance -$1.00, earnings $100,000.00 | Refused: enter an amount between 0 and 1,000,000,000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 

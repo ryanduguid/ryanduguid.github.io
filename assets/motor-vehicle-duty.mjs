@@ -7,7 +7,7 @@
 // them. Every figure was read on 24 November 2026 (New South Wales from Revenue NSW and Service NSW, its Act
 // not being readable at the legislation site).
 
-import { dateArg, field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
+import { dateArg, field, flag, longDay, money, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, div, fromInput, lit, mul, quantize, sub, text, whole } from './aa-decimal.mjs';
 
 export const MOTOR_VEHICLE_DUTY_YEARS = ['2026-27'];
@@ -203,7 +203,8 @@ export function motorVehicleDutyInputsText(x, aud) {
   const extra = [x.engine && `engine ${String(x.engine).replaceAll('_', ' ')}`, x.green_car && 'a green car', x.primary_producer && 'a primary producer car',
     x.emissions_category && `category ${String(x.emissions_category).replace('non_rated', 'non-rated').toUpperCase()}`,
     x.jurisdiction === 'act' && (x.new_vehicle ? 'new' : 'used'), x.fleet_discount && 'a fleet discount', x.electric && 'electric'].filter(Boolean);
-  return `${String(x.jurisdiction).toUpperCase()}; passenger vehicle; dutiable value ${aud(Number(x.dutiable_value))}; duty date ${x.duty_date}`
+  return `${String(x.jurisdiction).toUpperCase()}; passenger vehicle; dutiable value ${aud(Number(x.dutiable_value))}; duty date `
+    + String(x.duty_date).replace(/^\d{4}-\d\d-\d\d$/, (iso) => longDay(iso))
     + `${extra.length ? `; ${extra.join(', ')}` : ''}`;
 }
 

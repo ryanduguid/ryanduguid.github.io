@@ -116,10 +116,21 @@ export function foreignPensionFormInput(value) {
 
 const METHOD_WORDS = new Map([['formula', 's 27H formula'], ['uk_state_pension', 'UK State Pension, 2025-26 instructions'], ['dutch_svb_fallback', 'Dutch SVB pension, 2025-26 instructions']]);
 
+/** The form's field for each refusal that 1 entry answers. */
+const REFUSED_FIELDS = new Map([['foreign_pension_upp.relevant_number_invalid', 'years'], ['foreign_pension_upp.share_invalid', 'total'],
+  ['foreign_pension_upp.method_year_unsupported', 'method']]);
+
 /** The page's result. @param {(name: string) => string} value */
 export function foreignPensionResult(value) {
   const input = foreignPensionFormInput(value);
-  const r = foreignPensionUpp(input);
+  let r;
+  try {
+    r = foreignPensionUpp(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string, field?: string }} */ (error);
+    refused.field ??= REFUSED_FIELDS.get(refused.code);
+    throw refused;
+  }
   const a = r.amounts;
   const rows = [['Deductible amount', formMoney(a.deductible_amount)], ['Excluded from assessable income', formMoney(a.excluded_amount)],
     ['Assessable foreign pension or annuity', formMoney(a.assessable_amount)]];

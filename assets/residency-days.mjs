@@ -25,9 +25,10 @@ const SUPER = ['none', 'pss_member', 'css_eligible_employee', 'partner_of_member
 export const MAX_PERIODS = 400;
 const DAY = 86400000;
 
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
+/** A refusal with the command's code, and the form field to mark if one entry answers it.
+ * @param {string} code @param {string} message @param {string} [field] @returns {never} */
+function refuse(code, message, field) {
+  throw Object.assign(new Error(message), { code }, field && { field });
 }
 
 /** A strict YYYY-MM-DD date from 1900 to 2100 as days since 1970-01-01, or null. @param {unknown} text */
@@ -161,10 +162,10 @@ function checkOneDateRows(rows, first, last) {
   for (const { n, arrived, departed } of rows) {
     const [from, to] = [dayOf(arrived), dayOf(departed)];
     if (arrived === '' && to !== null && to < first) {
-      refuse('residency_tests.presence_invalid', `Period ${n}’s departure is before ${words(first)}: enter the arrival too, or choose the right year.`);
+      refuse('residency_tests.presence_invalid', `Period ${n}’s departure is before ${words(first)}: enter the arrival too, or choose the right year.`, `arrived-${n}`);
     }
     if (departed === '' && from !== null && from > last) {
-      refuse('residency_tests.presence_invalid', `Period ${n}’s arrival is after ${words(last)}: enter the departure too, or choose the right year.`);
+      refuse('residency_tests.presence_invalid', `Period ${n}’s arrival is after ${words(last)}: enter the departure too, or choose the right year.`, `departed-${n}`);
     }
   }
 }
@@ -200,7 +201,8 @@ export function residencyDaysResult(value) {
     const code = /** @type {{code?: string}} */ (error).code;
     const why = /** @type {Error} */ (error).message;
     if (code === 'residency_tests.presence_invalid' && why.endsWith('ends before it starts')) {
-      refuse(code, `Period ${rows[Number(why.match(/period (\d+)/)?.[1]) - 1]?.n} leaves before it arrives: enter the departure on or after the arrival.`);
+      const n = rows[Number(why.match(/period (\d+)/)?.[1]) - 1]?.n;
+      refuse(code, `Period ${n} leaves before it arrives: enter the departure on or after the arrival.`, `departed-${n}`);
     }
     if (code === 'residency_tests.presence_invalid') refuse(code, 'Enter each day as a date from 1900 to 2100.');
     throw error;

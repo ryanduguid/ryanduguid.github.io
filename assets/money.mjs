@@ -27,6 +27,9 @@ export function number(value, { min = 0, max = 1e9, places = 2, integer = false,
 /** A refusal that names the form field to mark. @param {string} message @param {string} field */
 export const fieldError = (message, field) => Object.assign(new Error(message), { field });
 
+/** A count with its unit: '1 day', '365 days'. @param {string | number} n @param {string} unit */
+export const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
+
 /** A command's text for a page, which is a calculator to its reader. @param {string} text */
 export const pageWords = (text) => text.replace(/\bth(?:is|e) command\b/g, 'this calculator');
 

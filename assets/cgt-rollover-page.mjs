@@ -3,6 +3,7 @@
 
 // Form mapping, input text summary and result-table formatting for `/tools/business-calculators/cgt-rollover/`.
 
+import { longDay } from './aa-command.mjs';
 import { AGREEMENT_BASES, WARN_J5_J6, cgtRollover } from './cgt-rollover.mjs';
 
 const MODE_WORDS = new Map([['marriage_breakdown', 'Subdivision 126-A marriage or relationship breakdown'],
@@ -71,20 +72,20 @@ export function cgtRolloverInputsText(x, aud) {
   const moneyStr = (/** @type {string} */ v) => aud(Number(v) || 0);
   const f = /** @type {Record<string, any>} */ (x.facts);
   if (x.rollover === 'marriage_breakdown') {
-    const head = `${x.year}; ${MODE_WORDS.get(x.rollover)}; ${f.transferor}, event ${f.event} on ${f.event_date}, ${BASIS_WORDS.get(f.basis)}`;
+    const head = `${x.year}; ${MODE_WORDS.get(x.rollover)}; ${f.transferor}, event ${f.event} on ${longDay(f.event_date)}, ${BASIS_WORDS.get(f.basis)}`;
     if (f.event !== 'A1' && f.event !== 'B1') return `${head}; expenditure ${moneyStr(f.expenditure)}`;
     const proc = f.capital_proceeds ? `; capital proceeds ${moneyStr(f.capital_proceeds)}` : '';
-    return `${head}; ${f.asset_class.replace('_', ' ')} asset acquired ${f.transferor_acquired}; cost base ${moneyStr(f.cost_base)}, `
+    return `${head}; ${f.asset_class.replace('_', ' ')} asset acquired ${longDay(f.transferor_acquired)}; cost base ${moneyStr(f.cost_base)}, `
       + `reduced cost base ${moneyStr(f.reduced_cost_base)}${proc}`;
   }
   if (x.rollover === 'small_business') {
     const count = f.replacement_assets?.length ?? 0;
-    const earnout = f.earnout_latest_due ? `; earnout due ${f.earnout_latest_due}` : '';
+    const earnout = f.earnout_latest_due ? `; earnout due ${longDay(f.earnout_latest_due)}` : '';
     return `${x.year}; ${MODE_WORDS.get(x.rollover)}; capital gain ${moneyStr(f.capital_gain)}, disregard ${moneyStr(f.disregarded)}; `
-      + `last CGT event ${f.last_cgt_event}${earnout}; ${count} replacement ${count === 1 ? 'asset' : 'assets'}`;
+      + `last CGT event ${longDay(f.last_cgt_event)}${earnout}; ${count} replacement ${count === 1 ? 'asset' : 'assets'}`;
   }
   const liab = f.liabilities ? `; liabilities undertaken ${moneyStr(f.liabilities)}` : '';
-  return `${x.year}; ${MODE_WORDS.get(x.rollover)}; ${f.transferor}, ${f.case} case on ${f.event_date}; ${f.shares} `
+  return `${x.year}; ${MODE_WORDS.get(x.rollover)}; ${f.transferor}, ${f.case} case on ${longDay(f.event_date)}; ${f.shares} `
     + `${f.shares === 1 ? 'share' : 'shares'}${liab}; ${f.assets.length} ${f.assets.length === 1 ? 'asset' : 'assets'}`;
 }
 
@@ -98,7 +99,8 @@ const disRows = (a, moneyStr) => ('disregarded_capital_gain' in a ? [
 function smallBusinessResult(r, inputs, moneyStr) {
   const a = r.amounts;
   const p = /** @type {{from: string, to: string}} */ (r.replacement_asset_period);
-  const eventText = r.cgt_event === null ? 'No CGT event J5 or J6 (disregarded gain met)' : `CGT event ${r.cgt_event} on ${r.cgt_event_date}`;
+  const eventText = r.cgt_event === null ? 'No CGT event J5 or J6 (disregarded gain met)'
+    : `CGT event ${r.cgt_event} on ${longDay(/** @type {string} */ (r.cgt_event_date))}`;
   // With nothing listed yet, the whole disregarded gain comes back under s 104-197 unless an asset or expenditure qualifies by the end of the period.
   /** @type {[string, string][]} */
   const endRows = r.replacement_assets ? [
@@ -106,7 +108,7 @@ function smallBusinessResult(r, inputs, moneyStr) {
     ['Qualifying replacement amount incurred', moneyStr(a.amount_incurred)],
     ['Capital gain at period end', moneyStr(a.capital_gain_at_period_end)],
   ] : [
-    ['Period-end CGT event', `CGT event J5 on ${p.to} if nothing qualifies by then`],
+    ['Period-end CGT event', `CGT event J5 on ${longDay(p.to)} if nothing qualifies by then`],
     ['Capital gain at period end in that case', moneyStr(a.disregarded_capital_gain)],
   ];
   /** @type {[string, string][]} */
@@ -114,11 +116,11 @@ function smallBusinessResult(r, inputs, moneyStr) {
     ['Capital gain after earlier concessions', moneyStr(a.capital_gain)],
     ['Capital gain disregarded (Subdivision 152-E)', moneyStr(a.disregarded_capital_gain)],
     ['Remaining capital gain', moneyStr(a.remaining_capital_gain)],
-    ['Replacement asset period (s 104-190(1A))', `${p.from} to ${p.to}`],
+    ['Replacement asset period (s 104-190(1A))', `${longDay(p.from)} to ${longDay(p.to)}`],
     ...endRows,
   ];
   const tables = r.replacement_assets ? {
-    replacement: r.replacement_assets.map((item) => [item.label, item.date, moneyStr(item.amount_incurred), item.qualifies ? 'Yes' : 'No']),
+    replacement: r.replacement_assets.map((item) => [item.label, longDay(item.date), moneyStr(item.amount_incurred), item.qualifies ? 'Yes' : 'No']),
   } : undefined;
   const warnings = r.replacement_assets ? r.warnings : [...r.warnings, WARN_J5_J6];
   const note = warnings.join(' ').replace('replacement_assets', 'replacement assets').replace(/\.$/, '');
@@ -134,7 +136,7 @@ function companyResult(r, inputs, moneyStr) {
     ['Shares reduced cost base in total', moneyStr(a.shares_reduced_cost_base)],
     ['Cost base per share', moneyStr(a.cost_base_per_share)],
     ['Reduced cost base per share', moneyStr(a.reduced_cost_base_per_share)],
-    ['Shares acquired', /** @type {string} */ (r.shares_acquired)],
+    ['Shares acquired', longDay(/** @type {string} */ (r.shares_acquired))],
     ...disRows(a, moneyStr),
   ];
   const assets = /** @type {NonNullable<import('./cgt-rollover.mjs').CgtRolloverResult['assets']>} */ (r.assets);
@@ -142,7 +144,7 @@ function companyResult(r, inputs, moneyStr) {
     company: assets.map((item) => (item.precluded
       ? [item.label, 'Precluded', 'Outside s 122-70', 'Outside s 122-70', '-', '-', '-']
       : [item.label, 'Ordinary', moneyStr(/** @type {string} */ (item.cost_base)),
-        moneyStr(/** @type {string} */ (item.reduced_cost_base)), /** @type {string} */ (item.acquired_for_discount),
+        moneyStr(/** @type {string} */ (item.reduced_cost_base)), longDay(/** @type {string} */ (item.acquired_for_discount)),
         'disregarded_capital_gain' in item ? moneyStr(/** @type {string} */ (item.disregarded_capital_gain)) : '-',
         'disregarded_capital_loss' in item ? moneyStr(/** @type {string} */ (item.disregarded_capital_loss)) : '-'])),
   };
@@ -152,16 +154,20 @@ function companyResult(r, inputs, moneyStr) {
 /** Cells of an asset's line that the page calls something else. */
 const CELL_WORDS = new Map([['acquired', 'acquisition date'], ['asset_class', 'kind'], ['precluded', 'yes or no for precluded'], ['qualifies', 'yes or no']]);
 
-/** A refusal in the page's words where the command names its own input. @param {unknown} error @param {(name: string) => string} value */
-function rolloverRefusal(error, value) {
+/** A refusal in the page's words where the command names its own input. @param {unknown} error @param {(name: string) => string} value
+ * @param {(n: number) => string} aud */
+function rolloverRefusal(error, value, aud) {
   const { code, message } = /** @type {Error & { code?: string }} */ (error);
   const say = (/** @type {string} */ words, /** @type {string} */ field) => Object.assign(new Error(words), { code, field });
-  const [, day, year] = /^(event_date|last_cgt_event) must be in (.*)$/.exec(message) ?? [];
+  const [, day, period = ''] = /^(event_date|last_cgt_event) must be in (.*)$/.exec(message) ?? [];
+  const year = period.replace(/\d{4}-\d\d-\d\d/g, (iso) => longDay(iso));
   if (day === 'last_cgt_event') return say(`Enter a last CGT event in ${year}`, 'sb-last-event');
   if (day) return value('rollover') === 'marriage_breakdown' ? say(`Enter a CGT event date in ${year}`, 'mb-event-date') : say(`Enter a disposal date in ${year}`, 'co-event-date');
   if (message.startsWith('disregarded must') && Number(value('sb-capital-gain')) === 0) return say('Enter the capital gain after earlier concessions and CGT discount, above $0.', 'sb-capital-gain');
   if (message.startsWith('disregarded must')) return say(message.replace('disregarded must be above nil and at most capital_gain', () => 'Enter a gain to disregard above $0 and at most the capital gain'), 'sb-disregarded');
   if (message.startsWith('earnout_latest_due')) return say('Enter a latest earnout due date on or after the last CGT event.', 'sb-earnout-due');
+  if (message.startsWith('transferor_acquired must')) return say('Enter a date the transferor acquired the asset on or before the CGT event date.', 'mb-acquired');
+  if (message.startsWith('The liabilities the company undertakes')) return say(message.replace(/ ([\d.]+)(?=, (?:exceed|allows))/g, (_, n) => ` ${aud(Number(n))}`), 'co-liabilities');
   if (message.startsWith('facts: assets')) return value('co-assets').trim() ? say('The disposal scope is 1 asset: list only that asset.', 'co-assets') : say('Enter the assets disposed of, one per line.', 'co-assets');
   const [, list, n, cell] = /^(replacement asset|asset) (\d+): (\w+) must be (?:a |one )/.exec(message) ?? [];
   if (!list) return error;
@@ -176,7 +182,7 @@ export function cgtRolloverResult(value, aud) {
   try {
     r = cgtRollover(input);
   } catch (error) {
-    throw rolloverRefusal(error, value);
+    throw rolloverRefusal(error, value, aud);
   }
   const moneyStr = (/** @type {string} */ v) => aud(Number(v) || 0);
   const inputs = cgtRolloverInputsText(input, aud);
@@ -187,10 +193,10 @@ export function cgtRolloverResult(value, aud) {
   const rows = [
     ['Transferee first element of cost base', moneyStr(a.cost_base)],
     ['Transferee first element of reduced cost base', moneyStr(a.reduced_cost_base)],
-    ['Transferee acquisition date', /** @type {string} */ (r.acquired)],
-    ['Acquisition date for CGT discount', /** @type {string} */ (r.acquired_for_discount)],
+    ['Transferee acquisition date', longDay(/** @type {string} */ (r.acquired))],
+    ['Acquisition date for CGT discount', longDay(/** @type {string} */ (r.acquired_for_discount))],
     ['Asset character carried', /** @type {string} */ (r.asset_class).replace('_', ' ')],
     ...disRows(a, moneyStr),
   ];
-  return { inputs, rows, principal: 0, note: `${r.authority}; ${r.warnings.join(' ')}`.replace(/\.$/, '') };
+  return { inputs, rows, principal: 0, note: [r.authority, r.warnings.join(' ')].filter(Boolean).join('; ').replace(/\.$/, '') };
 }
