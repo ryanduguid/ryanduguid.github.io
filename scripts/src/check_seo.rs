@@ -184,10 +184,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_single_worker_checks_pages_on_the_calling_thread() {
+    fn one_worker_stays_on_the_calling_thread_and_two_use_another() {
         let caller = std::thread::current().id();
         let ids = check_in_order(&[1, 2, 3], 1, |_| std::thread::current().id());
         assert_eq!(ids, [caller; 3]);
+        let ids = check_in_order(&[(), ()], 2, |()| std::thread::current().id());
+        assert_ne!(ids[0], ids[1]);
     }
 
     #[test]

@@ -268,6 +268,22 @@ fn check_seo_run_logs_description_length_warning() {
         )),
         "{stdout}"
     );
+
+    // A page that can't be read stops the run after the pages before it.
+    let checked: String = stdout
+        .lines()
+        .filter(|line| line.starts_with("checked ") && line.ends_with(".html"))
+        .map(|line| format!("{line}\n"))
+        .collect();
+    assert!(checked.contains("checked index.html\n"), "{stdout}");
+    std::fs::write(root.join("zz.html"), [0xff]).unwrap();
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
+        .arg("check_seo")
+        .env("SITE_ROOT", root)
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert_eq!(String::from_utf8(output.stdout).unwrap(), checked);
 }
 
 struct ScriptedGit(Vec<Result<String, GitError>>);
