@@ -579,14 +579,15 @@ jobs:
           mv coverage-rust.kept "$GITHUB_WORKSPACE/coverage-rust.lcov"
       # The calculator engines' Node suites, as check_site runs them, plus
       # super-lump-sum-options and cgt-parcels, which only site-tools mutation_check runs. Page modules that
-      # only the browser tests load are not measured here. c8 merges the test
+      # only the browser tests load are not measured here. SonarCloud's import refuses a
+      # changed script that this report leaves out of a folder it measures. c8 merges the test
       # processes' coverage: the test runner's own merge can count a line no
       # process ran (nodejs/node#66860).
       - run: npm ci --ignore-scripts
       - name: Calculator engine tests with line coverage
         shell: bash
         run: |
-          node_modules/.bin/c8 --reporter=lcovonly --reports-dir=coverage-js --include='assets/**/*.mjs' --include=scripts/rate-limits.mjs --exclude='assets/charts/bklit-charts.mjs' \
+          node_modules/.bin/c8 --reporter=lcovonly --reports-dir=coverage-js --include='assets/**/*.mjs' --include=scripts/rate-limits.mjs --include=scripts/super-income-cases.mjs --exclude='assets/charts/bklit-charts.mjs' \
           node --test --test-reporter=dot \
           scripts/calculator-state.test.mjs scripts/example-values.test.mjs scripts/levy.test.mjs scripts/business-calculators.test.mjs \
           scripts/finance-schedule.test.mjs \
