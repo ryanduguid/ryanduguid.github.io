@@ -45,7 +45,7 @@ The worksheets also build the statement fields a dividend distribution statement
 - Tests whether a company is a base rate entity for a given financial year, against the aggregated turnover threshold and the 80% passive income test.
 - Tracks a franking account ledger and checks franking deficit tax and any offset reduction for supported debit types, subject to the conditions under Common questions.
 - Checks distributions in a franking period against the Division 203 benchmark rule, for over-franking tax and franking debit shortfalls. If distributions fall in both halves of the income year, it refuses until you state whether the company is private, because that sets the franking period.
-- Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one.
+- Works a company tax statement from taxable income or a tax loss to the amount due or refundable, for 2020-21 to 2026-27. It takes the outcome of each prior-year loss test as you state it, and includes the loss carry back offset for the years that have one. For a loss carry back claim, state net_exempt_income for the claim year and for each earlier year, even when it is nil.
 
 The rate test and the dividend statement take command-line options. The other worksheets read a JSON object, set out in the release instructions under Get it.
 

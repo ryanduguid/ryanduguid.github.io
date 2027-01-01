@@ -408,7 +408,11 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 One allowance period
 
-FBT year ending 31 March 2027 2026 Which rule applies to this period? Maintaining an Australian home within the first 12 months (s 31) Qualifying fly-in fly-out or drive-in drive-out arrangement (s 31A) Other period, full allowance taxable (s 31B) Total allowance paid (AUD) Accommodation and food reductions Accommodation part of the allowance (AUD) Substantiated accommodation costs (AUD) Food and drink part of the allowance (AUD) Eligible food and drink expenses after checking records (AUD) Usual food costs already deducted when setting the allowance (AUD) Total eligible adult days Total eligible child days
+FBT year ending 31 March 2027 2026 Which rule applies to this period? Maintaining an Australian home within the first 12 months (s 31) Qualifying fly-in fly-out or drive-in drive-out arrangement (s 31A) Other period, full allowance taxable (s 31B)
+
+Total allowance paid (AUD)
+
+Accommodation and food reductions Accommodation part of the allowance (AUD) Substantiated accommodation costs (AUD) Food and drink part of the allowance (AUD) Eligible food and drink expenses after checking records (AUD) Usual food costs already deducted when setting the allowance (AUD) Total eligible adult days Total eligible child days
 
 For section 31B, only the year and total allowance count. Otherwise enter the expenses supported by your records. Add the days for each eligible person. Two adults away for 7 days give 14 adult days. Count anyone who turned 12 before 1 April at the start of the FBT year as an adult.
 
