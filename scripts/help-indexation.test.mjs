@@ -54,7 +54,7 @@ test('each year indexes by the ATO rate plus one, and cents are dropped (s 140-3
 });
 
 test('the page says a planned repayment waits for the 1 June 2027 rate until that rate is added', () => {
-  const note = page.slice(page.indexOf('id="help-indexation-proposed-note"')).split('</p>')[0];
+  const [note] = page.match(/id="help-indexation-proposed-note"[^]*?<\/p>/);
   assert.equal(note.includes('The rate for 1 June 2027 comes after the December 2026 CPI and WPI are released'), !HELP_INDEXATION_YEARS.includes('2026-27'));
 });
 

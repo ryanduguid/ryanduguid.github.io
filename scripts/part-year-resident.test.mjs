@@ -43,7 +43,7 @@ test('the non-resident days are at least the year outside the months of residenc
   const run = (months, days) => incomeTax('60000', '2025-26', 'part-year', partYear(months, days));
   for (const [months, days] of LEAST) {
     assert.doesNotThrow(() => run(months, days), `${months} months`);
-    assert.throws(() => run(months, days - 1), new RegExp(`from ${days} to ${365 - months}: `), `${months} months`); // eslint-disable-line security/detect-non-literal-regexp -- numbers from this file's own table
+    assert.throws(() => run(months, days - 1), new RegExp(`from ${days} to ${365 - months}: `), `${months} months`); // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- numbers from this file's own table
     assert.doesNotThrow(() => run(months, 365 - months), `${months} months`);
     assert.throws(() => run(months, 366 - months), /at least 1 day of residence/, `${months} months`);
   }

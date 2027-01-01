@@ -137,7 +137,7 @@ test('the form opens on its worked example and refuses a blank amount in words',
 // The ATO's 'Do you need to lodge a tax return?' pages for 2021 to 2026 (read 29 December 2026), Reason 3.
 test('the page says where the ATO asks for a return that the instrument excuses', () => {
   const note = (/** @type {Record<string, string>} */ change) => lodgmentRequiredResult(...form({ ...FORM, listed: 'yes', 'listed-other': 'no', ...change })).note;
-  const asks = (/** @type {string} */ limit) => new RegExp(`applies\\. But the ATO’s instructions say to lodge if you received a listed payment and your taxable income was more than \\$${limit}, so lodge or check with the ATO$`); // eslint-disable-line security/detect-non-literal-regexp -- the limits are the literals below
+  const asks = (/** @type {string} */ limit) => new RegExp(`applies\\. But the ATO’s instructions say to lodge if you received a listed payment and your taxable income was more than \\$${limit}, so lodge or check with the ATO$`); // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- the limits are the literals below
   assert.match(note({ 'taxable-income': '22576' }), asks('22,575'));
   assert.match(note({ 'taxable-income': '22575.99' }), /subsection 7\(2\) applies$/);
   assert.match(note({ year: '2020-21', 'taxable-income': '21885' }), asks('21,884'));

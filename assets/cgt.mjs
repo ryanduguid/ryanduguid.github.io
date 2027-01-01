@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, fieldError, number, ratioCents } from './money.mjs';
+import { cents, number, ratioCents } from './money.mjs';
 import { incomeTax, wholeDollars } from './income-tax.mjs';
 
 // The capital gain or capital loss from one CGT event A1 (a disposal) for an Australian resident,

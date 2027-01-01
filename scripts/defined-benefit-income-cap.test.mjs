@@ -27,8 +27,8 @@ test('the page shows a reduced, pro-rated cap and the general cap', () => {
 
 // ITAA 1997 s 303-4(3)(b) and LCR 2017/1 example 5: the $30,000 Mary received before she turned 60 does not reduce the cap.
 test('the page asks for other income received after the first day only, as in Mary’s example', () => {
-  const html = readFileSync('_includes/calculators/defined-benefit-income-cap.html', 'utf8');
-  const note = html.slice(html.indexOf('id="defined-benefit-income-cap-amounts-note"')).split('</p>')[0];
+  const page = readFileSync('_includes/calculators/defined-benefit-income-cap.html', 'utf8');
+  const [note] = page.match(/id="defined-benefit-income-cap-amounts-note"[^]*?<\/p>/);
   assert.ok(note.includes('If you enter a first day, count only the other income you received after that day.'));
   const mary = dbIncomeCapResult(form({ year: '2017-18', 'tax-free-and-taxed': '120000', untaxed: '0', other: '0', 'first-day': '2017-09-12' }));
   assert.deepEqual([mary.rows[0][1], mary.rows[2][1]], ['$80,000.00', '$20,000.00']);
