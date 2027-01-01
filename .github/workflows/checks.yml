@@ -588,6 +588,7 @@ jobs:
             jq -re '.packages[].targets[] | select(.kind == ["test"] and .test) | .name' > "$RUNNER_TEMP/suites"
           args=()
           if [[ "$GROUP" == rest ]]; then
+            bundle exec --gemfile="$GITHUB_WORKSPACE/Gemfile" jekyll --version
             args=(--lib --bins --examples)
           fi
           while read -r suite; do
@@ -604,6 +605,7 @@ jobs:
           (( ${#args[@]} > 0 )) || { echo "::error::No Rust suites selected"; exit 1; }
           cargo llvm-cov --locked --no-report "${args[@]}"
           cargo llvm-cov report --lcov --output-path "$out/coverage.lcov"
+          grep -q '^DA:' "$out/coverage.lcov" || { echo "::error::No line coverage for $GROUP"; exit 1; }
           # Codecov needs repository paths, not the runner's.
           sed -i "s|^SF:${GITHUB_WORKSPACE}/|SF:|" "$out/coverage.lcov"
           if grep -q '^SF:/' "$out/coverage.lcov"; then

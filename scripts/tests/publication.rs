@@ -613,6 +613,8 @@ fn every_rust_suite_check_site_names_runs_in_ci() {
         ("checks", "check_site --ci \"--$PART\"\n"),
         ("checks", "          pages --write\n"),
         ("rust-tests", "        group: [site, rest]\n"),
+        ("rust-tests", "jekyll --version\n"),
+        ("rust-tests", "grep -q '^DA:' \"$out/coverage.lcov\" ||"),
         ("rust-tests", "              *) group=rest ;;\n"),
         (
             "rust-tests",
