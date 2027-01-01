@@ -75,7 +75,7 @@ jobs:
           name: coverage-service
           path: service/coal-lsl-levy/coverage-service.lcov
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
       - run: npm run conformance
       - run: npm run check:worker
       - run: npm audit --audit-level=high
@@ -286,7 +286,7 @@ jobs:
           path: ${{ runner.temp }}/mutation-inputs.tar
           if-no-files-found: error
           overwrite: true
-          retention-days: 1
+          retention-days: 7
       - name: Minify site for browser and Lighthouse shards
         if: ${{ runner.os == 'Linux' && steps.metadata.outputs.metadata_only == 'false' }}
         working-directory: .
@@ -424,7 +424,7 @@ jobs:
           name: coverage-${{ github.job }}
           path: coverage-${{ github.job }}.lcov
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
 
   rust-windows-site:
     timeout-minutes: 45
@@ -621,7 +621,7 @@ jobs:
             coverage-js.lcov
             coverage-charts.lcov
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
 
   # The upload runs apart from the tests so the OIDC token is never available
   # while test code runs. checks-gates exempts it; Codecov reports its own

@@ -574,6 +574,26 @@ fn the_pages_artifact_survives_a_rerun_of_only_the_failed_jobs() {
     assert!(upload.contains("overwrite: true"), "{upload}");
 }
 
+/// A rerun of only the failed jobs, days later, still finds what earlier jobs uploaded.
+/// No later job reads the archive kept for SonarCloud, so it alone expires after a day.
+#[test]
+fn artifacts_later_jobs_need_outlive_a_day() {
+    let workflow = checks_workflow();
+    let short: Vec<&str> = workflow
+        .split("uses: actions/upload-artifact@")
+        .skip(1)
+        .filter(|step| {
+            let days = step.split("retention-days: ").nth(1).unwrap();
+            days.starts_with("1\n")
+        })
+        .map(|step| {
+            let name = step.split("\n          name: ").nth(1).unwrap();
+            name.lines().next().unwrap()
+        })
+        .collect();
+    assert_eq!(short, ["coverage-codecov-windows"]);
+}
+
 /// The published binary and tree come from main's own `tools` job, which restores no
 /// Rust or gem cache on a push and packages the tree only there.
 #[test]
