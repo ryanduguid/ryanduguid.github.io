@@ -442,7 +442,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 The calculator works one employee’s gross pay for one pay period from the rates you enter, then the super guarantee on the part that is ordinary time earnings. Ordinary hours are paid at the base hourly rate, plus the casual loading as a percentage of it for a casual. Each penalty or overtime line is its hours at the percentage of the base rate you enter, such as 150% for time and a half. Each hour is entered once, as an ordinary hour or on one line. Annual leave is paid at the base rate with any leave loading. Each amount is worked exactly and rounded to the cent once.
 
-Ordinary time earnings are the pay for ordinary hours, the casual loading, penalty rates and shift loadings on ordinary hours, paid leave and a leave loading, unless the whole loading is paid for overtime the employee would have worked; a loading paid only partly for that is counted in full. Pay for overtime hours is not ordinary time earnings. For a payday from 1 July 2026, the super guarantee is 12% of qualifying earnings, which here are the ordinary time earnings in the pay; for a payday from 1 July 2025 to 30 June 2026, it is 12% of the ordinary time earnings under the quarterly rules. The calculator does not work out when the fund must receive the contribution: the SGC and Payday Super calculator does. The calculator refuses a pay whose ordinary time earnings alone exceed the maximum contribution base.
+Ordinary time earnings are the pay for ordinary hours, the casual loading, penalty rates and shift loadings on ordinary hours, paid leave and a leave loading, unless the whole loading is paid for overtime the employee would have worked; a loading paid only partly for that is counted in full. Pay for overtime hours is not ordinary time earnings. For a payday from 1 July 2026, the super guarantee is 12% of qualifying earnings, which here are the ordinary time earnings in the pay; for a payday from 1 July 2025 to 30 June 2026, it is 12% of the ordinary time earnings under the quarterly rules. The calculator does not work out when the fund must receive the contribution: the Payday Super due date and SGC calculator does. The calculator refuses a pay whose ordinary time earnings alone exceed the maximum contribution base.
 
 ## What the casual and overtime pay calculator does not cover
 
@@ -500,7 +500,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - pay guides: https://www.fairwork.gov.au/pay-and-wages/minimum-wages/pay-guides
 - Pay and Conditions Tool: https://calculate.fairwork.gov.au/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/casual-overtime/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

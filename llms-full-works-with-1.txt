@@ -206,7 +206,7 @@ Payday Super receipt evidence (payday-super-checker v1.0.2, command payday-super
 
 Run payday-super-check import to detect a profile per file by scoring column headings, or force one with --vendor myob-ar for MYOB AccountRight or --vendor myob-business for MYOB Business. Each super profile reads only contribution types listed as super guarantee, and selecting a vendor cannot turn a grouped report into flat rows.
 
-For single-employee due dates and super guarantee charge estimates in your browser, use the SGC and Payday Super calculator.
+For single-employee due dates and super guarantee charge estimates in your browser, use the Payday Super due date and SGC calculator.
 
 Open the Payday Super installation and CSV example guide
 
@@ -253,7 +253,7 @@ MYOB Paid Date (or Payment date in MYOB Business) records remittance rather than
 ## Links
 
 - Payday Super receipt evidence: https://duguid.com.au/tools/payday-super/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Open the Payday Super installation and CSV example guide: https://duguid.com.au/tools/payday-super/#try-example
 - released payday-super-checker v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - reproduce the Payday Super timing evaluation: https://duguid.com.au/evaluate/payday-super-evidence/
