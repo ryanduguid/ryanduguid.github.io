@@ -458,7 +458,7 @@ export function fuelTaxCreditsResult(value, aud) {
     if (message.includes('exactly one of public_road_km')) throw Object.assign(new Error('Enter either the heavy vehicle’s kilometres on public roads or its total kilometres.'), { field: 'basic-public-km' });
     if (message.includes('exactly one of rigid_truck')) throw Object.assign(new Error('Enter either the rigid truck’s gross weight or its engine report’s litres a kilometre.'), { field: 'basic-weight' });
     if (message.includes('enter the litres of diesel')) requireFields(value, [['basic-litres', 'the heavy vehicle’s litres of eligible diesel']]);
-    const [, place, rest] = /^Line (\d+)(.*)$/.exec(message) ?? [];
+    const [, place, rest] = /^Line (\d+)(.*)/.exec(message) ?? [];
     if (!place) throw error;
     // The command numbers the lines filled in, then the heavy vehicle.
     const line = [1, 2, 3, 4].filter((i) => value(`fuel-${i}`) !== '').at(Number(place) - 1);
