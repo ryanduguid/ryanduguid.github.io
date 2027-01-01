@@ -455,7 +455,7 @@ Calculate
 
 Enter the dutiable value the registration office uses: usually the market value or the price including GST and accessories, whichever is higher. Only the questions for the chosen state or territory are used.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: NSW; passenger vehicle; dutiable value $50,000.00; duty date 2026-09-01. Dutiable value $50,000.00 Motor vehicle duty $1,600.00 Revenue NSW and Service NSW: $3 for every $100, or part, to $44,999; $1,350 plus $5 for every $100, or part, over $45,000 (Duties Act 1997 (NSW) Chapter 9).
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: NSW; passenger vehicle; dutiable value $50,000.00; duty date 1 September 2026. Dutiable value $50,000.00 Motor vehicle duty $1,600.00 Revenue NSW and Service NSW: $3 for every $100, or part, to $44,999; $1,350 plus $5 for every $100, or part, over $45,000 (Duties Act 1997 (NSW) Chapter 9).
 
 ## Sources applied
 
@@ -493,9 +493,9 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Motor vehicle duty calculator
 
 Case | Inputs | Result
-New South Wales, $50,000: $1,350 plus $5 for every $100 over $45,000 | NSW; passenger vehicle; dutiable value $50,000.00; duty date 2026-09-01 | Duty $1,600.00
-Victoria, $85,000 above the luxury car threshold: $10.40 for every $200 | VIC; passenger vehicle; dutiable value $85,000.00; duty date 2026-09-01 | Duty $4,420.00
-Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; dutiable value $40,000.00; duty date 2026-09-01 | Duty $2,000.00
+New South Wales, $50,000: $1,350 plus $5 for every $100 over $45,000 | NSW; passenger vehicle; dutiable value $50,000.00; duty date 1 September 2026 | Duty $1,600.00
+Victoria, $85,000 above the luxury car threshold: $10.40 for every $200 | VIC; passenger vehicle; dutiable value $85,000.00; duty date 1 September 2026 | Duty $4,420.00
+Western Australia, $40,000: the sliding rate of 5% | WA; passenger vehicle; dutiable value $40,000.00; duty date 1 September 2026 | Duty $2,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -570,7 +570,7 @@ Calculate
 
 Enter the premium the duty is charged on, as the insurer states it. Only the questions for the chosen state or territory are used.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: VIC General insurance other than business insurance; premium $1,000.00; effected 2026-09-01. Premium $1,000.00 Rate 10% Insurance duty $100.00 Duties Act 2000 (Vic) s 179(1): 10% of the premium.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: VIC General insurance other than business insurance; premium $1,000.00; effected 1 September 2026. Premium $1,000.00 Rate 10% Insurance duty $100.00 Duties Act 2000 (Vic) s 179(1): 10% of the premium.
 
 ## Sources applied
 
@@ -608,9 +608,9 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Insurance duty calculator
 
 Case | Inputs | Result
-Victoria, general insurance: 10% of the premium | VIC General insurance other than business insurance; premium $1,000.00; effected 2026-09-01 | Duty $100.00
-South Australia: 11%, rounded to the cent | SA Insurance other than life insurance; premium $1,234.56; effected 2026-09-01 | Duty $135.80
-New South Wales Type C taken out before 2018: 2.5% | NSW Type C; premium $2,000.00; effected 2026-09-01; policy taken out 2017-06-30 | Duty $50.00
+Victoria, general insurance: 10% of the premium | VIC General insurance other than business insurance; premium $1,000.00; effected 1 September 2026 | Duty $100.00
+South Australia: 11%, rounded to the cent | SA Insurance other than life insurance; premium $1,234.56; effected 1 September 2026 | Duty $135.80
+New South Wales Type C taken out before 2018: 2.5% | NSW Type C; premium $2,000.00; effected 1 September 2026; policy taken out 30 June 2017 | Duty $50.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
