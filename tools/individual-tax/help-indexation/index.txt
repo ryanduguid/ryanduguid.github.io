@@ -24,11 +24,18 @@ Debts and repayments
 
 Debt incurred from 1 January to 30 June a year before Day it was incurred (the census date) Debt incurred from 1 July to 31 December Day it was incurred Voluntary repayment from the earlier 1 June to 31 May Day it was made Compulsory repayments assessed in that period A voluntary repayment you are thinking of making
 
-Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after.
+Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after. The rate for 1 June 2027 comes after the December 2026 CPI and WPI are released; until it is added here, the result compares a planned repayment at an earlier year’s rate.
 
 Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; debt on 1 June 2025 $30,000.00. Accumulated HELP debt on 1 June 2025 $30,000.00 Plus debts incurred 1 January to 30 June 2025 $0.00 Less voluntary and compulsory repayments $0.00 Amount indexed $30,000.00 Indexation at 2.8% $840.00 Plus debts incurred 1 July to 31 December 2025 $0.00 Accumulated HELP debt on 1 June 2026 $30,840.00 Cents are dropped from the debt on 1 June 2026.
+
+## Sources applied
+
+- The steps: Higher Education Support Act 2003 ss 137-19A, 140-5, 140-10, 140-25, 140-26 and 140-30, Compilation No. 105 (17 October 2026), read 27 November 2026, the source the australian-accounting help-indexation command cites.
+- The rates: the ATO’s Study and training loan indexation rates (last updated 17 April 2026), read 27 November 2026: 2.8% for 2026, 3.2% for 2025, 4% for 2024 (previously 4.7%), 3.2% for 2023 (previously 7.1%), 3.9% for 2022, 0.6% for 2021 and 1.8% for 2020.
+- The calculator agrees with the command on 671 test cases, refusals included.
+- Supplied by you: the year, the earlier balance, each debt, each repayment and its day.
 
 ## How the HELP indexation calculator works
 
@@ -58,10 +65,10 @@ Boundary cases: HELP indexation calculator
 
 Case | Inputs | Result
 $30,000 on 1 June 2025 indexed by 2.8% on 1 June 2026 (the form’s example) | 2025-26, debt $30,000.00 | Indexation $840.00, debt on 1 June $30,840.00
-1 June 2025: 20% off the $30,000 before 3.2% indexation, and 20% off a debt of August 2024 (HESA s 140-26) | 2024-25, debt $30,000.00, current debt $1,000.00 on 2024-08-31 | Indexation $768.00, debt on 1 June $25,568.00
-A debt incurred on 1 June 2025 is 20% less (s 137-19A); one of 2 June 2025 is not | 2025-26, debt $0.00, earlier debt $1,000.00 on 2025-06-01, earlier debt $1,000.00 on 2025-06-02 | Indexation $50.40, debt on 1 June $1,850.00
+1 June 2025: 20% off the $30,000 before 3.2% indexation, and 20% off a debt of August 2024 (HESA s 140-26) | 2024-25, debt $30,000.00, current debt $1,000.00 on 31 August 2024 | Indexation $768.00, debt on 1 June $25,568.00
+A debt incurred on 1 June 2025 is 20% less (s 137-19A); one of 2 June 2025 is not | 2025-26, debt $0.00, earlier debt $1,000.00 on 1 June 2025, earlier debt $1,000.00 on 2 June 2025 | Indexation $50.40, debt on 1 June $1,850.00
 $2,000 repaid before 1 June 2026 avoids $56 of indexation on a $10,000 debt | 2025-26, debt $10,000.00, proposed $2,000.00 | Indexation $280.00, debt on 1 June $10,280.00; paid before 1 June $8,224.00, after $8,280.00
-A repayment made on 31 May 2026 comes off before indexation; cents are dropped (s 140-30) | 2025-26, debt $5,000.99, repaid $1,000.00 on 2026-05-31 | Indexation $112.03, debt on 1 June $4,113.00
+A repayment made on 31 May 2026 comes off before indexation; cents are dropped (s 140-30) | 2025-26, debt $5,000.99, repaid $1,000.00 on 31 May 2026 | Indexation $112.03, debt on 1 June $4,113.00
 2023 used the lower of CPI and WPI: 3.2%, not the 7.1% first published | 2022-23, debt $20,000.00 | Indexation $640.00, debt on 1 June $20,640.00
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
@@ -85,6 +92,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Higher Education Support Act 2003: https://www.legislation.gov.au/C2004A01234/latest/text
+- Study and training loan indexation rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-indexation-rates
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/help-indexation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { parseDate } from './aa-command.mjs';
-import { cents } from './money.mjs';
+import { cents, fieldError, requireFields } from './money.mjs';
 import { PAYS, withholding } from './payg-withholding.mjs';
 
 /** Schedule 7 from 1 July 2026 works the marginal rate calculation with Schedule 1 for 2026-27. */
@@ -182,6 +182,11 @@ const PAYEE_TEXT = { tfn: 'TFN given, tax-free threshold claimed (scale 2)', 'tf
   'no-tfn': 'no TFN given', 'no-tfn-foreign': 'foreign resident, no TFN given' };
 const PERIOD_TEXT = /** @type {Record<string, string>} */ ({ week: 'a week', fortnight: 'a fortnight', month: 'a month' });
 
+/** How a refusal names each part of the leave, and its field. */
+const PART_FIELDS = [['annual leave for employment before 18 August 1993', 'annual-1993'],
+  ['leave loading for employment before 18 August 1993', 'loading-1993'], ['long service leave for the period before 16 August 1978', 'lsl-1978'],
+  ['long service leave for 16 August 1978 to 17 August 1993', 'lsl-1993']];
+
 /** The page's inputs, rows and note.
  * @param {(name: string) => string} value the form's value for a field
  * @param {(amount: number) => string} aud money as the page writes it */
@@ -190,7 +195,16 @@ export function unusedLeaveResult(value, aud) {
     accrualStart: value('accrual-start'), reason: value('reason'), annualBefore1993: value('annual-1993'),
     loadingBefore1993: value('loading-1993'), lslBefore1978: value('lsl-1978'), lsl1978To1993: value('lsl-1993'),
     payee: value('payee'), earnings: value('earnings'), period: value('period') });
-  const r = unusedLeave(input);
+  let r;
+  try {
+    r = unusedLeave(input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (message.startsWith('Normal gross earnings:')) requireFields(value, [['earnings', 'the normal gross earnings for one pay']]);
+    const part = PART_FIELDS.find(([words]) => message.includes(words));
+    if (part) throw fieldError(message, part[1]);
+    throw error;
+  }
   const money = (/** @type {string} */ text) => aud(cents(text) / 100);
   const pay = r.marginal ? `, normal gross earnings ${money(input.earnings)} ${PERIOD_TEXT[input.period]}` : '';
   const inputs = `annual leave ${money(input.annual)}, leave loading ${money(input.loading)}, long service leave `

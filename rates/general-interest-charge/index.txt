@@ -24,6 +24,12 @@ The interactive chart needs JavaScript. The published table below gives all valu
 
 Quarterly ATO general interest charge annual rate since July 1999, plotted from the table below.
 
+## Shortfall interest charge (SIC) rate
+
+7.93% a year (0.02172603% a day) for January to March 2027. For October to December 2026 the rate was 7.51% a year (0.02057534% a day). The SIC rate is always the GIC rate less 4 percentage points, and it also compounds daily.
+
+If the ATO amends your income tax assessment and you owe more, it charges SIC on the extra tax, from the day the first assessment’s tax was due to the day before the notice of the amended assessment. The ATO’s Shortfall interest charge (SIC) rates page (last updated 7 December 2026, read 29 December 2026) lists earlier quarters, and the ATO penalties and interest calculator works out the charge on an amount.
+
 ## GIC rate history, July 1999 to March 2027
 
 Quarter | Annual rate | Daily rate
@@ -147,6 +153,8 @@ Download the table as CSV. Each row of the CSV gives the quarter’s first and l
 
 GIC for a day is that day’s rate times the unpaid amount and any GIC from earlier days still unpaid, so it compounds daily (section 8AAC).
 
+GIC and SIC incurred on or after 1 July 2025 are not tax deductible, even on a debt from an earlier year (the change starts later for a substituted accounting period).
+
 The ATO payment plan calculator applies these rates day by day to a debt paid by equal weekly, fortnightly or monthly instalments, against paying it all now.
 
 ## Worked example
@@ -190,9 +198,11 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - General interest charge (GIC) rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
 - Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/general-interest-charge/
-- Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
-- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- Shortfall interest charge (SIC) rates: https://www.ato.gov.au/tax-rates-and-codes/shortfall-interest-charge-rates
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
+- Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
+- not tax deductible: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/deny-deductions-for-ato-interest-charges
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Source and contact: https://github.com/ryanduguid
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - ATO: Payment plans: https://www.ato.gov.au/individuals-and-families/paying-the-ato/help-with-paying/payment-plans

@@ -54,6 +54,12 @@ test('a light vehicle on a public road and a nil quantity earn no credit', () =>
 
 const form = (fields) => { const map = new Map(Object.entries(fields)); return (name) => map.get(name) ?? ''; };
 
+test('the form refuses an amount on line 3 or 4 with no fuel chosen, and leaves out a line at 0', () => {
+  const line = { year: '2025-26', 'fuel-1': 'diesel', 'use-1': 'other_business', 'acquired-1': '2025-08-01', 'quantity-1': '1' };
+  assert.throws(() => fuelFormInput(form({ ...line, 'price-4': '200' })), { message: 'Line 4: choose the fuel, or clear its amounts.', field: 'fuel-4' });
+  assert.equal(fuelFormInput(form({ ...line, 'quantity-2': '5', 'quantity-3': '0', 'cost-4': '0.00' })).lines.length, 1);
+});
+
 test('the form refuses a line with both a quantity and a cost, and carries the tax period and return day', () => {
   assert.throws(() => fuelFormInput(form({ year: '2025-26', 'fuel-1': 'diesel', 'quantity-1': '5', 'cost-1': '10' })),
     { message: 'Line 1: enter the litres, or the cost and the average price, not both.' });

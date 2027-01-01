@@ -258,12 +258,15 @@ export function leaveFormInput(value) {
   return { lines, defined_benefit_plan: false, plan_assets: false, year: value('year'), scope_confirmed: true };
 }
 
+/** `1 day`, `2 days`. @param {unknown} n @param {string} unit */
+const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
+
 /** The inputs as the page states them. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function leaveInputsText(x, aud) {
   const lines = Array.isArray(x.lines) ? x.lines.map((/** @type {Record<string, any>} */ l) => `${l.label}: ${l.leave === 'long_service' ? 'long service' : 'annual'} leave, `
-    + `${Number(l.hours).toLocaleString('en-AU', { maximumFractionDigits: 2 })} hours at ${aud(Number(l.hourly_rate))}, probability ${usePercent(l.probability)}, `
+    + `${count(Number(l.hours).toLocaleString('en-AU', { maximumFractionDigits: 2 }), 'hour')} at ${aud(Number(l.hourly_rate))}, probability ${usePercent(l.probability)}, `
     + (l.settled_within_12_months ? 'settled within 12 months'
-      : `settled in ${l.years_to_settlement} years, salary growth ${usePercent(l.salary_growth)}, discount rate ${usePercent(l.discount_rate)}, `
+      : `settled in ${count(l.years_to_settlement, 'year')}, salary growth ${usePercent(l.salary_growth)}, discount rate ${usePercent(l.discount_rate)}, `
         + `${l.can_defer_settlement ? 'can defer' : 'cannot defer'} settlement`)) : [];
   return `${x.year}; ${lines.join('; ')}`;
 }

@@ -9,6 +9,7 @@ import { isDeepStrictEqual } from 'node:util';
 import * as aaCommand from '../assets/aa-command.mjs';
 import * as calculations from '../assets/business-calculators.mjs';
 import { AGE_PENSION_LAST } from '../assets/age-pension.mjs';
+import { JOBSEEKER_LAST } from '../assets/jobseeker-payment.mjs';
 import { useFraction, usePercent } from '../assets/instant-asset-write-off.mjs';
 import * as aa from '../assets/aa-port.mjs';
 import { DIVISION_296_LIABILITY } from '../assets/division-296.mjs';
@@ -641,7 +642,7 @@ Object.assign(LABELS, { amount: 'amount', credit: 'credit', due: 'due by this in
 const ENGINE_LABELS = { paygInstalment: { instalment: 'instalment' }, pcgRisk: PCG_SHOWN,
   financeSchedule: { finalPayment: 'last payment', amount: 'amount financed', payments: (v) => `${v} payments`,
     rate: (v) => `rate ${v.toFixed(4)}%` },
-  gicPaymentPlan: { instalment: 'instalment', lastDate: (v) => `last instalment ${v}`,
+  gicPaymentPlan: { instalment: 'instalment', lastDate: (v) => `last instalment ${plainDay(v)}`,
     assumedDays: (v) => `${v} ${v === 1 ? 'day' : 'days'} at the assumed rate` } };
 // The vehicle classifier's results are answers, a load in kg and money.
 const kgs = (value) => `${Number(value).toLocaleString('en-AU')} kg`;
@@ -695,9 +696,9 @@ const INPUTS = {
   variance: (actual, budget, kind) => `Actual ${dollars(actual)}, budget ${dollars(budget)}, ${kind}`,
   // The field being worked out is not used, so the input leaves it out.
   financeSchedule: (t) => [t.solve !== 'amount' && `${dollars(t.amount)} financed`, t.solve !== 'rate' && `${t.rate}% a year`,
-    `${t.solve === 'term' ? '' : `${t.payments} `}${t.frequency} payments${t.timing === 'advance' ? ' in advance' : ''}`,
+    `${t.solve === 'term' ? '' : `${t.payments} `}${t.frequency} ${t.solve !== 'term' && t.payments === '1' ? 'payment' : 'payments'}${t.timing === 'advance' ? ' in advance' : ''}`,
     t.solve !== 'payment' && `${dollars(t.payment)} each`,
-    t.balloon !== '0' && `balloon ${t.balloonKind === 'percent' ? `${t.balloon}%` : dollars(t.balloon)}`, `from ${t.start}`]
+    t.balloon !== '0' && `balloon ${t.balloonKind === 'percent' ? `${t.balloon}%` : dollars(t.balloon)}`, `from ${plainDay(t.start)}`]
     .filter(Boolean).join(', ')
     + `; working out the ${{ payment: 'payment', amount: 'amount financed', term: 'number of payments', rate: 'rate' }[t.solve]}`,
   interestByIncomeYear: (t) => INPUTS.financeSchedule(t),
@@ -713,7 +714,7 @@ const INPUTS = {
   pcgRisk: (a) => `${a.gateway1 && a.gateway2 ? 'Gateways passed' : `Gateway ${a.gateway1 ? 2 : 1} failed`}; entitlement `
     + `${dollars(a.entitlement)}, returned ${dollars(a.returned)}, tax ${dollars(a.tax)}`
     + `${a.factor3 ? `, remuneration ${dollars(a.remuneration)} against ${dollars(a.benchmark)}` : ''}`,
-  gicPaymentPlan: (p) => `${dollars(p.debt)} from ${p.start}, ${p.count} ${p.frequency} `
+  gicPaymentPlan: (p) => `${dollars(p.debt)} from ${plainDay(p.start)}, ${p.count} ${p.frequency} `
     + `${p.count === '1' ? 'instalment' : 'instalments'}, ${p.assumedRate}% assumed after the table`,
   vehicleClass: (v, y) => `${VEHICLE_BODIES[v.body]}, ${v.seats} ${v.seats === '1' ? 'seat' : 'seats'}, gross vehicle mass ${kgs(v.gvm)}`
     + `${v.kerb === '0' ? '' : `, kerb weight ${kgs(v.kerb)}`}${v.payload === '0' ? '' : `, payload ${kgs(v.payload)}`}`
@@ -831,7 +832,7 @@ Object.assign(INPUTS, {
     return `indexed, prior statutory annual value ${dollars(h.priorStatutoryAnnualValue)}, ${h.state}, `
       + `last base year ${h.baseYearEnded}, ${h.tenancyDays} days, ${rent}`;
   },
-  fbtResidual: (b, y) => `${b.method}, ${b.periodType === 'period' ? `period ${b.periodStart} to ${b.periodEnd}` : 'non-period'}, `
+  fbtResidual: (b, y) => `${b.method}, ${b.periodType === 'period' ? `period ${plainDay(b.periodStart)} to ${plainDay(b.periodEnd)}` : 'non-period'}, `
     + `amount ${dollars(b.amount)}, contribution ${dollars(b.contribution)}, s 62 left ${dollars(b.available)}, Type ${b.type}; `
     + `FBT year ending 31 March ${y.ended}`,
 });
@@ -903,7 +904,7 @@ Object.assign(ENGINE_LABELS, {
 // The electric cars exemption cases: the car's facts and the verdict with the threshold it applied.
 Object.assign(INPUTS, {
   fbtEvExemption: (e, y) => `${{ battery: 'Battery electric', 'fuel-cell': 'Hydrogen fuel cell electric', 'plug-in-hybrid': 'Plug-in hybrid' }[e.vehicle]}, `
-    + `${e.currentEmployee ? 'current' : 'former or future'} employee, first held and used ${e.firstUsed}, first retail sale ${e.firstSale} `
+    + `${e.currentEmployee ? 'current' : 'former or future'} employee, first held and used ${plainDay(e.firstUsed)}, first retail sale ${plainDay(e.firstSale)} `
     + `at ${dollars(e.lctValue)}${e.otherSupply ? ', LCT on another supply' : ''}`
     + `${e.hybrid ? `, ${e.hybrid.committed ? 'committed' : 'not committed'} before 1 April 2025, ${e.hybrid.newCommitment ? 'a' : 'no'} new commitment, `
       + `${e.hybrid.exemptBefore ? 'an' : 'no'} exempt benefit before 1 April 2025` : ''}; FBT year ending 31 March ${y.ended}`,
@@ -1202,8 +1203,13 @@ for (const [page, { function: name, peer, rows }] of Object.entries(shownCases))
       if (row.refused) {
         assert.throws(() => calculations[engine](...engineArgs(engine, row.call)), { message: row.refused });
         // A refusal opening with a name the call gives (an entity's, say) keeps its capital.
-        const named = [...JSON.stringify(row.call).matchAll(/"name":"([^"]+)"/g)].some(([, n]) => row.refused.startsWith(n));
-        assert.equal(row.output, `Refused: ${named ? row.refused[0] : row.refused[0].toLowerCase()}${row.refused.slice(1, -1)}`);
+        // So does a month.
+        const named = /^(June|July) is /.test(row.refused)
+          || [...JSON.stringify(row.call).matchAll(/"name":"([^"]+)"/g)].some(([, n]) => row.refused.startsWith(n));
+        // The page writes a refusal's dates and input names in words, and groups its thousands.
+        const refused = row.refused.replace(/\d{4}-\d{2}-\d{2}/g, plainDay).replace(/(?<=[a-z])_(?=[a-z])/g, ' ')
+          .replace('sam turnover', 'SAM turnover').replace(/(?<![\w,.$#])\d{5,}(?=\.\d\d\b|\b)/g, (whole) => Number(whole).toLocaleString('en-AU'));
+        assert.equal(row.output, `Refused: ${named ? refused[0] : refused[0].toLowerCase()}${refused.slice(1, -1)}`);
         return;
       }
       // An assertion, not the engine's own throw, so a boundary the engine wrongly refuses fails as a test.
@@ -1325,6 +1331,25 @@ test('the buyer comparison adds a foreign surcharge only where it applies to the
   assert.equal(surcharge('AU-TAS', 'residential'), aud(80000));
 });
 
+test('Northern Territory duty and payroll tax go down to a multiple of 5 cents, once', () => {
+  // 4.95% of $1,000,001 is $49,500.0495, which half up to the cent is $49,500.05; $1,000,100 gives $49,504.95, a multiple.
+  const duty = (value) => transferDuty(value, transferDutyScales['AU-NT']).duty;
+  assert.deepEqual([duty('1000000'), duty('1000001'), duty('1000100')], [49500, 49500, 49504.95]);
+  // 5.5% of $3,000,001 less a $2,249,999.50 deduction is $41,250.0825; of $3,000,000 less $2,250,000, $41,250.
+  const territory = (wages) => payrollTax(wages, '', 'AU-NT');
+  assert.deepEqual([territory('3000001').lines[0].amount, territory('3000001').tax, territory('3000001').total, territory('3000000').total],
+    [41250.05, 41250.05, 41250.05, 41250]);
+  const year = (wages, periodic = {}) => calculations.payrollTaxReconcile({ jurisdiction: 'nt', taxable_wages: wages, australian_wages: wages,
+    group_member: false, employed_all_year: true, year: '2026-27', scope_confirmed: true, ...periodic }).amounts;
+  assert.deepEqual([year('3000001').payroll_tax, year('3000001').total, year('3000000').total], ['41250.05', '41250.05', '41250.00']);
+  assert.equal(year('3000001', { periodic_tax: '41000', other_refunds: '0' }).adjustment_payable, '250.05');
+  // 5.5% of $200,123 is $11,006.765, and of $200,000 is $11,000.
+  const month = (wages) => calculations.payrollTaxMonthly({ jurisdiction: 'nt', month: '2026-08', taxable_wages: wages, interstate_wages: '0',
+    estimated_taxable_wages: '3601476', estimated_interstate_wages: '0', stated_deduction: '100000', group_member: false, employed_all_year: true,
+    year: '2026-27', scope_confirmed: true }).amounts;
+  assert.deepEqual([month('300123').payroll_tax, month('300123').total, month('300000').total], ['11006.75', '11006.75', '11000.00']);
+});
+
 // Typed from Stamp Duties Act 1923 (SA) s 105A, DI2026-155 (ACT) s 7 Table 3 and Revenue NSW's general scale, read 22 December 2026.
 test('duty on commercial and primary production land follows each jurisdiction’s own rule', () => {
   const duty = (value, place, use) => landTransferDuty(value, transferDutyScales[place], place, use, 'general');
@@ -1380,6 +1405,18 @@ test('residential duty is the published scale’s, for every buyer and jurisdict
   }
 });
 
+test('the transfer duty rate page gives the most Queensland’s home concession saves on the general rates', () => {
+  const saving = (value) => {
+    const { duty, general } = firstHomeDuty(String(value), transferDutyScales['AU-QLD'], 'AU-QLD', 'owner');
+    return Math.round((general - duty) * 100) / 100;
+  };
+  // The Queensland Revenue Office's example: $10,600 on a $550,000 home, against $17,775.
+  assert.equal(saving(550000), 7175);
+  const most = Math.max(...[100000, 349900, 350000, 540000, 1000000, 5000000].map(saving));
+  const page = readFileSync(new URL('../rates/transfer-duty/index.html', import.meta.url), 'utf8').replace(/\s+/g, ' ');
+  assert.ok(page.includes(`is not only for first home buyers and saves up to $${most.toLocaleString('en-AU')} (`));
+});
+
 test('NSW land over the premium threshold that is not residential is refused, naming the sections', () => {
   for (const use of ['primary', 'other']) {
     assert.throws(() => landTransferDuty('3870001', transferDutyScales['AU-NSW'], 'AU-NSW', use, 'general'),
@@ -1412,8 +1449,9 @@ test('transfer duty at the top of a band uses that band and rejects a broken tab
   assert.equal(transferDuty('725001', transferDutyScales['AU-WA']).duty, 28458.15);
   assert.equal(transferDuty('103000', transferDutyScales['AU-NSW']).duty, 1662.5);
   // NT: (0.06571441 x 525^2) + 15 x 525 = 25,987.53425625, then 4.95% of the whole value.
-  assert.equal(transferDuty('525000', transferDutyScales['AU-NT']).duty, 25987.53);
-  assert.equal(transferDuty('525001', transferDutyScales['AU-NT']).duty, 25987.55);
+  // Each goes down to a multiple of 5 cents (Taxation Administration Act 2007 (NT) s 27), 25,987.5495 included.
+  assert.equal(transferDuty('525000', transferDutyScales['AU-NT']).duty, 25987.5);
+  assert.equal(transferDuty('525001', transferDutyScales['AU-NT']).duty, 25987.5);
   // Duties Act 2000 (Vic) s 28(1), read 24 November 2026: to the nearest whole dollar, 50 cents down.
   // $350 + 2.4% of $1 is $350.024, so $350; 1.4% of $25 is $0.35, so nil; 1.4% of $50 is $0.70, so $1.
   assert.equal(transferDuty('25001', transferDutyScales['AU-VIC']).duty, 350);
@@ -1706,6 +1744,11 @@ test('the FBT car form passes the electric car facts and says what an exempt car
   assert.deepEqual(result().rows.filter(([, met]) => met === 'not met').map(([label]) => label),
     ['Committed before 1 April 2025 for a period that began before then and includes the benefit, Schedule 2 item 5(2)(b)',
       'An exempt car benefit with the car before 1 April 2025, Schedule 2 item 5(2)(d) and (e)']);
+  // From 1 October 2026 to 31 March 2027 is 182 days, and no private use comes before the first (s 9(1)).
+  Object.assign(fields, { kind: 'battery', 'first-used': '2026-10-01', 'first-sale': '2026-10-01', days: '182' });
+  assert.equal(result().exempt, true);
+  fields.days = '183';
+  assert.throws(result, { field: 'days', message: 'Days available for private use cannot exceed 182 between first use and 31 March 2027.' });
   fields.kind = 'other';
   assert.equal(result(), null);
   assert.match(EV_EXEMPT_NOTE, /subsection 135P\(3\)\), reported when the employee’s total for the year is more than \$2,000, unless the car is a pooled or shared car/);
@@ -2602,6 +2645,32 @@ test('ETP withholding refuses an impossible date of birth and years of service o
   assert.equal(etp({ redundancy: '1000000', years: '150' }).taxFreeLimit, 13598 + 150 * 6801);
 });
 
+// ITAA 1997 ss 83-175(2)(a)(i) and 83-180(2)(a)(i): the employee must leave 'before ... the day the employee
+// reached pension age'. ATO, 'Redundancy and early retirement', table 1: 'On or after 1 January 1957', 67, and
+// less before. The earliest payment in 2026-27 is on 1 July 2026, so an employee who left in the 12 months before
+// it left after 30 June 2025, the 67th birthday of someone born on 30 June 1958. Subsection 82-130(4) lets these
+// payments come later than that, so the page's scope says it leaves those out for the birth dates it refuses.
+test('a redundancy payment has no tax-free part from age pension age', () => {
+  const past = { message: 'Someone with this date of birth was already age pension age if they left in the 12 months before the payment, '
+    + 'so none of it is tax-free. Enter a redundancy payment as other code R, or an early retirement scheme payment as code O.', field: 'born' };
+  for (const born of ['1900-01-01', '1957-03-01', '1958-06-29', '1958-06-30']) {
+    assert.throws(() => etp({ redundancy: '0.01', born }), past, born);
+    // With no redundancy payment the date of birth sets only the rate.
+    assert.doesNotThrow(() => etp({ born }), born);
+    assert.deepEqual([etp({ born }).rate, etp({ born }).turns67], [17, null], born);
+  }
+  for (const [born, turns67] of [['1958-07-01', '2025-07-01'], ['1960-02-28', '2027-02-28'], ['1960-02-29', '2027-03-01'],
+    ['1960-06-29', '2027-06-29'], ['1960-06-30', '2027-06-30'], ['1960-07-01', null], ['1996-08-01', null]]) {
+    const result = etp({ redundancy: '60000', years: '10', born });
+    assert.deepEqual([result.turns67, result.taxFree], [turns67, 60000], born);
+    assert.equal(etp({ nonExcluded: '60000', born }).turns67, null, born);
+  }
+  // Subsection 82-10(6): the same payment as code R keeps the ETP cap alone, 17% of $60,000, whatever else was paid.
+  assert.equal(etp({ excluded: '60000', other: '180000', born: '1957-03-01' }).withholding, 10200);
+  assert.match(etpHtml, /someone who leaves before age pension age \(67\) and before any earlier fixed retirement age/);
+  assert.match(etpHtml, /more than 12 months after the employment ended to someone born on or before 30 June 1958\./);
+});
+
 // PCG 2021/4, read 15 November 2026 (updated guideline of 19 June 2024):
 // https://www.ato.gov.au/law/view/document?docid=COG/PCG20214/NAT/ATO/00001
 // Each case study in the appendix: entitlement, amount the IPP returns, the tax of every recipient
@@ -3104,7 +3173,7 @@ const div7aScheduleHtml = readFileSync(new URL('../_includes/calculators/div7a-s
 const scheduleLoan = { made: '2022-10-01', amount: '100000', term: '7', assumedRate: '8.77', repayments: '', marginalRate: '',
   franking: 'unfranked', lodgment: false, refinanced: false, interposed: false };
 const schedule = (fields = {}) => calculations.div7aSchedule({ ...scheduleLoan, ...fields });
-Object.assign(INPUTS, { div7aSchedule: (loan) => `Made ${loan.made}, ${dollars(loan.amount)}, ${loan.term} years, `
+Object.assign(INPUTS, { div7aSchedule: (loan) => `Made ${plainDay(loan.made)}, ${dollars(loan.amount)}, ${loan.term} years, `
   + `${loan.assumedRate}% assumed, repayments '${loan.repayments}'`
   + ['lodgment', 'refinanced', 'interposed'].filter((flag) => loan[flag]).map((flag) => `, ${flag}`).join('') });
 Object.assign(FORM_CALLS, { div7aSchedule: (f) => [{ made: f.made, amount: f.amount, term: f.term, assumedRate: f['assumed-rate'],
@@ -3321,6 +3390,11 @@ test('FBT property and expense payment forms show the rule’s figures and the n
   const contributed = run('fbt-expense-payment', { method: 'external', expenditure: '500', paid: '250', contribution: '50',
     'income-use': '80', 'portion-deduction': '240' });
   assert.equal(contributed.rows.at(-1)[1], '40');
+  // A price or notional value the rule reads, left at 0, is a missing entry and not a nil value.
+  assert.throws(() => run('fbt-property', { method: 'in-house-acquired', price: '500' }), { field: 'notional', message: 'Enter the notional value to use this rule.' });
+  assert.throws(() => run('fbt-expense-payment', { method: 'in-house-residual-other', expenditure: '1000', paid: '1000' }), { field: 'notional' });
+  assert.throws(() => run('fbt-expense-payment', { method: 'in-house-trade-price', expenditure: '1000', paid: '1000' }),
+    { field: 'price', message: 'Enter the lowest trade price to use this rule.' });
   assert.throws(() => run('fbt-property', { method: 'in-house-airline' }), { message: 'Choose a valuation rule.' });
   assert.throws(() => run('fbt-expense-payment', { method: 'external-cost-price' }), { message: 'Choose a valuation rule.' });
 });
@@ -3853,6 +3927,13 @@ test('FBT car parking results name the contribution and spaces conditions they d
   assert.deepEqual([result().rows.at(-2)[1], result().note], ['5', total]);
   fields.fee = '11.48';
   assert.equal(result().note, 'No car parking benefit arises: the first business day fee is not more than the $11.48 threshold');
+  // With no benefit there is no first day with one, so the other fees and days are not asked for.
+  Object.assign(fields, { 'first-fee': '0', 'last-fee': '0', 'first-year': '2025' });
+  for (const method of ['average', 'register']) {
+    fields.method = method;
+    assert.deepEqual(result().rows, [['Taxable value', '0']], method);
+  }
+  fields.method = 'station';
   Object.assign(fields, { fee: '12', each: '10', contribution: '0' });
   assert.equal(result().note, undefined);
   Object.assign(fields, { method: 'spaces', rate: '10', 'space-days': '182', spaces: '4', 'employees-start': '3',
@@ -3862,6 +3943,11 @@ test('FBT car parking results name the contribution and spaces conditions they d
   assert.equal(result().rows.at(-1)[1], '1061.31');
   Object.assign(fields, { 'employees-start': '4', 'employees-end': '4' });
   assert.equal(result().note, undefined);
+  // s 39FB(5): the parking period starts and ends on days a space gives a covered employee a benefit.
+  for (const name of ['spaces-end', 'spaces-start', 'employees-end', 'employees-start']) {
+    fields[name] = '0'; // eslint-disable-line security/detect-object-injection -- the name is fixed in this file
+    assert.throws(result, { field: name, message: /^Enter at least 1 (?:eligible space|employee the election covers) at the (?:start|end) of the parking period\.$/ });
+  }
 });
 
 // From 2^46 dollars (about $70.37 trillion) a Number cannot hold every cent: 71,000 benefits at
@@ -4391,6 +4477,40 @@ test('payroll tax rows show the wages without cents, with the provision, only wh
   assert.match(rows('2000000.60', '4200000.10', 'AU-NSW')[0][0], /^Deduction /);
 });
 
+test('the payroll tax comparison puts the same wages through each place, and the page’s table and answer hold its figures', () => {
+  const compare = (...input) => calculations.payrollTaxResult(...input, dollars).tables.places;
+  const places = Object.entries(PLACES);
+  for (const input of [['1500000', ''], ['2000000.60', '4200000.10'], ['80000000', '150000000'], ['0', '']]) {
+    const rows = compare(...input, 'AU-VIC-REGIONAL');
+    assert.deepEqual(rows.map(([name]) => name), places.map(([, name]) => name));
+    for (const [index, [code]] of places.entries()) {
+      const result = calculations.payrollTaxResult(...input, code, dollars);
+      assert.deepEqual(result.tables.places, rows, `${input} ${code}`);
+      assert.equal(result.rows[result.principal][1], rows[index][4], `${input} ${code}`);
+    }
+  }
+  assert.deepEqual(compare('80000000', '150000000', 'AU-NSW')[1], ['Victoria', '$0.00', '$3,880,000.00', '$1,013,332.00', '$4,893,332.00']);
+  const [, table] = payrollTaxHtml.match(/<h2 id="compare-states">[^]*?<table>([^]*?)<\/table>/);
+  const cells = [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map(([, row]) => [...row.matchAll(/<t[hd][^>]*>([^<]*)</g)].map(([, text]) => text));
+  const [[, ...wages], ...shown] = cells;
+  const worked = wages.map((amount) => compare(amount.replace(/[$,]/g, ''), '', 'AU-NSW'));
+  assert.deepEqual(shown, places.map(([, name], index) => [name, ...worked.map((rows) => rows[index][4])]));
+  assert.ok(worked.flat().every((row) => row[3] === '$0.00'), 'the page says no surcharge or levy applies');
+  const page = readFileSync(new URL('../tools/business-calculators/payroll-tax/index.html', import.meta.url), 'utf8');
+  const total = (amount, name) => shown.find(([place]) => place === name)[1 + wages.indexOf(amount)];
+  const ranked = (amount) => shown.map(([name]) => [name, Number(total(amount, name).replace(/[$,]/g, ''))]).sort((a, b) => a[1] - b[1]);
+  assert.deepEqual(ranked('$1,500,000').filter(([, tax]) => !tax).map(([name]) => name),
+    ['South Australia', 'Australian Capital Territory', 'Northern Territory']);
+  assert.ok(page.includes('pays no payroll tax on $1,500,000 in South Australia, the ACT or the Northern Territory.'));
+  const plain = (text) => text.replace('.00', '');
+  for (const [amount, least, most] of [['$3,000,000', 'the Northern Territory', 'Western Australia'], ['$10,000,000', 'South Australia', 'the ACT']]) {
+    const full = (name) => (name === 'the ACT' ? 'Australian Capital Territory' : name.replace('the ', ''));
+    const order = ranked(amount);
+    assert.deepEqual([order[0][0], order.at(-1)[0]], [full(least), full(most)]);
+    assert.ok(page.includes(`On ${amount} ${least} charges least, ${plain(total(amount, full(least)))}, and ${most} most, ${plain(total(amount, full(most)))}.`));
+  }
+});
+
 // RevenueWA, payroll tax employer guide (updated 2 June 2026): annual wages of $1,104,000 give
 // '$6,600'. Its local example ($1,200,000: deduction '$969,231', tax '$12,692.30') and interstate
 // example ($1,000,000 in WA of $4,000,000: '$134,616', '$47,596.12') round the deduction to the
@@ -4545,7 +4665,7 @@ const counted = (value) => Number(value).toLocaleString('en-AU');
 Object.assign(INPUTS, {
   gstMarginScheme: (i) => `${MARGIN_WHAT[i.interest]}${i.taxable ? '' : ', not a taxable sale'}${i.agreed ? '' : ', no written agreement'}, `
     + `${MARGIN_HOW[i.acquired]}${i.associate ? ', sold to an associate' : ''}; price ${dollars(i.price)} GST-${i.basis}, `
-    + `${i.method === 'valuation' ? 'valuation' : 'cost'} ${dollars(i.cost)}${i.valuationDay ? ` as at ${i.valuationDay}` : ''}`
+    + `${i.method === 'valuation' ? 'valuation' : 'cost'} ${dollars(i.cost)}${i.valuationDay ? ` as at ${plainDay(i.valuationDay)}` : ''}`
     + `${i.part === i.whole ? '' : `, ${counted(i.part)} of ${counted(i.whole)}`}`,
 });
 Object.assign(FORM_CALLS, {
@@ -5126,14 +5246,15 @@ test('a real late receipt or assessment date too early for the due date withhold
     'The charge is not worked out, because it is not the same on every possible due date');
   // The disclosure date is checked even when another date has to change first.
   const lodged = (date) => charge({ assessment: '2026-12-01', disclosure: 'lodged', lodged: date });
-  for (const date of ['', '2026-02-30', '2026-12-13']) {
+  // A statement lodged before the due date of 23 December 2026 has passed is invalid.
+  for (const date of ['', '2026-02-30', '2026-12-14', '2026-12-23']) {
     assert.throws(() => lodged(date),
-      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 30 June 2031.' }, date);
+      { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 30 June 2031. One lodged on any other day does not count: choose ‘None’.', field: 'disclosed' }, date);
   }
-  assert.match(lodged('2026-12-14').withheld, /^To work out the charge, /);
+  assert.match(lodged('2026-12-24').withheld, /^To work out the charge, /);
   // An assessment date that can stand still limits it, though the receipt date has to change.
   assert.throws(() => charge({ received: '2026-12-23', disclosure: 'lodged', lodged: '2027-02-01' }),
-    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 14 December 2026 to 31 January 2027.' });
+    { message: 'Enter the day the approved voluntary disclosure statement was lodged from 24 December 2026 to 31 January 2027. One lodged on any other day does not count: choose ‘None’.', field: 'disclosed' });
   assert.throws(() => charge({ payday: '2026-12-22', assessment: '' }), { message: 'Enter the assessment date from 8 January 2027 to 30 June 2031.' });
   // A date that is missing, not real or outside the form's range is still refused.
   for (const assessment of ['', '2026-12-32', '2026-06-30', '2031-07-01']) {
@@ -5230,21 +5351,31 @@ test('the Payday Super form identifies the statutory facts needed for its inputs
   assert.match(html, /positive assessment still in force on payday/);
   assert.match(html, /positive, unrevoked SGC estimate/);
   assert.match(html, /initiated by the ATO or prompted by an invalid section 33 disclosure/);
-  assert.match(html, /Approved voluntary disclosure before the assessment day/);
+  assert.match(html, /Approved voluntary disclosure, after the due date and before the assessment day/);
 });
 
-test('the SGC form shows only the fields of the chosen law, and a disclosure date only for a disclosure', () => {
+test('the SGC form shows only the fields of the chosen law, and each date only for the choice that uses it', () => {
   const html = calculatorInclude('sgc-payday');
-  const show = (name) => html.slice(0, html.indexOf(` name="${name}"`)).split('<fieldset data-show-field=').at(-1).split('>')[0];
-  for (const name of ['payday', 'timing', 'next-payday', 'determination', 'earnings', 'earlier', 'on-time', 'late', 'received', 'assessment', 'assessed', 'disclosure']) {
+  // The nearest conditional fieldset still open where the field starts.
+  const show = (name) => {
+    const open = [];
+    for (const [tag] of html.slice(0, html.indexOf(` name="${name}"`)).matchAll(/<fieldset\b[^>]*>|<\/fieldset>/g)) {
+      if (tag === '</fieldset>') open.pop(); else open.push(tag);
+    }
+    return open.findLast((tag) => tag.includes('data-show-field=')).slice('<fieldset data-show-field='.length, -1);
+  };
+  for (const name of ['payday', 'timing', 'earnings', 'earlier', 'on-time', 'late', 'received', 'assessment', 'assessed', 'disclosure', 'assumed-rate']) {
     assert.equal(show(name), '"regime" data-show-values="payday"', name);
+  }
+  assert.equal(show('next-payday'), '"timing" data-show-values="out-of-cycle first-out-of-cycle out-of-cycle-exceptional" hidden disabled');
+  assert.equal(show('determination'), '"timing" data-show-values="exceptional out-of-cycle-exceptional" hidden disabled');
+  for (const name of ['earlier', 'on-time', 'late', 'received', 'assessment']) {
+    assert.doesNotMatch(html.split(` name="${name}"`)[1].split('>')[0], / required/, name);
   }
   assert.equal(show('disclosed'), '"disclosure" data-show-values="lodged" hidden disabled');
   for (const name of ['year', 'quarter', 'wages', 'ote', 'contributions', 'statement']) {
     assert.equal(show(name), '"regime" data-show-values="quarter" hidden disabled', name);
   }
-  // The assumed rate follows the closed disclosure fieldset, still inside the Payday Super one.
-  assert.ok(html.indexOf('name="assumed-rate"') < html.indexOf('data-show-values="quarter"'));
   assert.equal(html.match(/<fieldset\b/g).length, html.match(/<\/fieldset>/g).length);
 });
 
@@ -5253,8 +5384,8 @@ test('the SGC form shows only the fields of the chosen law, and a disclosure dat
 test('the administrative uplift falls by the regulation 13C and 13D points, to nil at most', () => {
   const base = { payday: '2026-08-06', timing: 'standard', nextPayday: '2026-08-06', determination: '2026-08-06', earnings: '6500',
     earlier: '0', onTime: '0', late: '540', received: '2026-09-02', assessment: '2027-06-30', assessed: 'yes', disclosure: 'lodged',
-    lodged: '2026-08-06', assumedRate: '11.51' };
-  for (const [lodged, percent] of [['2026-09-04', 20], ['2026-09-05', 25], ['2026-10-04', 25], ['2026-10-05', 30],
+    lodged: '2026-08-18', assumedRate: '11.51' };
+  for (const [lodged, percent] of [['2026-08-18', 20], ['2026-09-04', 20], ['2026-09-05', 25], ['2026-10-04', 25], ['2026-10-05', 30],
     ['2026-12-03', 30], ['2026-12-04', 45], ['2027-06-29', 45]]) {
     assert.equal(calculations.paydaySuperCharge({ ...base, lodged }).upliftPercent, percent, lodged);
   }
@@ -6231,7 +6362,7 @@ const FRANKING_ENTITY = { public: 'not a private company', private: 'private com
 Object.assign(INPUTS, {
   frankingAccount: (x) => [`${x.year}, ${FRANKING_ENTITY[x.entity]}, ${x.rate}%, opening ${dollars(Number(x.opening))}`,
     ...(Number(x.rdForward) ? [`R&D deferral ${dollars(Number(x.rdForward))}`] : []),
-    ...(x.lastBenchmark ? [`last benchmark ${x.lastBenchmark}% ${x.periodsSince} periods before`] : []),
+    ...(x.lastBenchmark ? [`last benchmark ${x.lastBenchmark}% ${x.periodsSince} ${x.periodsSince === 1 || x.periodsSince === '1' ? 'period' : 'periods'} before`] : []),
     ...(x.determination ? ['Commissioner’s determination'] : []),
     ...(x.taxBefore || x.offsetForward ? [`income tax ${dollars(Number(x.taxBefore))}, offset brought forward ${dollars(Number(x.offsetForward))}`
       + `${x.earlierLiability ? `, ${x.earlierLiability === 'yes' ? 'an' : 'no'} earlier liability` : ''}`] : []),
@@ -6418,6 +6549,8 @@ test('the franking account page dates tax from a refund after the year’s end u
       'distribution-1-date': '', 'distribution-1-amount': '', 'distribution-1-credit': '', 'distribution-1-permitted': '', ...overrides };
     return calculations.frankingAccountResult((name) => fields[name], frankingAud).rows.map((row) => row.join('|'));
   };
+  // A field the caller leaves out reads as blank, in the refusal as in the working.
+  assert.throws(() => page({ 'event-1-date': '2020-01-01', 'event-3-rd': undefined }), { field: 'event-1-date' });
   // No return outstanding: the whole tax is the refund's, due 14 days after it.
   const late = page({ 'event-2-date': '2026-08-15', 'event-2-rd': '100' });
   assert.ok(late.includes('Franking tax payable (label E)|$14,900.00'), late.join('\n'));
@@ -6434,6 +6567,16 @@ test('the franking account page dates tax from a refund after the year’s end u
     'distribution-1-credit': '6000' });
   assert.ok(inWindow.includes('Of it, from the refund received 18 July 2026, due 31 July 2026 if included in the outstanding return or 1 August 2026 if no return is outstanding or you choose a further return under s 214-45(2) (s 214-150(4))|$20,000.00'),
     inWindow.join('\n'));
+});
+
+// TAA 1953 s 8AAZMB: a payment due on a day that is not a business day is due on the next, a holiday throughout one Territory included.
+test('the franking account page moves tax due on Saturday 31 July 2027 to the next business day', () => {
+  const fields = { year: '2026-27', entity: 'public', rate: '30', opening: '0', 'rd-forward': '0', determination: 'no',
+    'event-1-date': '2027-04-15', 'event-1-type': 'income_tax_refund', 'event-1-amount': '5000' };
+  const { rows } = calculations.frankingAccountResult((name) => fields[name] ?? '', frankingAud);
+  assert.deepEqual(rows.find(([label]) => label.startsWith('Franking tax payable')),
+    ['Franking tax payable (label E), due 31 July 2027, a Saturday, so payable by Tuesday 3 August 2027 (TAA 1953 s 8AAZMB)', '$5,000.00']);
+  assert.match(frankingHtml, /Monday 2 August 2027 is Picnic Day in the Northern Territory/);
 });
 
 test('the franking account page passes exact decimals to its money formatter', () => {
@@ -6638,7 +6781,7 @@ const LEASE_EXTRAS = [['residual', 'residual'], ['prepaid', 'paid before commenc
   ['direct', 'initial direct costs'], ['restoration', 'restoration']];
 Object.assign(INPUTS, {
   lease: (t) => [`${t.payments} ${t.frequency} payments of ${dollars(Number(t.payment))}${t.timing === 'advance' ? ' in advance' : ''}`,
-    `${t.rate}% a year`, ...LEASE_EXTRAS.filter(([k]) => Number(t[k]) !== 0).map(([k, w]) => `${w} ${dollars(Number(t[k]))}`), `from ${t.start}`,
+    `${t.rate}% a year`, ...LEASE_EXTRAS.filter(([k]) => Number(t[k]) !== 0).map(([k, w]) => `${w} ${dollars(Number(t[k]))}`), `from ${plainDay(t.start)}`,
     t.ownership === 'yes' ? `ownership transfers${t.life ? `, useful life ${t.life} months` : ''}` : t.life ? `useful life ${t.life} months` : '']
     .filter(Boolean).join(', '),
 });
@@ -8593,7 +8736,7 @@ test('ATO penalties and interest agree with the australian-accounting command on
 test('the ATO penalties form passes each question’s fields as the command takes them', () => {
   const call = (question, more = {}) => calculations.atoPenaltiesFormInput(atoFields({ question, ...more }));
   assert.deepEqual(call('sic'), { question: 'sic', year: '2025-26', amount: '10000', due_date: '2024-11-21', notice_date: '2025-09-01' });
-  assert.deepEqual(call('failure_to_lodge'), { question: 'failure_to_lodge', year: '2026-27', due_date: '2026-06-10', given_on: '2026-08-01', size: 'medium' });
+  assert.deepEqual(call('failure_to_lodge'), { question: 'failure_to_lodge', year: '2026-27', due_date: '2026-06-10', given_on: '2026-08-01', size: 'small' });
   assert.deepEqual(call('statement_penalty'), { question: 'statement_penalty', year: '2025-26', statement_date: '2026-03-15', significant_global_entity: false,
     parts: [{ shortfall_amount: '15000', behaviour: 'intentional_disregard' }, { shortfall_amount: '2000', behaviour: 'failure_to_take_reasonable_care' }] });
   assert.deepEqual(call('statement_penalty', { 'st-behaviour-2': '', 'st-shortfall-1': '', 'st-nra-1': 'yes', 'st-tax': '900', 'st-disclosure-1': 'before_examination',
@@ -8607,10 +8750,11 @@ test('the ATO penalties form passes each question’s fields as the command take
   assert.deepEqual(call('overpayment_interest').payments, [{ paid_on: '2024-12-01', amount: '3000' }, { paid_on: '2025-03-01', amount: '3000' }]);
   assert.deepEqual(call('gic', { 'gic-paid-on-2': '2026-01-05', 'gic-paid-2': '100', 'gic-assumed': '9' }),
     { question: 'gic', year: '2025-26', amount: '10000', due_date: '2025-11-21', to: '2026-06-30', payments: [{ date: '2026-01-05', amount: '100' }], assumed_annual_rate: '9' });
-  // Each question's opening fields give its spec vector.
-  const first = (question) => calculations.atoPenaltiesInterestResult(atoFields({ question }), atoAud).rows[0][1];
-  assert.deepEqual(['sic', 'failure_to_lodge', 'statement_penalty', 'early_payment_interest', 'overpayment_interest'].map(first),
-    ['$575.45', '$1,388.00', '$11,750.00', '$3.62', '$86.51']);
+  // Each question's opening fields give its spec vector, whose late lodger is a medium entity: the form opens on a small one.
+  const first = (question, more = {}) => calculations.atoPenaltiesInterestResult(atoFields({ question, ...more }), atoAud).rows[0][1];
+  assert.deepEqual(['sic', 'failure_to_lodge', 'statement_penalty', 'early_payment_interest', 'overpayment_interest'].map((question) => first(question)),
+    ['$575.45', '$694.00', '$11,750.00', '$3.62', '$86.51']);
+  assert.equal(first('failure_to_lodge', { 'ftl-size': 'medium' }), '$1,388.00');
   assert.throws(() => calculations.atoPenaltiesInterestResult(atoFields({ question: 'scheme_penalty' }), atoAud), { code: 'ato_interest_penalties.scheme_penalty' });
 });
 
@@ -9115,6 +9259,18 @@ test('both engines refuse and answer each edge call as the commands do', () => {
 });
 
 const blackholeHtml = readFileSync(new URL('../_includes/calculators/blackhole-expenditure.html', import.meta.url), 'utf8');
+
+// ITAA 1997 s 40-880(2A)(c)(ii): a connection with a small business entity, or one covered by subsection (2B), does not rule a person out.
+test('the blackhole expenditure page offers the full start-up deduction to a person connected with a small business entity', () => {
+  assert.equal(blackholeHtml.match(/<option value="not_in_business_and_unconnected">Not in business, and any business you are connected with or an affiliate of is a small business entity or covered by section 40-880\(2B\)<\/option>/g)?.length, 2);
+  assert.match(blackholeHtml, /not connected with, or an affiliate of, a business other than a small business entity or one covered by subsection \(2B\)/);
+});
+
+// F2015L00355's details page: the Excise Regulation 2015 is to be repealed on 1 April 2027 (F2025L00038 s 4).
+test('the alcohol excise page says when the remission regulation is due to end', () => {
+  const html = readFileSync(new URL('../_includes/calculators/alcohol-excise.html', import.meta.url), 'utf8');
+  assert.match(html, /id="alcohol-excise-note">[^<]*due to be repealed on 1 April 2027; for goods entered from that day, check that the remission has been remade\.<\/p>/);
+});
 const blackholeAud = aud;
 
 test('the blackhole expenditure page opens on its example and cites section 40-880 read on 26 November 2026', () => {
@@ -9214,8 +9370,8 @@ test('the company tax page’s statement option adds the return’s labels and c
   const r = page(back, '0');
   assert.deepEqual(r.rows.slice(-5), [['Amount refundable (S)', '$223,750.00'], ['Tax loss for the year (s 36-10)', '$900,000.00'],
     ['Carried back (Division 160)', '$900,000.00'], ['Loss carry back tax offset, in label E', '$223,750.00'], ['Carried forward', '$0.00']]);
-  assert.throws(() => page({ ...back, 'statement-year': '2025' }, '0'), /no loss carry back tax offset for the claim year ending in 2025/);
-  assert.throws(() => page({ ...back, 'statement-conditions': 'no' }, '0'), /condition corporate_tax_entity_throughout is not stated as true/);
+  assert.throws(() => page({ ...back, 'statement-year': '2025' }, '0'), /^Error: There is no loss carry back tax offset for 2024-25: choose No/);
+  assert.throws(() => page({ ...back, 'statement-conditions': 'no' }, '0'), /needs every Division 160 condition for the year met/);
 });
 
 test('the company tax page sends a chosen loss deduction and shows the losses net exempt income absorbs', () => {
@@ -9756,7 +9912,8 @@ test('the ESIC page keeps the sign of a nil amount and words its refusals', () =
     principles: 'no', listed: 'no', foreign: 'no', affiliate: 'no', ess: 'no', thirty: 'no', disclosure: 'yes', elsewhereExempt: 'no' };
   const page = (change) => calculations.esicResult((name) => ({ ...form, ...change })[name] ?? '', dollars);
   assert.deepEqual(page({}).rows[page({}).principal], ['Tax offset', '$20,000.00']);
-  assert.deepEqual(page({ expenses: '1000000.01' }).rows.at(-1), ['Test not met', 'total expenses of $1000000.01 in the previous income year, limit $1,000,000']);
+  assert.deepEqual(page({ expenses: '1000000.01' }).rows.at(-1), ['Test not met', 'total expenses of $1,000,000.01 in the previous income year, limit $1,000,000']);
+  assert.match(page({ expenses: '1000001' }).rows.at(-1)[1], /^total expenses of \$1,000,001 in /);
   const elsewhere = calculations.esicFormInput((name) => ({ ...form, disclosure: 'no', receivable: '500' })[name] ?? '');
   assert.deepEqual([elsewhere.other_companies_paid, elsewhere.other_companies_exempt, elsewhere.amount_receivable], ['0', false, '500']);
   assert.throws(() => page({ items: '1, x' }), /innovation test items as distinct numbers/);
@@ -9798,7 +9955,7 @@ test('the residential vacancy fee page builds the call each fee route needs and 
   assert.equal(call({ ownership: 'tenants_in_common', share: '0.5' }).ownership_share, '0.5');
   assert.equal(page({ held: 'no' }).rows.length, 5);
   assert.match(calculations.rvfInputsText(call({ held: 'no', lodged: 'no', exemption: 'medical_or_residential_care', waiver: 'full', ownership: 'tenants_in_common', share: '0.5' }), dollars),
-    /not held all year; return late; medical or residential care; notified, tenants in common; application fee waived; new or near-new dwelling notified 2025-05-01; share 0.5/);
+    /not held all year; return late; medical or residential care; notified, tenants in common; application fee waived; new or near-new dwelling notified 1 May 2025; share 0.5/);
   assert.equal(call({ days: '1.5' }).residentially_occupied_days, '1.5');
   const fee = (change) => calculations.residentialVacancyFee(call(change));
   assert.equal(fee({ consideration: '2000000' }).rates.tier_multiple, '1');
@@ -9949,13 +10106,62 @@ test('the tax invoice generator refuses what section 29-70(1) needs and the inpu
   assert.throws(() => invoice({ lines: Array.from({ length: 21 }, () => invoiceLine('1.00')) }), /no more than 20 lines/);
   assert.throws(() => invoice({ lines: [{ ...invoiceLine('1.00'), description: '' }] }), /Describe what line 1 supplies/);
   assert.throws(() => invoice({ lines: [invoiceLine('1.00', 'exempt')] }), /line 1 is taxable, GST-free or input taxed/);
-  assert.throws(() => invoice({ lines: [invoiceLine('1.001')] }), /Line 1: Enter a number with no more than 2 decimal places/);
-  assert.throws(() => invoice({ lines: [invoiceLine('-1.00')] }), /Line 1:/);
-  assert.throws(() => invoice({ lines: [invoiceLine('1.00', 'taxable', '0')] }), /Line 1:/);
+  assert.throws(() => invoice({ lines: [invoiceLine('1.001')] }), /^Error: Enter the unit price on line 1 as a number with no more than 2 decimal places\.$/);
+  assert.throws(() => invoice({ lines: [invoiceLine('-1.00')] }), /^Error: Enter the unit price on line 1 as an amount between 0 and 10000000\.$/);
+  assert.throws(() => invoice({ lines: [invoiceLine('1.00', 'taxable', '0')] }), /^Error: Enter the quantity on line 1 as an amount between 0.001 and 100000\.$/);
   assert.throws(() => invoice({ issued: '2026-02-30' }), /date the invoice is issued/);
   assert.throws(() => invoice({ issued: '2000-06-30' }), /GST started on 1 July 2000/);
   assert.throws(() => invoice({ prices: 'both' }), /whether prices include GST/);
   assert.throws(() => invoice({ rounding: 'nearest' }), /rounding rule/);
+});
+
+test('a tax invoice line refusal names the figure and the row the visitor sees, and marks its field', () => {
+  // Row 2 is left empty, so the second line of the invoice is row 3 of the form.
+  const fields = { ...formDefaults(invoiceHtmlSource), 'line-2-description': '', 'line-2-quantity': '', 'line-2-price': '' };
+  for (const [name, given, message] of [
+    ['line-1-quantity', '', 'Enter the quantity on line 1.'],
+    ['line-3-quantity', ' ', 'Enter the quantity on line 3.'],
+    ['line-3-quantity', 'four', 'Enter the quantity on line 3 as a number using digits only.'],
+    ['line-3-price', '', 'Enter the unit price on line 3.'],
+    ['line-3-price', '1e3', 'Enter the unit price on line 3 as a number using digits only.'],
+    ['line-3-description', '', 'Describe what line 3 supplies.'],
+    ['line-3-description', 'x'.repeat(201), 'Keep line 3’s description to 200 characters.'],
+    ['line-3-treatment', '', 'Choose whether line 3 is taxable, GST-free or input taxed.'],
+  ]) {
+    assert.ok(invoiceHtmlSource.includes(` name="${name}"`), name);
+    const changed = { ...fields, [name]: given };
+    assert.throws(() => calculations.taxInvoiceResult((key) => changed[key] ?? '', invoiceAud), { message, field: name });
+  }
+});
+
+test('a tax invoice refusal of a date or a party marks the first field at fault', () => {
+  const fields = formDefaults(invoiceHtmlSource);
+  const rcti = { issuer: 'recipient', issued: '2026-10-01', rcti: 'yes', 'supplier-name': 'A', 'supplier-abn': ABR_EXAMPLE,
+    'recipient-name': 'B', 'recipient-abn': ABR_EXAMPLE };
+  const failsCheck = '12 345 678 901';
+  const untaxed = Object.fromEntries([1, 2, 3, 4, 5].map((row) => [`line-${row}-treatment`, 'gst-free']));
+  for (const [change, field] of [
+    [{ issued: '' }, 'issued'],
+    [{ issued: '2000-06-30' }, 'issued'],
+    [{ ...rcti, issued: '2023-06-14' }, 'issued'],
+    [{ 'supplier-name': '', 'supplier-abn': '123' }, 'supplier-name'],
+    [{ 'supplier-abn': '123' }, 'supplier-abn'],
+    [{ 'supplier-abn': failsCheck }, 'supplier-abn'],
+    [{ 'recipient-abn': '123' }, 'recipient-abn'],
+    [{ 'recipient-abn': failsCheck }, 'recipient-abn'],
+    [{ 'recipient-name': '', 'recipient-abn': '', 'line-1-quantity': '1', 'line-1-price': '5000', 'line-1-treatment': 'taxable' }, 'recipient-name'],
+    [{ ...rcti, 'recipient-name': '' }, 'recipient-name'],
+    [{ ...rcti, 'recipient-abn': '' }, 'recipient-abn'],
+    [{ ...rcti, ...untaxed }, 'line-1-treatment'],
+    [{ ...rcti, ...untaxed, 'line-2-description': 'Freight', 'line-2-quantity': '1', 'line-2-price': '0', 'line-2-treatment': 'taxable' }, 'line-2-price'],
+    [{ ...rcti, rcti: 'no' }, 'rcti'],
+  ]) {
+    assert.ok(invoiceHtmlSource.includes(` name="${field}"`), field);
+    const changed = { ...fields, ...change };
+    assert.throws(() => calculations.taxInvoiceResult((key) => changed[key] ?? '', invoiceAud), { field }, JSON.stringify(change));
+  }
+  const accepted = { ...fields, ...rcti };
+  assert.doesNotThrow(() => calculations.taxInvoiceResult((key) => accepted[key] ?? '', invoiceAud));
 });
 
 test('the downloaded invoice escapes every entered text and loads nothing', () => {
@@ -9967,6 +10173,32 @@ test('the downloaded invoice escapes every entered text and loads nothing', () =
   assert.ok(html.includes("content=\"default-src 'none'; style-src 'unsafe-inline'\""));
   assert.ok(html.includes('<h1>Tax invoice</h1>') && html.includes('Date issued: 26 November 2026'));
   assert.ok(html.includes('* Taxable supply: the price includes GST.'));
+});
+
+test('a supplier not registered for GST gets an invoice that shows no GST, whatever the GST choices say', () => {
+  const fields = { ...formDefaults(invoiceHtmlSource), issuer: 'unregistered', prices: 'exclusive', rounding: 'supply', 'recipient-name': '',
+    'line-1-description': 'Labour', 'line-1-quantity': '10', 'line-1-price': '80', 'line-3-price': '300' };
+  const run = (change = {}) => calculations.taxInvoiceResult((name) => ({ ...fields, ...change })[name] ?? '', invoiceAud);
+  const result = run();
+  // $1,000 or more needs no recipient, as the document is not a tax invoice.
+  assert.deepEqual(result.rows, [['Total price', '$2,011.00'], ['Document', 'Invoice'], ['Wording', 'No GST has been charged.']]);
+  assert.equal(result.principal, 0);
+  assert.equal(result.inputs, 'Issued by the supplier, not registered for GST, on 26 November 2026; 3 lines');
+  const single = Object.fromEntries([2, 3].flatMap((row) => ['description', 'quantity', 'price'].map((part) => [`line-${row}-${part}`, ''])));
+  assert.equal(run(single).inputs, 'Issued by the supplier, not registered for GST, on 26 November 2026; 1 line');
+  assert.deepEqual(Object.keys(result.tables), ['plain-lines']);
+  assert.deepEqual(result.tables['plain-lines'][0], ['Labour', '10', '$80.00', '$800.00']);
+  assert.match(result.html, /<h1>Invoice<\/h1>/);
+  assert.match(result.html, /<th class="n">Unit price<\/th><th class="n">Amount<\/th><\/tr>/);
+  assert.match(result.html, /<tfoot><tr><th colspan="3">Total price<\/th><td class="n">\$2,011\.00<\/td><\/tr><\/tfoot>/);
+  assert.match(result.html, /<p>No GST has been charged\.<\/p>/);
+  assert.doesNotMatch(result.html, /tax invoice|taxable|GST-free|cluding GST/i);
+  assert.throws(() => run({ 'supplier-name': '' }), { message: 'To make the invoice, enter the supplier’s name.', field: 'supplier-name' });
+  // The page leaves out each GST choice, and offers a table for these lines.
+  for (const name of ['prices', 'rounding', 'line-1-treatment', 'line-5-treatment']) {
+    assert.match(invoiceHtmlSource.slice(0, invoiceHtmlSource.indexOf(` name="${name}"`)), /<fieldset[^>]*data-show-field="issuer" data-show-values="supplier recipient">(?:(?!<\/fieldset>)[\s\S])*$/, name);
+  }
+  assert.ok(invoiceHtmlSource.includes('<table data-results="plain-lines">'));
 });
 
 test('the tax invoice form skips empty rows and reads each line row', () => {
@@ -10477,8 +10709,9 @@ test('the prepaid expenses page shows the command’s deductions for every case 
     assert.deepEqual(r.rows[0], ['Expenditure', s5Aud(Number(amounts.expenditure))], source);
     assert.deepEqual(r.rows[r.principal], [`Deduction in ${period}`, s5Aud(Number(amounts.deduction_expenditure_year))], source);
     assert.equal(r.principal, esp ? 2 : 1, source);
-    if (esp) assert.deepEqual(r.rows[1], [`Eligible service period, ${esp.start} to ${esp.end}`, `${esp.days.toLocaleString('en-AU')} days`], source);
-    assert.deepEqual(r.rows.slice(r.principal + 1), schedule.slice(1).map((row) => [`Deduction in ${row.year} (${row.days} days)`, s5Aud(Number(row.deduction))]),
+    if (esp) assert.deepEqual(r.rows[1], [`Eligible service period, ${aaCommand.longDay(esp.start)} to ${aaCommand.longDay(esp.end)}`,
+      `${esp.days.toLocaleString('en-AU')} ${esp.days === 1 ? 'day' : 'days'}`], source);
+    assert.deepEqual(r.rows.slice(r.principal + 1), schedule.slice(1).map((row) => [`Deduction in ${row.year} (${row.days} ${row.days === 1 ? 'day' : 'days'})`, s5Aud(Number(row.deduction))]),
       source);
     assert.ok(/section/.test(r.note) || r.note.endsWith('deductible in full when incurred'), source);
     assert.equal(r.inputs.includes('choosing section 82KZMD'), call.chose_82kzmd, source);
@@ -10486,9 +10719,9 @@ test('the prepaid expenses page shows the command’s deductions for every case 
   }
   assert.deepEqual([...treatments].sort(), ['apportioned_82kzm', 'apportioned_82kzmd', 'apportioned_82kzmf', 'done_in_year', 'excluded_expenditure',
     'not_prepaid', 'twelve_month_rule']);
-  const x = { year: '2025-26', expenditure: '1', business_expenditure: false, incurred: 'a', service_start: 'b', service_end: 'c' };
+  const x = { year: '2025-26', expenditure: '1', business_expenditure: false, incurred: '2026-03-01', service_start: '2026-03-02', service_end: '2027-02-28' };
   assert.equal(calculations.prepaymentsInputsText({ ...x, taxpayer: 'other', individual: true }, s5Aud),
-    '2025-26; an individual; $1.00 non-business expenditure incurred a for services from b to c');
+    '2025-26; an individual; $1.00 non-business expenditure incurred 1 March 2026 for services from 2 March 2026 to 28 February 2027');
   assert.ok(calculations.prepaymentsInputsText({ ...x, taxpayer: 'other', individual: false }, s5Aud).includes('; another taxpayer;'));
   assert.ok(calculations.prepaymentsInputsText({ ...x, taxpayer: 'trust' }, s5Aud).includes('; trust;'));
 });
@@ -10519,7 +10752,7 @@ test('the alcohol excise page shows the command’s duty for every case its form
   assert.deepEqual([...seen].sort(), ['over_cap', 'refund', 'remission']);
   assert.ok(cases.length >= 100, `${cases.length} cases`);
   assert.equal(calculations.alcoholInputsText({ year: '2025-26', lines: [{ volume_litres: '1', product: 'cider', strength_percent: '5',
-    date: '2025-08-04' }] }, s5Aud), '2025-26; 1 litres of cider at 5% on 2025-08-04');
+    date: '2025-08-04' }] }, s5Aud), '2025-26; 1 litre of cider at 5% on 4 August 2025');
 });
 
 // The command reader the ported engines share, against Python's Decimal (whitespace stripped, infinities and NaNs
@@ -10568,7 +10801,7 @@ test('the S5 and leave engines refuse and show edges as their commands do', () =
     cost: '25000', use: '100', year: '2025-26' }), s5Aud);
   assert.deepEqual(page.rows[1], ['Instant asset write-off deduction: not written off', '$0.00']);
   assert.match(calculations.instantAssetWriteOffResult(value({ entity: 'small_business_simplified', acquired: '2021-07-01', used: '2021-07-01',
-    cost: '25000', use: '100', year: '2021-22' }), s5Aud).note, /for other entities this calculator refuses those assets\.$/);
+    cost: '25000', use: '100', year: '2021-22' }), s5Aud).note, /for other entities this calculator refuses those assets$/);
   assert.deepEqual(['0.8', '0.125', '0.1250', '1', 5, 'part'].map((text) => usePercent(text)), ['80%', '12.5%', '12.5%', '100%', '5', 'part']);
   assert.deepEqual(['', 'part', '.5', '80'].map((text) => useFraction(text)), ['', 'part', '0.005', '0.80']);
   assert.equal(calculations.iawoInputsText({ year: '2025-26', entity: 'trust', acquired: 'soon', first_used: '2025-11-18', cost: '1', taxable_use: '1' },
@@ -10684,6 +10917,19 @@ test('thin capitalisation: the fixed ratio test disallows net debt deductions ab
   assert.deepEqual([r.amounts.net_debt_deductions, r.amounts.tax_ebitda, r.amounts.fixed_ratio_earnings_limit, r.amounts.total_disallowed_amount,
     r.amounts.allowed_debt_deductions], ['4000000.00', '10000000.00', '3000000.00', '1000000.00', '4000000.00']);
   assert.equal(r.exemption, null);
+});
+
+// ITAA 1997 ss 820-35 and 820-40(1)(b): the $2 million threshold counts debt deductions apart from Division 820, so before any
+// Subdivision 820-EAA disallowance. Section 820-50(3)(b)(ii): another entity's costs of its debt finance also reduce net debt deductions.
+test('the thin capitalisation pages ask for the threshold before Subdivision 820-EAA and for every amount that reduces net debt deductions', () => {
+  const include = (/** @type {string} */ name) => readFileSync(new URL(`../_includes/calculators/${name}.html`, import.meta.url), 'utf8');
+  const general = include('thin-capitalisation');
+  for (const html of [general, include('thin-capitalisation-financial-adi')]) {
+    assert.match(html, /associat[^<]*, before any disallowance under Subdivision 820-EAA \(s 820-35, AUD\)<input[^>]* name="associates"/);
+    assert.match(html, /numbered debt deductions [^.]*820-EAA \(s 820-31\)[^.]*; the \$2 million threshold counts them before it \(s 820-35\)\./);
+    assert.doesNotMatch(html, /debt deductions entered must/i);
+  }
+  assert.match(general, />Interest, amounts like interest and amounts another entity directly incurs in obtaining or maintaining its debt finance, in assessable income \(s 820-50\(3\)\(b\), AUD\)<input[^>]* name="interest"/);
 });
 
 test('thin capitalisation: debt deductions with associates of $2 million or less are exempt, a cent more are tested', () => {
@@ -10820,7 +11066,7 @@ test('the thin capitalisation page words its inputs as ss 820-37, 820-52, 820-56
     'Division 40 and 43 deductions, other than deductions for the entire amount of an expense (s 820-52(1)(c)(ii), AUD)',
     'forestry establishment and preparation costs, other than for clearing native forests (s 820-52(1)(c)(i)',
     'Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60',
-    'Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD)', 'A trust or partnership uses its net income (s 820-52(4), (6A) and (7))',
+    'Fixed ratio test disallowed amount not yet applied (s 820-56, AUD)', 'A trust or partnership uses its net income (s 820-52(4), (6A) and (7))',
     'are applied against that excess, earliest first and up to the excess', 'its associates are at least 90% of their average total assets']) {
     assert.ok(html.includes(words), words);
   }
@@ -10874,8 +11120,8 @@ test('the crypto CGT page opens on the ATO’s swap example and dates its source
   const sale = { ...fields, event: 'sale', 'acquired-2': '2025-09-01', 'units-2': '50', 'cost-2': '9000', units: '120', proceeds: '30000', selling: '60', prior: '2000',
     date: '2026-07-06', year: '2026-27' };
   const sold = calculations.cryptoCgtResult((name) => sale[name] ?? '', aud);
-  assert.deepEqual(sold.rows, [['100 from parcel 1 (2025-07-05), held over 12 months: capital gain', '$9,950.00'],
-    ['20 from parcel 2 (2025-09-01), held 12 months or less: capital gain', '$1,390.00'], ['Capital losses applied, before the discount', '$2,000.00'],
+  assert.deepEqual(sold.rows, [['100 from parcel 1 (5 July 2025), held over 12 months: capital gain', '$9,950.00'],
+    ['20 from parcel 2 (1 September 2025), held 12 months or less: capital gain', '$1,390.00'], ['Capital losses applied, before the discount', '$2,000.00'],
     ['CGT discount (50%)', '$4,670.00'], ['Net capital gain', '$4,670.00']]);
   assert.equal(sold.note, 'Parcels are matched first in, first out');
   const lost = calculations.cryptoCgtResult((name) => ({ ...sale, units: '100', proceeds: '1000', prior: '0', 'acquired-2': '' })[name] ?? '', aud);
@@ -10929,8 +11175,8 @@ test('crypto CGT refuses a number for an amount or units and a bad selection, an
   const words = calculations.cryptoCgtInputsText(call({ parcels: [{ ...parcel, how: 'income', market_value: '40', acquisition_cost: undefined },
     { parcel: 'P2', asset: 'Coin C', acquired: '2025-08-01', units: '3', how: 'chain_split' }],
     disposals: [{ ...sale, event: 'lost_or_stolen' }, { ...sale, event: 'chain_split_ended' }] }), aud);
-  assert.equal(words, '2025-26; a resident individual; 100 Coin A received as income 2025-07-05 for $40.00; 3 Coin C from a chain split 2025-08-01; '
-    + '20 Coin A lost or stolen on 2025-11-15, proceeds $6,000.00; 20 Coin A ended in a chain split on 2025-11-15, proceeds $6,000.00');
+  assert.equal(words, '2025-26; a resident individual; 100 Coin A received as income 5 July 2025 for $40.00; 3 Coin C from a chain split 1 August 2025; '
+    + '20 Coin A lost or stolen on 15 November 2025, proceeds $6,000.00; 20 Coin A ended in a chain split on 15 November 2025, proceeds $6,000.00');
   // A $3,000 gain that $5,000 of prior losses use up: no net capital gain or loss, $2,000 carried forward.
   const form = { year: '2025-26', event: 'sale', date: '2025-11-15', units: '20', proceeds: '6000', prior: '5000', 'acquired-1': '2025-07-05', 'units-1': '100', 'cost-1': '15000' };
   const r = calculations.cryptoCgtResult((name) => form[name] ?? '', aud);
@@ -10944,7 +11190,7 @@ test('the crypto CGT page refuses what it cannot work in its own words and words
   const fields = formDefaults(html);
   const result = (over) => calculations.cryptoCgtResult((name) => ({ ...fields, ...over })[name] ?? '', aud);
   const refused = (over, message) => assert.throws(() => result(over), (error) => message.test(error.message) && error.code === undefined, message.source);
-  refused({ date: '2025-06-15', 'acquired-1': '2024-07-05' }, /^The sale or swap on 2025-06-15 is in the 2024-25 income year, not 2025-26: choose the year it is in\. The page works 2025-26 and 2026-27\.$/);
+  refused({ date: '2025-06-15', 'acquired-1': '2024-07-05' }, /^The sale or swap on 15 June 2025 is in the 2024-25 income year, not 2025-26: choose the year it is in\. The page works 2025-26 and 2026-27\.$/);
   refused({ year: '2026-27' }, /in the 2025-26 income year, not 2026-27/);
   refused({ date: '2026-07-10' }, /in the 2026-27 income year, not 2025-26/);
   refused({ date: '' }, /^Enter the date of the sale or swap\.$/);
@@ -10956,26 +11202,25 @@ test('the crypto CGT page refuses what it cannot work in its own words and words
   // A number input passes '.5' as typed: it reads as 0.5.
   // A refusal is read as its message, so a page that refuses '.5' fails an assertion.
   const rows = (over) => { try { return result({ event: 'sale', ...over }).rows; } catch (error) { return error.message; } };
-  assert.match(String(rows({ units: '.5', proceeds: ' .5' })[0]), /^0\.5 from parcel 1 \(2025-07-05\), held 12 months or less: capital loss,/);
+  assert.match(String(rows({ units: '.5', proceeds: ' .5' })[0]), /^0\.5 from parcel 1 \(5 July 2025\), held 12 months or less: capital loss,/);
   assert.deepEqual(rows({ units: '.5' }), rows({ units: '0.5' }));
   // Exactly 1 trillion units is worked.
-  assert.match(String(rows({ units: '1000000000000', 'units-1': '1000000000000' })[0]), /^1000000000000 from parcel 1 \(2025-07-05\), held 12 months or less: capital loss,/);
+  assert.match(String(rows({ units: '1000000000000', 'units-1': '1000000000000' })[0]), /^1000000000000 from parcel 1 \(5 July 2025\), held 12 months or less: capital loss,/);
   refused({ selling: '1.234' }, /^Enter the fees on the sale or swap/);
   refused({ 'acquired-2': '2025-13-01' }, /^Enter the date parcel 2 was bought, or leave it blank\.$/);
   refused({ 'acquired-2': '2025-08-01', 'units-2': '' }, /^Enter parcel 2’s units/);
   refused({ 'acquired-1': '' }, /^Enter the date at least one parcel was bought\.$/);
   refused({ units: '200' }, /^The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of\.$/);
-  refused({ 'acquired-1': '1999-09-21' }, /^A parcel bought on or before 21 September 1999 is outside this page/);
-  // A refusal the page has no words for keeps the command's.
+  refused({ 'acquired-1': '1999-09-21' }, /^Parcel 1 was bought on or before 21 September 1999, so it is outside this page/);
   assert.throws(() => result({ 'acquired-2': '2026-08-01', 'units-2': '1', 'cost-2': '1' }),
-    { code: 'cgt_parcels.fact_conflict', message: 'parcel 2: it was acquired after the 2025-26 income year ended.' });
+    { message: 'Parcel 2 was bought after the 2025-26 income year ended.', field: 'acquired-2' });
   // Bought 1 January 2022 and sold on 15 November 2025: held over 12 months, at a loss or at no gain.
   const old = { event: 'sale', 'acquired-1': '2022-01-01', 'received-units': '', losses: '', prior: '' };
-  assert.deepEqual(result({ ...old, proceeds: '100' }).rows[0], ['20 from parcel 1 (2022-01-01), held over 12 months: capital loss', '$2,900.00']);
-  assert.deepEqual(result({ ...old, proceeds: '3000' }).rows[0], ['20 from parcel 1 (2022-01-01), held over 12 months: capital gain', '$0.00']);
-  assert.deepEqual(result({ event: 'sale', proceeds: '100' }).rows[0], ['20 from parcel 1 (2025-07-05), held 12 months or less: capital loss', '$2,900.00']);
+  assert.deepEqual(result({ ...old, proceeds: '100' }).rows[0], ['20 from parcel 1 (1 January 2022), held over 12 months: capital loss', '$2,900.00']);
+  assert.deepEqual(result({ ...old, proceeds: '3000' }).rows[0], ['20 from parcel 1 (1 January 2022), held over 12 months: capital gain', '$0.00']);
+  assert.deepEqual(result({ event: 'sale', proceeds: '100' }).rows[0], ['20 from parcel 1 (5 July 2025), held 12 months or less: capital loss', '$2,900.00']);
   // Units to 6 places are worked; the discount and the net capital gain each round half up, as the page says.
-  assert.equal(result({ units: '0.000001', proceeds: '1' }).rows[0][0], '0.000001 from parcel 1 (2025-07-05), held 12 months or less: capital gain');
+  assert.equal(result({ units: '0.000001', proceeds: '1' }).rows[0][0], '0.000001 from parcel 1 (5 July 2025), held 12 months or less: capital gain');
   const odd = result({ event: 'sale', date: '2026-07-06', year: '2026-27', units: '100', proceeds: '16867.51' });
   assert.deepEqual(odd.rows.slice(-2), [['CGT discount (50%)', '$933.76'], ['Net capital gain', '$933.76']]);
   const page = readFileSync(new URL('../tools/business-calculators/crypto-cgt/index.html', import.meta.url), 'utf8');
@@ -11441,8 +11686,30 @@ test('the AASB page forms leave out blank rows, take milestones only with that p
   assert.deepEqual(impairment({ 'label-3': '' }).assets.map((a) => a.label), ['Goodwill', 'Plant']);
   assert.deepEqual([impairment({ fair: '' }).fair_value_less_costs_of_disposal, impairment({ terminal: '50' }).terminal_value], [undefined, '50']);
   assert.equal(impairment({ rate: '9.25' }).discount_rate, '0.0925');
+  // AASB 136 paras 30(c) and 31(b): year 3's flow is discounted for 3 years though year 2 is blank, 100/1.1 + 100/1.1^3.
+  assert.deepEqual([impairment({}).cash_flows, impairment({ 'flow-3': '100' }).cash_flows], [['100'], ['100', '0', '100']]);
+  const gap = (terminal) => calculations.impairmentTestResult((name) => ({ ...impairmentForm, 'flow-3': '100', fair: '0', terminal })[name] ?? '', audText);
+  assert.deepEqual([gap('').rows[0], gap('').rows[2], gap('').tables.years[2]],
+    [['Impairment loss', '$1,033.96'], ['Value in use', '$166.04'], ['Year 3', '$100.00', '$75.13']]);
+  assert.deepEqual(gap('1000').rows[2], ['Value in use', '$917.36']);
   assert.throws(() => calculations.impairmentTestResult((name) => ({ ...impairmentForm, rate: '' })[name] ?? '', audText),
     { code: 'input.decimal_unreadable' });
+});
+
+test('the notes say to leave out creditable GST, and which kind a TRIS in the retirement phase takes', () => {
+  // ITAA 1997 ss 27-5, 27-80(1) and 27-100(2B); s 307-80(3) for the TRIS. Read 29 December 2026.
+  for (const [page, id, words] of [['instant-asset-write-off', 'instant-asset-write-off-cost-note', 'Leave out any GST you can claim as a credit; include GST you cannot claim.'],
+    ['prepayments', 'prepayments-note', 'Leave out any GST you can claim as a credit.'],
+    ['depreciation-pools', 'depreciation-pools-input-help', 'Enter each pool amount after applying the taxable use percentage or taxable purpose proportion, leaving out any GST you can claim as a credit.'],
+    ['smsf-member-allocation', 'smsf-alloc-accounts-note', 'Enter a TRIS as <code>account_based_pension</code> if it was in the retirement phase by 1 July']]) {
+    const html = calculatorInclude(page);
+    assert.ok(html.slice(html.indexOf(`id="${id}"`)).split('</p>')[0].includes(words), page);
+  }
+  // A member of 62 who had retired: the 10% maximum does not apply and the accumulation account bears all the earnings tax.
+  const fields = { ...formDefaults(calculatorInclude('smsf-member-allocation')), 'net-earnings': '10000', 'income-tax': '1000',
+    accounts: 'T | account_based_pension | 100000 | 62\nB | accumulation | 100000', transactions: 'T | 2025-12-31 | pension_payment | 15000' };
+  const { accounts } = calculations.smsfMemberAllocationResult((name) => fields[name] ?? '', audText).tables;
+  assert.deepEqual(accounts.map((row) => row[6]), ['Exempt ($0.00)', '$1,000.00']);
 });
 
 // The consolidation eliminations page's rows: AASB 10 paras B86 to B96 and AASB 3 paras 19 and 32, ported from the
@@ -11584,6 +11851,10 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['payroll-tax-group', 'payrollGroupResult', { 'business-a': 'yes', 'link-2': 'control', 'test-2': 'sole_owner', 'link-3': 'voting', 'percent-3': '0' }, 'percent-3', 'Enter the percent for link 3, above 0 and at most 100.'],
     ['payroll-tax-group', 'payrollGroupResult', { 'link-1': 'control', 'test-1': 'board_composition' }, 'business-a', 'Choose Yes or No for whether person A carries on a business: it holds a controlling interest alone, so that decides the group.'],
     ['payroll-tax-group', 'payrollGroupResult', { jurisdiction: 'qld', 'taxable-a': '1' }, 'order', 'The group deduction is more than the designated group employer’s wages, and no one is nominated for the excess deduction: that employer nominates the members who share it (Payroll Tax Act 1971 (Qld) s 46), or the commissioner determines them (s 47).'],
+    ...['nsw', 'qld'].map((jurisdiction) => ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction, month: '2027-06' }, 'month',
+      'Choose a month from July to May: New South Wales and Queensland work out June in the annual return. Use the annual payroll tax reconciliation calculator.']),
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'sa', 'stated-deduction': '60000' }, 'stated-deduction', 'The monthly deduction cannot be more than the prescribed amount, $50,000 (Payroll Tax Act 2009 (SA) Sch 2 cll 2, 6(4) and 6(5)).'],
+    ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'wa', interstate: '10000', 'stated-deduction': '200000' }, 'stated-deduction', /^The monthly deduction is more than the month's WA taxable wages, /],
     ['payroll-tax-monthly', 'payrollMonthlyResult', { 'estimated-taxable': '0' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
     ['payroll-tax-monthly', 'payrollMonthlyResult', { jurisdiction: 'vic', 'estimated-taxable': '0.99' }, 'estimated-taxable', 'Enter estimated full-year taxable wages above $0, or of at least $1 in Victoria, Queensland or South Australia.'],
     ['payroll-tax-reconcile', 'payrollTaxReconcileResult', { 'australian-wages': '0' }, 'australian-wages', 'Australian wages are the taxable and interstate wages together, so they cannot be less than the taxable wages in the jurisdiction.'],
@@ -11619,13 +11890,13 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['trading-stock', 'tradingStockResult', { 'market-2': '' }, 'market-2', 'Enter the market selling value of item 2: the value elected for it needs this.'],
     ['asic-fees', 'asicFeesResult', { fee: 'late-lodgement', due: '' }, 'due', 'Enter the due date.'],
     ['asic-fees', 'asicFeesResult', { fee: 'late-lodgement', received: '' }, 'received', 'Enter the day ASIC received the payment or document.'],
-    ['cgt-rollover', 'cgtRolloverResult', { year: '2026-27' }, 'mb-event-date', 'Enter a CGT event date in the 2026-27 income year, from 2026-07-01 to 2027-06-30.'],
-    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', year: '2026-27' }, 'sb-last-event', 'Enter a last CGT event in the 2026-27 income year, from 2026-07-01 to 2027-06-30.'],
+    ['cgt-rollover', 'cgtRolloverResult', { year: '2026-27' }, 'mb-event-date', 'Enter a CGT event date in the 2026-27 income year, from 1 July 2026 to 30 June 2027.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', year: '2026-27' }, 'sb-last-event', 'Enter a last CGT event in the 2026-27 income year, from 1 July 2026 to 30 June 2027.'],
     ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', 'sb-capital-gain': '0' }, 'sb-capital-gain', 'Enter the capital gain after earlier concessions and CGT discount, above $0.'],
     ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', 'sb-disregarded': '0' }, 'sb-disregarded', 'Enter a gain to disregard above $0 and at most the capital gain: the roll-over disregards all or part of the gain (ITAA 1997 s 152-415).'],
     ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', 'sb-earnout-due': '2025-08-01' }, 'sb-earnout-due', 'Enter a latest earnout due date on or after the last CGT event.'],
     ['cgt-rollover', 'cgtRolloverResult', { rollover: 'small_business', 'sb-replacement-assets': '0' }, 'sb-replacement-assets', 'Check the date of replacement asset 1: write each line in the order the label gives, with | between.'],
-    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', year: '2026-27' }, 'co-event-date', 'Enter a disposal date in the 2026-27 income year, from 2026-07-01 to 2027-06-30.'],
+    ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', year: '2026-27' }, 'co-event-date', 'Enter a disposal date in the 2026-27 income year, from 1 July 2026 to 30 June 2027.'],
     ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', 'co-case': 'asset' }, 'co-assets', 'The disposal scope is 1 asset: list only that asset.'],
     ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', 'co-assets': '' }, 'co-assets', 'Enter the assets disposed of, one per line.'],
     ['cgt-rollover', 'cgtRolloverResult', { rollover: 'wholly_owned_company', 'co-assets': '0' }, 'co-assets', 'Check the acquisition date of asset 1: write each line in the order the label gives, with | between.'],
@@ -11642,7 +11913,7 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-proportion': '0' }, 'bd-proportion', 'Enter a taxable proportion above 0%, or leave it blank if it is 100%.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-purpose': '0' }, 'bd-purpose', 'Enter an extent of creditable purpose above 0%, or leave it blank if it is 100%.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { worksheet: 'bad-debt', 'bd-party': 'recipient', 'bd-extent': '0' }, 'bd-extent', 'Enter an extent of consideration above 0%, or leave it blank if it is 100%.'],
-    ['gst-food-retailer', 'gstFoodResult', { year: '2026-27' }, 'start', 'Enter a tax period within 2026-27 (2026-07-01 to 2027-06-30).'],
+    ['gst-food-retailer', 'gstFoodResult', { year: '2026-27' }, 'start', 'Enter a tax period within 2026-27 (1 July 2026 to 30 June 2027).'],
     ['gst-corrections', 'gstCorrectionsResult', { year: '2026-27' }, 'ec-lodged', 'Enter a day in 2026-27 for the later return, or choose the financial year it is lodged in.'],
     ['gst-corrections', 'gstCorrectionsResult', { 'ec-due': '2025-12-29' }, 'ec-due', 'Enter 3 days in order: the first day of the tax period with the error, the due date of that period’s return and the day the later return is lodged.'],
     ['gst-corrections', 'gstCorrectionsResult', { worksheet: 'credit-time-limit', year: '2026-27' }, 'ctl-given', 'Enter a day in 2026-27 for the return claiming the credit, or choose the financial year it is given in.'],
@@ -11664,8 +11935,8 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-attributed': '2021-03-15' }, 'cp-attributed', 'Enter the last day of the tax period, which must be the last day of a month.'],
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-ended': '2022-05-01', 'cp-disposal': 'no' }, 'cp-ended', /^The day the application ended falls in a tax period that itself ends on 30 June; /],
     ['payroll-tax-group', 'payrollGroupResult', { 'link-2': 'related', 'from-2': 'B', 'to-2': 'B' }, 'to-2', 'Link 2 joins person B to person B: choose 2 different persons.'],
-    ['gst-food-retailer', 'gstFoodResult', { end: '2026-07-31' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
-    ['gst-food-retailer', 'gstFoodResult', { end: '2025-06-30' }, 'end', 'Enter a tax period within 2025-26 (2025-07-01 to 2026-06-30).'],
+    ['gst-food-retailer', 'gstFoodResult', { end: '2026-07-31' }, 'end', 'Enter a tax period within 2025-26 (1 July 2025 to 30 June 2026).'],
+    ['gst-food-retailer', 'gstFoodResult', { end: '2025-06-30' }, 'end', 'Enter a tax period within 2025-26 (1 July 2025 to 30 June 2026).'],
     ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28' }, 'ps-free', 'Enter the GST-free trading stock purchases in the purchases sample.'],
     ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28', 'ps-free': '1' }, 'ps-total', 'Enter all trading stock purchases in the purchases sample.'],
     ['gst-food-retailer', 'gstFoodResult', { method: 'stock_purchases_two_samples', 'ps-start': '2025-07-01', 'ps-end': '2025-07-28', 'ps-free': '2', 'ps-total': '1' }, 'ps-total', 'Enter all trading stock purchases in the purchases sample, above $0 and at least the GST-free amount.'],
@@ -11689,13 +11960,9 @@ test('a blank or nil field, or a choice it does not fit, is refused in the page�
   }
   // A refusal the page has no better words for passes through, with no field to mark.
   for (const [page, name, change, code] of /** @type {[string, string, Record<string, string>, string][]} */ ([
-    ['alcohol-excise', 'alcoholExciseResult', { 'date-1': '2025-07-01' }, 'alcohol_excise.date_outside_year'],
     ['borrowing-expenses', 'borrowingResult', { 'other-amount': '-1' }, 'borrowing.other_expenses_invalid'],
     ['borrowing-expenses', 'borrowingResult', { accounting: 'yes', 'amount-1': '200' }, 'accounting.costs_exceed_amount'],
-    ['cgt-rollover', 'cgtRolloverResult', { 'mb-acquired': '2030-01-01' }, 'cgt_parcels.fact_conflict'],
-    ['consolidation-eliminations', 'consolidationResult', { investment: '0' }, 'consolidation_eliminations.account_invalid'],
     ['deferred-revenue', 'deferredRevenueResult', { variable: 'yes' }, 'deferred_revenue.variable_consideration'],
-    ['esic', 'esicResult', { grant: '200', income: '0' }, 'esic.amount_above_income'],
     ['fbt-return', 'fbtReturnResult', { instalments: '-1' }, 'input.amount_invalid'],
     ['fbt-return', 'fbtReturnResult', { 'b1-contribution': '-1' }, 'input.amount_invalid'],
     ['gst-adjustments', 'gstAdjustmentsResult', { 'cp-value': '-1' }, 'input.amount_invalid'],
@@ -11923,7 +12190,7 @@ test('the food retailer page says which sample case, purchases, turnover and sha
   const anil = { method: 'restaurant_purchases_snapshot', year: '2026-27', start: '2026-10-01', end: '2026-12-31', purchases: '65000.00',
     'gst-turnover': '900000.00', 'ps-start': '2026-07-03', 'ps-end': '2026-07-30', 'ps-free': '10500.00', 'ps-total': '15000.00' };
   assert.deepEqual(page(anil).rows.at(-1), ['Trading stock input tax credits', '$1,772.73']);
-  assert.throws(() => page({ ...anil, 'method-started': '2026-10-01' }), { message: /must fall within 2026-10-01 to 2026-12-31/ });
+  assert.throws(() => page({ ...anil, 'method-started': '2026-10-01' }), { message: /must fall within 1 October 2026 to 31 December 2026/ });
   const newBusiness = html.slice(html.indexOf('<legend>A business new in the year'), html.indexOf('<legend>F2026L01275 s 7(d) only'));
   assert.ok(newBusiness.includes('trading-started') && !newBusiness.includes('method-started'));
   assert.match(html, /Day you started using the method, only if you cannot use a June to July or December to January sample/);
@@ -11975,6 +12242,9 @@ test('the age pension page opens on its example and dates its rates and sources'
     'C2004A04121/2026-09-20/text', 'sections 1076 (a single person), 1077 (a couple), 1081 and 1082', 'sections 1076(3B) and 1077(3B)']) {
     assert.ok(apHtml.includes(cited), cited);
   }
+  // The income field says what the work bonus takes off before the income test.
+  assert.match(apHtml, /name="income"[^>]* aria-describedby="age-pension-income-help"/);
+  assert.match(apHtml, /id="age-pension-income-help">[^\n]*\$300 a fortnight for each working pensioner[^\n]*\$11,800/);
 });
 
 test('the age pension agrees with the australian-accounting command on every differential case', () => {
@@ -12215,6 +12485,34 @@ test('the JobSeeker payment page opens on its example and dates its rates and so
     '$824.90 basic or $833.70 typical']) {
     assert.ok(jsHtml.includes(cited), cited);
   }
+});
+
+// The table is a second copy of the rates, so each cell is held to the module on the first and last day the heading gives.
+test('the JobSeeker maximum rates table shows the module’s rates for every family situation', () => {
+  const from = calculations.JOBSEEKER_RATES.at(-1)[0];
+  const last = JOBSEEKER_LAST;
+  const day = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const section = jsHtml.match(/<h2>JobSeeker maximum rates to [\s\S]*?<\/table>/)[0];
+  assert.ok(section.startsWith(`<h2>JobSeeker maximum rates to ${day(last)}</h2>`));
+  assert.ok(section.includes(`from ${day(from)} to ${day(last)}`));
+  assert.ok(section.includes(`aria-label="JobSeeker maximum rates to ${day(last)}"`));
+  const shown = [...section.matchAll(/<tr><th scope="row">(.*?)<\/th><td>\$(.*?)<\/td><td>\$(.*?)<\/td><\/tr>/g)].map(([, ...cells]) => cells);
+  const options = [...jsHtml.match(/<select name="situation"[\s\S]*?<\/select>/)[0].matchAll(/<option value="(.*?)"(?: selected)?>(.*?)<\/option>/g)];
+  assert.deepEqual(options.map(([, value]) => value), calculations.JOBSEEKER_SITUATIONS.map(([name]) => name));
+  for (const date of [from, last]) {
+    assert.deepEqual(shown, options.map(([, situation, name]) => {
+      const r = calculations.jobseekerPayment({ ...jsBase(), date, situation, partner: situation === 'partnered' ? 'not_receiving' : 'none',
+        pharmaceutical_allowance: false, ordinary_income: '0.00', partner_income: '0.00' });
+      return [name, r.rates.maximum_basic_rate, r.rate];
+    }), date);
+  }
+  const allowance = (date, situation = options[0][1]) => {
+    const [without, withIt] = [false, true].map((pharmaceutical_allowance) => Number(calculations.jobseekerPayment({ ...jsBase(), date,
+      situation, partner: situation === 'partnered' ? 'not_receiving' : 'none', pharmaceutical_allowance, ordinary_income: '0.00', partner_income: '0.00' }).rate));
+    return (withIt - without).toFixed(2);
+  };
+  const [before, after] = ['2026-12-31', '2027-01-01'].map((date) => [allowance(date), allowance(date, 'partnered')]);
+  assert.ok(section.includes(`pharmaceutical allowance as well: $${before[0]} a fortnight if single or $${before[1]} if partnered to 31 December 2026, then $${after[0]} or $${after[1]}.`));
 });
 
 test('the JobSeeker payment agrees with the australian-accounting command on every differential case', () => {
@@ -13122,6 +13420,8 @@ test('the TOFA accruals page shows the exclusion, both spreads and each interval
   assert.deepEqual([out.rows, out.principal, out.note], [[['Division 230', 'Does not apply (section 230-455(1))']], 0,
     calculations.tofaAccruals(tofaCall((v) => Object.assign(v, { aggregated_turnover: '1000000', assets: '2000000', financial_assets: '500000',
       qualifying_security: false }))).reason]);
+  // The page fills each table from `tables` by its name, so a result without one still gives it an object.
+  assert.deepEqual([out.tables, page({ entity: 'individual', qualifying: 'no' }).tables], [{}, {}]);
   assert.throws(() => page({ method: 'straight_line' }), { message: /^A straight line is allowed only where .* Choose Yes once you have established that/, field: 'approximation' });
   const line = page({ method: 'straight_line', approximation: 'yes' });
   assert.deepEqual(line.rows.slice(2).map((r) => r[1]), ['$2,682.16', '$2,682.17', '$2,689.51', '$2,682.16']);
@@ -13134,7 +13434,7 @@ test('the TOFA accruals page shows the exclusion, both spreads and each interval
   assert.deepEqual([cent.rows[0][1], cent.rows[2]], ['-$0.01', ['Gain or loss for 2021-22', '$0.00']]);
   assert.match(calculations.tofaInputsText({ ...tofaCall(), entity_type: 'trust' }, tofaAud), /^2021-22; trust with aggregated turnover/);
   assert.match(calculations.tofaInputsText(tofaCall((v) => { v.entity_type = 'individual'; v.qualifying_security = false; }), tofaAud),
-    /^2021-22; an individual; 2 financial benefits from 2021-07-01 to 2025-06-30 in 12-month intervals; compounding$/);
+    /^2021-22; an individual; 2 financial benefits from 1 July 2021 to 30 June 2025 in 12-month intervals; compounding$/);
   assert.deepEqual(calculations.tofaAmounts(tofaCall((v) => Object.assign(v, { aggregated_turnover: '1000000', assets: '2000000',
     financial_assets: '500000', qualifying_security: false }))), { division_230_applies: false });
 });
@@ -13256,6 +13556,10 @@ const cgtRoAud = aud;
 const cgtRoForm = () => formDefaults(calculatorInclude('cgt-rollover'));
 const cgtRoPage = (more = {}) => calculations.cgtRolloverResult((name) => ({ ...cgtRoForm(), ...more })[name] ?? '', cgtRoAud);
 
+test('the CGT roll-overs note ends cleanly when the command gives no warning', () => {
+  assert.match(cgtRoPage({ 'mb-event': 'F1' }).note, /[^;.\s]$/);
+});
+
 test('the CGT roll-overs page opens on its worked example and handles every branch and table', () => {
   const html = calculatorInclude('cgt-rollover');
   const example = html.match(exampleTag);
@@ -13274,20 +13578,29 @@ test('the CGT roll-overs page opens on its worked example and handles every bran
   // Small business: default replacement assets (J6), with earnout + no replacement assets (nil tables).
   const sb = cgtRoPage({ rollover: 'small_business' });
   assert.equal(sb.tables.replacement.length, 2);
-  assert.deepEqual(sb.rows.slice(4), [['Period-end CGT event', 'CGT event J6 on 2027-09-30'],
+  assert.deepEqual(sb.rows.slice(4), [['Period-end CGT event', 'CGT event J6 on 30 September 2027'],
     ['Qualifying replacement amount incurred', '$16,000.00'], ['Capital gain at period end', '$4,000.00']]);
   assert.equal(sb.note.split('is not a discount capital gain').length, 2);
   const sbEmpty = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': '\n', 'sb-earnout-due': '2028-06-30' });
   assert.deepEqual([sbEmpty.tables, ...sbEmpty.rows.slice(4)], [undefined,
-    ['Period-end CGT event', 'CGT event J5 on 2028-12-30 if nothing qualifies by then'],
+    ['Period-end CGT event', 'CGT event J5 on 30 December 2028 if nothing qualifies by then'],
     ['Capital gain at period end in that case', '$20,000.00']]);
   assert.match(sbEmpty.note, /No replacement assets were stated.*J5 or J6 is not a discount capital gain/);
   // ATO, Small business roll-over, example Luke: a gain of $80,000 rolled over and nothing bought within 2 years.
   const luke = cgtRoPage({ rollover: 'small_business', year: '2020-21', 'sb-capital-gain': '80000', 'sb-disregarded': '80000',
     'sb-last-event': '2020-09-15', 'sb-replacement-assets': '' });
   assert.deepEqual(luke.rows.slice(4).map((row) => row[1]),
-    ['CGT event J5 on 2022-09-15 if nothing qualifies by then', '$80,000.00']);
-  assert.match(sbEmpty.inputs, /earnout due 2028-06-30; 0 replacement assets/);
+    ['CGT event J5 on 15 September 2022 if nothing qualifies by then', '$80,000.00']);
+  assert.match(sbEmpty.inputs, /earnout due 30 June 2028; 0 replacement assets/);
+  // From 29 February the page ends the 2 years on 28 February, as the CGT concessions page does; an earnout can still end them later.
+  const leapDay = (more) => cgtRoPage({ rollover: 'small_business', year: '2023-24', 'sb-last-event': '2024-02-29', ...more });
+  const shopOn = (date) => ({ 'sb-replacement-assets': `Shop | ${date} | 15000.00 | | | yes` });
+  assert.deepEqual(leapDay(shopOn('2026-02-28')).rows.slice(3, 5), [['Replacement asset period (s 104-190(1A))', '1 March 2023 to 28 February 2026'],
+    ['Period-end CGT event', 'CGT event J6 on 28 February 2026']]);
+  assert.equal(leapDay({ 'sb-replacement-assets': '' }).rows[4][1], 'CGT event J5 on 28 February 2026 if nothing qualifies by then');
+  assert.throws(() => leapDay(shopOn('2026-03-01')), { field: 'sb-replacement-assets', message: /1 March 2023 to 28 February 2026/ });
+  assert.equal(leapDay({ ...shopOn('2026-03-01'), 'sb-earnout-due': '2025-09-01' }).rows[3][1], '1 March 2023 to 1 March 2026');
+  assert.equal(leapDay({ ...shopOn('2026-02-28'), 'sb-earnout-due': '2025-01-31' }).rows[3][1], '1 March 2023 to 28 February 2026');
   const sbOne = cgtRoPage({ rollover: 'small_business', 'sb-replacement-assets': 'Shop | 2026-03-01 | 20000 | | | yes' });
   assert.equal(sbOne.rows[4][1], 'No CGT event J5 or J6 (disregarded gain met)');
   assert.match(sbOne.inputs, /; 1 replacement asset$/);
@@ -13444,11 +13757,35 @@ const PTM_CODES = ['jurisdiction_invalid', 'month_invalid', 'grouped', 'part_yea
   'interstate_unworked', 'regional_discount', 'deduction_above_cap', 'surcharge_negative', 'nomination_above_wages',
   'rate_unset', 'rate_unsettled'];
 
+// Taxation Administration Act 2007 (NT) s 27 takes the tax down to a multiple of 5 cents, where the command rounds it half up to the cent.
+const territoryRow = (call, got, want) => call.jurisdiction === 'nt' && got.amounts.total !== want.amounts.total;
+/** Such a row: the same steps to the tax, then up to 5 cents less than the command's. */
+function assertFiveCentsDown(got, want, source) {
+  const cents = (text) => Math.round(Number(text) * 100);
+  const gap = cents(want.amounts.total) - cents(got.amounts.total);
+  assert.ok(cents(got.amounts.total) % 5 === 0 && gap > 0 && gap <= 5, `${source}: ${got.amounts.total}, ${want.amounts.total}`);
+  assert.deepEqual([got.amounts.payroll_tax, got.amounts.deduction, got.amounts.taxable_amount, got.rates],
+    [got.amounts.total, want.amounts.deduction, want.amounts.taxable_amount, want.rates], source);
+}
+
+/** What is payable or refundable follows from the tax in both: s 83 takes any other refund off the annual refund. */
+function assertAdjustment(call, results, source) {
+  const cents = (text) => Math.round(Number(text ?? 0) * 100);
+  for (const { amounts } of results) {
+    assert.equal('periodic_tax' in amounts, call.periodic_tax !== undefined, source);
+    if (call.periodic_tax === undefined) continue;
+    const owing = cents(amounts.total) - cents(call.periodic_tax);
+    assert.deepEqual([amounts.periodic_tax, amounts.adjustment_payable, amounts.adjustment_refund].map(cents),
+      [cents(call.periodic_tax), Math.max(0, owing), Math.max(0, -owing - cents(call.other_refunds))], source);
+  }
+}
+
 test('the monthly payroll tax engine agrees with australian-accounting on every differential case', () => {
   const { engine, cases } = JSON.parse(readFileSync(new URL('./payroll-tax-monthly-engine-differential.json', import.meta.url), 'utf8'));
   assert.match(engine, /^australian-tax-calculators 2\.3\.5 /);
   assert.deepEqual([cases.length, cases.filter((c) => c.refused).length], [588, 208]);
   const codes = new Set();
+  let territory = 0;
   for (const { source, call, refused, message, command: _command, ...want } of cases) {
     if (refused) {
       codes.add(refused);
@@ -13458,8 +13795,14 @@ test('the monthly payroll tax engine agrees with australian-accounting on every 
     }
     let got;
     try { got = calculations.payrollTaxMonthly(call); } catch (e) { assert.fail(`${source}: refused with ${e.code ?? e}`); }
+    if (territoryRow(call, got, want)) {
+      territory += 1;
+      assertFiveCentsDown(got, want, source);
+      continue;
+    }
     assert.deepEqual(got, want, source);
   }
+  assert.equal(territory, 24);
   for (const code of PTM_CODES) assert.ok(codes.has(`payroll_tax_monthly.${code}`), code);
 });
 
@@ -13581,6 +13924,8 @@ test('the monthly payroll tax form and result match the page example and cover a
   const qldRes = calculations.payrollMonthlyResult((name) => ({ ...fields, jurisdiction: 'qld', taxable: '1000000',
     interstate: '500000', 'estimated-taxable': '12000000', 'estimated-interstate': '6000000' })[name] ?? '', tofaAud);
   assert.equal(qldRes.rows.at(-1)[1], '$50,611.00');
+  assert.throws(() => calculations.payrollMonthlyResult((name) => ({ ...fields, taxable: 'abc' })[name] ?? '', tofaAud),
+    { message: 'Enter taxable wages in digits, such as 1250.50.' });
   assert.equal(form({ jurisdiction: 'vic', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
   assert.equal(form({ jurisdiction: 'act', interstate: '10000', 'stated-deduction': '5000' }).stated_deduction, '5000');
   assert.equal(calculations.payrollMonthlyAmounts(ptmCall()).total, '2620.48');
@@ -13594,7 +13939,7 @@ test('the monthly payroll tax form and result match the page example and cover a
   assert.deepEqual(options('month'), calculations.PAYROLL_MONTHLY_MONTHS);
   for (const words of ['thresholds and rates', 'Revenue NSW', 'Payroll Tax Act 2007', 'Payroll Tax Act 1971', 'Pay-roll Tax Assessment Act 2002',
     'Payroll Tax Act 2009', 'Payroll Tax Act 2008', 'Payroll Tax Act 2011', 'DI2026-151', 'Cloudflare',
-    '/tools/business-calculators/payroll-tax/', '/tools/business-calculators/payroll-tax-group/']) {
+    '/tools/business-calculators/payroll-tax-reconcile/', '/tools/business-calculators/payroll-tax-group/']) {
     assert.ok(html.includes(words), words);
   }
 });
@@ -13756,6 +14101,7 @@ test('the annual payroll tax reconciliation engine agrees with australian-accoun
   assert.deepEqual([cases.length, cases.filter((c) => c.source.startsWith('AA test')).length, cases.filter((c) => c.refused).length],
     [728, 109, 63]);
   const codes = new Set();
+  let territory = 0;
   for (const { source, call, refused, message, command: _command, ...want } of cases) {
     if (refused) {
       codes.add(refused);
@@ -13763,8 +14109,16 @@ test('the annual payroll tax reconciliation engine agrees with australian-accoun
       if (refused.startsWith('payroll_tax.')) assert.throws(() => calculations.payrollTaxReconcile(call), { message }, source);
       continue;
     }
-    assert.deepEqual(calculations.payrollTaxReconcile(call), want, source);
+    const got = calculations.payrollTaxReconcile(call);
+    if (territoryRow(call, got, want)) {
+      territory += 1;
+      assertFiveCentsDown(got, want, source);
+      assertAdjustment(call, [got, want], source);
+      continue;
+    }
+    assert.deepEqual(got, want, source);
   }
+  assert.equal(territory, 35);
   for (const code of ['jurisdiction_invalid', 'grouped', 'part_year', 'wages_conflict']) {
     assert.ok(codes.has(`payroll_tax.${code}`), code);
   }
@@ -14091,6 +14445,12 @@ test('the portable LSL levy page builds its call from the form and words its ref
   assert.equal(text({ jurisdiction: 'tas', scheme: 'construction' }), '2026-27; Tasmania construction; ordinary wages $500,000.00; paid on time');
   assert.equal(text({ jurisdiction: 'tas', scheme: 'construction', onTime: 'no' }), '2026-27; Tasmania construction; ordinary wages $500,000.00; not paid on time');
   assert.equal(text({ jurisdiction: 'nsw', scheme: 'construction', exemption: 'yes' }), '2026-27; New South Wales construction; project cost $500,000.00; partial exemption');
+  // Both South Australian schemes levy gross remuneration as each defines it, at 2% and 2.2% (read 29 December 2026).
+  for (const [scheme, levy] of [['construction', '$10,000.00'], ['community_services', '$11,000.00']]) {
+    const sa = page({ jurisdiction: 'sa', scheme });
+    assert.deepEqual([sa.rows[1], sa.rows[sa.principal]], [['Levied on', 'Gross remuneration, as the scheme defines it'], ['Levy payable', levy]]);
+    assert.match(sa.inputs, /; gross remuneration \$500,000\.00$/);
+  }
   assert.throws(() => page({ jurisdiction: 'nsw', scheme: 'security' }), /no portable long service leave scheme for that industry/);
   assert.throws(() => page({ amount: '1.005' }), /no more than 2 decimal places/);
   assert.throws(() => page({ amount: 'abc' }), /digits only/);
@@ -14338,6 +14698,10 @@ test('the thin capitalisation financial and ADI page matches its served example 
     'ov-audited': 'yes' });
   assert.ok(overPage.rows.some(([k, v]) => k === 'Australian assets share of statement worldwide assets' && v === '0.500000000083…'));
   assert.equal(overPage.rows.some(([k]) => k === 'Worldwide gearing debt amount'), false);
+  // The command writes very large, very small and nil ratios with an E; the page never does.
+  for (const [debt, equity, shown] of [['0', '100000000', '0'], ['100000000', '0.01', '10000000000'], ['0.01', '100000000', '0.0000000001']]) {
+    assert.deepEqual(page({ 'ww-debt': debt, 'ww-equity': equity }).rows.find(([k]) => k === 'Worldwide gearing ratio'), ['Worldwide gearing ratio', shown]);
+  }
   const unauditedPage = page({ vehicle: 'yes', 'fe-assets': '140000000.00', 'fe-zero': '5000000.00', 'ww-debt': '', 'ww-equity': '', 'ov-audited': 'no' });
   assert.match(unauditedPage.inputs, /not audited consolidated statements$/);
   assert.equal(unauditedPage.rows.some(([k]) => k === 'Worldwide gearing debt amount'), false);

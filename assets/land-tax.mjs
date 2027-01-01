@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, ratioCents } from './money.mjs';
+import { number, cents, fieldError, ratioCents } from './money.mjs';
 
 const LAND_TAX_RULES = ['excess', 'excess-rounded-up-to-100'];
 const PAYABLE_RULES = ['nil-below-20', 'ten-cents'];
@@ -84,7 +84,7 @@ export function landTaxYear(value, place, { trust = false, foreign = false, surc
     throw new Error('A Victorian absentee trust’s surcharge turns on its absentee beneficiaries’ interests (section 46IA of the Land Tax Act 2005 (Vic)), which this calculator does not take.');
   }
   if (foreign && !place.surcharge) throw new Error(`This calculator has no foreign or absentee owner rates for ${place.name}.`);
-  if (metro && !place.mrit) throw new Error('The metropolitan region improvement tax applies only in Western Australia.');
+  if (metro && !place.mrit) throw fieldError('The metropolitan region improvement tax applies only in Western Australia.', 'metro');
   const landExact = landTaxExact(dollars, trust ? place.trustScale : (foreign && place.absenteeScale) || place.scale, place.fixed ?? '0');
   let landAmount = place.payable === 'ten-cents' ? tenCents(landExact.num, landExact.den) : ratioCents(landExact.num, landExact.den);
   if (place.payable === 'nil-below-20' && landAmount < 2000n) landAmount = 0n;
@@ -95,11 +95,11 @@ export function landTaxYear(value, place, { trust = false, foreign = false, surc
       try {
         base = number(surchargeValue, whole);
       } catch {
-        throw new Error('Enter the surcharge value as a whole number between 0 and 1000000000.');
+        throw fieldError('Enter the surcharge value as a whole number between 0 and 1000000000.', 'surcharge-value');
       }
     }
     if (place.payable === 'ten-cents' && base > dollars) {
-      throw new Error('Surcharge value cannot exceed the taxable land value in Tasmania: the foreign investor land tax applies to residential general land, part of the owner’s taxable land.');
+      throw fieldError('Surcharge value cannot exceed the taxable land value in Tasmania: the foreign investor land tax applies to residential general land, part of the owner’s taxable land.', 'surcharge-value');
     }
     const surchargeExact = landTaxExact(base, place.surcharge);
     if (place.payable === 'ten-cents') {

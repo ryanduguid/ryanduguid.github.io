@@ -69,6 +69,9 @@ const ROWS = new Map([['taxable_wages', 'Group taxable wages in the jurisdiction
   ['dge_deduction', 'Taken by the designated group employer, up to its wages (s 45)'], ['excess_deduction', 'Excess deduction (s 45)'],
   ['excess_unshared', 'Excess no member takes (s 48(2))'], ['top_bracket_deduction', 'Top bracket share the designated group employer also deducts (Sch 1 cl 9B(2))']]);
 
+/** The choice to mark for a refusal, by code. */
+const CHOICE_FIELDS = new Map([['payroll_tax_group.dge_not_member', 'dge'], ['payroll_tax_group.exclusion_barred', 'excluded']]);
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function payrollGroupResult(value, aud) {
   const input = payrollGroupFormInput(value);
@@ -76,7 +79,10 @@ export function payrollGroupResult(value, aud) {
   try {
     r = payrollTaxGroup(input);
   } catch (error) {
-    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    const { code = '', message } = /** @type {Error & { code?: string }} */ (error);
+    if (code === 'payroll_tax_group.not_grouped') {
+      throw Object.assign(new Error(`Person ${input.employer} is not a member of a group on these facts: use the payroll tax calculator.`), { field: 'employer' });
+    }
     if (code === 'payroll_tax_group.excess_order_invalid') {
       throw Object.assign(new Error('Queensland’s excess deduction needs a designated group employer, and can go only to another member of its group that has Queensland taxable wages (Payroll Tax Act 1971 (Qld) s 46).'), { field: 'order' });
     }
@@ -99,7 +105,7 @@ export function payrollGroupResult(value, aud) {
       throw Object.assign(new Error(`Link ${n} joins person ${person} to person ${person}: choose 2 different persons.`), { field: `to-${n}` });
     }
     const unstated = /^([A-D])'s interstate_wages is not stated/.exec(message);
-    if (!unstated) throw error;
+    if (!unstated) throw Object.assign(/** @type {Error} */ (error), { field: CHOICE_FIELDS.get(code) });
     throw Object.assign(new Error(`Enter person ${unstated[1]}’s taxable wages in other states and territories, or 0.`), { field: `interstate-${unstated[1].toLowerCase()}` });
   }
   /** @type {[string, string][]} */

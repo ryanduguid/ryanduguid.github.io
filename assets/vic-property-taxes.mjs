@@ -9,8 +9,9 @@
 // codes in the order the command checks them. The rates for all 3 years were read on 24 December 2026; the 2027 scale is
 // the 2026 one, as authorised version 086 of the Land Tax Act 2005 has no later change to ss 34A to 35, 37A or 88EB.
 
-import { addMonths, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { addMonths, field, flag, formatDay, longDay, money, parseDate, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { add, cents, cmp, dec, fromInput, lit, mul, sub, text, whole } from './aa-decimal.mjs';
+import { fieldError, need } from './money.mjs';
 
 export const VIC_PROPERTY_YEARS = ['2025', '2026', '2027'];
 const PARAMS = /** @type {const} */ ([['tax', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);
@@ -183,14 +184,16 @@ export function vicPropertyFormInput(value) {
   const call = { tax, year: value('year'), scope_confirmed: true };
   const yes = (/** @type {string} */ name) => value(name) === 'yes';
   if (tax === 'vacant_residential_land') {
-    Object.assign(call, { capital_improved_value: value('civ'), residential_land: value('land') });
+    Object.assign(call, { capital_improved_value: need(value, 'civ', 'the capital improved value in whole dollars'), residential_land: value('land') });
     if (value('land') !== 'undeveloped') {
       call.new_residential_concession = yes('concession');
       if (!yes('concession')) Object.assign(call, { liable_previous_tax_year: yes('previous'), liable_tax_year_before: yes('before') });
     }
-  } else if (tax === 'commercial_industrial') call.entry_date = value('entry');
+  } else if (tax === 'commercial_industrial') call.entry_date = need(value, 'entry', 'the land’s entry date');
   else {
-    call.parcels = titlesGiven(value).map((n) => ({ civ_before: value(`before-${n}`), civ_after: value(`after-${n}`) }));
+    call.parcels = titlesGiven(value).map((n) => ({
+      civ_before: need(value, `before-${n}`, `the capital improved value of title ${n} before the rezoning`),
+      civ_after: need(value, `after-${n}`, `the capital improved value of title ${n} after the rezoning`) }));
   }
   return call;
 }
@@ -209,7 +212,7 @@ export function vicPropertyInputsText(x, aud) {
       : `liable in the preceding tax year: ${x.liable_previous_tax_year ? 'yes' : 'no'}; the one before: ${x.liable_tax_year_before ? 'yes' : 'no'}`;
     return `${x.year} ${name}; capital improved value ${aud(Number(x.capital_improved_value))}; ${String(x.residential_land).replaceAll('_', ' ')}; ${history}`;
   }
-  if (x.tax === 'commercial_industrial') return `${x.year} ${name}; entry date ${x.entry_date}`;
+  if (x.tax === 'commercial_industrial') return `${x.year} ${name}; entry date ${longDay(String(x.entry_date))}`;
   const parcels = /** @type {{civ_before: string, civ_after: string}[]} */ (x.parcels);
   return `${x.year} ${name}; ${parcels.map((p) => `${aud(Number(p.civ_before))} to ${aud(Number(p.civ_after))}`).join(', ')}`;
 }
@@ -217,12 +220,21 @@ export function vicPropertyInputsText(x, aud) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function vicPropertyResult(value, aud) {
   const input = vicPropertyFormInput(value);
-  const r = vicPropertyTaxes(input);
+  let r;
+  try {
+    r = vicPropertyTaxes(input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (message.startsWith('entry_date is')) throw fieldError(message.replace('entry_date', 'The entry date'), 'entry');
+    if (!message.startsWith('new_residential_concession was claimed')) throw error;
+    throw fieldError('The section 88EB concession does not apply in 2025: it needs an exemption under section 88EA in an earlier tax year, '
+      + 'and section 88EA commenced on 1 January 2025.', 'concession');
+  }
   /** @type {[string, string][]} */
   const rows = [];
   if (r.tax === 'vacant_residential_land') rows.push(['Rate', `${Number(r.rates.vrlt_rate) * 100}% of the capital improved value`]);
   if (r.tax === 'commercial_industrial') {
-    rows.push(['Transition period ends', r.rates.transition_period_ends], ['Earliest tax year the land can be liable', r.rates.earliest_possible_tax_year]);
+    rows.push(['Transition period ends', longDay(r.rates.transition_period_ends)], ['Earliest tax year the land can be liable', r.rates.earliest_possible_tax_year]);
   }
   if (r.tax === 'windfall_gains') {
     const titles = titlesGiven(value);

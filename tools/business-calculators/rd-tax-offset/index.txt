@@ -38,6 +38,11 @@ Enter the amounts as established for the company. Notional deductions are those 
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2021-22; notional deductions $3,600,000.00, aggregated turnover $60,000,000.00, not a base rate entity, total expenses $15,000,000.00; recoupment clawback $2,300,000.00, not a base rate entity in the present year. Offset base: the notional deductions $3,600,000.00 At 30%, the corporate tax rate, up to $150 million $1,080,000.00 Premium of 8.5% on the part up to 2% of total expenses $25,500.00 Premium of 16.5% on the part above 2% of total expenses $544,500.00 Tax offset, non-refundable $1,650,000.00 Clawback amount $2,300,000.00 Adjusted offset, on the notional deductions less the clawback amount $580,500.00 Deduction amount, the clawback amount at 30% $690,000.00 Included in assessable income in the present year, over 30% $1,265,000.00 Turnover of $20 million or more, or exempt entity control: a non-refundable offset, which may be carried forward (Division 65).
 
+## Sources applied
+
+- The offset: sections 355-100 (the rates, the $20,000 threshold and the $150 million cap), 355-105, 355-115 (total expenses), 67-30 (refundable offsets) and 995-1 (‘corporate tax rate’) of the Income Tax Assessment Act 1997, and section 23 of the Income Tax Rates Act 1986, on the ATO’s legal database; Schedule 4 items 1 and 14 and Schedule 5 items 29 and 56 of Act No. 92 of 2020, for income years starting on or after 1 July 2021; the ATO’s Rates of R&D tax incentive offset (last updated 13 May 2026) and its R&D tax incentive schedule 2022 instructions, Part E, all read 22 November 2026.
+- The clawback: sections 355-435, 355-440 (recoupment), 355-445 (feedstock) and 355-450 of the same Act, and the ATO’s Calculate the clawback adjustment and Clawback of feedstock adjustments (both last updated 13 May 2026), read 22 November 2026.
+
 ## How the R&D tax offset calculator works
 
 The calculator works one company’s research and development tax offset under section 355-100 for an income year from 2021-22 to 2026-27. The offset is worked on the notional deductions, or, where they total less than $20,000, on the part paid to research service providers that are not associates and as CRC contributions. A company with aggregated turnover under $20 million that exempt entities do not control gets its corporate tax rate plus 18.5 percentage points, and the offset is refundable. Any other company gets its corporate tax rate plus a premium of 8.5% on the part up to 2% of its total expenses and 16.5% on the part above, and the offset is non-refundable. The corporate tax rate is 25% for a base rate entity that is not an RSA provider, PDF or other company taxed at a special rate, and 30% otherwise. Notional deductions above $150 million get the corporate tax rate only.
@@ -98,6 +103,21 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- 355-100: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/355-100
+- 355-105: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/355-105
+- 355-115: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/355-115
+- 67-30: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/67-30
+- 995-1: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/995-1
+- 23: https://www.ato.gov.au/law/view/document?docid=PAC/19860107/23
+- Act No. 92 of 2020: https://www.legislation.gov.au/C2020A00092/asmade/text
+- Rates of R&D tax incentive offset: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/research-and-development-tax-incentive/r-d-tax-incentive-rates-and-entitlements/rates-of-r-d-tax-incentive-offset
+- R&D tax incentive schedule 2022 instructions, Part E: https://www.ato.gov.au/forms-and-instructions/research-and-development-tax-incentive-schedule-2022-instructions/part-e-rd-tax-offset-calculation
+- 355-435: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/355-435
+- 355-440: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/355-440
+- 355-445: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/355-445
+- 355-450: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/355-450
+- Calculate the clawback adjustment: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/research-and-development-tax-incentive/clawback-of-r-d-tax-incentive-offset-and-catch-up-deductions/clawback-of-recoupments-government-grants-and-reimbursements/calculate-the-clawback-adjustment
+- Clawback of feedstock adjustments: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/incentives-and-concessions/research-and-development-tax-incentive/clawback-of-r-d-tax-incentive-offset-and-catch-up-deductions/clawback-of-feedstock-adjustments
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/rd-tax-offset/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

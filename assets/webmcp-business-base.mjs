@@ -223,7 +223,7 @@ const SURCHARGE_PLACES = ['AU-NSW', 'AU-VIC', 'AU-QLD', 'AU-WA', 'AU-SA', 'AU-TA
 const SURCHARGE_FLAGS = {
   nzResident: 'Victorian duty, New Zealand citizen: ordinarily resident in Australia for 6 consecutive months within the 12 months before or after settlement.',
   resides: 'The individual ordinarily resides in Australia (Victorian and Queensland land tax, ACT).',
-  absent: 'The individual was away from Australia on the land tax day or for over 6 months of the year before it (Victoria and Queensland).',
+  absent: 'The individual was away from Australia on the land tax day, for 6 months or more of the calendar year ending that day (Victoria) or for more than half of the financial year ending that day (Queensland).',
   home: 'ACT: the individual will live in the home as their principal place of residence.',
   overseas: 'A company incorporated outside Australia.',
   amendable: 'Discretionary trust: the deed could be amended so a foreign person can benefit.',

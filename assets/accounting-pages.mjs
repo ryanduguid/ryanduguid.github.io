@@ -94,17 +94,63 @@ window.addEventListener('afterprint', () => {
   for (const fold of unfolded) fold.open = false;
 });
 
-/** Prints one calculator's result alone, under the day it printed. The browser's own Print still prints the whole page.
+const today = () => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long' }).format();
+
+/** The sets of fields within a form, such as 1 of several loans. */
+const SETS = 'fieldset fieldset, [role="group"]';
+
+/** The answers a result rests on, one a line, without the fields left blank or at 0. @param {HTMLFormElement} form */
+function answersGiven(form) {
+  const text = node => node?.firstChild?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+  const setName = set => set.getAttribute('aria-label') ?? text(set.querySelector('legend'));
+  const isChoice = control => /^(?:radio|checkbox)$/.test(control.type);
+  // A figure marked data-default counts for nothing whilst the field the marker names is blank or 0.
+  const blank = control => /^0*(?:\.0*)?$/.test(control.value.trim()) // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
+    || Boolean(control.dataset.default && !Number(form.elements.namedItem(control.dataset.default).value));
+  const untouched = control => {
+    if (isChoice(control)) return control.checked === control.defaultChecked;
+    if (control.localName !== 'select') return blank(control);
+    return control.selectedOptions[0] === ([...control.options].find(option => option.defaultSelected) ?? control.options[0]);
+  };
+  // An optional or later set left as it opened still holds its lists' first choices, which nobody gave.
+  const unused = set => {
+    if (!set) return false;
+    const controls = [...set.querySelectorAll('input:not([type="file"]), select, textarea')];
+    return (/\(optional\)$| [2-9]$/.test(setName(set)) && controls.some(control => !isChoice(control) && control.localName !== 'select') && controls.every(untouched))
+      || unused(set.parentElement.closest(SETS));
+  };
+  return [...form.elements].filter(control => control.name && control.matches('input:not([type="file"]), select, textarea')
+    && !control.matches(':disabled') && !control.closest('[hidden]') && !unused(control.closest(SETS))
+    && (isChoice(control) ? control.checked : !blank(control)))
+    .map(control => {
+      const choice = isChoice(control);
+      const names = [text(control.closest(choice ? 'fieldset' : 'fieldset fieldset')?.querySelector('legend'))];
+      for (let set = control.closest(SETS); set; set = set.parentElement.closest(SETS)) names.unshift(setName(set));
+      const group = [...new Set(names)].filter(Boolean).join(': ');
+      if (choice) return [group, plain(control.labels[0])].filter(Boolean).join(': ');
+      const label = [...control.labels ?? []].map(text).find(Boolean) || control.getAttribute('aria-label') || control.name;
+      const name = group && group !== label ? `${group}: ${label}` : label;
+      return `${name}: ${control.localName === 'select' ? control.selectedOptions[0].text : control.value.trim()}`;
+    });
+}
+
+/** Prints one calculator's result and the answers behind it, under the day it printed and the page's address. The browser's own Print still prints the whole page.
  * @param {HTMLFormElement} form */
 function printWorking(form) {
   const day = document.createElement('p');
   day.className = 'print-date';
-  day.textContent = `Printed ${new Intl.DateTimeFormat('en-AU', { dateStyle: 'long' }).format()}.`;
+  day.textContent = `Printed ${today()} from ${location.host}${location.pathname}`;
   document.querySelector('.article-header h1').after(day);
+  const given = document.createElement('ul');
+  given.style.whiteSpace = 'pre-line';
+  given.append(...answersGiven(form).map(line => Object.assign(document.createElement('li'), { textContent: line })));
+  form.querySelector('.sources-applied').prepend('Entered on the form, apart from blanks and zeros', given);
   document.body.classList.add('print-working');
   form.classList.add('is-printing');
   window.addEventListener('afterprint', () => {
     day.remove();
+    given.previousSibling.remove();
+    given.remove();
     document.body.classList.remove('print-working');
     form.classList.remove('is-printing');
   }, { once: true });
@@ -137,15 +183,20 @@ function workingText(form, { result, examples, address }) {
   const links = form.querySelectorAll('.sources-applied li:not([hidden], .not-applied) a[href]');
   const sources = new Map();
   for (const link of links) if (!sources.has(link.href)) sources.set(link.href, `${plain(link)}: ${link.href}`);
-  return resultText({ result, examples, address,
+  return resultText({ result, examples, address: `Copied ${today()} from ${address}`,
     name: plain(heading ?? document.querySelector('h1')),
-    tables: tables.map(table => [...table.rows].map(row => [...row.cells].map(plain))),
+    // A spreadsheet reads an amount with the page's minus sign, U+2212, as text and leaves it out of a sum.
+    tables: tables.map(table => [...table.rows].map(row => [...row.cells].map(cell => plain(cell).replace(/^\u2212(?=\$?\d)/, '-')))),
     sources: [...sources.values()] });
 }
 
 const CHARTED_CALCULATORS = new Set(['cash', 'super-projection', 'div7a-schedule', 'loan', 'tofa-accruals', 'payday-cashflow', 'deferred-revenue']);
 
 const forms = [...document.querySelectorAll('form[data-calculator]')];
+// A share link opened over this page, or gone back to, only changes the fragment, and the forms read that as they start.
+// The scenario this page already holds needs no reload, which would lose the visitor's own figures.
+let heldScenario = location.hash;
+window.addEventListener('hashchange', () => { if (/[#&]calc=/.test(location.hash) && location.hash !== heldScenario) location.reload(); });
 function inputMessage(error) {
   if (!(error instanceof Error) || error.constructor !== Error) {
     return 'Check the inputs and try again. If the problem continues, reload this page.';
@@ -438,7 +489,8 @@ function initialiseCalculators({
         fieldErrors.showFieldError(control, inputMessage(error), false);
         const drawer = control.closest('details');
         if (drawer) drawer.open = true;
-        control.focus();
+        control.focus({ preventScroll: true });
+        ((control.type === 'radio' && control.closest('fieldset')) || (control.labels?.[0] ?? control)).scrollIntoView({ behavior: 'instant', block: 'nearest' });
       } else {
         fallback?.();
       }
@@ -555,9 +607,23 @@ function initialiseCalculators({
         return;
       }
       if (focusResult) focusOutput();
+      // An address that came with a scenario follows the result, so a copy or bookmark of it opens these figures.
+      if (addressHoldsScenario()) {
+        history.replaceState(history.state, '', location.pathname + location.search + new URL(pageAddress()).hash);
+        heldScenario = location.hash;
+      }
     });
 
     const schema = extractFormSchema(form);
+    // Name each headed set of fields, so a screen reader can tell benefit 1 from benefit 2.
+    for (const heading of form.querySelectorAll('h2')) {
+      let group = heading.nextElementSibling;
+      while (group?.matches('p')) group = group.nextElementSibling;
+      if (group?.matches('.form-grid')) {
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', heading.textContent);
+      }
+    }
     const shareAddress = () => {
       const address = new URL(window.location.href);
       address.search = '';
@@ -569,6 +635,10 @@ function initialiseCalculators({
         try { return shareAddress(); } catch { /* These inputs do not fit a share link, so the page's own address stands alone. */ }
       }
       return window.location.origin + window.location.pathname;
+    };
+    const addressHoldsScenario = () => {
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      return !embedded && fragment.has('v') && fragment.get('calc') === schema.calculator;
     };
     const recalculate = () => {
       if (!form.checkValidity()) return false;
@@ -598,9 +668,9 @@ function initialiseCalculators({
       button.className = 'calc-utility-btn';
       button.textContent = clear ? 'Clear all inputs' : 'Reload the example';
       button.addEventListener('click', () => {
-        const fragment = new URLSearchParams(location.hash.slice(1));
-        if (!embedded && fragment.has('v') && fragment.get('calc') === schema.calculator) {
+        if (addressHoldsScenario()) {
           history.replaceState(history.state, '', location.pathname + location.search);
+          heldScenario = location.hash;
         }
         delete form.dataset.scenarioYearLocked;
         form.reset();
@@ -608,7 +678,10 @@ function initialiseCalculators({
           if (control.hasAttribute('aria-invalid')) fieldErrors.clearFieldError(control);
           if (!clear || !schema.fields.has(control.name)) continue;
           if (control.type === 'checkbox') control.checked = false;
-          else if (control.type !== 'radio' && control.type !== 'select-one') control.value = '';
+          else if (control.type !== 'radio' && control.type !== 'select-one') {
+            // A rate the page sets itself is not the visitor's to look up again.
+            if (control.dataset.clearKeeps === undefined) control.value = '';
+          }
           else if (form.dataset.clearKeeps && !form.dataset.clearKeeps.split(' ').includes(control.name)) {
             // These answers are facts, so the example's must not decide the result.
             control.required = true;
@@ -798,6 +871,9 @@ function initialiseCalculators({
               statusEl.textContent = calculated ? 'Shared scenario loaded and calculated.' : `Shared scenario loaded. Check the inputs and calculate.${note}`;
             }
           } catch (error) {
+            // The example's result must not pass for the figures the link was to bring.
+            invalidate();
+            output.textContent = `This shared link could not be opened. ${inputMessage(error)}`;
             statusEl.textContent = inputMessage(error);
           }
         }
@@ -1350,6 +1426,8 @@ const CUSTOM_HANDLERS = new Map([
       ['Code R taxable component', aud(r.excluded)], ['Withhold from the code R part', aud(r.excludedWithholding)],
       ['Whole-of-income cap left', aud(r.wholeOfIncomeCap)], ['Cap for the code O part', aud(r.cap)],
       ['Withhold from the code O part', aud(r.nonExcludedWithholding)], ['Total to withhold', aud(r.withholding)]],
+    callout: r.turns67 && `Tax-free only if the employee is dismissed, or retires under the scheme, before ${longDate(r.turns67)}, the day they turn 67. `
+      + 'Otherwise enter a redundancy payment as other code R, or an early retirement scheme payment as code O',
     note: `${r.reached ? 'Preservation age or older' : 'Under preservation age'} on 30 June 2027: ${r.rate}% within each cap and ${year.rateAbove}% above it` } };
   }],
   ['division-296', ({ form, calculate, value }) => {
@@ -1371,7 +1449,11 @@ const CUSTOM_HANDLERS = new Map([
     return { result: calculate.firstHomeOwnerGrantResult(value, (name) => form.elements.namedItem(name).checked,
       place.dataset.scale.split(';').map(row => row.split(',')), calculate.firstHomeDuty, aud) };
   }],
-  ['payroll-tax', ({ calculate, value }) => ({ result: calculate.payrollTaxResult(value('wages'), value('australian'), value('jurisdiction'), aud) })],
+  ['payroll-tax', ({ calculate, value, showTables }) => {
+    const result = calculate.payrollTaxResult(value('wages'), value('australian'), value('jurisdiction'), aud);
+    showTables(result.tables);
+    return { result };
+  }],
   ['franking-account', ({ form, calculate, value }) => {
     const result = calculate.frankingAccountResult(value, aud);
     const tables = new Map(Object.entries(result.tables));

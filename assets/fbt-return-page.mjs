@@ -6,7 +6,7 @@
 
 import { fbtReturn, ITEM_23 } from './fbt-return.mjs';
 import { fbtInstalment } from './fbt-instalment.mjs';
-import { requireFields } from './money.mjs';
+import { fieldError, requireFields } from './money.mjs';
 
 /** The benefit rows the form offers. */
 export const FBT_RETURN_ROWS = 6;
@@ -94,6 +94,12 @@ function benefitRefusal(error, value) {
 /** The return page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function fbtReturnResult(value, aud) {
   const input = fbtFormInput(value);
+  // Chapters 8 and 13 of the ATO's guide for employers: loans (23C), debt waivers (23D) and board (23J) are always type 2.
+  for (let n = 1; n <= FBT_RETURN_ROWS; n += 1) {
+    if (value(`b${n}-employee`).trim() && ['23C', '23D', '23J'].includes(value(`b${n}-label`)) && value(`b${n}-type`) === 'type_1') {
+      throw fieldError(`Set the GST type of benefit ${n} to Type 2: loan, debt waiver and board benefits are always Type 2.`, `b${n}-type`);
+    }
+  }
   let r;
   try {
     r = fbtReturn(input);
@@ -135,7 +141,13 @@ export function fbtInstalmentResult(value, aud) {
   const input = fbtInstalmentFormInput(value);
   requireFields(value, input.estimated_tax === undefined ? [['ato-instalment', 'the ATO instalment amount at F1']] : [['estimate', 'the estimated FBT for the year at F2']]);
   if (input.estimated_tax !== undefined && input.quarter !== 1) requireFields(value, [['previous', 'the instalments for the year that fell due before this one, or 0']]);
-  const r = fbtInstalment(input);
+  let r;
+  try {
+    r = fbtInstalment(input);
+  } catch (error) {
+    if (!/** @type {Error} */ (error).message.startsWith('previous_credits exceed')) throw error;
+    throw fieldError('Enter credits claimed at 6B of no more than the instalments for the year that fell due before this one: a section 112A credit is at most the instalments paid before it, less earlier credits (FBTAA ss 111(1) and 112(1)).', 'credits');
+  }
   const a = (/** @type {unknown} */ text) => aud(Number(text));
   const inputs = `quarter ${r.quarter} of the FBT year ended 31 March ${r.year}, `
     + (r.varied ? `estimate ${a(input.estimated_tax)}, reason code ${input.reason_code}${input.previous_instalments === undefined ? ''

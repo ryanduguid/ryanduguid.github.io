@@ -11,7 +11,7 @@
 
 import { field, flag, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
 import { percentFraction } from './gst-adjustments-page.mjs';
-import { requireFields } from './money.mjs';
+import { fieldError, requireFields } from './money.mjs';
 import { add, cmp, div, halfUp, mul, pyDecimal, q, sub } from './withholding-decimal.mjs';
 
 /** @typedef {import('./withholding-decimal.mjs').Q} Q */
@@ -231,13 +231,16 @@ export function impairmentTestAmounts(call) {
 const FORM_YEARS = [1, 2, 3, 4, 5];
 const FORM_ASSETS = [1, 2, 3];
 
-/** The command's call from the page's form; a year or asset row left blank is left out.
+/** The command's call from the page's form; an asset row left blank is left out, as are the blank years after
+ * the last cash flow. A blank year before it is a flow of nil, so the later years keep their place.
  * @param {(name: string) => string} value */
 export function impairmentTestFormInput(value) {
   const optional = (/** @type {string} */ key, /** @type {string} */ name) => (value(name) === '' ? {} : { [key]: value(name) });
   const rows = FORM_ASSETS.filter((n) => value(`label-${n}`) !== '');
   requireFields(value, rows.map((n) => [`carrying-${n}`, `the carrying amount of asset ${n}`]));
-  return { cash_flows: FORM_YEARS.map((n) => value(`flow-${n}`)).filter((flow) => flow !== ''),
+  const flows = FORM_YEARS.map((n) => value(`flow-${n}`));
+  while (flows.at(-1) === '') flows.pop();
+  return { cash_flows: flows.map((flow) => flow || '0'),
     ...optional('terminal_value', 'terminal'), discount_rate: percentFraction(value('rate')), ...optional('fair_value_less_costs_of_disposal', 'fair'),
     assets: rows.map((n) => ({ label: value(`label-${n}`), carrying_amount: value(`carrying-${n}`),
       goodwill: value(`goodwill-${n}`) === 'yes', ...optional('floor', `floor-${n}`) })),
@@ -261,10 +264,17 @@ export function impairmentTestResult(value, aud) {
   try {
     r = impairmentTest(input);
   } catch (error) {
-    const [, at] = /^asset (\d): goodwill takes no floor/.exec(/** @type {Error} */ (error).message) ?? [];
-    if (!at) throw error;
+    const { message } = /** @type {Error} */ (error);
+    const [, at] = /^asset (\d): goodwill takes no floor/.exec(message) ?? [];
     // The command counts only the assets with a name.
-    const n = FORM_ASSETS.filter((row) => value(`label-${row}`) !== '')[Number(at) - 1];
+    const rows = FORM_ASSETS.filter((row) => value(`label-${row}`) !== '');
+    if (message.startsWith('assets may hold one goodwill line')) {
+      const goodwill = rows.filter((row) => value(`goodwill-${row}`) === 'yes');
+      throw goodwill.length > 1 ? fieldError('Choose Yes for ‘Goodwill’ on 1 asset only.', `goodwill-${goodwill.at(-1)}`)
+        : fieldError('Enter a carrying amount above $0 for at least 1 asset.', `carrying-${rows[0]}`);
+    }
+    if (!at) throw error;
+    const n = rows[Number(at) - 1];
     throw Object.assign(new Error(`Clear the floor of asset ${n}: goodwill takes no floor, as it may be reduced to nil (AASB 136 para 104(a)).`), { field: `floor-${n}` });
   }
   const money = (/** @type {string | undefined} */ text) => aud(Number(text));

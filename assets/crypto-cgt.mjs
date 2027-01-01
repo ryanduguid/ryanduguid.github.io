@@ -11,7 +11,8 @@
 // least 12 months, counting neither the day acquired nor the day of the event (s 115-25(1)). The command read ITAA 1997
 // compilation 264 and the ATO's crypto asset pages on 29 November 2026.
 
-import { addMonths, field, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { addMonths, field, formatDay, longDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const CRYPTO_CGT_YEARS = ['2025-26', '2026-27'];
 const PARAMS = /** @type {const} */ ([['entity', 'raw'], ['identification', 'raw'], ['parcels', 'raw'], ['disposals', 'raw'],
@@ -385,12 +386,13 @@ function readCall(call) {
     if (received) parcels.push(received);
     disposals.push(disposal);
   }
+  // Before the parcels, as a swap after the year brings in a parcel acquired after it.
+  const late = disposals.find((d) => d.date > last);
+  if (late) conflict(`disposal ${late.n}: its contract is after the ${year} income year ended (s 104-10(3)).`);
   for (const [i, parcel] of parcels.entries()) {
     if (parcels.slice(0, i).some((p) => p.id === parcel.id)) conflict(`parcel ${i + 1}: the name ${parcel.id} is used twice.`);
     if (parcel.acquired > last) conflict(`parcel ${i + 1}: it was acquired after the ${year} income year ended.`);
   }
-  const late = disposals.find((d) => d.date > last);
-  if (late) conflict(`disposal ${late.n}: its contract is after the ${year} income year ended (s 104-10(3)).`);
   return { year, first, last, fraction, company, others, parcels, disposals };
 }
 
@@ -466,8 +468,7 @@ const ENTITY_WORDS = new Map([['individual', 'a resident individual'], ['trust',
 
 /** The command's refusals the form's own checks leave reachable, in the page's words. */
 const PAGE_REFUSALS = new Map([
-  ['cgt_parcels.units_not_held', 'The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of.'],
-  ['cgt_parcels.indexation_or_pre_cgt', 'A parcel bought on or before 21 September 1999 is outside this page: its cost base can be indexed, or it is a pre-CGT asset.'],
+  ['cgt_parcels.units_not_held', { message: 'The parcels bought on or before the date of the sale or swap hold fewer units than it disposes of.', field: 'units' }],
 ]);
 
 /** The form's inputs checked in the page's words before the command's call: the date in the chosen income year, units to at most
@@ -477,19 +478,19 @@ function checkForm(value) {
   if (date === null) throw new Error('Enter the date of the sale or swap.');
   const year = value('year');
   if (incomeYear(date) !== year) {
-    throw new Error(`The sale or swap on ${formatDay(date)} is in the ${incomeYear(date)} income year, not ${year}: choose the year it is in. `
-      + `The page works ${CRYPTO_CGT_YEARS.join(' and ')}.`);
+    throw fieldError(`The sale or swap on ${longDay(formatDay(date))} is in the ${incomeYear(date)} income year, not ${year}: choose the year it is in. `
+      + `The page works ${CRYPTO_CGT_YEARS.join(' and ')}.`, CRYPTO_CGT_YEARS.includes(incomeYear(date)) ? 'year' : 'date');
   }
   const units = (/** @type {string} */ name, /** @type {string} */ what) => {
     const dec = parseDecimal(value(name));
     if (!(dec?.finite && !dec.negative && dec.exponent >= -UNIT_PLACES && dec.coefficient > 0n
       && dec.coefficient <= 10n ** BigInt(12 - dec.exponent))) {
-      throw new Error(`Enter ${what} above 0 and up to 1 trillion, to at most ${UNIT_PLACES} decimal places.`);
+      throw fieldError(`Enter ${what} above 0 and up to 1 trillion, to at most ${UNIT_PLACES} decimal places.`, name);
     }
   };
   const dollars = (/** @type {string} */ name, /** @type {string} */ what, /** @type {boolean} */ needed) => {
     if (!needed && !value(name)) return;
-    try { money(parseDecimal(value(name))); } catch { throw new Error(`Enter ${what} in dollars and cents, from $0 up to $1 trillion.`); }
+    try { money(parseDecimal(value(name))); } catch { throw fieldError(`Enter ${what} in dollars and cents, from $0 up to $1 trillion.`, name); }
   };
   units('units', 'the units disposed of');
   dollars('proceeds', 'the sale price or the market value of the crypto received', true);
@@ -506,7 +507,7 @@ function checkForm(value) {
     dollars(`cost-${n}`, `parcel ${n}’s price paid`, true);
     dollars(`fees-${n}`, `parcel ${n}’s fees on buying`, false);
   }
-  if (!dated) throw new Error('Enter the date at least one parcel was bought.');
+  if (!dated) throw fieldError('Enter the date at least one parcel was bought.', 'acquired-1');
 }
 
 /** The form's input as the command's call: a resident individual's parcels of one crypto asset, first in first out, and one sale or swap.
@@ -533,13 +534,13 @@ export function cryptoCgtFormInput(typed) {
 /** How the page writes the command's input. @param {any} x @param {(value: number) => string} aud */
 export function cryptoCgtInputsText(x, aud) {
   const a = (/** @type {string} */ text) => aud(Number(text));
-  const parcels = x.parcels.map((/** @type {any} */ p) => `${p.units} ${p.asset} ${HOW_WORDS.get(p.how)} ${p.acquired}`
+  const parcels = x.parcels.map((/** @type {any} */ p) => `${p.units} ${p.asset} ${HOW_WORDS.get(p.how)} ${longDay(p.acquired)}`
     + `${p.how === 'chain_split' ? '' : ` for ${a(p.acquisition_cost ?? p.market_value)}`}${Number(p.incidental_costs ?? 0) ? ` plus ${a(p.incidental_costs)}` : ''}`
     + `${p.personal_use ? ', for personal use' : ''}`);
   const disposals = x.disposals.map((/** @type {any} */ d) => (d.event === 'swap'
-    ? `swapped ${d.units} ${d.asset} on ${d.date} for ${d.received.units} ${d.received.asset} worth ${a(d.capital_proceeds)}`
-    : d.event === 'sale' ? `sold ${d.units} ${d.asset} on ${d.date} for ${a(d.capital_proceeds)}`
-      : `${d.units} ${d.asset} ${d.event === 'lost_or_stolen' ? 'lost or stolen' : 'ended in a chain split'} on ${d.date}, proceeds ${a(d.capital_proceeds)}`)
+    ? `swapped ${d.units} ${d.asset} on ${longDay(d.date)} for ${d.received.units} ${d.received.asset} worth ${a(d.capital_proceeds)}`
+    : d.event === 'sale' ? `sold ${d.units} ${d.asset} on ${longDay(d.date)} for ${a(d.capital_proceeds)}`
+      : `${d.units} ${d.asset} ${d.event === 'lost_or_stolen' ? 'lost or stolen' : 'ended in a chain split'} on ${longDay(d.date)}, proceeds ${a(d.capital_proceeds)}`)
     + `${Number(d.incidental_costs) ? ` less ${a(d.incidental_costs)}` : ''}`);
   const others = [['other_capital_losses', 'other capital losses'], ['prior_net_capital_losses', 'prior net capital losses']]
     .filter(([key]) => Number(x[/** @type {string} */ (key)])).map(([key, words]) => `${words} ${a(x[/** @type {string} */ (key)])}`);
@@ -554,12 +555,19 @@ export function cryptoCgtResult(value, aud) {
   try {
     r = cryptoCgt(input);
   } catch (error) {
-    const words = PAGE_REFUSALS.get(String(/** @type {{code?: string}} */ (error).code));
-    throw words ? new Error(words) : error;
+    const { code, message } = /** @type {Error & { code: string }} */ (error);
+    const [, late] = /^parcel (\d): it was acquired after/.exec(message) ?? [];
+    if (late) {
+      const { parcel } = input.parcels[Number(late) - 1];
+      throw fieldError(`${parcel} was bought after the ${input.year} income year ended.`, `acquired-${parcel.slice(-1)}`);
+    }
+    const [, early] = /^parcel Parcel (\d) was acquired on /.exec(message) ?? [];
+    if (early) throw fieldError(`Parcel ${early} was bought on or before 21 September 1999, so it is outside this page: its cost base can be indexed, or it is a pre-CGT asset.`, `acquired-${early}`);
+    throw Object.assign(/** @type {Error} */ (error), PAGE_REFUSALS.get(code), { code: undefined });
   }
   const a = (/** @type {string} */ text) => aud(Number(text));
   /** @type {[string, string][]} */
-  const rows = r.matches.map((m) => [`${m.units} from ${m.parcel.toLowerCase()} (${m.acquired}), `
+  const rows = r.matches.map((m) => [`${m.units} from ${m.parcel.toLowerCase()} (${longDay(m.acquired)}), `
     + `${m.date >= formatDay(discountFrom(/** @type {number} */ (parseDate(m.acquired)))) ? 'held over 12 months' : 'held 12 months or less'}: ${Number(m.capital_loss) ? 'capital loss' : 'capital gain'}`, a(Number(m.capital_loss) ? m.capital_loss : m.capital_gain)]);
   rows.push(['Capital losses applied, before the discount', a(String(Number(r.amounts.losses_applied_to_other_gains) + Number(r.amounts.losses_applied_to_discount_gains)
     + Number(r.amounts.prior_losses_applied_to_other_gains) + Number(r.amounts.prior_losses_applied_to_discount_gains)))],
@@ -567,7 +575,7 @@ export function cryptoCgtResult(value, aud) {
   const principal = rows.push(r.netCapitalLoss || !r.netCapitalGain && r.carriedForward
     ? ['Net capital losses carried forward', a(r.amounts.net_capital_losses_carried_forward)] : ['Net capital gain', a(r.amounts.net_capital_gain)]) - 1;
   const received = r.holdings.find((h) => h.parcel === 'Received');
-  const note = received ? `The ${received.units} ${received.asset} received are held from ${received.acquired} with a cost base of ${a(received.cost_base)}`
+  const note = received ? `The ${received.units} ${received.asset} received are held from ${longDay(received.acquired)} with a cost base of ${a(received.cost_base)}`
     : 'Parcels are matched first in, first out';
   return { inputs: cryptoCgtInputsText(input, aud), rows, principal, note };
 }

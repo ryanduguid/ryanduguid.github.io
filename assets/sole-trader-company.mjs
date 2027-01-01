@@ -16,7 +16,7 @@
 // the sole trader's tax is the sole trader calculator's, the company's tax and franking credit the
 // company tax calculator's, and the owner's tax, super guarantee and super tax the salary against
 // dividends calculator's, which takes them from the income tax and take-home pay engines.
-import { cents, ratioCents } from './money.mjs';
+import { cents, fieldError, ratioCents } from './money.mjs';
 import { COMPANY_TAX_LAW, companyTax } from './company-tax.mjs';
 import { largestSalary, law, SALARY_DIVIDEND_YEARS, SUPER_TAX, superGuaranteeOn, taxOn } from './salary-dividend.mjs';
 import { soleTraderSetAside } from './sole-trader.mjs';
@@ -73,16 +73,16 @@ export function soleTraderCompany(s) {
   const sole = soleTrader(s);
   const largest = largestSalary(profit, y);
   if (salary > largest) {
-    throw new Error(`Enter a salary of no more than ${shown(largest)}: the profit also pays its super guarantee.`);
+    throw fieldError(`Enter a salary of no more than ${shown(largest)}: the profit also pays its super guarantee.`, 'salary');
   }
-  if (takenOut < salary) throw new Error('Enter an amount taken out of at least the salary: the rest is the dividend.');
+  if (takenOut < salary) throw fieldError('Enter an amount taken out of at least the salary: the rest is the dividend.', 'taken-out');
   const superGuarantee = superGuaranteeOn(salary, y);
   const taxable = profit - salary - superGuarantee;
   const { tax: companyTaxed } = company(taxable, 0, s.baseRate);
   const afterTax = taxable - companyTaxed;
   if (takenOut - salary > afterTax) {
-    throw new Error(`Enter an amount taken out of no more than ${shown(salary + afterTax)}: the salary and the profit `
-      + 'left after company tax.');
+    throw fieldError(`Enter an amount taken out of no more than ${shown(salary + afterTax)}: the salary and the profit `
+      + 'left after company tax.', 'taken-out');
   }
   const dividend = takenOut - salary;
   const { rate, credit } = company(taxable, dividend, s.baseRate);

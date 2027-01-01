@@ -128,7 +128,13 @@ function inputsText(facts, aud) {
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud */
 export function workExpensesResult(value, aud) {
   const facts = workExpensesFormFacts(value);
-  const r = workExpenses(facts);
+  let r;
+  try {
+    r = workExpenses(facts);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw refused.code === 'scope.not_confirmed' ? Object.assign(refused, { field: 'scope' }) : refused;
+  }
   const cash = (/** @type {string | undefined} */ text) => aud(Number(text));
   const shown = r.method === 'home_office' ? homeRows(r, facts, cash) : r.method === 'self_education' ? educationRows(r, cash)
     : carRows(r, cash);

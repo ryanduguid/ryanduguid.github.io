@@ -52,6 +52,22 @@ function seniorsNotes(r, year, spouse, spouseEligible, aud) {
   return notes;
 }
 
+/** The estimate, its refusal marking the field it is about. @param {Parameters<typeof taxEstimate>[0]} input @param {(name: string) => string} value */
+function estimated(input, value) {
+  try {
+    return taxEstimate(input);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    if (message.startsWith('Enter the days without hospital cover')) Object.assign(/** @type {Error} */ (error), { field: 'uncovered' });
+    if (message.startsWith('Enter the days you were not a resident')) Object.assign(/** @type {Error} */ (error), { field: 'non-resident-days' });
+    if (message.startsWith('The sole parent days must')) Object.assign(/** @type {Error} */ (error), { field: 'zone-sole-days' });
+    if (message.startsWith('Continuous residence and the first day apply only with days')) {
+      Object.assign(/** @type {Error} */ (error), { field: value('zone-continuous') === 'yes' ? 'zone-continuous' : 'zone-first-day' });
+    }
+    throw error;
+  }
+}
+
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const spouse = value('spouse') === 'yes';
@@ -68,12 +84,12 @@ export function result(value, aud) {
   const benefitChildren = soleCare === 'yes' ? value('ftb-children') : '';
   const spouseTaxable = levied && spouse ? Number(value('spouse-taxable')) : 0;
   const seniors = seniorsAnswers(value, spouse);
-  const r = taxEstimate({ year: value('year'), residency: value('residency'), taxable: value('income'),
+  const r = estimated({ year: value('year'), residency: value('residency'), taxable: value('income'),
     fringe: value('fringe'), super: value('super'), losses: value('losses'), foreign: value('foreign'), studyLoan: loan,
     uncoveredDays: value('uncovered'), spouse: spouse ? value('spouse-income') : null, children: value('children'),
     spouseTaxable: spouse ? value('spouse-taxable') : undefined,
     soleCare: soleCare === 'yes' ? benefitChildren : soleCare === 'no' ? null : undefined,
-    withheld: value('withheld'), offsets, partYear, netLabour, seniors, capitalGain: value('capital-gain') === 'yes' });
+    withheld: value('withheld'), offsets, partYear, netLabour, seniors, capitalGain: value('capital-gain') === 'yes' }, value);
   const [before, after, refundable] = offsets ? optionRows(r, aud) : [[], [], []];
   const rows = [...(partYear ? [['Tax-free threshold', aud(Number(r.threshold))]] : []), ['Tax on taxable income', aud(r.tax)],
     ...(r.wato === undefined ? [] : [['Working Australians tax offset', aud(r.wato)]]),

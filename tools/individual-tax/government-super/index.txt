@@ -16,7 +16,11 @@ Amounts for one income year
 
 Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
 
-Personal contributions not deducted, received by your fund in the year Concessional contributions: employer, salary sacrifice and deducted personal Income from employment or a business, such as salary, director fees and business income before deductions Income from your return (whole dollars) Assessable income Taxable income Deductions against business income Reportable employer super contributions, IT2 Personal super contributions you deduct, D12 Reportable fringe benefits, other employers, IT1 W Reportable fringe benefits, section 57A employers, IT1 N Assessable FHSS released amount Excess concessional contributions for the year Net financial investment loss, IT5 Net rental property loss, IT6 Target foreign income, IT4 Tax-free government pensions or benefits, IT3 Child support you paid, IT7
+Personal contributions not deducted, received by your fund in the year Concessional contributions: employer, salary sacrifice and deducted personal
+
+Income from employment or a business, such as salary, director fees and business income before deductions
+
+Income from your return (whole dollars) Assessable income Taxable income Deductions against business income Reportable employer super contributions, IT2 Personal super contributions you deduct, D12 Reportable fringe benefits, other employers, IT1 W Reportable fringe benefits, section 57A employers, IT1 N Assessable FHSS released amount Excess concessional contributions for the year Net financial investment loss, IT5 Net rental property loss, IT6 Target foreign income, IT4 Tax-free government pensions or benefits, IT3 Child support you paid, IT7
 
 An Australian resident for the whole year Yes No
 
@@ -41,6 +45,13 @@ Calculate
 Downsizer contributions do not count. Spouse contributions count only if made whilst you were spouses, both Australian residents and not living apart, to a complying fund, and not deductible.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2023-24, assessable income $35,000.00, taxable income $35,000.00, eligible income $35,000.00, personal contributions $1,040.00, concessional contributions $0.00. Total income for the co-contribution $35,000.00 Income thresholds $43,445 and $58,445 Half the personal contributions $520.00 Maximum after the taper $500.00 Super co-contribution $500.00 Co-contribution paid, up to 5 cents $500.00 Adjusted taxable income $35,000.00 LISTO $0.00 LISTO paid, up to 5 cents $0.00 No LISTO: no concessional contributions. The ATO works out the co-contribution and LISTO from your return and your fund’s reports and pays them to your fund.
+
+## Sources applied
+
+- Co-contribution and LISTO: Superannuation (Government Co-contribution for Low Income Earners) Act 2003 (compilation 28), sections 6, 8, 9, 10, 10A and 11 and, for LISTO, sections 12C(1) and 12E(2); payment rounded up to 5 cents under regulation 15(2) of the Superannuation (Government Co-contribution for Low Income Earners) Regulations 2022 (regulation 24(2) of the 2004 Regulations before 1 April 2022), read 22 November 2026.
+- Income thresholds: the ATO’s Government contributions, Table 25 (last updated 27 April 2026), and the ATO’s super co-contribution and low income super tax offset pages, read 22 November 2026.
+- Spouse offset: Income Tax Assessment Act 1997 (compilation 268), sections 290-230 and 290-235, and the ATO’s superannuation-related tax offsets page (last updated 8 June 2026), read 22 November 2026.
+- Supplied by you: the year, residency and visa answers, the income amounts, the contributions, the cap and balance answers and, for a spouse, the spouse’s amounts and answers.
 
 ## How the government super amounts calculator works
 
@@ -114,6 +125,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Superannuation (Government Co-contribution for Low Income Earners) Act 2003: https://www.legislation.gov.au/C2004A01195/2018-07-01/2018-07-01/text/original/epub/OEBPS/document_1/document_1.html
+- Superannuation (Government Co-contribution for Low Income Earners) Regulations 2022: https://www.legislation.gov.au/F2022L00155/asmade/2022-02-18/text/original/epub/OEBPS/document_1/document_1.html
+- Government contributions: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/government-contributions
+- super co-contribution: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/government-super-contributions/super-co-contribution
+- low income super tax offset: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/government-super-contributions/low-income-super-tax-offset
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_6/document_6.html
+- superannuation-related tax offsets: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-n-z/superannuation-related-tax-offsets
 - income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/government-super/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

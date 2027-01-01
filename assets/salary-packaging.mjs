@@ -51,7 +51,7 @@ export function owed(p, paid, fringe) {
   const r = taxEstimate({ year: p.year, residency: p.residency, taxable: String(taxable), fringe: String(fringe), super: '0',
     losses: '0', foreign: '0', studyLoan: p.studyLoan, uncoveredDays: String(p.hospitalCover ? 0 : daysInYear(p.year)),
     spouse: null, children: '0', withheld: '0' });
-  return { taxable, total: -Math.round(r.refund * 100), surcharge: r.surcharge, studyLoan: r.studyLoan };
+  return { taxable, total: 0 - Math.round(r.refund * 100), surcharge: r.surcharge, studyLoan: r.studyLoan };
 }
 
 /** Benefits packaged in the FBT year ending 31 March in the income year, taken as paid evenly from

@@ -52,7 +52,13 @@ Calculate
 
 The income year follows from the contract date. The varied rate and maximum price are used only for a vendor whose document is a notice of variation.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, no clearance certificate or variation; vendor 2: interest 50, a notice of variation at 5% up to $1,250,000.00. Withholding base (first element of the cost base less any option fee) $1,200,000.00 Rate for a contract on 2026-03-15 15% Vendor 1: no document: full rate $90,000.00 Vendor 2: notice of variation: varied rate $30,000.00 Amount to pay the ATO at settlement $120,000.00 Each amount is rounded half up to the cent; with no document, the single amount’s cents are shared by the largest remainders.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Contract 15 March 2026; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, no clearance certificate or variation; vendor 2: interest 50, a notice of variation at 5% up to $1,250,000.00. Withholding base (first element of the cost base less any option fee) $1,200,000.00 Rate for a contract on 15 March 2026 15% Vendor 1: no document: full rate $90,000.00 Vendor 2: notice of variation: varied rate $30,000.00 Amount to pay the ATO at settlement $120,000.00 Each amount is rounded half up to the cent; with no document, the single amount’s cents are shared by the largest remainders.
+
+## Sources applied
+
+- The withholding: sections 14-200, 14-210, 14-215, 14-220 and 14-235 in Schedule 1 to the Taxation Administration Act 1953, read 27 November 2026; the 12.5% rate and $750,000 threshold from 1 July 2017 under Act No. 57 of 2017, and 15% with no threshold for contracts from 1 January 2025 under Act No. 135 of 2024.
+- Several vendors: the multiple vendor class variations F2016L01123 and LI 2026/38, and the ATO’s foreign resident capital gains withholding pages.
+- Supplied by you: the contract date, the asset, its market value and price, each vendor’s interest and document, and any exclusion or class variation.
 
 ## How the foreign resident capital gains withholding calculator works
 
@@ -81,13 +87,13 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Foreign resident CGT withholding calculator
 
 Case | Inputs | Result
-The page’s example: 2 vendors, one with a notice of variation at 5% | Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, no clearance certificate or variation; vendor 2: interest 50, a notice of variation at 5% up to $1,250,000.00 | Withholding base $1,200,000.00, amount to pay the ATO $120,000.00, withholding applies
-A contract in June 2024: 12.5% of the price | Contract 2024-06-01; taxable Australian real property, market value $900,000.00, purchase price $900,000.00; vendor 1: interest 1, no clearance certificate or variation | Withholding base $900,000.00, amount to pay the ATO $112,500.00, withholding applies
-A contract in October 2024 with a market value under $750,000 is excluded | Contract 2024-10-01; taxable Australian real property, market value $700,000.00, purchase price $700,000.00; vendor 1: interest 1, no clearance certificate or variation | Withholding base $700,000.00, amount to pay the ATO $0.00, nothing to withhold: excluded transaction: market value under $750,000 (s 14-215(1)(a), acquisitions before 1 January 2025)
-From 1 January 2025 there is no threshold: 15% of $700,000 | Contract 2025-01-01; taxable Australian real property, market value $700,000.00, purchase price $700,000.00; vendor 1: interest 1, no clearance certificate or variation | Withholding base $700,000.00, amount to pay the ATO $105,000.00, withholding applies
-An exercised option: the option fee comes off the base | Contract 2026-01-10; taxable Australian real property, market value $800,000.00, purchase price $800,000.00, option fee $20,000.00; vendor 1: interest 1, no clearance certificate or variation | Withholding base $780,000.00, amount to pay the ATO $117,000.00, withholding applies
-Every vendor gave a clearance certificate | Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, a clearance certificate; vendor 2: interest 50, a clearance certificate | Withholding base $1,200,000.00, amount to pay the ATO $0.00, nothing to withhold: every vendor gave a clearance certificate: s 14-210(1) applies to none (s 14-210(2))
-A variation whose maximum sale price is below the sale price gives the full rate | Contract 2026-03-15; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 1, a notice of variation at 5% up to $1,000,000.00 | Withholding base $1,200,000.00, amount to pay the ATO $180,000.00, withholding applies
+The page’s example: 2 vendors, one with a notice of variation at 5% | Contract 15 March 2026; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, no clearance certificate or variation; vendor 2: interest 50, a notice of variation at 5% up to $1,250,000.00 | Withholding base $1,200,000.00, amount to pay the ATO $120,000.00, withholding applies
+A contract in June 2024: 12.5% of the price | Contract 1 June 2024; taxable Australian real property, market value $900,000.00, purchase price $900,000.00; vendor 1: interest 1, no clearance certificate or variation | Withholding base $900,000.00, amount to pay the ATO $112,500.00, withholding applies
+A contract in October 2024 with a market value under $750,000 is excluded | Contract 1 October 2024; taxable Australian real property, market value $700,000.00, purchase price $700,000.00; vendor 1: interest 1, no clearance certificate or variation | Withholding base $700,000.00, amount to pay the ATO $0.00, nothing to withhold: excluded transaction: market value under $750,000 (s 14-215(1)(a), acquisitions before 1 January 2025)
+From 1 January 2025 there is no threshold: 15% of $700,000 | Contract 1 January 2025; taxable Australian real property, market value $700,000.00, purchase price $700,000.00; vendor 1: interest 1, no clearance certificate or variation | Withholding base $700,000.00, amount to pay the ATO $105,000.00, withholding applies
+An exercised option: the option fee comes off the base | Contract 10 January 2026; taxable Australian real property, market value $800,000.00, purchase price $800,000.00, option fee $20,000.00; vendor 1: interest 1, no clearance certificate or variation | Withholding base $780,000.00, amount to pay the ATO $117,000.00, withholding applies
+Every vendor gave a clearance certificate | Contract 15 March 2026; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 50, a clearance certificate; vendor 2: interest 50, a clearance certificate | Withholding base $1,200,000.00, amount to pay the ATO $0.00, nothing to withhold: every vendor gave a clearance certificate: s 14-210(1) applies to none (s 14-210(2))
+A variation whose maximum sale price is below the sale price gives the full rate | Contract 15 March 2026; taxable Australian real property, market value $1,200,000.00, purchase price $1,200,000.00; vendor 1: interest 1, a notice of variation at 5% up to $1,000,000.00 | Withholding base $1,200,000.00, amount to pay the ATO $180,000.00, withholding applies
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -111,6 +117,12 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
+- Act No. 57 of 2017: https://www.legislation.gov.au/C2017A00057/asmade/text
+- Act No. 135 of 2024: https://www.legislation.gov.au/C2024A00135/asmade/text
+- F2016L01123: https://www.legislation.gov.au/F2016L01123/asmade/text
+- LI 2026/38: https://www.legislation.gov.au/F2026L01231/asmade/text
+- foreign resident capital gains withholding: https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/foreign-residents-and-capital-gains-tax/foreign-resident-capital-gains-withholding
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/foreign-resident-withholding/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

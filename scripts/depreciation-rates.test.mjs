@@ -295,8 +295,17 @@ test('a search finds rows by every word typed', () => {
   const conditioning = found('air conditioning');
   assert.ok(conditioning.length > 0);
   assert.ok(conditioning.every((entry) => conditioner.has(entry.id)));
-  // A short word does not match inside longer ones such as 'chutes'.
-  assert.ok(found('ute').every((entry) => entry.own.some((term) => term.word.startsWith('ute'))));
+  // A short word does not match inside longer ones such as 'galvanised'.
+  assert.ok(found('van').length > 0);
+  assert.ok(found('van').every((entry) => entry.own.some((term) => term.word.startsWith('van'))));
+  // The load a ute carries decides its row, so both load classes lead the list.
+  for (const query of ['ute', 'utes']) {
+    const lead = found(query).slice(0, 4);
+    assert.deepEqual(lead.map((entry) => entry.asset.split(' designed')[0]),
+      ['Cars (motor vehicles', 'Cars (motor vehicles', 'Light commercial vehicles', 'Light commercial vehicles']);
+    assert.match(lead[0].asset, /less than one tonne/);
+    assert.match(lead[2].asset, /one tonne or greater/);
+  }
 });
 
 test('each everyday word finds the rows of the instrument word it stands for', () => {
@@ -308,6 +317,10 @@ test('each everyday word finds the rows of the instrument word it stands for', (
     assert.ok(ids(meant).every((id) => typedIds.has(id)), typed);
     assert.deepEqual(ids(`${typed}s`), ids(typed), `${typed}s`);
     assert.deepEqual(ids(typed.toUpperCase()), ids(typed), typed.toUpperCase());
+  }
+  // These have no other spelling in the tables, so without their entry they would find nothing.
+  for (const [typed, asset] of [['smartphone', 'Mobile phones'], ['xray', 'X-ray machines'], ['airconditioner', 'Air-conditioning units']]) {
+    assert.ok(search(entries, typed).some((entry) => entry.asset === asset), typed);
   }
   // A word that names a property of every object is an ordinary word.
   assert.deepEqual(ids('constructor'), ids('constructors'));

@@ -10,7 +10,7 @@
 // Amounts are held in millionths of a dollar, so the 20% reduction and every factor are exact; each
 // amount shown is rounded half up to the cent once.
 
-import { formatDay as dateText, parseDate as day, refuse } from './aa-command.mjs';
+import { formatDay as dateText, longDay, parseDate as day, refuse } from './aa-command.mjs';
 
 /** The income years, each ending on the 1 June its debt is indexed, newest first. */
 export const HELP_INDEXATION_YEARS = ['2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21', '2019-20'];
@@ -290,7 +290,9 @@ function formEntry(value, amountName, dateName, dateKey) {
   const amount = value(amountName).trim();
   if (amount === '' || Number(amount) === 0) return [];
   const on = value(dateName).trim();
-  if (on === '') refuse('help_indexation.entries_invalid', 'Enter the day for each debt or repayment you enter.');
+  if (on === '') {
+    throw Object.assign(new Error('Enter the day for each debt or repayment you enter.'), { code: 'help_indexation.entries_invalid', field: dateName });
+  }
   return [{ [dateKey]: on, amount }];
 }
 
@@ -312,9 +314,36 @@ export function helpIndexationFormInput(value) {
   return input;
 }
 
+/** Each list's day on the form: its field and what the page calls the day. */
+const DAYS = new Map([['earlier_debts', ['earlier-date', 'day the debt was incurred']], ['current_debts', ['current-date', 'day the debt was incurred']],
+  ['voluntary_repayments', ['repaid-date', 'day the repayment was made']]]);
+
+/** A refusal with the field to mark, in the page's words where the command names its own input.
+ * @param {unknown} error @param {(name: string) => string} value */
+function indexationRefusal(error, value) {
+  const refused = /** @type {Error & { code?: string, field?: string }} */ (error);
+  const [, list, from, to] = /^(\w+) 1: \w+ \S+ is outside (\S+) to (\S+),/.exec(refused.message) ?? [];
+  if (list) {
+    const [field, words] = /** @type {string[]} */ (DAYS.get(list));
+    return Object.assign(new Error(`Enter a ${words} from ${longDay(from)} to ${longDay(to)}.`), { code: refused.code, field });
+  }
+  if (refused.code === 'help_indexation.repayments_exceed_debt') {
+    const paid = ['repaid-amount', 'compulsory', 'proposed'].filter((name) => Number(value(name)) > 0);
+    // With 2 or more repayments, any of them could be the wrong one.
+    if (paid.length === 1) refused.field = paid[0];
+  }
+  return refused;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(n: number) => string} aud */
 export function helpIndexationResult(value, aud) {
-  const r = helpIndexation(helpIndexationFormInput(value));
+  const input = helpIndexationFormInput(value);
+  let r;
+  try {
+    r = helpIndexation(input);
+  } catch (error) {
+    throw indexationRefusal(error, value);
+  }
   const a = new Map(Object.entries(r.amounts));
   const money = (/** @type {string} */ key) => aud(Number(a.get(key)));
   const end = r.indexationDate.slice(0, 4);

@@ -391,7 +391,15 @@ export function blackholeInputsText(x, aud) {
 export function blackholeResult(value, aud) {
   const input = blackholeFormInput(value);
   if (input.items.length === 0) throw new Error('Enter the amount of at least one item of capital expenditure.');
-  const r = businessCapitalExpenditure(input);
+  let r;
+  try {
+    r = businessCapitalExpenditure(input);
+  } catch (error) {
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    const words = message.replace(/^item/, 'Item');
+    if (code !== 'business_capital.incurred_after_year') throw Object.assign(/** @type {Error} */ (error), { message: words });
+    throw Object.assign(new Error(words), { code, field: `item-${message.slice(5, 6)}-incurred` });
+  }
   const rows = r.items.flatMap((it) => {
     const how = it.method === null ? 'excluded, nothing to deduct' : it.method.includes('(2A)') ? `in full in ${it.incurred_in}, a start-up cost`
       : `a fifth a year from ${it.incurred_in} to ${it.schedule.at(-1)?.income_year}`;

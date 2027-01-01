@@ -42,6 +42,13 @@ Enter each trial balance and each elimination as established. The worksheet comb
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3. Consolidated profit $40,500.00 Profit attributable to owners of the parent $35,600.00 Profit attributable to non-controlling interests $4,900.00 Goodwill $20,000.00 Non-controlling interests $26,900.00 Equity attributable to owners of the parent $193,600.00 Total assets $220,500.00 Total liabilities $0.00
 
+## Sources applied
+
+- Combining like items and the eliminations: AASB 10 Consolidated Financial Statements paragraphs 19 to 24 and B86 to B96 (compilation ACOMPnov24_01-26), read 26 November 2026, on the Australian Accounting Standards Board site.
+- Goodwill and the non-controlling interest at acquisition: AASB 3 Business Combinations paragraphs 18, 19, 32, 34 to 36 and 42, compilation 5 (F2023C00389), read 26 November 2026, and compilation 6 (F2026C01023), from 1 July 2026, read 1 December 2026: these paragraphs are the same in both.
+- The tax effect of eliminated unrealised profit, at the rate you state: AASB 10 paragraph B86(c), last sentence, and AASB 112 Income Taxes paragraphs 11, 24 and 47 and Illustrative Examples B item 11 (compilation AASB112_08-15_COMPsep23_01-23), read 30 November 2026.
+- Supplied by you: each trial balance, the acquisition, each intra-group balance, transaction and unrealised profit, and the facts outside the worksheet.
+
 ## How the consolidation eliminations calculator works
 
 The calculator combines the parent’s and the subsidiary’s trial balances line by line and posts the elimination journals AASB 10 requires. It eliminates the parent’s investment against the subsidiary’s equity at acquisition, recognising goodwill as the consideration and the non-controlling interest less that equity. It gives the non-controlling interest its share of each equity line’s movement since acquisition, removes intra-group balances, income and expenses in full and removes unrealised profit in the buyer’s closing inventory, with its deferred tax at your rate. Profit is split between the owners of the parent and the non-controlling interest, whose share is reduced by the subsidiary’s own after-tax unrealised profit. Each journal shows the paragraph it applies.
@@ -78,7 +85,7 @@ Downstream unrealised profit: the non-controlling interest’s share is not redu
 Consideration equal to net assets less the non-controlling interest: nil goodwill | 2025-26; P Ltd holds 80% of S Ltd, bought for $60,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3 | Goodwill $0.00, consolidated profit $40,500.00, owners’ share of profit $35,600.00, non-controlling interests’ share of profit $4,900.00, non-controlling interests $26,900.00, owners’ equity $193,600.00, total assets $220,500.00, total liabilities $0.00
 One cent less: a bargain purchase, refused | 2025-26; P Ltd holds 80% of S Ltd, bought for $59,999.99 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3 | Refused: S Ltd: net assets at acquisition exceed consideration and the non-controlling interest, a bargain purchase recognised only after the reassessment of AASB 3 paras 34 to 36, which this worksheet does not apply
 Unrealised profit of all the buyer’s $30,000 inventory: eliminated | 2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3 | Goodwill $20,000.00, consolidated profit $23,000.00, owners’ share of profit $21,600.00, non-controlling interests’ share of profit $1,400.00, non-controlling interests $23,400.00, owners’ equity $179,600.00, total assets $203,000.00, total liabilities $0.00
-One cent more than the inventory: refused | 2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3 | Refused: P Ltd's Inventory holds 30000.00 left to eliminate, less than 30000.01
+One cent more than the inventory: refused | 2025-26; P Ltd holds 80% of S Ltd, bought for $80,000.00 with $20,000.00 of non-controlling interest; 1 intra-group balance, 1 intra-group transaction, 1 unrealised profit at a tax rate of 0.3 | Refused: P Ltd's Inventory holds 30,000.00 left to eliminate, less than 30,000.01
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -101,6 +108,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Australian Accounting Standards Board: https://standards.aasb.gov.au/aasb-10-nov-2024-0
+- F2023C00389: https://www.legislation.gov.au/F2023C00389/latest/text
+- F2026C01023: https://www.legislation.gov.au/F2026C01023/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/consolidation-eliminations/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

@@ -5,13 +5,14 @@
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {{RESIDENCY_YEARS: string[], MAX_PERIODS: number,
- *   residencyDays: typeof import('./residency-days.mjs').residencyDays}} ResidencyEngine */
+ *   residencyDays: typeof import('./residency-days.mjs').residencyDays,
+ *   daysOutside: typeof import('./residency-days.mjs').daysOutside}} ResidencyEngine */
 
 const NOT_DECIDED = 'Only the 183-day test (ITAA 1936 s 6(1) resident (a)(ii)). Residency is not decided: the ordinary concepts, '
   + 'domicile and Commonwealth superannuation fund tests are not applied (see TR 2023/1).';
 
 /** @param {ToolKit} kit @param {ResidencyEngine} engine */
-export function residencyDaysTool(kit, { RESIDENCY_YEARS, MAX_PERIODS, residencyDays }) {
+export function residencyDaysTool(kit, { RESIDENCY_YEARS, MAX_PERIODS, residencyDays, daysOutside }) {
   const { text, choice, record, tool, INDIVIDUAL } = kit;
   const period = record({
     arrival: text('date', 'Day of arrival in Australia, YYYY-MM-DD (1900 to 2100); counts as a whole day.'),
@@ -30,7 +31,7 @@ export function residencyDaysTool(kit, { RESIDENCY_YEARS, MAX_PERIODS, residency
     inputSchema: record({
       incomeYear: choice(RESIDENCY_YEARS, `Income year, ${RESIDENCY_YEARS[0]} to ${RESIDENCY_YEARS.at(-1)}.`),
       periods: { type: 'array', maxItems: MAX_PERIODS, items: period,
-        description: `Up to ${MAX_PERIODS} periods in Australia; days outside the income year are not counted, and overlapping days count once.` },
+        description: `Up to ${MAX_PERIODS} periods in Australia, each with a day in the income year; days outside it are not counted, and overlapping days count once.` },
       usualPlaceOfAbodeOutsideAustralia: { type: 'boolean', description: 'Stated: the usual place of abode is outside Australia.' },
       intendsToTakeUpResidence: { type: 'boolean', description: 'Stated: intends to take up residence in Australia.' },
       scopeConfirmed: { type: 'boolean', description: 'Optional scope confirmation; false refuses.' },
@@ -41,6 +42,7 @@ export function residencyDaysTool(kit, { RESIDENCY_YEARS, MAX_PERIODS, residency
       return {
         incomeYear: r.year, firstDay: r.income_year.first_day, lastDay: r.income_year.last_day, daysInYear: r.income_year.days,
         daysInAustralia: r.tests.days_in_australia, daysNeeded: r.tests.days_needed,
+        daysOutsideYearNotCounted: daysOutside(presence.map((/** @type {{from: string, to: string}} */ given, /** @type {number} */ i) => ({ n: i + 1, period: given })), r),
         moreThanHalfReached: r.tests.days_in_australia >= r.tests.days_needed, exceptionApplies: r.visitor,
         test183Met: r.tests.days_183, residencyDecided: false, note: NOT_DECIDED, source: `${INDIVIDUAL}residency-days/`,
       };

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/franking-account/
 
 Free, no sign-up: work out a company’s franking account balance for 2025-26 or 2026-27, its franking deficit tax and offset, the benchmark rule and the franking return’s labels and due date.
 
-Published 20 November 2026. Last checked 19 November 2026.
+Published 20 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -41,6 +41,15 @@ Distribution | Date | Frankable amount (AUD) | Franking credit allocated (AUD) |
 A private company whose offset would be reduced needs its income tax and the earlier-liability answer.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26, a company that is not a private company, 30% corporate tax rate for imputation purposes, opening balance $10,000.00, 5 events, 1 distribution. Franking credits for the year (label A) $500,000.00 Franking debits for the year $590,000.00 Closing balance, code D −$80,000.00 Franking deficit tax (label B) $80,000.00 Franking deficit tax offset (label C) $62,000.00 Offset reduction, 30% of the attributable part $18,000.00 Debits not subject to the reduction (label K) $20,000.00 Over-franking tax (label D) $0.00 Franking tax payable (label E), due 31 July 2026 $80,000.00 Significant variation in the benchmark (s 204-70) No The part of the deficit attributable to item 1, 2, 3, 5 and 6 debits exceeds 10% of the year’s credits, so 30% of it comes off the offset (s 205-70(2) step 1). A franking return is needed for the year.
+
+## Sources applied
+
+- The account: s 205-15 (credits, and the R&D deferral in subsection (4)), s 205-30 (debits), s 205-40, s 205-45 and s 205-50 (franking deficit tax, and refunds received in the 3 months after the year’s end) of the Income Tax Assessment Act 1997, read on the ATO Legal Database 19 November 2026. For deficit tax, a refund that would put the account into deficit or increase the deficit is treated as received just before year end.
+- Distributions and the benchmark rule: s 202-60 and s 202-65 (the maximum franking credit, the distribution over the gross-up rate, and the credit capped at it), s 203-20 to s 203-55 (the exemption, franking periods, the benchmark and the consequences of departing from it) and s 204-70 (significant variations), read on the ATO Legal Database 19 November 2026. A private company’s franking period is its income year; any other entity’s is each half of it. Over-franking tax and the under-franking debit are each the distribution times the percentage differential over the gross-up rate.
+- The offset: s 205-70, read on the ATO Legal Database 19 November 2026. Step 1 takes 30% off the part of the tax attributable to item 1, 2, 3, 5 and 6 debits where it exceeds 10% of the year’s credits; there is no reduction without an item 1, 3, 5 or 6 debit, for a private company in its first year of income tax liability where that liability is at least 90% of the deficit, or under the Commissioner’s determination. The part is taken by the method in section B of the ATO’s instructions. The offset used is the least of it, with any brought forward, and the income tax left after the offsets applied first.
+- The taxes: the New Business Tax System (Franking Deficit Tax) Act 2002 and (Over-franking Tax) Act 2002, section 5 of each, read on the Federal Register of Legislation 19 November 2026. Due dates: s 214-150 and s 214-45. The ordinary deadline is 31 July. Tax due on a day that is not a business day is payable on the next one (Taxation Administration Act 1953 s 8AAZMB, read 29 December 2026): 31 July 2027 is a Saturday and Monday 2 August 2027 is Picnic Day in the Northern Territory, so tax for 2026-27 is payable by 3 August 2027. When a refund increases deficit tax, a separate return and payment are due 14 days after receipt if no return is outstanding. If an annual return is outstanding and the refund arrives in the 14 days ending on its due date, you can include the refund in that return or lodge a further return within 14 days of receipt.
+- The return: ATO: Franking account tax return 2026 instructions (published 30 May 2026), read 19 November 2026: labels A to F and K, codes S, D, F and P, and the examples the tests check: EKW Ltd (example 4), Salomon Pty Ltd (example 5), RI Pty Ltd (example 2) and XYZ, Dombey, Isanini and Acolmal (section C).
+- Supplied by you: the entity’s kind and corporate tax rate, each event and its type, the R&D part of a refund, each distribution and the credit allocated to it, and the earlier benchmark. Amounts are worked exactly and shown half up to the cent; the return’s whole dollars are not worked out.
 
 It keeps the year’s account and the franking return’s figures; it does not lodge the return or decide what may be franked.
 
@@ -94,7 +103,7 @@ A cent under 90% is reduced | 2025-26, private company, 30%, opening $55,000.00,
 A refund after the year’s end that creates a deficit is taken into the year | 2025-26, not a private company, 30%, opening $0.00, 28 October 2025 PAYG instalment paid $5,000.00, 15 August 2026 Income tax refund received $20,000.00, 30 September 2026 Income tax refund received $1,000.00 (R&D $1,000.00) | closing balance -$15,000.00, franking deficit tax $15,000.00, offset $15,000.00, over-franking tax $0.00, code F, no significant variation
 An opening deficit is credited by last year’s franking deficit tax | 2025-26, not a private company, 30%, opening -$5,000.00 | closing balance $0.00, franking deficit tax $0.00, offset $0.00, over-franking tax $0.00, no offset code, no significant variation
 Section C: Acolmal Pty Ltd, 50%, a year without, then 100% | 2025-26, private company, 30%, opening $1,000.00, last benchmark 50% 2 periods before, 1 August 2025 distribution $700.00 franked $300.00 | closing balance $700.00, franking deficit tax $0.00, offset $0.00, over-franking tax $0.00, no offset code, significant variation
-A 15 point change after one period is not significant | 2025-26, private company, 30%, opening $1,000.00, last benchmark 60% 1 periods before, 1 August 2025 distribution $700.00 franked $135.00 | closing balance $865.00, franking deficit tax $0.00, offset $0.00, over-franking tax $0.00, no offset code, no significant variation
+A 15 point change after one period is not significant | 2025-26, private company, 30%, opening $1,000.00, last benchmark 60% 1 period before, 1 August 2025 distribution $700.00 franked $135.00 | closing balance $865.00, franking deficit tax $0.00, offset $0.00, over-franking tax $0.00, no offset code, no significant variation
 2026-27 at 25% | 2026-27, not a private company, 25%, opening $2,000.00, 28 October 2026 PAYG instalment paid $3,000.00, 30 September 2026 distribution $9,000.00 franked $3,000.00, 1 March 2027 distribution $9,000.00 franked $2,000.00 | closing balance $0.00, franking deficit tax $0.00, offset $0.00, over-franking tax $0.00, no offset code, significant variation
 A private company whose offset would be reduced needs its income tax | 2025-26, private company, 30%, opening $55,000.00, 28 October 2025 PAYG instalment paid $42,000.00, 28 February 2026 PAYG instalment paid $42,000.00, 28 April 2026 PAYG instalment paid $42,000.00, 28 June 2026 PAYG instalment paid $42,000.00, 1 December 2025 Franking credit on a franked distribution received $13,714.00, 15 March 2026 Income tax refund received $330,000.00, 30 September 2025 distribution $70,000.00 franked $30,000.00 | Refused: the offset reduction applies unless section 205-70(5) does, which turns on the private company’s income tax: enter its income tax before this offset, the offset brought forward and whether it had an earlier liability
 Distributions out of date order are refused | 2025-26, not a private company, 30%, opening $0.00, 1 September 2025 distribution $1.00 franked $0.00, 1 August 2025 distribution $1.00 franked $0.00 | Refused: distribution 2: enter the distributions in date order; the first in a franking period sets its benchmark (s 203-30)
@@ -121,8 +130,24 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- s 205-15: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/205-15
+- s 205-30: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/205-30
+- s 205-40: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/205-40
+- s 205-45: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/205-45
+- s 205-50: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/205-50
+- s 202-60: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/202-60
+- s 202-65: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/202-65
+- s 203-20: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/203-20
+- s 203-55: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/203-55
+- s 204-70: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/204-70
+- s 205-70: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/205-70
+- New Business Tax System (Franking Deficit Tax) Act 2002: https://www.legislation.gov.au/C2004A00982/latest
+- (Over-franking Tax) Act 2002: https://www.legislation.gov.au/C2004A00981/latest
+- s 214-150: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/214-150
+- s 214-45: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/214-45
+- Taxation Administration Act 1953 s 8AAZMB: https://www.ato.gov.au/law/view/document?docid=PAC/19530001/8AAZMB
+- ATO: Franking account tax return 2026 instructions: https://www.ato.gov.au/forms-and-instructions/franking-account-tax-return-2026-instructions/instructions-to-complete-the-franking-account-tax-return-2026
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
-- ATO’s instructions: https://www.ato.gov.au/forms-and-instructions/franking-account-tax-return-2026-instructions/instructions-to-complete-the-franking-account-tax-return-2026
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/franking-account/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

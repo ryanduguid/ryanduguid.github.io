@@ -248,8 +248,14 @@ const run = {
   base: ({ inputs }) => levy(baseRateWages(inputs)),
   salary: ({ inputs }) => levy(annualSalaryWages(inputs)),
   casual: ({ inputs }) => levy(casualWages(inputs)),
-  etp: ({ payment, year }) => Object.fromEntries(Object.entries(terminationPayment(payment, year))
-    .map(([key, value]) => [key, typeof value === 'number' ? money(value) : value])),
+  etp: ({ payment, year }) => {
+    try {
+      return Object.fromEntries(Object.entries(terminationPayment(payment, year))
+        .map(([key, value]) => [key, typeof value === 'number' ? money(value) : value]));
+    } catch (error) {
+      return { refused: error.message };
+    }
+  },
   duty: ({ value, place }) => ({ duty: money(transferDuty(value, scales[place]).duty) }),
   firstHome: ({ value, place, home }) => {
     const result = firstHomeDuty(value, scales[place], place, home);
@@ -541,13 +547,14 @@ fn band_over(band: Band) -> u64 {
     }
 }
 
-/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), as in force at 1 July 2025, in cents.
+/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), last amended 1 July 2017, in cents. The
+/// exact duty goes down to a multiple of 5 cents: Taxation Administration Act 2007 (NT) s 27.
 fn nt_duty(dollars: u64) -> u64 {
     let d = u128::from(dollars);
-    let cents = if dollars <= 525_000 {
+    let five_cents = if dollars <= 525_000 {
         // (0.06571441 x V^2) + 15V dollars, V = d / 1,000, is
         // (6,571,441 d^2 + 15 x 10^11 d) / 10^12 cents.
-        (2 * (6_571_441 * d * d + 1_500_000_000_000 * d) + 1_000_000_000_000) / 2_000_000_000_000
+        (6_571_441 * d * d + 1_500_000_000_000 * d) / 5_000_000_000_000
     } else {
         let points = if dollars < 3_000_000 {
             495
@@ -556,9 +563,9 @@ fn nt_duty(dollars: u64) -> u64 {
         } else {
             595
         };
-        (2 * points * d + 100) / 200
+        points * d / 500
     };
-    u64::try_from(cents).unwrap()
+    u64::try_from(five_cents * 5).unwrap()
 }
 
 /// General transfer duty in cents on a whole-dollar value.
@@ -1679,6 +1686,10 @@ fn the_duty_oracle_gives_the_revenue_offices_worked_figures() {
         // By hand: 0.06571441 x 500^2 + 15 x 500 = 23,928.6025, and 4.95% of $600,000.
         ("AU-NT", 500_000, 2_392_860, "hand-worked"),
         ("AU-NT", 600_000, 2_970_000, "hand-worked"),
+        // By hand: 0.06571441 x 525^2 + 15 x 525 = 25,987.534..., and 5.75% of $3,000,001 is
+        // $172,500.0575, each down to 5 cents.
+        ("AU-NT", 525_000, 2_598_750, "hand-worked"),
+        ("AU-NT", 3_000_001, 17_250_005, "hand-worked"),
     ] {
         assert_eq!(
             duty_oracle(place, dollars),
@@ -2580,6 +2591,10 @@ const UNDER_RATE: u64 = 32;
 const REACHED_RATE: u64 = 17;
 const ABOVE_RATE: u64 = 47;
 const ETP_CASES: usize = 60;
+/// The page's refusal of a redundancy payment to someone already 67 by 30 June 2025.
+const PAST_PENSION_AGE: &str = "Someone with this date of birth was already age pension age if they left in the 12 months \
+    before the payment, so none of it is tax-free. Enter a redundancy payment as other code R, or an early \
+    retirement scheme payment as code O.";
 
 /// Schedule 11's preservation age table, by date of birth: each row's first birthday and age.
 const PRESERVATION_AGES: [((u64, u64, u64), u64); 6] = [
@@ -2676,6 +2691,8 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
             any[3],
         ]),
         born: rng.pick(&[
+            (1958, 6, 30),
+            (1958, 7, 1),
             (1960, 6, 30),
             (1960, 7, 1),
             (1964, 6, 30),
@@ -2706,6 +2723,21 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
     expected.insert("reached".to_owned(), reached.into());
     expected.insert("rate".to_owned(), rate.to_string().into());
     let (year, month, day) = etp.born;
+    // A redundancy payment has a tax-free part only for an employee who leaves before pension age
+    // (ITAA 1997 ss 83-175(2)(a) and 83-180(2)(a)), 67 for the birth dates that can still decide it.
+    let turns_67 = (year + 67, month, day);
+    let expected = if etp.redundancy > 0 && turns_67 <= (2025, 6, 30) {
+        json!({ "refused": PAST_PENSION_AGE })
+    } else {
+        let decides = etp.redundancy > 0 && turns_67 <= (2027, 6, 30);
+        expected.insert(
+            "turns67".to_owned(),
+            decides
+                .then(|| format!("{}-{month:02}-{day:02}", year + 67))
+                .into(),
+        );
+        Value::Object(expected)
+    };
     (
         json!({
             "kind": "etp",
@@ -2728,7 +2760,7 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
                 "rateAbove": "47",
             },
         }),
-        Value::Object(expected),
+        expected,
     )
 }
 
@@ -2798,6 +2830,9 @@ fn the_etp_engine_agrees_with_the_oracle_on_every_seeded_case() {
     let mut rng = Seeded(0x2026_1115_0E7B_0011);
     let (cases, expected): (Vec<Value>, Vec<Value>) =
         (0..ETP_CASES).map(|_| etp_case(&mut rng)).unzip();
+    for key in ["refused", "turns67"] {
+        assert!(expected.iter().any(|want| !want[key].is_null()), "{key}");
+    }
     let actual = engines(&cases);
     assert_eq!(actual.len(), cases.len());
     for ((case, want), got) in cases.iter().zip(&expected).zip(&actual) {
@@ -5802,6 +5837,11 @@ impl Q {
         let rounded = (&self.0 * 2 + &self.1) / (&self.1 * 2);
         u64::try_from(rounded).expect("cents within u64")
     }
+    /// Down to a multiple of 5 cents; the amount must not be negative.
+    fn five_cents_down(&self) -> u64 {
+        assert!(!self.below(&Q::of(0)), "a negative amount");
+        u64::try_from(&self.0 / (&self.1 * 5) * 5).expect("cents within u64")
+    }
 }
 
 /// The deduction before it is limited to the wages, each payroll tax term, and the 2 surcharges
@@ -5983,7 +6023,8 @@ fn payroll_tax_wages(place: &str, [w, t]: [&Q; 2]) -> [Q; 2] {
 }
 
 /// What the engine must return, each amount half up to the cent once and each total the sum
-/// of the amounts shown.
+/// of the amounts shown. Taxation Administration Act 2007 (NT) s 27 takes the Territory's tax
+/// down to a multiple of 5 cents instead.
 fn payroll_tax_oracle(wages: u64, australian: u64, place: &str) -> Value {
     let paid = [&Q::of(wages), &Q::of(australian)];
     let [whole, all] = payroll_tax_wages(place, paid);
@@ -6000,7 +6041,14 @@ fn payroll_tax_oracle(wages: u64, australian: u64, place: &str) -> Value {
     let deduction = deduction.least(w.clone());
     let tax: u64 = taxes
         .into_iter()
-        .map(|term| term.at_least_nil().cents())
+        .map(|term| {
+            let term = term.at_least_nil();
+            if place == "AU-NT" {
+                term.five_cents_down()
+            } else {
+                term.cents()
+            }
+        })
         .sum();
     let [levy, extra] = levies.map(|term| term.at_least_nil().cents());
     json!({
@@ -6054,6 +6102,11 @@ fn the_payroll_tax_oracle_works_the_revenue_offices_examples() {
     assert_eq!(
         payroll_tax_oracle(50_000_000, 200_000_000, "AU-SA")["deduction"],
         json!("150000")
+    );
+    // By hand: 5.5% of $3,000,001 less $2,249,999.50 is $41,250.0825, down to 5 cents.
+    assert_eq!(
+        payroll_tax_oracle(300_000_100, 300_000_100, "AU-NT")["tax"],
+        json!("41250.05")
     );
 }
 
@@ -6298,13 +6351,17 @@ fn sgc_payday_reading(
         .collect();
     let assumed_days = (due + 1..=to).filter(|day| *day > table_end).count();
     // Regulation 13C takes 20 points for a first offence; regulation 13D takes 40, 35, 30 or 15
-    // for a disclosure within the 30, 60 or 120-day period starting on the payday, or later.
-    let disclosed = p.lodged.map_or(0, |day| match day - p.payday {
-        k if k < 30 => 40,
-        k if k < 60 => 35,
-        k if k < 120 => 30,
-        _ => 15,
-    });
+    // for a disclosure within the 30, 60 or 120-day period starting on the payday, or later. There
+    // is nothing to disclose until the due date has passed.
+    let disclosed = p
+        .lodged
+        .filter(|day| *day > due)
+        .map_or(0, |day| match day - p.payday {
+            k if k < 30 => 40,
+            k if k < 60 => 35,
+            k if k < 120 => 30,
+            _ => 15,
+        });
     let percent = 60 - (if p.assessed { 0 } else { 20 }) - disclosed;
     shown_all(
         base,
@@ -6372,17 +6429,12 @@ fn sgc_payday_case(
         p.assessment = (due + 1 + i64::try_from(rng.below(span)).unwrap()).min(latest);
         if p.assessment - due >= 2 {
             let part = rng.below(base + 1);
+            let days_between = u64::try_from(p.assessment - due - 1).unwrap();
             p.late = rng.pick(&[0, base, base.saturating_sub(1), part, base + 1000]);
-            p.received = due
-                + 1
-                + i64::try_from(rng.below(u64::try_from(p.assessment - due - 1).unwrap())).unwrap();
-        }
-        if rng.pick(&[true, false]) {
-            p.lodged = Some(
-                payday
-                    + i64::try_from(rng.below(u64::try_from(p.assessment - payday).unwrap()))
-                        .unwrap(),
-            );
+            p.received = due + 1 + i64::try_from(rng.below(days_between)).unwrap();
+            if rng.pick(&[true, false]) {
+                p.lodged = Some(due + 1 + i64::try_from(rng.below(days_between)).unwrap());
+            }
         }
     }
     let inputs = json!({

@@ -123,6 +123,13 @@ export function pensionMinimumFormInput(value) {
     scope_confirmed: true, ...(value('ttr') === 'yes' ? { transition_to_retirement: true } : {}) };
 }
 
+/** What to say of the 10% maximum at `age`: reaching 65 is a condition of release with a 'Nil' cashing restriction (SISR
+ * Schedule 1 item 106), which ends it under reg 6.01(2). @param {number} age */
+function maximumNote(age) {
+  if (age >= 65) return '. No 10% maximum applies, because the member has reached 65';
+  return age === 64 ? '. The 10% maximum ends on the member’s 65th birthday' : '';
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function pensionMinimumResult(value, aud) {
   const input = pensionMinimumFormInput(value);
@@ -134,18 +141,20 @@ export function pensionMinimumResult(value, aud) {
     const first = Number(input.year.slice(0, 4));
     const code = /** @type {{code?: string}} */ (error).code;
     if (code === 'input.day_count_invalid' && started !== '') {
-      refuse(code, `Enter a start day from 1 July ${first} to 30 June ${first + 1}, or leave it blank.`);
+      throw Object.assign(new Error(`Enter a start day from 1 July ${first} to 30 June ${first + 1}, or leave it blank.`), { code, field: 'started' });
     }
     throw error;
   }
+  const age = Number(input.age);
   const day = (/** @type {string} */ iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const rows = [['Account balance', aud(Number(r.amounts.account_balance_used))], ['Percentage factor at your age', `${r.factor}%`],
     ['Days counted', r.clause === 'cl 1(1)' ? `All ${r.daysInYear}` : `${r.days} of ${r.daysInYear}`],
     ['Minimum before rounding', aud(Number(r.amounts.minimum_before_rounding))],
     ['Minimum annual payment, to the nearest $10', aud(Number(r.amounts.minimum_payment))]];
-  if (r.amounts.maximum_payment) rows.push(['Transition to retirement maximum, 10% of the balance', aud(Number(r.amounts.maximum_payment))]);
+  if (r.amounts.maximum_payment && age < 65) rows.push(['Transition to retirement maximum, 10% of the balance', aud(Number(r.amounts.maximum_payment))]);
   const note = r.clause === 'cl 4' ? 'Nothing is required for a pension starting on or after 1 June, in the last 30 days of the year'
     : r.clause === 'cl 3' ? `Pro-rated from the start day, ${day(started)}, to 30 June; $5 rounds up` : 'The whole year from 1 July; $5 rounds up';
+  const limit = input.transition_to_retirement ? maximumNote(age) : '';
   return { inputs: `${r.year}; balance ${aud(Number(r.amounts.account_balance_used))}; age ${input.age}${started ? `; started ${day(started)}` : '; held on 1 July'}${input.transition_to_retirement ? '; transition to retirement' : ''}`,
-    rows, principal: 4, note };
+    rows, principal: 4, note: note + limit };
 }

@@ -188,10 +188,22 @@ export function helpToBuyInputsText(x, aud) {
     + `agreed share ${x.agreed_percentage}%, taxable income ${aud(Number(x.taxable_income))}, applied ${day(x.application_date)}`;
 }
 
+/** The refusals the form can reach, in the page's words with the field to mark. @param {string} year */
+const pageRefusals = (year) => new Map([
+  ['help_to_buy.date_invalid', { field: 'date', message: `Enter an application day in the ${year} financial year, or choose the financial year it is in.` }],
+  ['help_to_buy.deposit_exceeds_price', { field: 'deposit', message: 'Your deposit and the Commonwealth’s contribution together cannot be more than the purchase price.' }],
+]);
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function helpToBuyResult(value, aud) {
   const input = helpToBuyFormInput(value);
-  const r = helpToBuy(input);
+  let r;
+  try {
+    r = helpToBuy(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw Object.assign(refused, pageRefusals(input.year).get(refused.code));
+  }
   /** @type {[string, string][]} */
   const rows = [['Commonwealth contribution', aud(Number(r.contribution))], ['Eligible on these figures', r.eligible ? 'Yes' : 'No'],
     ['Price cap for the area', aud(Number(r.price_cap))], ['Least contribution for 20% with the deposit', aud(Number(r.minimum_contribution))],

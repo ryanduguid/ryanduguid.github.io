@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number } from './money.mjs';
+import { fieldError, number } from './money.mjs';
 
 // First home owner grants in the 8 states and territories for a new home bought or built under
 // a contract made from 1 July 2025, as each source stated them on 24 December 2026 (the page
@@ -117,7 +117,7 @@ function contractDate(date) {
 function capValueOf(capValue, place, scheme) {
   const capDollars = capValue ? number(capValue, { min: 1, max: 1e9, integer: true, money: true }) : undefined;
   if (capDollars !== undefined && place !== 'AU-NSW' && place !== 'AU-QLD' && place !== 'AU-WA') {
-    throw new Error(`Not computed: the value the cap tests is taken only in New South Wales, Queensland and Western Australia; clear it for ${scheme.name}.`);
+    throw fieldError(`Not computed: the value the cap tests is taken only in New South Wales, Queensland and Western Australia; clear it for ${scheme.name}.`, 'cap-value');
   }
   return capDollars;
 }
@@ -132,7 +132,7 @@ function capValueOf(capValue, place, scheme) {
  */
 function contractPriceOf(contractPrice, home, dollars, capDollars) {
   const price = contractPrice ? number(contractPrice, { min: 1, max: 1e9, integer: true, money: true }) : undefined;
-  if (price !== undefined && home !== 'built') throw new Error('Not computed: the building contract price is taken only for a home built; clear it.');
+  if (price !== undefined && home !== 'built') throw fieldError('Not computed: the building contract price is taken only for a home built; clear it.', 'contract-price');
   if (price !== undefined && price > dollars) throw new Error('Not computed: the building contract price cannot be more than the total value, which includes it.');
   if (price !== undefined && capDollars !== undefined && price > capDollars) {
     throw new Error('Not computed: the building contract price cannot be more than the value the cap tests, which includes it.');
@@ -166,7 +166,7 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   if (!FHOG_HOMES.includes(home)) throw new Error('Choose a home bought, built or established.');
   contractDate(date);
   const missing = FHOG_FACTS.filter((f) => facts?.[f] !== true);
-  if (missing.length) throw new Error(`Not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: ${missing.map((f) => FACT_NAMES[f]).join('; ')}.`);
+  if (missing.length) throw fieldError(`Not computed: the grant and the first home buyer duty need every eligibility fact stated; not stated: ${missing.map((f) => FACT_NAMES[f]).join('; ')}.`, `fact-${missing[0]}`); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
   const dollars = number(value, { min: 1, max: 1e9, integer: true, money: true });
   const scheme = FHOG[place];
   const capDollars = capValueOf(capValue, place, scheme);
@@ -194,8 +194,8 @@ export function firstHomeOwnerGrant({ place, date, home, value, north, capValue,
   if (price !== undefined && facts?.contract === true && price < amount) {
     throw new Error(`Not computed: the building contract price is below the ${whole(amount)} grant, so it is not at least the grant as stated.`);
   }
-  if (unstated.length) throw new Error(`Not computed: the ${scheme.name} grant for this home needs another fact stated: ${unstated.map((f) => FACT_NAMES[f]).join('; ')}.`);
-  if (place === 'AU-WA' && typeof north !== 'boolean') throw new Error('Not computed: choose where the Western Australian home is, south or north of the 26th parallel.');
+  if (unstated.length) throw fieldError(`Not computed: the ${scheme.name} grant for this home needs another fact stated: ${unstated.map((f) => FACT_NAMES[f]).join('; ')}.`, `fact-${unstated[0]}`); // eslint-disable-line security/detect-object-injection -- key comes from this module's own field lists
+  if (place === 'AU-WA' && typeof north !== 'boolean') throw fieldError('Not computed: choose where the Western Australian home is, south or north of the 26th parallel.', 'wa-location');
   // An established home has no cap: only the NT's pays, and its rule has none.
   const limit = place === 'AU-WA' && north ? rule.north : home === 'built' ? rule.built : home === 'bought' ? rule.bought : undefined;
   const cap = limit === undefined ? 'none' : place === 'AU-QLD' ? 'under $750,000' : `up to ${whole(limit)}`;

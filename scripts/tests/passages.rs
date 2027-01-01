@@ -125,6 +125,15 @@ fn a_section_keeps_to_the_word_limit_without_its_tables_or_code() {
     );
 }
 
+/// A calculator's references are a list to cite from, not prose to quote.
+#[test]
+fn the_references_of_a_calculator_are_not_a_passage() {
+    let list = repeated(SECTION_WORDS + 1);
+    let named = |heading: &str| failures(&format!("{GOOD}\n\n## {heading}\n\n- This {list}."));
+    assert_eq!(named("Sources applied"), Vec::<String>::new());
+    assert!(!named("Sources").is_empty());
+}
+
 #[test]
 fn a_heading_at_any_level_starts_a_new_section() {
     let split = format!(

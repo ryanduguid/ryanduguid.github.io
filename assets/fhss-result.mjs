@@ -1,6 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { longDay } from './aa-command.mjs';
 import { fhss, FHSS_ESTIMATE_NOTE, FHSS_TRANSITION_NOTE } from './fhss.mjs';
 export { fhss };
 
@@ -47,10 +48,23 @@ export function fhssFormFacts(value) {
   };
 }
 
+/** The form field a refusal's code is about. */
+const REFUSAL_FIELDS = new Map([['scope.not_confirmed', 'scope'], ['fhss.actual_requires_determination', 'release-request-date']]);
+
+/** The release worked out, with the entry a refusal is about marked. @param {ReturnType<typeof fhssFormFacts>} facts */
+function workedRelease(facts) {
+  try {
+    return fhss(facts);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw Object.assign(refused, { field: REFUSAL_FIELDS.get(refused.code) });
+  }
+}
+
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud */
 export function fhssResult(value, aud) {
   const facts = fhssFormFacts(value);
-  const r = fhss(facts);
+  const r = workedRelease(facts);
   const a = r.amounts;
   const estimate = r.earningsBasis === 'estimate';
   const actual = r.releaseBasis === 'actual';
@@ -85,8 +99,8 @@ export function fhssResult(value, aud) {
     const earnings = shownEarnings.has(row.row) ? '' : aud(Number(row.earnings));
     shownEarnings.add(row.row);
     const kind = row.type === 'employer_voluntary' ? 'Salary sacrifice' : 'Personal';
-    return [`${row.date} · ${kind}`, row.concessional ? 'Concessional' : 'Non-concessional', aud(Number(row.amount) / 100),
-      aud(Number(row.counted) / 100), row.counted === 0n ? '' : row.earningsFrom, earnings];
+    return [`${longDay(row.date)} · ${kind}`, row.concessional ? 'Concessional' : 'Non-concessional', aud(Number(row.amount) / 100),
+      aud(Number(row.counted) / 100), row.counted === 0n ? '' : longDay(row.earningsFrom), earnings];
   });
   const notes = [
     estimate ? FHSS_ESTIMATE_NOTE : '',
@@ -97,8 +111,8 @@ export function fhssResult(value, aud) {
     r.transition === 'item30' ? 'Item 30 release: the purchase, recontribution and FHSS tax rules do not apply to this release.' : '',
   ].filter(Boolean).join(' ');
   return {
-    inputs: `${basis}, determination ${facts.determinationDate} (${r.determinationYear}), `
-      + `${facts.releaseRequestDate ? `release request ${facts.releaseRequestDate}, ` : ''}${WITHHOLDING[r.withholdingBasis]}`
+    inputs: `${basis}, determination ${longDay(facts.determinationDate)} (${r.determinationYear}), `
+      + `${facts.releaseRequestDate ? `release request ${longDay(facts.releaseRequestDate)}, ` : ''}${WITHHOLDING[r.withholdingBasis]}`
       + (r.withholdingBasis === 'marginal' ? ` (marginal rate ${facts.marginalPercent}%)` : ''),
     rows, principal: 3, note: notes.replace(/\.$/, ''),
     tables: contributions.length ? { 'fhss-contributions': contributions } : {},

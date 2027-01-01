@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { financeSchedule } from './finance-schedule.mjs';
-import { ratioCents, requireFields } from './money.mjs';
+import { fieldError, ratioCents, requireFields } from './money.mjs';
 
 // Borrowing expenses under ITAA 1997 s 25-25 for several loans and every income year of each:
 // the `borrowing-expenses-schedule` command of ryanduguid/australian-accounting ported line for
@@ -458,10 +458,10 @@ export function borrowingAccounting(input, tax) {
 export const FORM_LOANS = 3;
 const blank = (/** @type {string} */ text) => text.trim() === '';
 /** A percentage from 0 to 100 as the fraction the command takes, exactly: '50' gives '0.5'.
- * @param {string} text @param {string} what */
-function percentFraction(text, what) {
+ * @param {string} text @param {string} what @param {string} field */
+function percentFraction(text, what, field) {
   const t = text.trim();
-  if (!/^\d+(\.\d+)?$/.test(t) || Number(t) > 100) throw new Error(`${what}: enter a percentage from 0 to 100.`);
+  if (!/^\d+(\.\d+)?$/.test(t) || Number(t) > 100) throw fieldError(`${what}: enter a percentage from 0 to 100.`, field); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
   const [whole, part = ''] = t.split('.');
   const digits = `${'00'}${whole}${part}`;
   const at = digits.length - part.length - 2;
@@ -475,8 +475,8 @@ function byYear(text, n) {
   const out = {};
   for (const part of text.split(',').map((p) => p.trim()).filter(Boolean)) {
     const match = part.match(/^(\d{4}-\d{2})\s*[:=]?\s*(\d+(?:\.\d+)?)%?$/);
-    if (!match) throw new Error(`Loan ${n}: write the use by year as an income year and a percentage, such as 2025-26 50, separated by commas.`);
-    out[match[1]] = percentFraction(match[2], `Loan ${n}, ${match[1]}`);
+    if (!match) throw fieldError(`Loan ${n}: write the use by year as an income year and a percentage, such as 2025-26 50, separated by commas.`, `use-by-year-${n}`);
+    out[match[1]] = percentFraction(match[2], `Loan ${n}, ${match[1]}`, `use-by-year-${n}`);
   }
   return out;
 }
@@ -503,7 +503,7 @@ export function borrowingFormInput(value) {
     const optional = (/** @type {string} */ name) => (blank(value(name)) ? null : value(name));
     /** @type {Record<string, unknown>} */
     const loan = { borrowing_expenses: value(`expenses-${n}`), loan_start: value(`start-${n}`), loan_term_end: optional(`term-end-${n}`),
-      repaid_on: optional(`repaid-${n}`), income_use: percentFraction(value(`use-${n}`), `Loan ${n}`), section_26_50_applies: leisure };
+      repaid_on: optional(`repaid-${n}`), income_use: percentFraction(value(`use-${n}`), `Loan ${n}`, `use-${n}`), section_26_50_applies: leisure };
     // Loan 1 has no earlier loan to refinance, so the form gives it no such field.
     const refinances = n === 1 ? '' : value(`refinances-${n}`);
     if (refinances) loan.refinances = Number(refinances);
@@ -536,7 +536,7 @@ export function borrowingFormInput(value) {
       if (!given || !spread) return;
       const all = Object.fromEntries(spread.loans[i].rows.map((row) => [row.income_year, /** @type {string} */ (loan.income_use)]));
       for (const year of Object.keys(given)) {
-        if (!Object.hasOwn(all, year)) throw new Error(`Loan ${i + 1}: ${year} is not an income year of the loan’s period.`);
+        if (!Object.hasOwn(all, year)) throw fieldError(`Loan ${i + 1}: ${year} is not an income year of the loan’s period.`, `use-by-year-${i + 1}`);
       }
       loan.income_use = { ...all, ...given };
     });
@@ -570,6 +570,21 @@ export function borrowingInputsText(input, aud) {
   return [input.year, ...loans, ...other].join('; ');
 }
 
+/** A refusal of one loan in the page's words, with the field to mark; any other refusal as it stands.
+ * @param {unknown} error @param {string} year @returns {never} */
+function loanRefusal(error, year) {
+  const [, n, fact = ''] = /^loan (\d): (loan_start must not be after|refinances must be|loan_term_end|repaid_on)/.exec(/** @type {Error} */ (error).message) ?? [];
+  const [words, field] = new Map([
+    ['loan_start must not be after', [`The money for loan ${n} was first borrowed after the ${year} income year ended. Enter an earlier day or choose a later income year.`, 'start']],
+    ['refinances must be', [`Loan ${n} can refinance only an earlier loan that was repaid or refinanced on the day the money for loan ${n} was first borrowed, and that no other loan refinances.`, 'refinances']],
+    ['loan_term_end', [`Enter the last day of loan ${n}’s contract, on or after the day its money was first borrowed.`, 'term-end']],
+    ['repaid_on', [`Enter the day loan ${n} was repaid or refinanced, on or after the day its money was first borrowed.`, 'repaid']],
+  ]).get(fact) ?? [];
+  if (words) throw fieldError(words, `${field}-${n}`);
+  const refused = /** @type {Error} */ (error);
+  throw Object.assign(refused, { message: refused.message.replace(/^loan/, 'Loan') });
+}
+
 /** The page's result: the year asked about, each loan's rows, the totals by year and, when
  * chosen, the accounting column beside the tax. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function borrowingResult(value, aud) {
@@ -578,11 +593,7 @@ export function borrowingResult(value, aud) {
   try {
     tax = borrowingSchedule(input);
   } catch (error) {
-    const [, n, fact] = /^loan (\d): (loan_start must not be after|refinances must be)/.exec(/** @type {Error} */ (error).message) ?? [];
-    if (!n) throw error;
-    throw fact.startsWith('loan_start')
-      ? Object.assign(new Error(`The money for loan ${n} was first borrowed after the ${input.year} income year ended. Enter an earlier day or choose a later income year.`), { field: `start-${n}` })
-      : Object.assign(new Error(`Loan ${n} can refinance only an earlier loan that was repaid or refinanced on the day the money for loan ${n} was first borrowed, and that no other loan refinances.`), { field: `refinances-${n}` });
+    return loanRefusal(error, input.year);
   }
   const money = (/** @type {bigint} */ cents) => aud(Number(cents) / 100);
   const year = input.year;
@@ -615,7 +626,7 @@ export function borrowingResult(value, aud) {
     rows.push([`Accounting borrowing costs for ${year}`, asked?.[2] ?? aud(0)], [`Section 25-25 amount less accounting costs, ${year}`, asked?.[3] ?? aud(0)]);
     notes.push(...accounts.flatMap((a) => a.notes.map((note) => `Loan ${a.loan}: ${note[0].toLowerCase()}${note.slice(1)}`)));
   }
-  const note = notes.length ? notes.join(' ').replace(/\.$/, '') : undefined;
+  const note = notes.length ? notes.join(' ').replace(/\d{4}-\d{2}-\d{2}/g, longDate).replace(/\.$/, '') : undefined;
   return { inputs: borrowingInputsText(input, aud), rows, principal: 3, note, tables };
 }
 

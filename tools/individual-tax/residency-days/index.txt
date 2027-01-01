@@ -32,6 +32,13 @@ Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26 (1 July 2025 to 30 June 2026); 2 periods in Australia; usual place of abode outside Australia: no; intends to take up residence: no. Days in Australia in the income year 229 of 365 More than one-half of the year 183 days or more Usual place of abode outside Australia and no intention to take up residence No, as you answered 183-day test Met Enough days, and the exception does not apply on your answers.
 
+## Sources applied
+
+- The test: Income Tax Assessment Act 1936 s 6(1), ‘resident or resident of Australia’ paragraph (a)(ii), compilation 193 (1 October 2026), read 26 November 2026, the source the australian-accounting residency-tests command cites.
+- The count: TR 2023/1 paragraphs 83 to 87 and footnote 51, read 26 November 2026: days in Australia are added together whether continuous or not, part of a day counts as a whole day, the year runs from 1 July to 30 June, and 184 days are needed in a year with 29 February.
+- The calculator agrees with the command on 667 test cases, refusals included.
+- Supplied by you: the year, the days you arrived and left, and your answers on your usual place of abode and intention.
+
 ## How the 183-day residency day count works
 
 The calculator adds up the distinct days you were in Australia between 1 July and 30 June, counting the day you arrived and the day you left as whole days. Paragraph (a)(ii) of the definition of ‘resident or resident of Australia’ in s 6(1) of the Income Tax Assessment Act 1936 includes a person ‘who has actually been in Australia, continuously or intermittently, during more than one-half of the year of income, unless the Commissioner is satisfied that the person’s usual place of abode is outside Australia and that the person does not intend to take up residence in Australia’. More than one-half is 183 days, or 184 in a year that includes 29 February.
@@ -59,13 +66,13 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: 183-day residency day count
 
 Case | Inputs | Result
-Two stays in 2025-26, 1 July to 30 September and 15 November to 31 March: 92 + 137 = 229 days (the form’s example) | 2025-26, 2025-07-01 to 2025-09-30, 2025-11-15 to 2026-03-31 | 229 days, 183 needed: met
-TR 2023/1 example 5, Conchita: 9 months on holiday with her abode in Mexico, 273 days, the exception applies | 2025-26, 2025-08-01 to 2026-04-30, usual abode outside Australia | 273 days, 183 needed, exception applies: not met
-Abode outside Australia but intending to take up residence: the exception needs both, so 273 days meet the test | 2025-26, 2025-08-01 to 2026-04-30, usual abode outside Australia, intends to take up residence | 273 days, 183 needed: met
-183 days in 2025-26, 1 July to 30 December: more than one-half of 365 | 2025-26, 2025-07-01 to 2025-12-30 | 183 days, 183 needed: met
-182 days in 2025-26, 1 July to 29 December: one short | 2025-26, 2025-07-01 to 2025-12-29 | 182 days, 183 needed: not met
-183 days in 2023-24, which includes 29 February 2024: 184 needed (TR 2023/1 footnote 51) | 2023-24, 2023-07-01 to 2023-12-30 | 183 days, 184 needed: not met
-A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July falls in the year; an overlapping stay counts once | 2024-25, 2024-01-01 to 2024-07-31, 2024-07-15 to 2024-07-20 | 31 days, 183 needed: not met
+Two stays in 2025-26, 1 July to 30 September and 15 November to 31 March: 92 + 137 = 229 days (the form’s example) | 2025-26, 1 July 2025 to 30 September 2025, 15 November 2025 to 31 March 2026 | 229 days, 183 needed: met
+TR 2023/1 example 5, Conchita: 9 months on holiday with her abode in Mexico, 273 days, the exception applies | 2025-26, 1 August 2025 to 30 April 2026, usual abode outside Australia | 273 days, 183 needed, exception applies: not met
+Abode outside Australia but intending to take up residence: the exception needs both, so 273 days meet the test | 2025-26, 1 August 2025 to 30 April 2026, usual abode outside Australia, intends to take up residence | 273 days, 183 needed: met
+183 days in 2025-26, 1 July to 30 December: more than one-half of 365 | 2025-26, 1 July 2025 to 30 December 2025 | 183 days, 183 needed: met
+182 days in 2025-26, 1 July to 29 December: one short | 2025-26, 1 July 2025 to 29 December 2025 | 182 days, 183 needed: not met
+183 days in 2023-24, which includes 29 February 2024: 184 needed (TR 2023/1 footnote 51) | 2023-24, 1 July 2023 to 30 December 2023 | 183 days, 184 needed: not met
+A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July falls in the year; an overlapping stay counts once | 2024-25, 1 January 2024 to 31 July 2024, 15 July 2024 to 20 July 2024 | 31 days, 183 needed: not met
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -90,6 +97,7 @@ Planning estimate. Confirm residency and the dates you count separately.
 
 ## Links
 
+- Income Tax Assessment Act 1936 s 6(1): https://www.legislation.gov.au/C1936A00027/latest/text
 - TR 2023/1: https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/residency-days/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

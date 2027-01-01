@@ -12,8 +12,8 @@
 // and each Notice of Substituted Rates of Excise Duty below (Excise Tariff Act 1921 s 6A(9)).
 // Litres of alcohol are held in billionths of a litre and duty in thousandths of a dollar, so each step is exact.
 
-import { dateArg, field, flag, formatDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
-import { requireFields } from './money.mjs';
+import { dateArg, field, flag, formatDay, longDay, money, parseDate, parseDecimal, readFields, refuse, scope, shownCents } from './aa-command.mjs';
+import { fieldError, requireFields } from './money.mjs';
 
 export const ALCOHOL_YEARS = ['2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 const PARAMS = /** @type {const} */ ([['lines', 'raw'], ['year', 'raw'], ['scope_confirmed', 'raw']]);
@@ -308,10 +308,27 @@ export function alcoholFormInput(value) {
 /** How the page writes the command's input. @param {Record<string, unknown>} x @param {(value: number) => string} aud */
 export function alcoholInputsText(x, aud) {
   const lines = /** @type {Record<string, string>[]} */ (x.lines);
-  const each = lines.map((l) => `${l.volume_litres} litres of ${PRODUCT_WORDS.get(l.product) ?? l.product} at ${l.strength_percent}% on ${l.date}`
+  const each = lines.map((l) => `${l.volume_litres} ${Number(l.volume_litres) === 1 ? 'litre' : 'litres'} of ${PRODUCT_WORDS.get(l.product) ?? l.product} at ${l.strength_percent}% on ${longDay(l.date)}`
     + `${l.container_litres ? ` in ${l.container_litres} litre containers` : ''}${l.remission ? ', remission claimed' : ''}`);
   return `${x.year}; ${each.join('; ')}${x.remission_used_this_year === undefined ? ''
     : `; remission already used this year ${aud(Number(x.remission_used_this_year))}`}`;
+}
+
+/** A refusal in the page's words, with the field to mark. @param {unknown} error @param {(name: string) => string} value */
+function exciseRefusal(error, value) {
+  const { message } = /** @type {Error} */ (error);
+  const [, first] = /^manufacturer_from .* line marked remission \((\S+)\):/.exec(message) ?? [];
+  if (first) return fieldError(`Enter a day the business first became an alcohol manufacturer on or before ${longDay(first)}, the first day entered with the remission claimed.`, 'manufacturer-from');
+  const [, at, why] = /^line (\d): (.*)$/s.exec(message) ?? [];
+  if (!at) return error;
+  // The command counts only the lines with a volume.
+  const n = [1, 2, 3].filter((line) => value(`volume-${line}`).trim() !== '')[Number(at) - 1];
+  if (!why.startsWith('pressurised_system is')) {
+    const field = /^(?:date is|no rate is held)/.test(why) ? `date-${n}` : why.includes('must contain more than') ? `strength-${n}` : undefined;
+    return Object.assign(/** @type {Error} */ (error), { message: `Line ${n}: ${why.replace(/\d{4}-\d{2}-\d{2}/g, (day) => longDay(day))}`, field });
+  }
+  return fieldError(why.startsWith('pressurised_system is required') ? `Choose Yes or No for whether the containers on line ${n} are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.`
+    : `Choose ‘Not applicable’ for the pressurised gas or pump system on line ${n}: only containers of 8 to 48 litres take it.`, `pressurised-${n}`);
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
@@ -321,12 +338,7 @@ export function alcoholExciseResult(value, aud) {
   try {
     r = alcoholExcise(input);
   } catch (error) {
-    const [, at, why] = /^line (\d): pressurised_system is (required|an input only)/.exec(/** @type {Error} */ (error).message) ?? [];
-    if (!at) throw error;
-    // The command counts only the lines with a volume.
-    const n = [1, 2, 3].filter((line) => value(`volume-${line}`).trim() !== '')[Number(at) - 1];
-    throw Object.assign(new Error(why === 'required' ? `Choose Yes or No for whether the containers on line ${n} are designed for a pressurised gas or pump system: containers of 8 to 48 litres need it.`
-      : `Choose ‘Not applicable’ for the pressurised gas or pump system on line ${n}: only containers of 8 to 48 litres take it.`), { field: `pressurised-${n}` });
+    throw exciseRefusal(error, value);
   }
   const a = (/** @type {string | undefined} */ text) => aud(Number(text));
   /** @type {[string, string][]} */

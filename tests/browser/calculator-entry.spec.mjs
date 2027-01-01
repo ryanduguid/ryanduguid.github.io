@@ -123,6 +123,30 @@ for (const [path, kind] of [
   });
 }
 
+test('a cleared Payday Super form gives the due date from the payday and the earnings alone', async ({ page }) => {
+  const form = await open(page, '/tools/business-calculators/sgc-payday/', 'sgc-payday');
+  const field = (name) => form.locator(`[name="${name}"]`);
+  const calculate = () => form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await form.getByRole('button', { name: 'Clear all inputs' }).click();
+  await expect(field('assessment')).toHaveValue('');
+  await expect(field('assumed-rate')).not.toHaveValue('');
+  await expect(field('next-payday')).toBeHidden();
+  await expect(field('determination')).toBeHidden();
+  await field('payday').fill('2027-01-14');
+  await field('earnings').fill('2000');
+  await calculate();
+  await expect(form.locator('output .result-row--principal')).toHaveText('Fund must receive it by (7 business days after payday): Monday 25 January 2027.');
+  await expect(form.locator('.field-error')).toHaveCount(0);
+  // Each date shows, and is asked for, only with the timing that uses it.
+  await form.getByLabel('Out of cycle, ATO determination').check();
+  await expect(field('next-payday')).toBeVisible();
+  await expect(field('determination')).toBeVisible();
+  await calculate();
+  await expect(form.locator('.field-error')).toHaveCount(2);
+  await form.getByLabel('Out of cycle', { exact: true }).check();
+  await expect(field('determination')).toBeHidden();
+});
+
 test('a refused field loses its error once another field settles it', async ({ page }) => {
   const form = await open(page, '/tools/business-calculators/fbt-car/', 'fbt-car');
   const cost = form.locator('[name="cost"]');

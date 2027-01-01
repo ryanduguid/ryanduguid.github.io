@@ -20,13 +20,19 @@ Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 2019-20 2018
 
 First day, if it fell in this year
 
-Enter the year’s defined benefit income in dollars. The tax free and taxed amounts are the tax free components and taxed elements of the income that is concessionally treated: you are 60 or over, or it is a death benefit from someone who died at 60 or over. The untaxed elements are those of the same income. Other defined benefit income is income without that treatment, and it reduces the cap.
+Enter the year’s defined benefit income in dollars. The tax free and taxed amounts are the tax free components and taxed elements of the income that is concessionally treated: you are 60 or over, or it is a death benefit from someone who died at 60 or over. The untaxed elements are those of the same income. Other defined benefit income is income without that treatment, and it reduces the cap. If you enter a first day, count only the other income you received after that day.
 
 Leave the first day blank if the concessional treatment already applied before the year began; otherwise the cap is pro-rated from that day to 30 June.
 
 Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; tax free and taxed $140,000.00; untaxed $0.00; other defined benefit income $0.00. Defined benefit income cap $125,000.00 Tax free and taxed amounts over the cap $15,000.00 Assessable income: 50% of the excess $7,500.00 Untaxed element offset after the reduction $0.00 Cap: the general transfer balance cap of $2,000,000.00 / 16; offset of $0.00 reduced by $1,500.00.
+
+## Sources applied
+
+- The cap and its effects: Income Tax Assessment Act 1997 s 303-4, s 303-2 and s 303-3 on the ATO’s legal database, read 27 November 2026, with LCR 2017/1, read the same day: the sources the australian-accounting defined-benefit-income-cap command cites.
+- The calculator agrees with the command on 192 test cases, refusals included.
+- Supplied by you: the year, the 3 amounts and any first day.
 
 ## How the defined benefit income cap calculator works
 
@@ -58,7 +64,7 @@ Case | Inputs | Result
 The form’s example | 2025-26, tax free and taxed $140,000.00, untaxed $0.00, other $0.00 | Cap $125,000.00, assessable $7,500.00, offset $0.00
 A full year at the 2026-27 cap of $131,250 exactly: nothing over it | 2026-27, tax free and taxed $131,250.00, untaxed $0.00, other $0.00 | Cap $131,250.00, assessable $0.00, offset $0.00
 A dollar over the 2017-18 cap of $100,000: 50 cents assessable | 2017-18, tax free and taxed $100,001.00, untaxed $0.00, other $0.00 | Cap $100,000.00, assessable $0.50, offset $0.00
-Concessional treatment from 1 January 2024 in a 366-day year: the cap is pro-rated and rounded up | 2023-24, tax free and taxed $100,000.00, untaxed $0.00, other $0.00, first day 2024-01-01 | Cap $59,051.00, assessable $20,474.50, offset $0.00
+Concessional treatment from 1 January 2024 in a 366-day year: the cap is pro-rated and rounded up | 2023-24, tax free and taxed $100,000.00, untaxed $0.00, other $0.00, first day 1 January 2024 | Cap $59,051.00, assessable $20,474.50, offset $0.00
 Untaxed elements of $50,000 under the cap keep the full $5,000 offset | 2025-26, tax free and taxed $50,000.00, untaxed $50,000.00, other $0.00 | Cap $125,000.00, assessable $0.00, offset $5,000.00
 Other defined benefit income above the cap reduces it to nil | 2025-26, tax free and taxed $10,000.00, untaxed $10,000.00, other $200,000.00 | Cap $0.00, assessable $5,000.00, offset $0.00
 
@@ -84,6 +90,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997 s 303-4: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-4
+- s 303-2: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-2
+- s 303-3: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-3
+- LCR 2017/1: https://www.ato.gov.au/law/view/document?docid=COG/LCR20171/NAT/ATO/00001
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

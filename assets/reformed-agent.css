@@ -128,6 +128,19 @@
   .page-reformed-agent .ra-bar-svg {
     min-width: 44rem;
   }
+
+  /* The width site.css gives a wide table beside it, so the chart's values show
+     without scrolling wherever the content column has room. */
+  .page-reformed-agent .ra-chart-card {
+    width: min(47rem, 100cqi);
+    margin-inline: 0;
+  }
+}
+
+@media screen and (min-width: 56.0625rem) {
+  .page-reformed-agent .ra-chart-card {
+    width: min(47rem, 100cqi - var(--article-rail) - var(--article-gap));
+  }
 }
 
 .page-reformed-agent .ra-diagram {
