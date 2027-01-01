@@ -266,7 +266,7 @@ later period can go in early: the page may state it second, and the check asks f
 it first from the day it starts. For that day and the next 6, a page that still
 agrees throughout with the row before it also passes, so other pull requests and
 the deployment of `main` carry on whilst the prepared change lands. A page that
-mixes the 2 rows fails, and from the eighth day only the row in force passes.
+mixes figures from the 2 rows fails, and from the eighth day only the row in force passes.
 The daily source-freshness issue above lists the page meanwhile. After a new row or a recheck,
 update the front matter, the page's CSV note and the `/rates/` entry together.
 Last reviewed is this page's editorial check. `date_modified` is the day the

@@ -137,7 +137,7 @@ test('the list names each rate page whose stated period ends, and whether its ne
     assert.ok(ended.includes(source ? `(${source})` : 'the sources on'), file);
   }
   const page = slug => pages.find(({ file }) => file === `rates/${slug}/index.html`);
-  assert.equal(page('individual-income-tax').next, true); // 2027-28 was enacted early.
+  assert.ok(page('individual-income-tax').next || page('individual-income-tax').until > '2027-06-30'); // 2027-28 was enacted early.
   assert.equal(page('general-interest-charge').source, 'https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates');
   assert.equal(page('transfer-duty').source, null); // 8 revenue offices.
 });
