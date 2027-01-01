@@ -201,7 +201,7 @@ function rolloverRefusal(error, value, aud) {
   if (message.startsWith('disregarded must')) return say(message.replace('disregarded must be above nil and at most capital_gain', () => 'Enter a gain to disregard above $0 and at most the capital gain'), 'sb-disregarded');
   if (message.startsWith('earnout_latest_due')) return say('Enter a latest earnout due date on or after the last CGT event.', 'sb-earnout-due');
   if (message.startsWith('transferor_acquired must')) return say('Enter a date the transferor acquired the asset on or before the CGT event date.', 'mb-acquired');
-  if (message.startsWith('The liabilities the company undertakes')) return say(message.replace(/[\d.]+(?=, (?:exceed|allows))/g, (n) => aud(Number(n))), 'co-liabilities');
+  if (message.startsWith('The liabilities the company undertakes')) return say(message.replace(/ ([\d.]+)(?=, (?:exceed|allows))/g, (_, n) => ` ${aud(Number(n))}`), 'co-liabilities');
   if (message.startsWith('facts: assets')) return value('co-assets').trim() ? say('The disposal scope is 1 asset: list only that asset.', 'co-assets') : say('Enter the assets disposed of, one per line.', 'co-assets');
   const outside = periodRefusal(message, { last_cgt_event: value('sb-last-event'), earnout_latest_due: value('sb-earnout-due') });
   if (outside) return say(outside, 'sb-replacement-assets');

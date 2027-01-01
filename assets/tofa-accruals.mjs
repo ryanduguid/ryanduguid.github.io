@@ -446,7 +446,7 @@ export function tofaResult(value, aud) {
   const key = r.method === 'straight_line' ? 'straight_line' : 'compounding';
   /** @type {[string, string][]} */
   const rows = [['Overall gain or loss', money(/** @type {string} */ (r.amounts.overall_gain_or_loss))],
-    ['Rate of return per interval', `${(Number(r.rates.rate_of_return_per_interval) * 100).toFixed(10).replace(/\.?0+$/, '')}%`],
+    ['Rate of return per interval', `${Number((Number(r.rates.rate_of_return_per_interval) * 100).toFixed(10)).toLocaleString('en-AU', { maximumFractionDigits: 10, useGrouping: false })}%`],
     ...years.map((y) => /** @type {[string, string]} */ ([`Gain or loss for ${y.income_year}`, money(/** @type {string} */ (y[key]))]))];
   // The page's chart reads each interval's first day from its cell, so those dates stay as YYYY-MM-DD.
   return { inputs, rows, principal: 2,

@@ -19,7 +19,7 @@ export function result(value, aud) {
     const { message } = /** @type {Error} */ (error);
     if (!message.startsWith('The benefits packaged')) throw error;
     // The largest of the 3 benefits is the one to change.
-    throw fieldError(message, ['type-two', 'type-one', 'meals'].reduce((most, name) => (Number(value(name)) > Number(value(most)) ? name : most)));
+    throw fieldError(message, ['type-one', 'meals'].reduce((most, name) => (Number(value(name)) > Number(value(most)) ? name : most), 'type-two'));
   }
   const rows = [['Benefits packaged, at their taxable value', aud(r.packaged)]];
   if (r.grossedTypeOne) rows.push(['Type 1 benefits grossed up under s 5B(1F), to the dollar', aud(r.grossedTypeOne)]);

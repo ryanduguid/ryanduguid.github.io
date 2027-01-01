@@ -177,7 +177,7 @@ export function debtForgiveness(call) {
   const capital = items(field(fields, 'net_capital_losses').value, 'net_capital_losses', null);
   const spend = items(field(fields, 'expenditures').value, 'expenditures', 'item');
   const bases = items(field(fields, 'cost_bases').value, 'cost_bases', 'associate');
-  const worked = debts.map(netOf);
+  const worked = debts.map((x, i) => netOf(x, i));
   // Section 245-185: investments in associates after the other assets.
   const ordered = [...bases.filter((x) => x.tag === 0), ...bases.filter((x) => x.tag === 1)];
   const sum = (/** @type {bigint[]} */ terms) => terms.reduce((total, t) => total + t, 0n);
