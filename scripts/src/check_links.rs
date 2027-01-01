@@ -1514,7 +1514,7 @@ mod tests {
         let bad = root.path().join("binary.html");
         std::fs::write(&first, r#"<a href="/binary.html#section">link</a>"#).unwrap();
         std::fs::write(&bad, [0xff]).unwrap();
-        let mut say = |_: &str| {};
+        let mut say = |line: &str| panic!("printed {line}"); // LCOV_EXCL_LINE: cannot run in a passing suite: nothing is printed
         let mut network = Network;
         let mut clock = SystemClock;
         let mut checker = Checker::new(root.path().to_owned(), &mut network, &mut clock, &mut say);
@@ -1548,7 +1548,7 @@ mod tests {
             r#"<a href="">empty</a><a href="/missing.html">link</a>"#,
         )
         .expect("write fixture");
-        let mut say = |_: &str| {};
+        let mut say = |line: &str| panic!("printed {line}"); // LCOV_EXCL_LINE: cannot run in a passing suite: nothing is printed
         let mut network = Network;
         let mut clock = SystemClock;
         let mut checker = Checker::new(root.path().to_owned(), &mut network, &mut clock, &mut say);
