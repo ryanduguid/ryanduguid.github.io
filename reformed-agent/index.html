@@ -26,7 +26,7 @@ release_version: "0.25.10"
         <div class="ra-hero__intro">
           <h1>Reformed Agent: a Rust port of Hermes Agent</h1>
           <p class="lead-note">Reformed Agent is an open source autonomous AI agent runtime in Rust that installs as one binary without Python or Node.js. Reformed Agent forks Hermes Agent Ultra, targets functional parity with NousResearch Hermes Agent and runs in the terminal or across 17 chat platforms.</p>
-          <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Release and installation instructions checked <time datetime="2026-12-29">29 December 2026</time>. Current release <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v{{ page.release_version }}">v{{ page.release_version }}</a>. The benchmarks below cover v0.22.0.</p>
+          <p class="page-meta">Published <time datetime="2026-12-07">7 December 2026</time>. Release and installation instructions checked <time datetime="2026-12-29">29 December 2026</time>. Current release <a href="https://github.com/yungSNAT/reformed-agent/releases/tag/v{{ page.release_version }}">v{{ page.release_version }}</a>. The newest benchmark below covers the v0.25.3-main.8071 prerelease.</p>
           <div class="article-actions">
             <a class="button" href="#install">Install v{{ page.release_version }}</a>
             <a href="https://github.com/yungSNAT/reformed-agent">Inspect source on GitHub</a>
@@ -119,12 +119,12 @@ brew install local/reformed/reformed-agent</code></pre>
           </div>
           <dl class="ra-proof-strip">
             <div class="ra-proof-strip__item">
-              <dt>Linux musl binary</dt>
-              <dd>41.49 MiB</dd>
+              <dt>Linux x86-64 binary</dt>
+              <dd>36.70 MiB</dd>
             </div>
             <div class="ra-proof-strip__item">
               <dt>Cold --version</dt>
-              <dd>35.5 ms</dd>
+              <dd>15.6 ms</dd>
             </div>
             <div class="ra-proof-strip__item">
               <dt>Built-in chat adapters</dt>
@@ -150,96 +150,27 @@ brew install local/reformed/reformed-agent</code></pre>
 
           <section id="footprint">
             <h2>Measured footprint and start-up benchmarks</h2>
-            <p>Reformed Agent v0.22.0 shipped the smallest installed payload of the 4 AI agent CLIs measured on Linux x86-64 on 4 December 2026. The extracted static musl executable measured 43,504,416 bytes (41.49 MiB), 18.1% smaller than Hermes Ultra v0.22.0.</p>
-            <p>Every chart below compares measurements that share one scope, date, platform and unit. Full byte sums, SHA-256 hashes and raw timing runs are published in the <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md">installed footprint benchmark</a>.</p>
+            <p>Reformed Agent led mercury-hermes-rust-rewrite v0.5.0 on all 26 scored size, library, start-up, memory and idle CPU rows on Linux x86-64 on 29 December 2026. Its download was 6.5 times smaller, and its gateway was ready 4.4 times sooner from a warm start.</p>
+            <p>The build measured was the v0.25.3-main.8071 prerelease. It also led the other project’s v0.5.0-main.2811 prerelease on all 26 rows. Each chart below compares measurements that share one date, machine, scope and unit. The <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md">installed footprint benchmark</a> has every row, the method, the hashes and the raw timings. It also keeps the earlier runs, including the <a href="https://github.com/yungSNAT/reformed-agent/blob/main/docs/installed-footprint-benchmark.md#all-4-installations">4-tool comparison</a> last checked on 4 December.</p>
 
             <figure class="ra-chart-card">
-              <p class="ra-chart-card__title">Linux x86-64 installed payload (same-scope bytes, 4 December 2026)</p>
-              <p class="ra-chart-card__meta">Lower is smaller. Scratch install homes are excluded here and tabled separately below.</p>
-              <div class="ra-chart-scroll" tabindex="0" role="group" aria-labelledby="ra-payload-title">
-              <svg class="ra-bar-svg" viewBox="0 0 640 168" width="640" height="168" role="img" aria-labelledby="ra-payload-title ra-payload-desc">
-                <title id="ra-payload-title">Installed payload size comparison on Linux x86-64</title>
-                <desc id="ra-payload-desc">Horizontal bar chart comparing installed payload bytes on 4 December 2026: Reformed Agent v0.22.0 at 43.5 MB, Hermes Ultra v0.22.0 at 53.1 MB, OpenClaw v2026.12.1 npm prefix at 577.1 MB and Hermes Agent v0.23.6 install directory at 956.1 MB.</desc>
-                <line class="ra-bar-svg__axis" x1="196" y1="8" x2="196" y2="156" />
-                <text class="ra-bar-svg__label" x="188" y="31" text-anchor="end">Reformed Agent v0.22.0</text>
-                <rect class="ra-bar-svg__track" x="196" y="16" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--winner" x="196" y="16" width="15" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="31">43.5 MB</text>
-
-                <text class="ra-bar-svg__label" x="188" y="69" text-anchor="end">Hermes Ultra v0.22.0</text>
-                <rect class="ra-bar-svg__track" x="196" y="54" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--other" x="196" y="54" width="18" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="69">53.1 MB</text>
-
-                <text class="ra-bar-svg__label" x="188" y="107" text-anchor="end">OpenClaw v2026.12.1</text>
-                <rect class="ra-bar-svg__track" x="196" y="92" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--other" x="196" y="92" width="199" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="107">577.1 MB</text>
-
-                <text class="ra-bar-svg__label" x="188" y="145" text-anchor="end">Hermes Agent v0.23.6</text>
-                <rect class="ra-bar-svg__track" x="196" y="130" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--other" x="196" y="130" width="330" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="145">956.1 MB</text>
-              </svg>
-              </div>
-            </figure>
-
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Linux x86-64 installed payload and scratch home sizes">
-              <table class="facts rate-table--wide">
-                <caption>Four AI agent CLIs measured on Linux x86-64, rechecked 4 December 2026. For Hermes Agent, the scratch home includes the install directory, so the 2 columns cannot be added.</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Tool and version</th>
-                    <th scope="col">Installed payload (bytes)</th>
-                    <th scope="col">Scratch install home (bytes)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Reformed Agent v0.22.0</th>
-                    <td>43,504,416</td>
-                    <td>n/a</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Hermes Ultra v0.22.0</th>
-                    <td>53,130,632</td>
-                    <td>n/a</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">OpenClaw v2026.12.1</th>
-                    <td>577,057,690</td>
-                    <td>319,657,194</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Hermes Agent v0.23.6</th>
-                    <td>956,133,554</td>
-                    <td>3,103,032,091</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h3>Gateway and archive comparison against a comparable Rust rewrite</h3>
-            <p>Reformed Agent v0.22.0 led mercury-hermes-rust-rewrite v0.2.0-main.477 on every measured size, library, start-up, memory and idle CPU row on an Ubuntu 24.04.5 codespace on 4 December 2026, whilst both ran 1 process. Reformed Agent v0.22.0 required an empty home directory to exist before gateway start (fixed on <code>main</code> afterwards).</p>
-
-            <figure class="ra-chart-card">
-              <p class="ra-chart-card__title">Release archive download and warm gateway ready time (4 December 2026)</p>
-              <p class="ra-chart-card__meta">4-core, 16 GiB Ubuntu 24.04.5 codespace (AMD EPYC 9V74). Warm medians of 10 runs after 1 warm-up.</p>
+              <p class="ra-chart-card__title">Release archive download and warm gateway ready time (29 December 2026)</p>
+              <p class="ra-chart-card__meta">4-core, 16 GiB Ubuntu 24.04.5 cloud machine (AMD EPYC 7763). Warm medians of 10 runs after 1 warm-up, with no AI provider set up.</p>
               <div class="ra-chart-scroll" tabindex="0" role="group" aria-labelledby="ra-gw-title">
               <svg class="ra-bar-svg" viewBox="0 0 640 218" width="640" height="218" role="img" aria-labelledby="ra-gw-title ra-gw-desc">
                 <title id="ra-gw-title">Download size and warm gateway start-up comparison</title>
-                <desc id="ra-gw-desc">Two-group horizontal bar chart comparing Reformed Agent v0.22.0 against mercury-hermes-rust-rewrite v0.2.0-main.477: release tar.gz download 19.1 MB versus 110.2 MB, and warm gateway start to HTTP 200 health 61.7 ms versus 186.3 ms.</desc>
+                <desc id="ra-gw-desc">Two-group horizontal bar chart comparing Reformed Agent v0.25.3-main.8071 against mercury-hermes-rust-rewrite v0.5.0: release tar.gz download 18.4 MB versus 119.6 MB, and warm gateway start to HTTP 200 health 21.3 ms versus 94.4 ms.</desc>
                 <text class="ra-bar-svg__group" x="196" y="14">Download archive size (MB)</text>
                 <line class="ra-bar-svg__axis" x1="196" y1="22" x2="196" y2="96" />
                 <text class="ra-bar-svg__label" x="188" y="42" text-anchor="end">Reformed Agent</text>
                 <rect class="ra-bar-svg__track" x="196" y="27" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--winner" x="196" y="27" width="57" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="42">19.1 MB</text>
+                <rect class="ra-bar-svg__fill--winner" x="196" y="27" width="51" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="42">18.4 MB</text>
 
                 <text class="ra-bar-svg__label" x="188" y="80" text-anchor="end">mercury-rs</text>
                 <rect class="ra-bar-svg__track" x="196" y="65" width="330" height="22" rx="2" />
                 <rect class="ra-bar-svg__fill--other" x="196" y="65" width="330" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="80">110.2 MB</text>
+                <text class="ra-bar-svg__value" x="534" y="80">119.6 MB</text>
 
                 <line class="ra-bar-svg__divider" x1="12" y1="108" x2="628" y2="108" />
 
@@ -247,80 +178,127 @@ brew install local/reformed/reformed-agent</code></pre>
                 <line class="ra-bar-svg__axis" x1="196" y1="136" x2="196" y2="210" />
                 <text class="ra-bar-svg__label" x="188" y="156" text-anchor="end">Reformed Agent</text>
                 <rect class="ra-bar-svg__track" x="196" y="141" width="330" height="22" rx="2" />
-                <rect class="ra-bar-svg__fill--winner" x="196" y="141" width="109" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="156">61.7 ms</text>
+                <rect class="ra-bar-svg__fill--winner" x="196" y="141" width="74" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="156">21.3 ms</text>
 
                 <text class="ra-bar-svg__label" x="188" y="194" text-anchor="end">mercury-rs</text>
                 <rect class="ra-bar-svg__track" x="196" y="179" width="330" height="22" rx="2" />
                 <rect class="ra-bar-svg__fill--other" x="196" y="179" width="330" height="22" rx="2" />
-                <text class="ra-bar-svg__value" x="534" y="194">186.3 ms</text>
+                <text class="ra-bar-svg__value" x="534" y="194">94.4 ms</text>
               </svg>
               </div>
             </figure>
 
             <div class="table-scroll" tabindex="0" role="region" aria-label="Gateway and archive comparison against mercury-hermes-rust-rewrite">
               <table class="facts rate-table--wide">
-                <caption>Measured on 4 December 2026 on 1 machine. The comparison reflects what each release ships, not equal feature sets.</caption>
+                <caption>Measured on 29 December 2026 on 1 machine. The comparison reflects what each release ships, not equal feature sets. An earlier run that day tied on idle CPU, where 0.1% is the smallest difference the test can measure.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Measure</th>
-                    <th scope="col">Reformed Agent v0.22.0</th>
-                    <th scope="col">mercury-hermes-rust-rewrite v0.2.0-main.477</th>
+                    <th scope="col">Reformed Agent v0.25.3-main.8071</th>
+                    <th scope="col">mercury-hermes-rust-rewrite v0.5.0</th>
                     <th scope="col">Ratio</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row">Release download (.tar.gz)</th>
-                    <td>19,111,557 B</td>
-                    <td>110,172,279 B</td>
-                    <td>5.8x</td>
+                    <td>18,435,118 B</td>
+                    <td>119,641,065 B</td>
+                    <td>6.5x</td>
                   </tr>
                   <tr>
                     <th scope="row">Extracted install size (files)</th>
-                    <td>43,238,136 B (1 file)</td>
-                    <td>266,899,713 B (3,004 files)</td>
-                    <td>6.2x</td>
+                    <td>38,483,312 B (1 file)</td>
+                    <td>290,728,011 B (3,017 files)</td>
+                    <td>7.6x</td>
                   </tr>
                   <tr>
-                    <th scope="row">Extra system libraries</th>
-                    <td>None beyond libc, libm, libgcc_s</td>
-                    <td>158 packages (542,087,168 B)</td>
+                    <th scope="row">Shared libraries needed</th>
+                    <td>3</td>
+                    <td>69 (43 for display or sound)</td>
+                    <td>23.0x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Extra system packages</th>
+                    <td>None</td>
+                    <td>133 packages (426,426,368 B)</td>
                     <td>n/a</td>
                   </tr>
                   <tr>
-                    <th scope="row">Gateway cold health median</th>
-                    <td>0.4247 s</td>
-                    <td>0.6901 s</td>
-                    <td>1.6x</td>
+                    <th scope="row">--version cold median</th>
+                    <td>15.6 ms</td>
+                    <td>218.0 ms</td>
+                    <td>14.0x</td>
                   </tr>
                   <tr>
-                    <th scope="row">Gateway warm health median</th>
-                    <td>0.0617 s</td>
-                    <td>0.1863 s</td>
-                    <td>3.0x</td>
+                    <th scope="row">--version warm median</th>
+                    <td>2.3 ms</td>
+                    <td>15.6 ms</td>
+                    <td>6.7x</td>
                   </tr>
                   <tr>
-                    <th scope="row">Gateway RSS (15 s after ready)</th>
-                    <td>23,268 KiB</td>
-                    <td>41,876 KiB</td>
-                    <td>1.8x</td>
+                    <th scope="row">Gateway cold start median (range)</th>
+                    <td>171.7 ms (163.6 to 900.0)</td>
+                    <td>545.2 ms (513.9 to 1,464.8)</td>
+                    <td>3.2x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gateway warm start median (range)</th>
+                    <td>21.3 ms (21.0 to 22.6)</td>
+                    <td>94.4 ms (90.7 to 100.6)</td>
+                    <td>4.4x</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gateway memory 15 s after ready, median (range)</th>
+                    <td>25,332 KiB (25,072 to 25,500)</td>
+                    <td>49,680 KiB (49,520 to 49,712)</td>
+                    <td>2.0x</td>
                   </tr>
                   <tr>
                     <th scope="row">Idle CPU over 10 s (3 runs)</th>
                     <td>0.0, 0.0, 0.0%</td>
-                    <td>0.2, 0.1, 0.2%</td>
+                    <td>0.1, 2.3, 0.0%</td>
                     <td>n/a</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
+            <h3>Against Hermes Agent and OpenClaw</h3>
+            <p>Reformed Agent v0.22.0 was 25.3 times smaller once installed than Hermes Agent v1.0.2, and 14.0 times smaller than OpenClaw v2026.12.8, on Linux x86-64 on 12 December 2026.</p>
+
+            <figure class="ra-chart-card">
+              <p class="ra-chart-card__title">Linux x86-64 installed payload (same-scope bytes, 12 December 2026)</p>
+              <p class="ra-chart-card__meta">Lower is smaller. Scratch install homes and OpenClaw’s Node.js runtime are left out.</p>
+              <div class="ra-chart-scroll" tabindex="0" role="group" aria-labelledby="ra-payload-title">
+              <svg class="ra-bar-svg" viewBox="0 0 640 130" width="640" height="130" role="img" aria-labelledby="ra-payload-title ra-payload-desc">
+                <title id="ra-payload-title">Installed payload size comparison on Linux x86-64</title>
+                <desc id="ra-payload-desc">Horizontal bar chart comparing installed payload bytes on 12 December 2026: Reformed Agent v0.22.0 at 43.5 MB, OpenClaw v2026.12.8 npm prefix at 607.0 MB and Hermes Agent v1.0.2 install directory at 1,100.7 MB.</desc>
+                <line class="ra-bar-svg__axis" x1="196" y1="8" x2="196" y2="118" />
+                <text class="ra-bar-svg__label" x="188" y="31" text-anchor="end">Reformed Agent v0.22.0</text>
+                <rect class="ra-bar-svg__track" x="196" y="16" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--winner" x="196" y="16" width="13" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="31">43.5 MB</text>
+
+                <text class="ra-bar-svg__label" x="188" y="69" text-anchor="end">OpenClaw v2026.12.8</text>
+                <rect class="ra-bar-svg__track" x="196" y="54" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="54" width="182" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="69">607.0 MB</text>
+
+                <text class="ra-bar-svg__label" x="188" y="107" text-anchor="end">Hermes Agent v1.0.2</text>
+                <rect class="ra-bar-svg__track" x="196" y="92" width="330" height="22" rx="2" />
+                <rect class="ra-bar-svg__fill--other" x="196" y="92" width="330" height="22" rx="2" />
+                <text class="ra-bar-svg__value" x="534" y="107">1,100.7 MB</text>
+              </svg>
+              </div>
+            </figure>
+
             <h3>Offline CLI start-up and peak RSS</h3>
-            <p>Reformed Agent started <code>--version</code> in 35.5 ms cold and 4.6 ms warm on an offline Linux x86-64 Ryzen 7 4800H machine on 13 November 2026, and in 46.7 ms cold and 5.2 ms warm under higher machine load on 15 November 2026. Both tables reflect 1 machine and measure CLI start-up rather than model inference speed.</p>
+            <p>A Reformed Agent build 3 commits after v0.25.2 started <code>--version</code> in 56.9 ms cold and 3.1 ms warm on 18 December 2026, against 1,312.6 ms and 566.4 ms for Hermes Agent. These figures measure CLI start-up on 1 machine, not model speed.</p>
             <div class="table-scroll" tabindex="0" role="region" aria-label="Offline CLI start-up and peak RSS benchmarks">
               <table class="facts rate-table--wide">
-                <caption>Medians of 5 cold runs (page cache dropped) and 10 warm runs in an offline network namespace. The 13 November run (load 2.35 to 2.46) and 15 November run (load 5.28 to 7.19) are kept separate.</caption>
+                <caption>Medians in an offline network namespace on a Linux machine with 16 CPU threads. The 18 December test had 15 cold and 15 warm runs of builds just after v0.25.2 and Hermes Agent v1.0.6. The 12 December test had 5 cold and 10 warm. Compare tools within one date only.</caption>
                 <thead>
                   <tr>
                     <th scope="col">Run and tool</th>
@@ -331,28 +309,34 @@ brew install local/reformed/reformed-agent</code></pre>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">13 Nov: Reformed Agent (5cdde8fd)</th>
-                    <td>35.5 ms</td>
-                    <td>4.6 ms</td>
-                    <td>13.9 MiB</td>
+                    <th scope="row">18 Dec: Reformed Agent (25dc0470)</th>
+                    <td>56.9 ms</td>
+                    <td>3.1 ms</td>
+                    <td>5.5 MiB</td>
                   </tr>
                   <tr>
-                    <th scope="row">13 Nov: Hermes Agent v0.23.1</th>
-                    <td>881 ms</td>
-                    <td>353 ms</td>
+                    <th scope="row">18 Dec: Hermes Agent (a4c1df0f)</th>
+                    <td>1,312.6 ms</td>
+                    <td>566.4 ms</td>
+                    <td>36.2 MiB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">12 Dec: Reformed Agent v0.22.0</th>
+                    <td>60.1 ms</td>
+                    <td>5.8 ms</td>
+                    <td>7.8 MiB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">12 Dec: Hermes Agent v1.0.2</th>
+                    <td>1,544.6 ms</td>
+                    <td>610.5 ms</td>
                     <td>36.5 MiB</td>
                   </tr>
                   <tr>
-                    <th scope="row">15 Nov: Reformed Agent (a9fa2077)</th>
-                    <td>46.7 ms</td>
-                    <td>5.2 ms</td>
-                    <td>12.4 MiB</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">15 Nov: OpenClaw v2026.11.3</th>
-                    <td>577 ms</td>
-                    <td>98.2 ms</td>
-                    <td>65.8 MiB</td>
+                    <th scope="row">12 Dec: OpenClaw v2026.12.8</th>
+                    <td>345.2 ms</td>
+                    <td>76.7 ms</td>
+                    <td>55.9 MiB</td>
                   </tr>
                 </tbody>
               </table>
@@ -676,7 +660,7 @@ reformed --version</code></pre>
         "description": "Install Reformed Agent v{{ page.release_version }} on Linux, macOS or Windows. The Rust CLI runs without Python or Node.js and supports 17 chat platforms and MCP.",
         "inLanguage": "en-AU",
         "datePublished": "2026-12-07",
-        "dateModified": "2026-12-25",
+        "dateModified": "2027-01-02",
         "license": "https://duguid.com.au/privacy/#licences",
         "isPartOf": { "@id": "https://duguid.com.au/#website" },
         "author": {
@@ -698,7 +682,7 @@ reformed --version</code></pre>
         "url": "https://duguid.com.au/reformed-agent/",
         "description": "A Rust port of Hermes Agent and fork of Hermes Agent Ultra that installs as a single binary without Python or Node.js. The linked MIT License covers fork contributions only; upstream-authored work retains its own terms.",
         "softwareVersion": "{{ page.release_version }}",
-        "dateModified": "2026-12-25",
+        "dateModified": "2027-01-02",
         "codeRepository": "https://github.com/yungSNAT/reformed-agent",
         "downloadUrl": "https://github.com/yungSNAT/reformed-agent/releases/tag/v{{ page.release_version }}",
         "releaseNotes": "https://github.com/yungSNAT/reformed-agent/releases/tag/v{{ page.release_version }}",
