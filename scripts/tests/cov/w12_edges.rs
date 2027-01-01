@@ -271,11 +271,10 @@ fn check_seo_run_logs_description_length_warning() {
 
     // A page that can't be read stops the run after the pages before it.
     let checked: String = stdout
-        .lines()
-        .filter(|line| line.starts_with("checked ") && line.ends_with(".html"))
-        .map(|line| format!("{line}\n"))
+        .split_inclusive('\n')
+        .filter(|line| line.starts_with("checked ") && line.trim_end().ends_with(".html"))
         .collect();
-    assert!(checked.contains("checked index.html\n"), "{stdout}");
+    assert!(checked.contains("checked index.html"), "{stdout}");
     std::fs::write(root.join("zz.html"), [0xff]).unwrap();
     let output = std::process::Command::new(env!("CARGO_BIN_EXE_site-tools"))
         .arg("check_seo")
