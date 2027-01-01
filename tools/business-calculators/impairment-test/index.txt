@@ -36,6 +36,11 @@ The cash flows, the rate and each floor are your estimates. A year left blank be
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; cash flows $100.00 at 10%; fair value less costs of disposal $700.00; Goodwill (goodwill) $200.00; Plant $600.00 floor $550.00; Building $400.00. Impairment loss $500.00 Recoverable amount $700.00 Value in use $90.91 Carrying amount $1,200.00 Goodwill impairment $200.00 Other assets impairment $300.00 Loss left once every asset is at its floor $0.00
 
+## Sources applied
+
+- AASB 136 Impairment of Assets: the compilation no. 4 of 27 February 2026 and compilation no. 5, paragraphs 18, 30, 31, 33, 39, 55, 59, 60, 62, 81, 104, 105, 108 and A21 and Appendix C, read 30 November 2026.
+- Supplied by you: the cash flows, terminal value and pre-tax rate, fair value less costs of disposal, and each asset's carrying amount and floor.
+
 ## How the impairment test calculator works
 
 The calculator tests one asset or cash-generating unit under AASB 136. Value in use is each year's pre-tax cash flow and the terminal value discounted at one pre-tax rate to the start of year 1 (paragraphs 30, 31, 33, 39, 55 and A21). Recoverable amount is the higher of value in use and fair value less costs of disposal, where you enter one (paragraph 18). When it is below the carrying amount, the difference is an impairment loss (paragraph 59). The loss reduces goodwill first, then the other assets pro rata by carrying amount, none below its floor; what one asset cannot take passes to the others (paragraphs 104 and 105). A loss left once every asset is at its floor is shown apart: for a unit it is recognised as a liability only if another Standard requires it (paragraph 108; paragraph 62 says the same of a single asset). Each asset's share is rounded to the cent so the shares add up to the loss.
@@ -96,6 +101,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- compilation no. 4 of 27 February 2026: https://standards.aasb.gov.au/aasb-136-jan-2026
+- compilation no. 5: https://standards.aasb.gov.au/aasb-136-jan-2026-0
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/impairment-test/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

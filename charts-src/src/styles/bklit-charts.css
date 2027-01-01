@@ -397,8 +397,15 @@
 }
 
 @media (forced-colors: active) {
+  /* A contrast theme leaves SVG alone, so the chart takes the theme's text and page colours here. */
   .bklit-chart-root {
     forced-color-adjust: auto;
+    --colour-ink: CanvasText;
+    --colour-ink-soft: CanvasText;
+    --colour-ink-mid: CanvasText;
+    --colour-alert: CanvasText;
+    --colour-pass: CanvasText;
+    --colour-paper: Canvas;
   }
 
   .bklit-chart-root .bg-chart-tooltip-background,

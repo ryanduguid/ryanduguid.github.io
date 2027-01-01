@@ -40,6 +40,14 @@ Stated capital proceeds, optional (AUD)
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; Subdivision 126-A marriage or relationship breakdown; individual, event A1 on 3 November 2025, court order; ordinary asset acquired 14 May 2012; cost base $10,000.00, reduced cost base $10,000.00; capital proceeds $25,000.00. Transferee first element of cost base $10,000.00 Transferee first element of reduced cost base $10,000.00 Transferee acquisition date 3 November 2025 Acquisition date for CGT discount 14 May 2012 Asset character carried ordinary Disregarded capital gain $15,000.00 Disregarded capital loss $0.00 ITAA 1997 s 126-5(5) (and s 126-15(1)): the first element of the transferee's cost base and reduced cost base is the transferor's cost base and reduced cost base when the transferee acquired the asset; Where the asset is a dwelling, ss 118-178 and 118-180 decide how the transferor's use counts towards the transferee's main residence exemption; this worksheet does not apply them.
 
+## Sources applied
+
+- The law: Parts 3-1, 3-3 and 3-80 of the Income Tax Assessment Act 1997 (Compilation No. 268, 1 October 2026 to 30 November 2026), read 1 December 2026. From 2027-28, Schedule 1 to the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (Act No. 49 of 2026) amends CGT settings, so this calculator covers 2020-21 to 2026-27.
+- Marriage or relationship breakdown (Subdivision 126-A): section 126-5, section 126-15, section 126-25 and section 115-30 (and main residence rules in section 118-178 and section 118-180, outside the calculation), read 1 December 2026.
+- Small business roll-over (Subdivision 152-E): section 152-410, section 152-415, section 104-190, section 104-197 (CGT event J5), section 104-198 (CGT event J6), section 104-185 (CGT event J2, outside the calculation) and section 115-25, read 1 December 2026. Eligibility under Subdivision 152-A is checked separately by the small business CGT concessions checker.
+- Wholly-owned company (Subdivision 122-A): section 122-15, section 122-20, section 122-25, section 122-35, section 122-40, section 122-50, section 122-70 and section 115-34, read 1 December 2026.
+- Out-of-scope roll-overs verified 1 December 2026: Subdivision 122-B (section 122-125), Division 124 (section 124-70 and Subdivision 124-M section 124-780) and Division 615 (section 615-5).
+
 ## How the CGT roll-overs calculator works
 
 The CGT roll-overs calculator works out the cost bases, disregarded capital gains or losses and acquisition dates for one chosen CGT roll-over in 2020-21 to 2026-27. You select Subdivision 126-A, Subdivision 152-E or Subdivision 122-A and confirm that the underlying statutory conditions are met.
@@ -108,7 +116,34 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
+- Treasury Laws Amendment (Tax Reform No. 1) Act 2026: https://www.legislation.gov.au/C2026A00049/asmade/text
+- section 126-5: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/126-5
+- section 126-15: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/126-15
+- section 126-25: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/126-25
+- section 115-30: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/115-30
+- section 118-178: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/118-178
+- section 118-180: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/118-180
+- section 152-410: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/152-410
+- section 152-415: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/152-415
+- section 104-190: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/104-190
+- section 104-197: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/104-197
+- section 104-198: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/104-198
+- section 104-185: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/104-185
+- section 115-25: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/115-25
 - small business CGT concessions checker: https://duguid.com.au/tools/business-calculators/cgt-concessions/
+- section 122-15: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/122-15
+- section 122-20: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/122-20
+- section 122-25: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/122-25
+- section 122-35: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/122-35
+- section 122-40: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/122-40
+- section 122-50: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/122-50
+- section 122-70: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/122-70
+- section 115-34: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/115-34
+- section 122-125: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/122-125
+- section 124-70: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/124-70
+- section 124-780: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/124-780
+- section 615-5: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/615-5
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/cgt-rollover/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

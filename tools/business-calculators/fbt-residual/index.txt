@@ -20,6 +20,12 @@ Leave s 62 at $0 unless confirmed across eligible in-house benefits.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: FBT year ending 31 March 2027, in-house identical public offering, 75% of lowest public price, non-period, valuation amount $1,000.00, employee contribution $100.00, in-house reduction left $0.00, Type 1 gross-up. Statutory valuation rule s 48(a) Value before contribution $750.00 Employee contribution applied $100.00 Excess contribution $0.00 Value after contribution $650.00 In-house reduction, section 62 $0.00 Taxable value $650.00 Section 58P minor benefit Not available (in-house residual benefit, s 58P(1)(c)) Grossed-up taxable value (Type 1) $1,352.14 FBT at 47% $635.51 In-house residual fringe benefits do not qualify for the section 58P minor benefits exemption regardless of value (paragraph 58P(1)(c)). The $1,000 in-house reduction in section 62 is for all of the employee’s in-house fringe benefits in the year together. Does not apply the section 52 otherwise deductible rule or assess sections 47 and 47A exemptions, which require separate eligibility review. Type 1 gross-up requires employer or provider GST credit entitlement for providing the benefit, not merely GST on an invoice.
 
+## Sources applied
+
+- Division 12 (ss 45 to 52), ss 5B, 58P, 62 and 149A, Fringe Benefits Tax Assessment Act 1986 (Compilation No. 97, C2026C00332, 1 July 2026), read 15 December 2026.
+- ATO FBT guide, ch 18 and TR 2007/12, read 15 December 2026.
+- 47% FBT rate, Type 1 (2.0802) and Type 2 (1.8868), FBT rate table; exact ratios rounded half up to the cent.
+
 ## How the FBT residual fringe benefits calculator works
 
 The FBT residual fringe benefits calculator values one residual fringe benefit for 1 April 2026 to 31 March 2027 under Division 12 (sections 45 to 52) of the Fringe Benefits Tax Assessment Act 1986. Residual benefits cover employment-related benefits outside Divisions 2 to 11, such as non-car vehicles, employer services or employer-paid memberships.
@@ -87,10 +93,13 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Fringe Benefits Tax Assessment Act 1986: https://www.legislation.gov.au/C2004A03280/latest/text
+- ATO FBT guide, ch 18: https://www.ato.gov.au/law/view/document?docid=SAV/FBTGEMP/00019
+- TR 2007/12: https://www.ato.gov.au/law/view/document?docid=TXR/TR200712/NAT/ATO/00001
+- FBT rate table: https://duguid.com.au/rates/fbt-rate/
 - FBT return calculator: https://duguid.com.au/tools/business-calculators/fbt-return/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fbt-residual/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- FBT rate and gross-up rates: https://duguid.com.au/rates/fbt-rate/
 - FBT property calculator: https://duguid.com.au/tools/business-calculators/fbt-property/

@@ -23,10 +23,10 @@
     {"title":"ATO, Lodgment and payment dates on weekends or public holidays (last updated 1 July 2026)","url":"https://www.ato.gov.au/tax-and-super-professionals/for-tax-professionals/prepare-and-lodge/registered-agent-lodgment-program/lodgment-and-payment-dates-on-weekends-or-public-holidays","read":"2026-12-07"}
   ],
   "unresolved_days": [
-    {"date":"2026-09-28","name":"King’s Birthday","jurisdictions":["WA"],"reason":"LOCAL_SUBSTITUTE_UNRESOLVED","checked_at":"2026-12-07"},
+    {"date":"2026-09-28","name":"King's Birthday","jurisdictions":["WA"],"reason":"LOCAL_SUBSTITUTE_UNRESOLVED","checked_at":"2026-12-07"},
     {"date":"2026-11-03","name":"Melbourne Cup Day","jurisdictions":["VIC"],"reason":"LOCAL_SUBSTITUTE_UNRESOLVED","checked_at":"2026-12-07"},
     {"date":"2026-12-24","name":"Christmas Eve evening","jurisdictions":["NT","QLD","SA"],"reason":"PART_DAY_UNRESOLVED","checked_at":"2026-11-23"},
-    {"date":"2026-12-31","name":"New Year’s Eve evening","jurisdictions":["NT","SA"],"reason":"PART_DAY_UNRESOLVED","checked_at":"2026-11-23"}
+    {"date":"2026-12-31","name":"New Year's Eve evening","jurisdictions":["NT","SA"],"reason":"PART_DAY_UNRESOLVED","checked_at":"2026-11-23"}
   ],
   "non_business_days": [
     {
@@ -373,6 +373,7 @@
       "date": "2027-04-25",
       "name": "ANZAC Day",
       "jurisdictions": [
+        "ACT",
         "NSW",
         "SA",
         "TAS",

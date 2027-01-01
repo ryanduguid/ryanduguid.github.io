@@ -50,7 +50,9 @@ Average borrowed securities amount (AUD) Average cost-free debt capital (AUD) Av
 
 Average controlled foreign entity debt (AUD) Average controlled foreign entity equity (AUD)
 
-Average non-debt liabilities (AUD) Average zero-capital amount (AUD) Average associate entity excess amount (AUD) Average on-lent amount (AUD)
+Average non-debt liabilities (AUD)
+
+Average zero-capital amount (AUD) Average associate entity excess amount (AUD) Average on-lent amount (AUD)
 
 Worldwide gearing figures (optional, s 820-110)
 
@@ -61,6 +63,12 @@ Calculate
 Enter the year’s average values (Subdivision 820-G) and stated facts as established, in AUD. Debt deductions must already reflect Subdivision 820-EAA (s 820-31), which applies to income years starting on or after 1 July 2024.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; maximum allowable debt test; an outward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bonds $8,000,000.00, Loan $800,000.00; debt deductions with associates $50,000,000.00; not an inward investment vehicle; average debt capital $110,000,000.00; average associate entity debt $5,000,000.00; controlled foreign entity debt $9,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $160,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $5,000,000.00; controlled foreign entity equity $6,000,000.00; non-debt liabilities $5,000,000.00; zero-capital amount $4,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; average worldwide debt $120,000,000.00; average worldwide equity $40,000,000.00. Debt deductions disallowed $100,000.00 Debt deductions allowed $8,700,000.00 Debt deductions $8,800,000.00 Adjusted average debt $96,000,000.00 Total debt base $121,000,000.00 Total debt amount $117,437,500.00 On-lent base $95,000,000.00 Adjusted on-lent amount $87,000,000.00 Safe harbour debt amount $87,000,000.00 Worldwide gearing debt amount $94,750,000.00 Maximum allowable debt $94,750,000.00 Excess debt $1,250,000.00 Average debt $110,000,000.00 Worldwide gearing ratio 3 Exemption None
+
+## Sources applied
+
+- Subdivisions 820-B to 820-E and the exemptions: sections 820-35, 820-37, 820-39, 820-85 to 820-115, 820-185 to 820-220, 820-300 to 820-325, 820-395 to 820-415 and 820-427A of the Income Tax Assessment Act 1997, compilation 268 (C2026C00471), read 2 December 2026.
+- Treasury Laws Amendment (Financial Reporting System Reform) Act 2026 (C2026A00061, Schedule 1 items 41 to 45, commenced 1 December 2026) and Schedule 2 items 144 to 146 of C2024A00023, read 2 December 2026.
+- Supplied by you: the year, the entity class, the test and each stated average, statement figure or capital amount.
 
 ## How the thin capitalisation calculator for financial entities and ADIs works
 
@@ -119,6 +127,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
+- Treasury Laws Amendment (Financial Reporting System Reform) Act 2026: https://www.legislation.gov.au/C2026A00061/latest/text
+- C2024A00023: https://www.legislation.gov.au/C2024A00023/latest/text
 - thin capitalisation calculator: https://duguid.com.au/tools/business-calculators/thin-capitalisation/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/thin-capitalisation-financial-adi/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

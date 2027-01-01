@@ -77,6 +77,83 @@ test('invalid preferences, fragments and files do not inject markup or replace i
   health.assertHealthy();
 });
 
+const loanAddress = (inputs) => '/tools/business-calculators/loan/#' + new URLSearchParams({ v: '1', calc: 'loan', 'f.solve': 'payment',
+  'f.amount': '111111', 'f.rate': '7.5', 'f.payments': '60', 'f.balloon': '18000', 'f.balloon-kind': 'amount', 'f.frequency': 'monthly',
+  'f.timing': 'arrears', 'f.start': '2026-07-01', ...inputs });
+
+test('a second share link opened in the same tab replaces the first, and back returns to it', async ({ page }) => {
+  await page.goto(loanAddress({}));
+  const form = page.locator('#loan form');
+  const output = form.locator('output');
+  await expect(output).toContainText('amount financed $111,111.00');
+  await page.goto(loanAddress({ 'f.amount': '222222' }));
+  await expect(output).toContainText('amount financed $222,222.00');
+  await expect(form.locator('[name=amount]')).toHaveValue('222222');
+  await page.goBack();
+  await expect(output).toContainText('amount financed $111,111.00');
+  // A link to a heading is no scenario, so it leaves the visitor's own figures alone.
+  await form.locator('[name=amount]').fill('333333');
+  await page.evaluate(() => { location.hash = '#main'; });
+  await expect(output).toContainText('Previous result. Inputs changed.');
+  await expect(form.locator('[name=amount]')).toHaveValue('333333');
+  // Back from that heading returns to the scenario already open, so the figures stay.
+  await page.goBack();
+  await expect.poll(() => new URL(page.url()).hash).toContain('calc=');
+  await expect(form.locator('[name=amount]')).toHaveValue('333333');
+  await expect(output).toContainText('Previous result. Inputs changed.');
+});
+
+test('the address of a shared scenario follows a new result, and an address without one stays as it was', async ({ page }) => {
+  const form = page.locator('#loan form');
+  const output = form.locator('output');
+  const amount = form.locator('[name=amount]');
+  const calculate = () => form.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await page.goto(loanAddress({}));
+  await expect(output).toContainText('amount financed $111,111.00');
+  const opened = await page.evaluate(() => history.length);
+  await amount.fill('222222');
+  await calculate();
+  await expect(output).toContainText('amount financed $222,222.00');
+  expect(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('f.amount')).toBe('222222');
+  expect(await page.evaluate(() => history.length)).toBe(opened);
+  await page.reload();
+  await expect(output).toContainText('amount financed $222,222.00');
+
+  // Inputs that no link can hold leave the page's own address, not the earlier figures.
+  await page.evaluate(() => { URLSearchParams.prototype.toString = () => 'x'.repeat(100_000); });
+  await calculate();
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
+
+  await page.goto('/tools/business-calculators/loan/?from=test');
+  await waitForCalculator(form);
+  for (const hash of ['', '#main', '#v=1&calc=gst']) {
+    await page.evaluate((next) => history.replaceState(null, '', location.pathname + location.search + next), hash);
+    await amount.fill('333333');
+    await calculate();
+    await expect(output).toContainText('amount financed $333,333.00');
+    expect(page.url()).toMatch(new RegExp(`/loan/\\?from=test${hash}$`)); // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- a fixed fragment from this test
+  }
+});
+
+test('a share link that cannot be used says so in the result, in place of the example', async ({ page }) => {
+  // A year kept on the device changes the form after the link is refused.
+  await page.addInitScript(() => localStorage.setItem('duguid:income-year', '2025-26'));
+  for (const [address, id, reason] of [
+    [loanAddress({ 'f.amount': '99999999999' }), 'loan', 'Value for Amount financed (AUD) exceeds the allowed maximum (1000000000).'],
+    [loanAddress({ 'f.gone': '1' }), 'loan', 'Unsupported or excluded field in share link.'],
+    ['/tools/individual-tax/income-tax/#v=1&calc=income-tax&f.gone=1', 'income-tax', 'Unsupported or excluded field in share link.'],
+  ]) {
+    await page.goto(address);
+    const form = page.locator(`#${id} form`);
+    await waitForCalculator(form);
+    await expect(form.locator('output')).toHaveText(`This shared link could not be opened. ${reason}`);
+    await expect(form.locator('.calc-utility-status')).toHaveText(reason);
+    await form.getByRole('button', { name: 'Calculate', exact: true }).click();
+    await expect(form).toHaveAttribute('data-calculated', 'true');
+    await expect(form.locator('output')).not.toContainText('could not be opened');
+  }
+});
+
 for (const theme of ['dark', 'light']) {
   test(`collection cards preserve text contrast on hover, press and focus in ${theme} mode`, async ({ page }, testInfo) => {
     test.skip(projectKind(testInfo) !== 'desktop', 'Hover requires a pointer');
@@ -373,7 +450,7 @@ test('the SGC notice names only the figures of the chosen law, and links and fil
   await form.getByLabel('Lodged in the approved form', { exact: true }).check();
   await expect(field('disclosed')).toBeVisible();
   await calculate();
-  await expect(notice).toContainText('Disclosure date 30 July 2026');
+  await expect(notice).toContainText('Disclosure date 25 Aug 2026');
   for (const { legend, fields } of await visibleGroups()) expect(fields, legend).toBeGreaterThan(0);
 
   await form.getByLabel('Quarterly, 2022-23 to 2025-26').check();
@@ -508,8 +585,7 @@ test('the example notice follows clearing, reloading, saved years, scenarios and
   const loan = page.locator('#loan form');
   await waitForCalculator(loan);
   await page.goto('/tools/business-calculators/loan/#' + new URLSearchParams({ v: '1', calc: 'loan', 'f.amount': '70000' }));
-  await page.reload();
-  await waitForCalculator(loan);
+  await expect(loan.locator('.calc-utility-status')).toContainText('Shared scenario loaded.');
   await loan.getByRole('button', { name: 'Calculate', exact: true }).click();
   const loanNotice = loan.locator('.example-values');
   await expect(loanNotice).toContainText('Number of payments 60, Balloon or residual due at the end of the term $18,000,');

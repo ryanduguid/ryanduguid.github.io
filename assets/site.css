@@ -1258,6 +1258,18 @@ caption {
   min-width: 44rem;
 }
 
+@media screen {
+  /* The payment date and condition columns hold sentences. A narrow column of them
+     makes each row so tall that the columns beside it look blank. */
+  .tool-table--conditions :is(th, td):nth-child(3) {
+    min-width: 12rem;
+  }
+
+  .tool-table--conditions :is(th, td):nth-child(4) {
+    min-width: 18rem;
+  }
+}
+
 /* Prose stops at the 56ch measure, but the scroll box of a wide table may
    take up to 47rem, the width it had beside the old 68ch measure, so every
    column shows wherever the content column has room. The article grid and a shell holding
@@ -2948,6 +2960,16 @@ input:is([type="radio"], [type="checkbox"]):focus-visible {
   outline-width: 0.1875rem;
 }
 
+/* A refused field scrolls into view by its label, and a refused choice by its group,
+   so keep room below each for the box and the message. */
+label {
+  scroll-margin-bottom: 9rem;
+}
+
+fieldset {
+  scroll-margin-bottom: 4rem;
+}
+
 .field {
   display: grid;
   /* With a template column, WebKit makes a fieldset's legend a grid item and adds a gap below it. */
@@ -3724,10 +3746,10 @@ button.bonus-remove {
 
   /* Printed calculator working ends with a blank sign-off for its reviewer. */
   body:has(form[data-calculator], #calc-form) .site-footer__inner::after {
-    content: "Reviewer: ____________________\A Review date: ____________________";
+    content: "Reviewer: ____________________   Review date: ____________________";
     display: block;
-    margin-top: var(--space-5);
-    white-space: pre-line;
+    margin-top: var(--space-2);
+    white-space: pre-wrap;
   }
 
   .byline a[href^="https://"]::after,
@@ -4086,6 +4108,14 @@ button.site-nav-toggle:focus-visible {
   button.site-nav-toggle[aria-expanded="true"] {
     outline: 1px solid Highlight;
     outline-offset: -1px;
+  }
+  /* A contrast theme leaves SVG alone, so the chart takes the theme's text and page colours here. */
+  .cash-chart {
+    --colour-ink: CanvasText;
+    --colour-ink-soft: CanvasText;
+    --colour-ink-mid: CanvasText;
+    --colour-alert: CanvasText;
+    --colour-paper: Canvas;
   }
   .cash-chart__option:has(:checked) {
     forced-color-adjust: none;

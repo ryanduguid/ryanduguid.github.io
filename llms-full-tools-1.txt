@@ -813,7 +813,7 @@ Source: https://duguid.com.au/tools/coal-lsl-levy/
 
 The coal mining long service leave (Coal LSL) levy is 2.7% of monthly eligible wages. Section 3B has separate base rate, annual salary and casual branches. The base rate branch uses the greater of Formula A and Formula B.
 
-Source assets/levy.mjs at revision 7dde1f4 in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
+Source assets/levy.mjs at revision c63c5c9 in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
 
 The current website code uses the Apache License 2.0.
 
@@ -980,9 +980,9 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 ## Links
 
-- 7dde1f4: https://github.com/ryanduguid/ryanduguid.github.io/commit/7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9
+- c63c5c9: https://github.com/ryanduguid/ryanduguid.github.io/commit/c63c5c956d9b9f8ea1d8fda2e6513c29abb21e4d
 - ryanduguid.github.io: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/assets
-- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/c63c5c956d9b9f8ea1d8fda2e6513c29abb21e4d/LICENSE
 - Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE
 - Lodgeit’s listing: https://lodgeit.org/coal-lsl.html
 - service/coal-lsl-levy: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/service/coal-lsl-levy
@@ -994,7 +994,7 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 - Coal LSL, Determining eligible wages guidance note: https://coallsl.com.au/guidance-notes/eligible-wages
 - Coal LSL, governing legislation: https://coallsl.com.au/about-us/governing-legislation/legislation
 - Subcontract ledger workflows for construction and mining: https://duguid.com.au/tools/subcontractor-ledgers/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
+- When is payday super due: https://duguid.com.au/tools/payday-super/business-days/
 - Evidence and Assurance: https://duguid.com.au/evidence/
 - About Ryan Duguid: https://duguid.com.au/about/
 - Coal Mining Industry (Long Service Leave) Payroll Levy Collection Act 1992: https://www.legislation.gov.au/C2004A04352/latest/text
@@ -1008,13 +1008,13 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 Source: https://duguid.com.au/tools/payday-super/
 
-> Current release payday-super-checker v1.0.2. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
+> Current release payday-super-checker v1.0.3. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.
 
 # Payday Super receipt evidence
 
-The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time.
+The checker keeps each super contribution at risk until its fund receipt evidence proves it arrived on time. To work out a due date, use the Payday Super due date and SGC calculator.
 
-Current release payday-super-checker v1.0.2, 23 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
+Current release payday-super-checker v1.0.3, 29 December 2026, from the australian-accounting repository. Release licence: GNU Affero General Public License v3.0 or later. Published 24 August 2026. Last reviewed 25 December 2026.
 
 ## Fictional worked example
 
@@ -1034,7 +1034,7 @@ The fixed evaluation stays pinned to v0.1.3; the command below is pinned to v1.0
 
 ## Receipt dates and amounts
 
-Since 1 July 2026, super must generally reach the fund within 7 business days of payday; the business-day calendar lists the weekday public holidays that do not count, and the SGC and Payday Super calculator works out the due date for a payday. Proof of sending does not prove timely receipt. Check the applicable timing pathway.
+Since 1 July 2026, super must generally reach the fund within 7 business days of payday; the business-day calendar lists the weekday public holidays that do not count, and the Payday Super due date and SGC calculator works out the due date for a payday. Proof of sending does not prove timely receipt. Check the applicable timing pathway.
 
 The current checker requires amount evidence for a timely receipt. A $120 obligation with a timely receipt date but neither matched_amount nor remitted_amount returns UNKNOWN and exit 2. A late receipt without an amount remains LATE, but cannot reduce the shortfall and uses the as-at date for the maximum estimate.
 
@@ -1120,18 +1120,20 @@ Works with MYOB: Payday Super CSV profiles and access boundaries
 
 ## Links
 
-- v1.0.2: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.3
 - australian-accounting: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker
-- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.3/packages/payday-super-checker/LICENSE
 - Inspect the exact fixture: https://github.com/ryanduguid/australian-accounting/blob/8e9bd7235030b2c42bc8f2e7d2e8a60dce627182/packages/payday-super-checker/evaluation/payday_super_evidence/fixtures/timely_remittance_no_receipt.csv
 - Read the version-specific receipt rules: https://duguid.com.au/tools/payday-super/#receipt-amount
 - super guarantee rate: https://duguid.com.au/rates/super-guarantee/
 - business-day calendar: https://duguid.com.au/tools/payday-super/business-days/
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - current source workbook: https://github.com/ryanduguid/australian-accounting/tree/main/packages/payday-super-checker/workbooks
 - 22 September verification record: https://github.com/ryanduguid/australian-accounting/blob/9cc29537e8675478d400b64863b01fcae2704887/packages/payday-super-checker/docs/release-parity-review-2026-09-22.md
 - uv installed: https://docs.astral.sh/uv/
 - download the fictional CSV: https://duguid.com.au/assets/examples/payday/timely_remittance_no_receipt.csv
+- GNU Affero General Public License v3.0 or later: https://github.com/ryanduguid/australian-accounting/blob/payday-super-checker/v1.0.2/packages/payday-super-checker/LICENSE
+- v1.0.2 release: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.2
 - Known limitations: https://duguid.com.au/tools/limitations/
 - recorded public evaluation: https://duguid.com.au/evaluate/payday-super-evidence/#reproduce
 - CLI change: https://github.com/ryanduguid/australian-accounting/pull/147

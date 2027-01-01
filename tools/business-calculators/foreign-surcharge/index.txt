@@ -34,6 +34,22 @@ Each revenue office determines dutiable value and foreign status. General duty u
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 rates, New South Wales, an individual: another visa or none, residential property worth $1,000,000.00, buyer’s share $1,000,000.00, land value for land tax $1,200,000.00, FIRB application for residential land without an established dwelling, federal consideration $1,000,000.00, sole purchaser. Foreign purchaser duty surcharge at 9% of the buyer’s share $90,000.00 Duty surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) General transfer duty on the whole property, all buyers $39,187.00 FIRB application fee for 2026-27 $15,600.00 Upfront total: general duty, duty surcharge and FIRB fee $144,787.00 Land tax surcharge for a full year $60,000.00 Land tax surcharge test Foreign: a temporary or bridging visa holder, or a non-citizen with no visa (G009) Each test is the jurisdiction’s own, from your answers; the revenue office decides who is foreign.
 
+## Sources applied
+
+- New South Wales, read 18 November 2026: Revenue NSW, what is surcharge purchaser duty (9%, in proportion to the share foreign persons acquire, with the $1 million example), individuals, what is surcharge land tax (5% with no threshold, on the owner’s share of residential land) and Revenue Ruling G009, the definition of a foreign person for both; and sections 104J, 104JA and 104U and Schedule 1, clause 139, of the Duties Act 1997, current version for 29 July 2026 to date, read 30 November 2026; section 5D of the Land Tax Act 1956 and Schedule 2, clause 66, of the Land Tax Management Act 1956, in force on 30 November 2026, read that day.
+- Victoria, read 18 November 2026: State Revenue Office, understanding foreign purchaser additional duty, calculating it (8%, updated 29 September 2026), exemptions, concessions and rules, and the absentee owner surcharge pages on individuals, corporations, fixed trusts and discretionary trusts (4%).
+- Queensland, read 18 November 2026: Queensland Revenue Office, additional foreign acquirer duty (8%), foreign persons, and land tax for foreign companies and trusts and absentees (3% of the value over $349,999 under Schedules 2 and 3 of the Land Tax Act 2010 (Qld)).
+- Western Australia: Department of Treasury and Finance, foreign transfer duty fact sheet of 22 October 2026 (7%), read 18 November 2026. Western Australia’s land tax page names no foreign owner surcharge.
+- South Australia, read 18 November 2026: RevenueSA, foreign ownership surcharge (7% of the value of the interest acquired), foreign person, foreign corporation and foreign trust. RevenueSA’s land tax rates name no foreign owner surcharge.
+- Tasmania, read 18 November 2026: State Revenue Office, rates of foreign investor duty surcharge (8% residential, 1.5% primary production), definition of foreign, the foreign person guideline and the foreign investor land tax surcharge guideline (2% of the foreign-owned share of residential land acquired from 1 July 2022).
+- Australian Capital Territory, read 18 November 2026: ACT Revenue Office, foreign ownership surcharge for land tax (0.75% of the average unimproved value). The duty determination for 2026-27, DI2026-155, sets no foreign purchaser amount.
+- Northern Territory: the Stamp Duty Act 1978, as in force at 27 November 2026, read 23 December 2026, sets no foreign purchaser duty, and the Territory has no land tax.
+- FIRB fee, 2026-27: Foreign Investment Review Board, Guidance Note 10: Fees (version 12, 19 September 2026) and the schedule of fees (version 8, 1 July 2026), both read 19 November 2026. For residential land the fee constant is $1 million: $15,600 to $1 million of consideration; above it, (multiple − 1) × $31,300 for an exact multiple and the multiple rounded down × $31,300 otherwise, to $1,220,700 at $40 million and $1,245,500 above it; $4,600 under $75,000. An established dwelling’s fee is 3 times that, as in the guidance note’s example of $93,900 on $2 million. A buyer of a share, as a tenant in common, pays that share of the fee on the whole property (Guidance Note 10, ‘Tenants in common rule’).
+- Joint tenants see the full fee. Regulation 57(1) applies when at least 2 joint tenants incur equal fees for the same interest on the same day under subsection 113(1) of the Foreign Acquisitions and Takeovers Act 1975, and the fees are calculated under the same section of the Fees Imposition Regulations. If one fee is paid in full or in part on a later day, each remaining fee falls at the end of that day by the amount paid towards that one fee on that day.
+- Guidance Note 6: Residential Land (version 5, 1 July 2026), read 19 November 2026: from 1 April 2025 to 30 June 2029 foreign persons are generally banned from buying established dwellings, with limited exceptions such as redevelopment adding at least 20 dwellings; the ban does not apply to vacant land that has never had a dwelling on it.
+- General transfer duty: the jurisdiction’s general scale from the transfer duty rate table, without concessions. Each surcharge is the rate times the value, exact until it rounds half up to the cent.
+- Supplied by you: the jurisdiction, the buyer and its answers, the use, both dutiable values, the land value and the kind of FIRB application.
+
 ## How the foreign buyer surcharge calculator works
 
 The calculator applies the chosen state or territory’s own test of who is foreign to your answers, once for its duty surcharge and once for its land tax surcharge, as each revenue office states them. The duty surcharge is its rate times the dutiable value of the buyer’s share: 9% in New South Wales, 8% in Victoria, Queensland and Tasmania (1.5% on Tasmanian primary production land), and 7% in Western Australia and South Australia. The ACT and the Northern Territory charge none.
@@ -128,6 +144,43 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - transfer duty rate table: https://duguid.com.au/rates/transfer-duty/
 - section 14: https://www.legislation.gov.au/F2015L01854/2025-11-01/2025-11-01/text/original/epub/OEBPS/document_1/document_1.html
+- what is surcharge purchaser duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/surcharge-purchaser-duty/what-is-surcharge-purchaser-duty
+- individuals: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/surcharge-purchaser-duty/individuals
+- what is surcharge land tax: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/surcharge-land-tax/what-is-surcharge-land-tax
+- Revenue Ruling G009: https://www.revenue.nsw.gov.au/help-centre/resources-library/rulings/general/g009
+- Duties Act 1997: https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-1997-123
+- Land Tax Act 1956: https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-1956-027
+- Land Tax Management Act 1956: https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-1956-026
+- understanding foreign purchaser additional duty: https://www.sro.vic.gov.au/buying-property/foreign-purchasers-property/understanding-foreign-purchaser-additional-duty
+- calculating it: https://www.sro.vic.gov.au/buying-property/foreign-purchasers-property/calculating-foreign-purchaser-additional-duty
+- exemptions, concessions and rules: https://www.sro.vic.gov.au/buying-property/foreign-purchasers-property/exemptions-concessions-and-rules-foreign-purchaser-additional-duty
+- individuals: https://www.sro.vic.gov.au/owning-property/land-tax/absentee-owner-surcharge/absentee-individuals
+- corporations: https://www.sro.vic.gov.au/owning-property/land-tax/absentee-owner-surcharge/absentee-corporations
+- fixed trusts: https://www.sro.vic.gov.au/owning-property/land-tax/absentee-owner-surcharge/absentee-trusts/absentee-fixed-trusts
+- discretionary trusts: https://www.sro.vic.gov.au/owning-property/land-tax/absentee-owner-surcharge/absentee-trusts/absentee-discretionary-trusts
+- additional foreign acquirer duty: https://qro.qld.gov.au/duties/investors/afad/
+- foreign persons: https://qro.qld.gov.au/duties/investors/afad/foreign-persons/
+- foreign companies and trusts: https://qro.qld.gov.au/land-tax/calculate/foreign-company-trust/
+- absentees: https://qro.qld.gov.au/land-tax/calculate/absentee/
+- foreign transfer duty fact sheet: https://www.wa.gov.au/system/files/2026-10/foreign-transfer-duty-fact-sheet.pdf
+- land tax page: https://www.wa.gov.au/organisation/department-of-treasury-and-finance/about-land-tax
+- foreign ownership surcharge: https://www.revenuesa.sa.gov.au/stampduty/FOS
+- foreign person: https://www.revenuesa.sa.gov.au/stampduty/FOS/foreign-person
+- foreign corporation: https://www.revenuesa.sa.gov.au/stampduty/FOS/foreign-corporation
+- foreign trust: https://revenuesa.sa.gov.au/stampduty/FOS/foreign-trust
+- land tax rates: https://www.revenuesa.sa.gov.au/landtax/rates-and-thresholds
+- rates of foreign investor duty surcharge: https://www.sro.tas.gov.au/property-transfer-duties/foreign-investor-duty-surcharge/rates-of-surcharge
+- definition of foreign: https://www.sro.tas.gov.au/property-transfer-duties/foreign-investor-duty-surcharge/definition-of-foreign
+- foreign person guideline: https://www.sro.tas.gov.au/Documents/foreign-investor-duty-surcharge-foreign-person-guideline.pdf
+- foreign investor land tax surcharge guideline: https://www.sro.tas.gov.au/Documents/foreign-investor-land-tax-surcharge-guideline.pdf
+- foreign ownership surcharge for land tax: https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/foreign-ownership-surcharge-for-land-tax
+- DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
+- Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
+- no land tax: https://nt.gov.au/property/land/buying-and-selling-land/land-taxes
+- Guidance Note 10: Fees: https://foreigninvestment.gov.au/sites/foreigninvestment.gov.au/files/2026-09/guidance-note-10-fees-v12.pdf
+- schedule of fees: https://foreigninvestment.gov.au/sites/foreigninvestment.gov.au/files/2026-06/schedule-of-fees-v8.pdf
+- Regulation 57(1): https://www.legislation.gov.au/F2020L01648/2024-12-10/2024-12-10/text/original/epub/OEBPS/document_1/document_1.html
+- Guidance Note 6: Residential Land: https://foreigninvestment.gov.au/sites/foreigninvestment.gov.au/files/2026-06/guidance-note-6-residential-land-v5.pdf
 - transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - land tax calculator: https://duguid.com.au/tools/business-calculators/land-tax/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/foreign-surcharge/

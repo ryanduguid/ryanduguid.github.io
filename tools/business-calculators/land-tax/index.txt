@@ -26,6 +26,18 @@ The surcharge value is the land value the New South Wales or Tasmanian surcharge
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 and 2027 land tax years, New South Wales, total taxable land value $1,100,000.00. Land tax for the year $500.00 Rate applied $100 plus 1.6% of the value over $1,075,000
 
+## Sources applied
+
+- New South Wales: Revenue NSW: land tax thresholds and rates, the general threshold of $1,075,000 and premium threshold of $6,571,000 for the 2024 land tax year onwards, and preparing for land tax in 2027, the same thresholds for the 2027 land tax year, both read 24 December 2026; how trusts are assessed, a special trust’s flat 1.6% up to the premium threshold and 2% above it, read 16 November 2026; what is surcharge land tax, 5% of the land value from the 2025 land tax year onwards, with no threshold, read 24 December 2026.
+- Victoria: State Revenue Office: land tax current rates, the general rates, trust surcharge rates and both with the absentee owner surcharge for the 2024 to 2033 land tax years, read 24 December 2026.
+- Queensland: Queensland Revenue Office, land tax threshold and rates for individuals, companies and trusts, absentees and foreign companies and trusts, with the statutory surcharge of 3.0 cents for each $1 over $349,999 (Schedules 2 and 3 of the Land Tax Act 2010 (Qld)), read 16 and 23 November 2026.
+- Western Australia: Department of Treasury and Finance: land tax assessment, land tax rates, MRIT rates of 0.0014 dollars for each $1 in excess of $300,000, and land held as a trustee, read 16 November 2026.
+- South Australia: RevenueSA: rates and thresholds, 2026-27 general rates and trust rates and that no assessment issues where the calculated land tax is under $20, read 16 November 2026.
+- Tasmania: State Revenue Office: rates of land tax from 1 July 2025, read 16 November 2026; rate of surcharge and the foreign investor land tax surcharge guideline of December 2025, 2% with no threshold, read 16 November 2026.
+- Australian Capital Territory: the fixed charge, Table 1 and the foreign ownership surcharge of 0.75% of the base value in the ACT land tax determination DI2026-152, in force from 1 July 2026, read 16 November 2026.
+- Northern Territory: NT Government: property taxes, which says there is no land tax in the Northern Territory, read 16 November 2026.
+- Supplied by you: the total taxable land value and any surcharge value, in whole dollars, the rates, whether the owner is a foreign person or absentee, and whether all the land is in the Perth metropolitan region. A fraction of a cent rounds half up, except that under section 6 of the Land Tax Act 1936 (SA) no land tax is payable where the calculated amount is under $20, and Tasmania rounds to 10 cents (section 7 of the Land Tax Rating Act 2000 (Tas)).
+
 ## Land tax rates by state, 2026-27
 
 The table gives the general land tax rates for an owner who is not a trust or a foreign owner (or, in Queensland, a company or, in New South Wales, a company that is not its group’s concessional company), before any exemption. New South Wales and Victoria show the 2026 and 2027 land tax years and the others 2026-27; the Northern Territory has no land tax. Trust rates and foreign owner surcharges are not in the table; the calculator applies them where it holds them.
@@ -166,6 +178,22 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Revenue NSW: land tax thresholds and rates: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/thresholds-and-rates
+- preparing for land tax in 2027: https://www.revenue.nsw.gov.au/news-media-releases/preparing-for-land-tax-in-2027
+- how trusts are assessed: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/understanding-land-tax/types-of-landowners/trusts
+- what is surcharge land tax: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/surcharge-land-tax/what-is-surcharge-land-tax
+- State Revenue Office: land tax current rates: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-tax-current-rates
+- individuals: https://qro.qld.gov.au/land-tax/calculate/individual/
+- companies and trusts: https://qro.qld.gov.au/land-tax/calculate/company-trust/
+- absentees: https://qro.qld.gov.au/land-tax/calculate/absentee/
+- foreign companies and trusts: https://qro.qld.gov.au/land-tax/calculate/foreign-company-trust/
+- Department of Treasury and Finance: land tax assessment: https://www.wa.gov.au/organisation/department-of-treasury-and-finance/land-tax-assessment
+- RevenueSA: rates and thresholds: https://www.revenuesa.sa.gov.au/landtax/rates-and-thresholds
+- State Revenue Office: rates of land tax: https://www.sro.tas.gov.au/land-tax/rates-of-land-tax
+- rate of surcharge: https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge/rate-of-surcharge
+- foreign investor land tax surcharge guideline: https://www.sro.tas.gov.au/Documents/foreign-investor-land-tax-surcharge-guideline.pdf
+- ACT land tax determination DI2026-152: https://www.legislation.act.gov.au/View/di/2026-152/current/html/2026-152.html
+- NT Government: property taxes: https://nt.gov.au/property/land/buying-and-selling-land/land-taxes
 - foreign purchaser surcharge calculator: https://duguid.com.au/tools/business-calculators/foreign-surcharge/
 - New South Wales land tax exemptions and concessions: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/exemptions-and-concessions
 - exemptions from surcharge land tax: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/land-tax/surcharge-land-tax
@@ -177,7 +205,6 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - exemptions, waiver or relief: https://www.revenuesa.sa.gov.au/land-tax/LTExemptions
 - land held on trust: https://www.revenuesa.sa.gov.au/land-tax/trusts
 - zero rate classifications, exemptions and rebates: https://www.sro.tas.gov.au/land-tax/exemptions-and-rebates
-- which land the foreign investor land tax surcharge applies to: https://www.sro.tas.gov.au/land-tax/foreign-investor-land-tax-surcharge/rate-of-surcharge
 - Australian Capital Territory land tax exemptions: https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/land-tax-exemptions
 - when the foreign ownership surcharge applies: https://www.revenue.act.gov.au/rates-and-property-charges/land-tax/foreign-ownership-surcharge-for-land-tax
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/land-tax/

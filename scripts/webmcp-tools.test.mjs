@@ -1548,7 +1548,7 @@ test('salary against dividends tool returns the page worked example and refuses 
     /extra is not an input of this tool/);
 });
 
-test('SGC and Payday Super tool returns the page worked example, supports quarterly law and refuses mismatched or unknown inputs', async () => {
+test('Payday Super due date and SGC tool returns the page worked example, supports quarterly law and refuses mismatched or unknown inputs', async () => {
   const tool = tools['sgc-payday'];
   const r = await tool.execute({
     regime: 'payday', payday: '2026-07-30', qualifyingEarnings: '1000', receivedLate: '120',
@@ -2573,6 +2573,12 @@ test('termination payment tool returns Schedule 11 example 4, matches form attri
   ['47603.00', '47603.00', '397.00', '127.00', '40000.00', '40000.00', '5657.00', '5784.00',
     false, 32, 'AUD', 'https://duguid.com.au/tools/business-calculators/termination-payment/']);
   assert.doesNotThrow(() => JSON.stringify(alec));
+  assert.equal(alec.taxFreeOnlyIfLeftBefore, null);
+  // 67 within 2026-27 names the birthday; 67 by 30 June 2025 is refused.
+  const redundancy = (dateOfBirth) => tool.execute({ genuineRedundancyPayment: '48000', dateOfBirth });
+  assert.equal((await redundancy('1960-06-30')).taxFreeOnlyIfLeftBefore, '2027-06-30');
+  assert.equal((await redundancy('1958-07-01')).taxFreeOnlyIfLeftBefore, '2025-07-01');
+  await assert.rejects(redundancy('1958-06-30'), /already age pension age/);
   await assert.rejects(tool.execute({ dateOfBirth: '1996-02-30' }), /valid date of birth/);
   await assert.rejects(tool.execute({ dateOfBirth: '1996-08-01', extra: 1 }), /extra is not an input of this tool/);
 });
@@ -3062,6 +3068,9 @@ test('tax invoice tool returns the page example, a mixed invoice and an RCTI, an
     rctiConditionsMet: true });
   assert.equal(rcti.heading, 'Recipient created tax invoice');
   assert.ok(rcti.statements.includes('The GST shown is payable by the supplier.'));
+  const unregistered = await tool.execute({ ...base, issuedBy: 'unregistered', pricesIncludeGst: false });
+  assert.deepEqual([unregistered.heading, unregistered.totalPrice, unregistered.gst, unregistered.statements, unregistered.checks, unregistered.lines[0].treatment],
+    ['Invoice', '187.00', '0.00', ['No GST has been charged.'], [], null]);
   await assert.rejects(tool.execute({ ...base, issuedBy: 'recipient', recipientAbn: '53 004 085 616' }), /Determination 2023 allows this RCTI/);
   await assert.rejects(tool.execute({ ...base, supplierAbn: '51 824 753 557' }), /passes the check digit test/);
   const { recipientName: _jim, ...noRecipient } = base;
@@ -3069,6 +3078,8 @@ test('tax invoice tool returns the page example, a mixed invoice and an RCTI, an
   await assert.rejects(tool.execute({ ...base, lines: [{ ...base.lines[0], unitPrice: 1.1 }] }), /unitPrice does not match its description/);
   await assert.rejects(tool.execute({ ...base, lines: [{ ...base.lines[0], treatment: 'exempt' }] }), /treatment does not match its description/);
   await assert.rejects(tool.execute({ ...base, extra: 1 }), /extra is not an input of this tool/);
+  await assert.rejects(tool.execute({ ...base, lines: [base.lines[0], { ...base.lines[1], quantity: '0' }] }),
+    { message: 'Enter the quantity on line 2 as an amount between 0.001 and 100000.' });
 });
 
 test('trust streaming tool returns the ATO Lang Trust example and the trustee’s s 99A tax, and refuses invalid inputs', async () => {

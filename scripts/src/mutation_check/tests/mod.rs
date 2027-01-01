@@ -533,7 +533,7 @@ fn the_embedded_table_carries_every_entry() {
             table.shared.len(),
             table.test_files.len()
         ),
-        (1970, 1, 116, 33)
+        (1976, 1, 116, 33)
     );
     let names: HashSet<&str> = table.mutations.iter().map(|m| m.name.as_str()).collect();
     assert_eq!(names.len(), table.mutations.len());
@@ -558,9 +558,10 @@ fn the_embedded_table_carries_every_entry() {
             m.name
         );
         assert!(
-            m.test.starts_with("scripts/") && m.test.ends_with(".test.mjs"),
-            "{}",
-            m.name
+            listed.contains(m.test.as_str()),
+            "{}: test_files must list {}",
+            m.name,
+            m.test
         );
         assert!(!m.find.is_empty(), "{}", m.name);
         assert_eq!(

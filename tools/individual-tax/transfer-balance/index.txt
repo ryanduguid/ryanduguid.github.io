@@ -52,6 +52,15 @@ Each figure estimates what the ATO’s determination or assessment would state. 
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2019-20; 3 events to 31 December 2019. Transfer balance at the end of 31 December 2019 $1,610,176.42 Personal transfer balance cap $1,600,000.00 Cap space $0.00 Excess transfer balance $10,176.42 Excess transfer balance earnings $178.65 Excess transfer balance tax $26.80 In excess at the end of 31 December 2019: earnings keep accruing until the excess is removed; an estimate: the ATO’s determination may differ by cents, and it stops the earnings from its date.
 
+## Sources applied
+
+- Account and cap: sections 294-25, 294-30, 294-35, 294-40 and 294-80 of the Income Tax Assessment Act 1997 at the ATO’s legal database, and Income Tax (Transitional Provisions) Act 1997 sections 294-30 and 294-55 (compilation 104), with the ATO’s Calculating your personal transfer balance cap (last updated 31 March 2026) and Transfer balance account (18 June 2025).
+- Excess and tax: sections 294-230 and 294-235, the Superannuation (Excess Transfer Balance Tax) Imposition Act 2016 section 5 and the ATO’s Excess transfer balance (7 February 2025).
+- Interest rates: the ATO’s GIC rates (updated 7 December 2026, checked 13 December 2026).
+- Excess contributions: Taxation Administration Act 1953 section 8AAD and Schedule 1 sections 97-25 and 97-30 (compilation 227) and former Division 95 (compilation 180), the Superannuation (Excess Concessional Contributions Charge) Act 2013 sections 4 and 5, Act No. 45 of 2021 Schedule 2 item 14, Income Tax Assessment Act 1997 sections 292-20, 292-25 and 292-30, and the ATO’s Contributions caps (last updated 11 September 2026), Tables 3 and 5.
+- We checked the transfer-balance and excess-contributions commands in Australian Tax Calculators 2.1.1 on 13 December 2026. This calculator agrees with both commands on 585 test cases, including refusals.
+- Supplied by you: the credits and debits, their dates and amounts, the last day and the earlier liability; or the year, the additional tax and its due day; or the year, the excess and the determination day.
+
 ## How the transfer balance calculator works
 
 Your transfer balance account starts when you first become the recipient of a retirement phase income stream, on 1 July 2017 at the earliest. A new income stream credits its value on the day it starts, and a repayment under a limited recourse borrowing arrangement entered into from 1 July 2017 credits the increase in value (IT(TP)A s 294-55). A commutation, a fraud or bankruptcy loss, a family law payment split or an income stream leaving the retirement phase debits the account. A negative balance has no effect.
@@ -119,6 +128,23 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- 294-25: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-25
+- 294-30: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-30
+- 294-35: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-35
+- 294-40: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-40
+- 294-80: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-80
+- Calculating your personal transfer balance cap: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/retirement-withdrawal-lump-sum-or-income-stream/calculating-your-personal-transfer-balance-cap
+- Transfer balance account: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/retirement-withdrawal-lump-sum-or-income-stream/transfer-balance-account
+- 294-230: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-230
+- 294-235: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-235
+- Superannuation (Excess Transfer Balance Tax) Imposition Act 2016: https://www.legislation.gov.au/C2016A00080/latest/text
+- Excess transfer balance: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/retirement-withdrawal-lump-sum-or-income-stream/excess-transfer-balance
+- GIC rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
+- compilation 180: https://www.legislation.gov.au/C2021C00276/asmade/text
+- Superannuation (Excess Concessional Contributions Charge) Act 2013: https://www.legislation.gov.au/C2013A00116/latest/text
+- Act No. 45 of 2021: https://www.legislation.gov.au/C2021A00045/asmade/text
+- Contributions caps: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps
+- Australian Tax Calculators 2.1.1: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.1.1
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

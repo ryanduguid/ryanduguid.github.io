@@ -248,8 +248,14 @@ const run = {
   base: ({ inputs }) => levy(baseRateWages(inputs)),
   salary: ({ inputs }) => levy(annualSalaryWages(inputs)),
   casual: ({ inputs }) => levy(casualWages(inputs)),
-  etp: ({ payment, year }) => Object.fromEntries(Object.entries(terminationPayment(payment, year))
-    .map(([key, value]) => [key, typeof value === 'number' ? money(value) : value])),
+  etp: ({ payment, year }) => {
+    try {
+      return Object.fromEntries(Object.entries(terminationPayment(payment, year))
+        .map(([key, value]) => [key, typeof value === 'number' ? money(value) : value]));
+    } catch (error) {
+      return { refused: error.message };
+    }
+  },
   duty: ({ value, place }) => ({ duty: money(transferDuty(value, scales[place]).duty) }),
   firstHome: ({ value, place, home }) => {
     const result = firstHomeDuty(value, scales[place], place, home);
@@ -541,7 +547,7 @@ fn band_over(band: Band) -> u64 {
     }
 }
 
-/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), as in force at 1 July 2025, in cents.
+/// Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2), last amended 1 July 2017, in cents.
 fn nt_duty(dollars: u64) -> u64 {
     let d = u128::from(dollars);
     let cents = if dollars <= 525_000 {
@@ -2580,6 +2586,10 @@ const UNDER_RATE: u64 = 32;
 const REACHED_RATE: u64 = 17;
 const ABOVE_RATE: u64 = 47;
 const ETP_CASES: usize = 60;
+/// The page's refusal of a redundancy payment to someone already 67 by 30 June 2025.
+const PAST_PENSION_AGE: &str = "Someone with this date of birth was already age pension age if they left in the 12 months \
+    before the payment, so none of it is tax-free. Enter a redundancy payment as other code R, or an early \
+    retirement scheme payment as code O.";
 
 /// Schedule 11's preservation age table, by date of birth: each row's first birthday and age.
 const PRESERVATION_AGES: [((u64, u64, u64), u64); 6] = [
@@ -2676,6 +2686,8 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
             any[3],
         ]),
         born: rng.pick(&[
+            (1958, 6, 30),
+            (1958, 7, 1),
             (1960, 6, 30),
             (1960, 7, 1),
             (1964, 6, 30),
@@ -2706,6 +2718,21 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
     expected.insert("reached".to_owned(), reached.into());
     expected.insert("rate".to_owned(), rate.to_string().into());
     let (year, month, day) = etp.born;
+    // A redundancy payment has a tax-free part only for an employee who leaves before pension age
+    // (ITAA 1997 ss 83-175(2)(a) and 83-180(2)(a)), 67 for the birth dates that can still decide it.
+    let turns_67 = (year + 67, month, day);
+    let expected = if etp.redundancy > 0 && turns_67 <= (2025, 6, 30) {
+        json!({ "refused": PAST_PENSION_AGE })
+    } else {
+        let decides = etp.redundancy > 0 && turns_67 <= (2027, 6, 30);
+        expected.insert(
+            "turns67".to_owned(),
+            decides
+                .then(|| format!("{}-{month:02}-{day:02}", year + 67))
+                .into(),
+        );
+        Value::Object(expected)
+    };
     (
         json!({
             "kind": "etp",
@@ -2728,7 +2755,7 @@ fn etp_case(rng: &mut Seeded) -> (Value, Value) {
                 "rateAbove": "47",
             },
         }),
-        Value::Object(expected),
+        expected,
     )
 }
 
@@ -2798,6 +2825,9 @@ fn the_etp_engine_agrees_with_the_oracle_on_every_seeded_case() {
     let mut rng = Seeded(0x2026_1115_0E7B_0011);
     let (cases, expected): (Vec<Value>, Vec<Value>) =
         (0..ETP_CASES).map(|_| etp_case(&mut rng)).unzip();
+    for key in ["refused", "turns67"] {
+        assert!(expected.iter().any(|want| !want[key].is_null()), "{key}");
+    }
     let actual = engines(&cases);
     assert_eq!(actual.len(), cases.len());
     for ((case, want), got) in cases.iter().zip(&expected).zip(&actual) {
@@ -6298,13 +6328,17 @@ fn sgc_payday_reading(
         .collect();
     let assumed_days = (due + 1..=to).filter(|day| *day > table_end).count();
     // Regulation 13C takes 20 points for a first offence; regulation 13D takes 40, 35, 30 or 15
-    // for a disclosure within the 30, 60 or 120-day period starting on the payday, or later.
-    let disclosed = p.lodged.map_or(0, |day| match day - p.payday {
-        k if k < 30 => 40,
-        k if k < 60 => 35,
-        k if k < 120 => 30,
-        _ => 15,
-    });
+    // for a disclosure within the 30, 60 or 120-day period starting on the payday, or later. There
+    // is nothing to disclose until the due date has passed.
+    let disclosed = p
+        .lodged
+        .filter(|day| *day > due)
+        .map_or(0, |day| match day - p.payday {
+            k if k < 30 => 40,
+            k if k < 60 => 35,
+            k if k < 120 => 30,
+            _ => 15,
+        });
     let percent = 60 - (if p.assessed { 0 } else { 20 }) - disclosed;
     shown_all(
         base,
@@ -6372,17 +6406,12 @@ fn sgc_payday_case(
         p.assessment = (due + 1 + i64::try_from(rng.below(span)).unwrap()).min(latest);
         if p.assessment - due >= 2 {
             let part = rng.below(base + 1);
+            let days_between = u64::try_from(p.assessment - due - 1).unwrap();
             p.late = rng.pick(&[0, base, base.saturating_sub(1), part, base + 1000]);
-            p.received = due
-                + 1
-                + i64::try_from(rng.below(u64::try_from(p.assessment - due - 1).unwrap())).unwrap();
-        }
-        if rng.pick(&[true, false]) {
-            p.lodged = Some(
-                payday
-                    + i64::try_from(rng.below(u64::try_from(p.assessment - payday).unwrap()))
-                        .unwrap(),
-            );
+            p.received = due + 1 + i64::try_from(rng.below(days_between)).unwrap();
+            if rng.pick(&[true, false]) {
+                p.lodged = Some(due + 1 + i64::try_from(rng.below(days_between)).unwrap());
+            }
         }
     }
     let inputs = json!({

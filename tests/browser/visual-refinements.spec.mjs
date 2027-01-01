@@ -333,6 +333,19 @@ test('figure comparison tables right-align their values', async ({ page }) => {
   expect(await notRight(employees, ['Eligible wages', 'Levy'])).toEqual([]);
 });
 
+test('the tax agent dates keep a readable condition column, so no row is mostly blank', async ({ page }) => {
+  await page.goto('/tools/bas-due-dates/');
+  const table = page.getByRole('region', { name: /^Lodgment and payment dates for returns/ }).locator('table');
+  const { condition, tallest } = await table.evaluate((node) => ({
+    condition: node.rows[1].cells[3].offsetWidth,
+    tallest: Math.max(...[...node.rows].map((row) => row.offsetHeight)),
+  }));
+  expect(condition).toBeGreaterThanOrEqual(280);
+  // The tallest row was over 640px with narrow columns.
+  expect(tallest).toBeLessThan(400);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+});
+
 // A focused radio or checkbox kept a 1px outline (10 November 2026): the shared
 // control rule was as specific as the global 3px focus ring and came later.
 test('radios and checkboxes reached by keyboard take the 3px focus ring', async ({ page }) => {
