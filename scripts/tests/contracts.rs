@@ -745,7 +745,7 @@ fn public_contracts_install_and_adoption_routes() {
     replace_file(
         site.path(),
         contracts::MCP_REL,
-        "checkout --detach v0.18.0",
+        "checkout --detach v0.19.0",
         "checkout v0.2.1",
     );
     expect_failure(
@@ -1485,7 +1485,7 @@ fn public_contracts_homepage_and_metadata_mutations() {
         );
     }
     let payday = read_text(root(), "tools/payday-super/index.html");
-    let long = "Current release payday-super-checker v1.0.2. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.";
+    let long = "Current release payday-super-checker v1.0.3. Inspect a fictional $120 contribution, its AT_RISK result and fund receipt evidence. Review aid.";
     let short = "Check Payday Super timing from payroll exports and estimate the SG charge for review, with fund receipt status visible.";
     assert_eq!(payday.matches(long).count(), 3);
     let directory = tempfile::tempdir().unwrap();
@@ -2788,7 +2788,7 @@ fn calculator_dates_are_not_older_than_what_they_depend_on() {
             gst,
             r#"<ul class="sources">"#.into(),
             r#"<ul class="source-list">"#.into(),
-            format!("{gst}: expected one Sources applied list, found 0"),
+            format!("{gst}: expected one Sources applied list per form, found 0 for 1"),
         ),
         (
             "a hub modified before a calculator with no check",
@@ -2894,7 +2894,7 @@ fn calculator_dates_are_not_older_than_what_they_depend_on() {
         expect_failure(
             "a second Sources applied list",
             &contracts::check_calculator_dates(site.path()).unwrap(),
-            &format!("{gst}: expected one Sources applied list, found 2"),
+            &format!("{gst}: expected one Sources applied list per form, found 2 for 1"),
         );
     }
 }

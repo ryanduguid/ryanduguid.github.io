@@ -506,10 +506,74 @@ export function consolidationInputsText(x, aud) {
     + `${some(x.intra_group_transactions, 'intra-group transaction')}, ${some(x.unrealised_profits, 'unrealised profit')} at a tax rate of ${x.tax_rate}`;
 }
 
+/** The field a refusal is about, from the entries that bring it back; undefined for any other.
+ * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x */
+function namingField(message, x) {
+  const refused = (/** @type {Record<string, unknown>} */ call) => {
+    try { consolidationEliminations(call); } catch (error) { return /** @type {Error} */ (error).message === message; }
+    return false;
+  };
+  // The command takes the investment first, then each list in this order.
+  /** @type {Record<string, unknown>} */
+  let call = { ...x, intra_group_balances: [], intra_group_transactions: [], unrealised_profits: [] };
+  if (!refused(call)) {
+    /** @type {[string, object][]} */
+    const lists = [['balances', { intra_group_balances: x.intra_group_balances }],
+      ['transactions', { intra_group_transactions: x.intra_group_transactions }], ['unrealised', { unrealised_profits: x.unrealised_profits }]];
+    return lists.find(([, list]) => { call = { ...call, ...list }; return refused(call); })?.[0];
+  }
+  const [parentName, sub] = [x.parent.name, x.subsidiaries[0]];
+  if (message === `${parentName} has no asset line ${sub.investment_account}.`) return 'investment';
+  if (message.startsWith(`${parentName}'s ${sub.investment_account} holds `)) return 'consideration';
+  return message.startsWith(`${sub.name} has no equity line `) ? 'equity' : undefined;
+}
+
+/** The page's words for a refusal that names the command's fields, and the field to mark; null for any other.
+ * @param {string} message @param {ReturnType<typeof consolidationFormInput>} x
+ * @returns {[string, string] | null} */
+function pageRefusal(message, x) {
+  if (message.startsWith('tax_rate must') || message.startsWith('Enter tax rate in digits')) {
+    return ['Enter the tax rate on eliminated unrealised profit as a fraction of 0 or more and less than 1, with at most 6 decimal places, such as 0.3.', 'tax-rate'];
+  }
+  if (message.includes('nci_at_acquisition')) {
+    return ['Enter the non-controlling interest at acquisition: 0 for a wholly owned subsidiary, or an amount above 0 for any other (AASB 3 para 19).', 'nci'];
+  }
+  if (message.includes(': ownership must be')) {
+    return ['Enter the parent’s share of the subsidiary as a fraction above 0 and at most 1, with at most 6 decimal places, such as 0.8.', 'ownership'];
+  }
+  const subName = x.subsidiaries[0].name;
+  // How the command starts a row's refusal, the text area, its title, and what its text cells and its figure are.
+  const areas = [[`${x.parent.name} line`, 'parent-lines', 'the parent’s trial balance', 'the account', 'amount'],
+    [`${subName} line`, 'sub-lines', 'the subsidiary’s trial balance', 'the account', 'amount'],
+    [`${subName} equity_at_acquisition`, 'equity', 'the subsidiary’s equity at acquisition', 'the account', 'amount'],
+    ['intra-group balance', 'balances', 'the intra-group balances', 'each entity and account', 'amount'],
+    ['intra-group transaction', 'transactions', 'the intra-group income and expenses', 'each entity and account', 'amount'],
+    ['unrealised profit', 'unrealised', 'the unrealised profit in closing inventory', 'each entity and account', 'profit']];
+  for (const [start, name, title, text, figure] of areas) {
+    const row = message.startsWith(`${start} `) ? /^(\d+): (.*)$/s.exec(message.slice(start.length + 1)) : null;
+    const where = `on line ${row?.[1]} of ${title}`;
+    if (row?.[2].startsWith('class must')) return [`Enter the class ${where} as asset, liability, equity, income or expense.`, name];
+    if (row?.[2].startsWith('must be text')) return [`Enter ${text} ${where}, in up to ${LONGEST_LABEL} characters.`, name];
+    if (row?.[2].startsWith('must be a decimal')) {
+      return [`Enter the ${figure} ${where} to the cent and without commas, such as 1250.50, `
+        + `${row[2].endsWith('either side of nil.') ? 'up to 1,000,000,000,000 either side of 0' : 'from 0 to 1,000,000,000,000'}.`, name];
+    }
+  }
+  if (message.includes('equity_at_acquisition')) return [message.replace('equity_at_acquisition', 'equity at acquisition'), 'equity'];
+  const field = namingField(message, x);
+  return field ? [message, field] : null;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function consolidationResult(value, aud) {
   const input = consolidationFormInput(value);
-  const r = consolidationEliminations(input);
+  let r;
+  try {
+    r = consolidationEliminations(input);
+  } catch (error) {
+    const words = pageRefusal(/** @type {Error} */ (error).message, input);
+    throw words ? Object.assign(new Error(words[0]), { field: words[1] }) : error;
+  }
   const a = r.amounts;
   const money = (/** @type {string} */ text) => aud(Number(text));
   return { inputs: consolidationInputsText(input, aud), principal: 0,
@@ -518,6 +582,6 @@ export function consolidationResult(value, aud) {
       ['Goodwill', money(a.goodwill)], ['Non-controlling interests', money(a.non_controlling_interests)],
       ['Equity attributable to owners of the parent', money(a.equity_attributable_to_owners)], ['Total assets', money(a.total_assets)],
       ['Total liabilities', money(a.total_liabilities)]],
-    tables: { journals: r.journals.flatMap((j) => j.lines.map((l, i) => [i ? '' : j.journal, l.account, money(l.debit), money(l.credit)])),
+    tables: { journals: r.journals.flatMap((j) => j.lines.map((l) => [j.journal, l.account, money(l.debit), money(l.credit)])),
       lines: r.lines.map((l) => [l.account, l.class, money(l.combined), money(l.eliminations), money(l.consolidated)]) } };
 }

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/coal-lsl-levy/
 
 The coal mining long service leave (Coal LSL) levy is 2.7% of monthly eligible wages. Section 3B has separate base rate, annual salary and casual branches. The base rate branch uses the greater of Formula A and Formula B.
 
-Source assets/levy.mjs at revision 7dde1f4 in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
+Source assets/levy.mjs at revision c63c5c9 in the ryanduguid.github.io repository. Licence at this revision: Apache License 2.0. Published 24 August 2026. Last reviewed 23 November 2026.
 
 The current website code uses the Apache License 2.0.
 
@@ -27,6 +27,18 @@ Reporting month
 Required for every branch: the levy rate and the casual method both depend on it. The 2.7% rate applies to eligible wages paid on or after 1 July 2023; months before July 2023 are not supported.
 
 Leave a monetary amount blank to treat it as $0.00.
+
+Base rate of pay
+
+Enter the base rate pay for this reporting month.
+
+Overtime and penalty rates
+
+Enter overtime and penalty rates paid this reporting month.
+
+Allowances, excluding expense reimbursements
+
+Expense reimbursements are excluded under section 3B(1)(b)(iii). Including them here is a common error.
 
 Salary sacrificed amount
 
@@ -163,9 +175,9 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 
 ## Links
 
-- 7dde1f4: https://github.com/ryanduguid/ryanduguid.github.io/commit/7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9
+- c63c5c9: https://github.com/ryanduguid/ryanduguid.github.io/commit/c63c5c956d9b9f8ea1d8fda2e6513c29abb21e4d
 - ryanduguid.github.io: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/assets
-- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/7dde1f41cf6e86144420a6de47bfe1a6fbdd04e9/LICENSE
+- Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/c63c5c956d9b9f8ea1d8fda2e6513c29abb21e4d/LICENSE
 - Apache License 2.0: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/LICENSE
 - Lodgeit’s listing: https://lodgeit.org/coal-lsl.html
 - service/coal-lsl-levy: https://github.com/ryanduguid/ryanduguid.github.io/tree/main/service/coal-lsl-levy
@@ -177,7 +189,7 @@ Eligible wages vary each month. Do not set a fixed or automatic levy payment fro
 - Coal LSL, Determining eligible wages guidance note: https://coallsl.com.au/guidance-notes/eligible-wages
 - Coal LSL, governing legislation: https://coallsl.com.au/about-us/governing-legislation/legislation
 - Subcontract ledger workflows for construction and mining: https://duguid.com.au/tools/subcontractor-ledgers/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
+- When is payday super due: https://duguid.com.au/tools/payday-super/business-days/
 - Evidence and Assurance: https://duguid.com.au/evidence/
 - About Ryan Duguid: https://duguid.com.au/about/
 - Coal Mining Industry (Long Service Leave) Payroll Levy Collection Act 1992: https://www.legislation.gov.au/C2004A04352/latest/text

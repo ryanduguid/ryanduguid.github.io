@@ -24,8 +24,9 @@ site-tools check_site
 ```
 
 Use `site-tools check_site --offline` to skip external requests whilst
-checking the built pages and local links. CI runs `--links` and `--rest` alongside
-4 groups of calculator mutations. Run `site-tools check_site --mutations`
+checking the built pages and local links. CI runs `--links` and `--quick` alongside
+4 groups of calculator mutations, and the Rust suites that `--quick` leaves out in the
+`rust-tests` jobs, with coverage. Run `site-tools check_site --mutations`
 for the whole set. To reproduce the first group, run `site-tools build_site`
 then `site-tools mutation_check --write inputs` with a new directory name.
 Run `SITE_ROOT="$PWD/inputs" site-tools mutation_check --shard 1/4`.
@@ -53,13 +54,14 @@ allows five attempts and at most 30 seconds of accumulated waiting; this is
 separate from each request's 30-second timeout. Exhausted retries and permanent
 HTTP errors still fail the live check, except on pull requests that run live
 link checks: there `check_site --ci` passes `--transient-warnings`, and a link
-still failing with HTTP 429, 5xx or a timeout after its retries is reported as a
-warning (a `WARN` line and an Actions annotation) instead, as is a
-`web.archive.org` snapshot that fails with any transport error (such as a
-refused connection), because the archive refuses bursts of automated requests.
+still failing with HTTP 429, 5xx, a timeout or a temporary name lookup failure
+after its retries is reported as a warning (a `WARN` line and an Actions
+annotation) instead, as is a `web.archive.org` snapshot that fails with any
+transport error (such as a refused connection), because the archive refuses
+bursts of automated requests.
 HTTP 4xx other than the refusals below, including a 404 from the
-archive, and DNS and other transport failures on other hosts still fail pull
-requests, and an own-repository link that warns still gets its identity and
+archive, and unknown hosts and other transport failures on other hosts still
+fail pull requests, and an own-repository link that warns still gets its identity and
 archive lookup. The weekly scheduled and manual runs keep
 every failure strict, so a host that stays down fails within a week.
 
@@ -152,9 +154,11 @@ fails the run; with no drift elsewhere, that leaves the issue as it was. When an
 job of the Monday run fails, the last job opens or comments on an issue titled
 'The weekly source freshness run failed', which the next clean Monday run closes.
 
-The Monday run also keeps one issue open, titled 'Calculator rates are about to run
+The daily run also keeps one issue open, titled 'Calculator rates are about to run
 out', for the limits that `scripts/rate-limits.mjs` finds past or ending in the next
-45 days, with what to read for each. The first run with none due closes it. The
+45 days, with what to read for each. It lists the rate pages whose stated period has
+ended or ends in that window too, and says whether the CSV already holds a later row.
+The first run with none due closes it. The
 script reads each limit from its engine in `assets`. A limit the engine does not
 export goes in its `STATED` list. `scripts/rate-limits.test.mjs` fails when a dated
 limit in `assets`, or a form with years to choose, is in neither. It cannot see a year
@@ -234,11 +238,13 @@ a later run. A page with a permanent redirect, or answers or rate rows to rechec
 longest ago, so its finding is raised every run unless left-over and new pages fill the run. `site-tools check_ato_sources --list` prints the URLs and citing files
 offline. Its tests run through the site check command.
 
-The same sweep reads 32 pages outside the ATO whose figures their publishers
+The same sweep reads 36 pages outside the ATO whose figures their publishers
 revise, listed in `scripts/src/watched_pages.txt`: the Coal LSL levy
 (2.7%), land tax, transfer duty and payroll tax rates by one figure from each
 scale, ASIC fees, the Services Australia rates and tests behind the Centrelink
-calculators, and WorkSafe Victoria's industry rates. South Australia's payroll
+calculators, WorkSafe Victoria's industry rates, the Fair Work 2027 public
+holidays, the ACT motor vehicle duty scale, the Victorian portable long service
+levy and the Help to Buy income thresholds. South Australia's payroll
 tax page is left out, because its text can differ between 2 reads of the same
 page. It reads them whether or not a file cites them. When one changes,
 the report also lists every file containing each watched value, because the
@@ -258,7 +264,11 @@ suite reads the row of the page's CSV in force today in Sydney and fails if the
 title lacks that period and value, if the headline or the `/rates/` entry shows
 another value, or if a Source checked date differs from `checked_at`. A row for a
 later period can go in early: the page may state it second, and the check asks for
-it first from the day it starts. After a new row or a recheck,
+it first from the day it starts. For that day and the next 6, a page that still
+agrees throughout with the row before it also passes, so other pull requests and
+the deployment of `main` carry on whilst the prepared change lands. A page that
+mixes figures from the 2 rows fails, and from the eighth day only the row in force passes.
+The daily source-freshness issue above lists the page meanwhile. After a new row or a recheck,
 update the front matter, the page's CSV note and the `/rates/` entry together.
 Last reviewed is this page's editorial check. `date_modified` is the day the
 content last changed; it sets `dateModified`, and the sitemap date matches it.
@@ -435,8 +445,9 @@ The ten examples use the documented release's function index. Edit the reviewed 
 `site-tools build_ozzit_reference --write`. The builder takes the documented tag
 and workbook hash from `scripts/release_record.json`, so a release bump adds the
 tagged index, function reference and reference record in `assets/`, updates the
-release record and edits the page prose. It
-fails when a page states a function, help-table or named-formula count that
+release record and edits the page prose. Start the index with the UTF-8 marker
+(bytes EF BB BF), so that Excel shows the λ at the end of each function name. The
+builder fails when a page states a function, help-table or named-formula count that
 differs from the index. The ordinary site checks
 require the generated include to match both inputs. They also require every
 formula to match the native Excel inputs and results. When the documented release
@@ -607,7 +618,7 @@ files still tell agents to install it.
 | The first passage of 12 or more words under a heading | no dangling opener such as 'This', 'It' or 'However' |
 | The page's passages of 12 or more words without a dangling opener | at least 85% |
 
-The limits, phrase lists and first-sentence rule come from `thresholds.json` in [seo-skills/geo-audit-skill](https://github.com/seo-skills/geo-audit-skill) 1.2.1 (MIT). They are that project's heuristics; no study shows that meeting them causes a citation. The site differs in 3 ways. The page lead limit covers the whole paragraph, which is stricter. A section ends at the next heading, not the next H2, because a question or Ozzit page holds many short H3 answers and each answer is the passage a reader lifts. The dangling opener is a failure for a section's first passage, where the 85% share alone would let a section open on 'It'.
+The limits, phrase lists and first-sentence rule come from `thresholds.json` in [seo-skills/geo-audit-skill](https://github.com/seo-skills/geo-audit-skill) 1.2.1 (MIT). They are that project's heuristics; no study shows that meeting them causes a citation. The site differs in 4 ways. The page lead limit covers the whole paragraph, which is stricter. A section ends at the next heading, not the next H2, because a question or Ozzit page holds many short H3 answers and each answer is the passage a reader lifts. The dangling opener is a failure for a section's first passage, where the 85% share alone would let a section open on 'It'. A calculator's 'Sources applied' list is not judged, because it holds references, not prose.
 
 Fix a failure by rewording, splitting a paragraph or adding a heading that names the topic. Change a limit only with a stated reason in the pull request.
 

@@ -34,9 +34,19 @@ Line 3: goods entered for home consumption (optional) Day entered (delivered, or
 
 Calculate
 
-A line marked for the remission states that the manufacturer meets item 10 (a), (b), (d) and (e) of the Excise Regulation 2015: duty payable by it, independence, at least 70% fermented or distilled by it and, for a distillery after its first 2 years, the still test. The cap is $350,000 a financial year to 2025-26 and $400,000 from 2026-27.
+A line marked for the remission states that the manufacturer meets item 10 (a), (b), (d) and (e) of the Excise Regulation 2015: duty payable by it, independence, at least 70% fermented or distilled by it and, for a distillery after its first 2 years, the still test. The cap is $350,000 a financial year to 2025-26 and $400,000 from 2026-27. The regulation is due to be repealed on 1 April 2027; for goods entered from that day, check that the remission has been remade.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; 5000 litres of beer at 4.8% on 2026-09-01 in 50 litre containers; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $0.00. Subitem 1.11: 182.5 litres of alcohol at $43.39 $7,918.67 Subitem 3.10: 160.0 litres of alcohol at $110.15, remission claimed $17,624.00 Excise duty $25,542.67 Remission under the cap $17,624.00 Net duty payable $7,918.67 Remission cap $400,000.00 for the year, $400,000.00 left before these goods.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; 5000 litres of beer at 4.8% on 1 September 2026 in 50 litre containers; 400 litres of spirits at 40% on 15 October 2026, remission claimed; remission already used this year $0.00. Subitem 1.11: 182.5 litres of alcohol at $43.39 $7,918.67 Subitem 3.10: 160.0 litres of alcohol at $110.15, remission claimed $17,624.00 Excise duty $25,542.67 Remission under the cap $17,624.00 Net duty payable $7,918.67 Remission cap $400,000.00 for the year, $400,000.00 left before these goods.
+
+## Sources applied
+
+- The duty and its rates: the Schedule and sections 6A and 6L of the Excise Tariff Act 1921 (compilation 58), section 77FA of the Excise Act 1901 (compilation 69), and the ATO’s Excise duty rates for alcohol (last updated 29 July 2026, read again 26 November 2026), Calculating alcohol excise duty and Excise guidelines for the alcohol industry, chapter 6, read 22 November 2026.
+- Rates, 2026-27, from the Commissioner’s notices of substituted rates: C2026G00508 from 3 August 2026 to 31 January 2027 and, before it, C2026G00056, read 22 November 2026.
+- Rates, 2025-26, from the Commissioner’s notices of substituted rates: C2025G00377 from 4 August 2025, C2026G00056 from 2 February 2026 and, before them, C2025G00050, read 22 November 2026.
+- Rates, 2024-25, from the Commissioner’s notices of substituted rates: C2024G00457 from 5 August 2024, C2025G00050 from 3 February 2025 and, before them, C2024G00102, read 22 November 2026.
+- Rates, 2023-24, from the Commissioner’s notices of substituted rates: C2023G00894 from 1 August 2023, C2024G00102 from 5 February 2024 and, before them, C2023G00124, read 22 November 2026.
+- Rates, 2022-23, from the Commissioner’s notices of substituted rates: C2022G00663 from 1 August 2022, C2023G00124 from 1 February 2023 and, before them, C2022G00070, read 22 November 2026.
+- The remission: section 8 and Schedule 1 clauses 1 and 2 of the Excise Regulation 2015, and the ATO’s Remission scheme for alcohol manufacturers, read 22 November 2026.
 
 ## How the alcohol excise calculator works
 
@@ -63,9 +73,9 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Alcohol excise calculator
 
 Case | Inputs | Result
-Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 litres of beer at 4.8% on 2026-09-01 in 50 litre containers; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $0.00 | Excise duty $25,542.67, net duty $7,918.67
-Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 2025-11-01 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
-The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 2026-10-15, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
+Draught beer and spirits with the remission: $7,918.67 payable | 2026-27; 5000 litres of beer at 4.8% on 1 September 2026 in 50 litre containers; 400 litres of spirits at 40% on 15 October 2026, remission claimed; remission already used this year $0.00 | Excise duty $25,542.67, net duty $7,918.67
+Packaged beer over 3% and up to 3.5% in 375 ml cans, 2025-26 | 2025-26; 20000 litres of beer at 3.5% on 1 November 2025 in 0.375 litre containers | Excise duty $29,403.20, net duty $29,403.20
+The cap almost used: $1 of remission left | 2026-27; 400 litres of spirits at 40% on 15 October 2026, remission claimed; remission already used this year $399,999.00 | Excise duty $17,624.00, net duty $17,623.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -88,7 +98,23 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- draught beer rates: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/excise-on-alcohol/excise-duty-rates-for-alcohol
+- Excise Tariff Act 1921: https://www.legislation.gov.au/C1921A00026/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html
+- Excise Act 1901: https://www.legislation.gov.au/C1901A00009/2026-08-27/2026-08-27/text/original/epub/OEBPS/document_1/document_1.html
+- Excise duty rates for alcohol: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/excise-on-alcohol/excise-duty-rates-for-alcohol
+- Calculating alcohol excise duty: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/excise-on-alcohol/calculating-alcohol-excise-duty
+- Excise guidelines for the alcohol industry, chapter 6: https://www.ato.gov.au/law/view/document?DocID=SAV/ALCOHOL/00007
+- C2026G00508: https://www.legislation.gov.au/C2026G00508/asmade/text
+- C2026G00056: https://www.legislation.gov.au/C2026G00056/asmade/text
+- C2025G00377: https://www.legislation.gov.au/C2025G00377/asmade/text
+- C2025G00050: https://www.legislation.gov.au/C2025G00050/asmade/text
+- C2024G00457: https://www.legislation.gov.au/C2024G00457/asmade/text
+- C2024G00102: https://www.legislation.gov.au/C2024G00102/asmade/text
+- C2023G00894: https://www.legislation.gov.au/C2023G00894/asmade/text
+- C2023G00124: https://www.legislation.gov.au/C2023G00124/asmade/text
+- C2022G00663: https://www.legislation.gov.au/C2022G00663/asmade/text
+- C2022G00070: https://www.legislation.gov.au/C2022G00070/asmade/text
+- Excise Regulation 2015: https://www.legislation.gov.au/F2015L00355/2025-11-29/2025-11-29/text/original/epub/OEBPS/document_1/document_1.html
+- Remission scheme for alcohol manufacturers: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/excise-on-alcohol/excise-remissions-for-excisable-alcohol/remission-scheme-for-alcohol-manufacturers
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/alcohol-excise/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

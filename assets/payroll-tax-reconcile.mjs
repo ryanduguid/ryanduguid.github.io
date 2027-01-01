@@ -4,6 +4,7 @@
 import { CENTS_CLAUSES, PAYROLL_TAX_2026_27 } from './payroll-tax.mjs';
 import { saPhased } from './payroll-tax-group.mjs';
 import { field, flag, money, readFields, refuse, scope } from './aa-command.mjs';
+import { fiveCentsDown } from './money.mjs';
 
 export const PAYROLL_RECONCILE_YEAR = '2026-27';
 export const PAYROLL_RECONCILE_YEARS = [PAYROLL_RECONCILE_YEAR];
@@ -141,11 +142,11 @@ function wholeDeduction(w, baseQ) {
   return { ded, taxableAmount: qSub(w.taxed, ded) };
 }
 
-/** @param {Wages} w @param {Q} baseQ @param {Q} rateQ */
-function oneRate(w, baseQ, rateQ) {
+/** @param {Wages} w @param {Q} baseQ @param {Q} rateQ @param {(tax: Q) => bigint} [round] the tax in cents */
+function oneRate(w, baseQ, rateQ, round = roundCents) {
   const { ded, taxableAmount } = baseDeduction(w, baseQ);
   const tax = qMul(taxableAmount, rateQ);
-  const taxCents = roundCents(tax);
+  const taxCents = round(tax);
   return {
     amounts: {
       australian_deduction: qMoney(baseQ),
@@ -320,7 +321,7 @@ function workNt(w) {
   const [thr, taper] = [qDec(cfg.threshold), qDec(cfg.taperPer)];
   const baseQ = qMax(ZERO, qSub(thr, qDiv(qMax(ZERO, qSub(w.aus, thr)), taper)));
   const rateRaw = qCmp(w.aus, qDec(cfg.rates[1][0])) > 0 ? cfg.rates[1][1] : cfg.rates[0][1];
-  const worked = oneRate(w, baseQ, qPct(rateRaw));
+  const worked = oneRate(w, baseQ, qPct(rateRaw), ([p, q]) => fiveCentsDown(p * 100n, q));
   return { ...worked, rates: { threshold: cfg.threshold, rate: pctText(rateRaw) } };
 }
 

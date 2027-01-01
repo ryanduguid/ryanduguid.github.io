@@ -129,7 +129,7 @@ fn locked_jekyll() -> bool {
 #[test]
 fn jekyll_fixture_build_and_preview() {
     if !locked_jekyll() {
-        eprintln!("skipped: the locked Jekyll is not installed (the Linux site checks run this)");
+        eprintln!("skipped: the locked Jekyll is not installed (the Linux Rust tests run this)");
         return;
     }
     let repository = repository();
@@ -255,7 +255,7 @@ fn jekyll_fixture_build_and_preview() {
 #[test]
 fn the_server_builds_and_minifies_a_site_without_a_prebuilt_directory() {
     if !locked_jekyll() {
-        eprintln!("skipped: the locked Jekyll is not installed (the Linux site checks run this)");
+        eprintln!("skipped: the locked Jekyll is not installed (the Linux Rust tests run this)");
         return;
     }
     let source = tempfile::tempdir().unwrap();
@@ -275,7 +275,7 @@ fn the_server_builds_and_minifies_a_site_without_a_prebuilt_directory() {
 fn the_jekyll_build_never_sees_a_github_token() {
     const PROBE: &str = "SITE_TOOLS_TOKEN_PROBE";
     if !locked_jekyll() {
-        eprintln!("skipped: the locked Jekyll is not installed (the Linux site checks run this)");
+        eprintln!("skipped: the locked Jekyll is not installed (the Linux Rust tests run this)");
         return;
     }
     if std::env::var_os(PROBE).is_none() {

@@ -9,6 +9,7 @@
 // salary growth, weighted by the probability of payment and discounted (paras 67, 68, 72, 83 to 87 and 155).
 
 import { useFraction, usePercent } from './instant-asset-write-off.mjs';
+import { requireFields } from './money.mjs';
 
 export const LEAVE_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
 export const LEAVE_ROWS = 3;
@@ -241,10 +242,14 @@ export function leaveFormInput(value) {
     const field = (/** @type {string} */ name) => value(`line-${n}-${name}`);
     if (!field('label').trim() && !field('hours').trim()) continue;
     const short = field('settled') === 'yes';
+    requireFields(value, [[`line-${n}-label`, `the employee or group for line ${n}`], [`line-${n}-hours`, `the hours for line ${n}`],
+      [`line-${n}-rate`, `the hourly rate for line ${n}`], [`line-${n}-probability`, `the probability of payment for line ${n}`]]);
     /** @type {Record<string, unknown>} */
     const line = { label: field('label'), leave: field('leave'), hours: field('hours').trim(), hourly_rate: field('rate').trim(),
       probability: useFraction(field('probability')), settled_within_12_months: short };
     if (!short) {
+      requireFields(value, [[`line-${n}-years`, `the years to settlement for line ${n}`], [`line-${n}-growth`, `the salary growth for line ${n}`],
+        [`line-${n}-discount`, `the discount rate for line ${n}`]]);
       Object.assign(line, { years_to_settlement: Number(field('years')), salary_growth: useFraction(field('growth')),
         discount_rate: useFraction(field('discount')), can_defer_settlement: field('defer') === 'yes' });
     }
@@ -253,12 +258,15 @@ export function leaveFormInput(value) {
   return { lines, defined_benefit_plan: false, plan_assets: false, year: value('year'), scope_confirmed: true };
 }
 
+/** `1 day`, `2 days`. @param {unknown} n @param {string} unit */
+const count = (n, unit) => `${n} ${unit}${Number(n) === 1 ? '' : 's'}`;
+
 /** The inputs as the page states them. @param {Record<string, any>} x @param {(value: number) => string} aud */
 export function leaveInputsText(x, aud) {
   const lines = Array.isArray(x.lines) ? x.lines.map((/** @type {Record<string, any>} */ l) => `${l.label}: ${l.leave === 'long_service' ? 'long service' : 'annual'} leave, `
-    + `${Number(l.hours).toLocaleString('en-AU', { maximumFractionDigits: 2 })} hours at ${aud(Number(l.hourly_rate))}, probability ${usePercent(l.probability)}, `
+    + `${count(Number(l.hours).toLocaleString('en-AU', { maximumFractionDigits: 2 }), 'hour')} at ${aud(Number(l.hourly_rate))}, probability ${usePercent(l.probability)}, `
     + (l.settled_within_12_months ? 'settled within 12 months'
-      : `settled in ${l.years_to_settlement} years, salary growth ${usePercent(l.salary_growth)}, discount rate ${usePercent(l.discount_rate)}, `
+      : `settled in ${count(l.years_to_settlement, 'year')}, salary growth ${usePercent(l.salary_growth)}, discount rate ${usePercent(l.discount_rate)}, `
         + `${l.can_defer_settlement ? 'can defer' : 'cannot defer'} settlement`)) : [];
   return `${x.year}; ${lines.join('; ')}`;
 }
@@ -267,6 +275,7 @@ export function leaveInputsText(x, aud) {
  * @param {(value: number) => string} aud */
 export function leaveProvisionsResult(value, aud) {
   const input = leaveFormInput(value);
+  if (input.lines.length === 0) throw Object.assign(new Error('Enter the employee or group and the hours for at least 1 line.'), { field: 'line-1-label' });
   const r = leaveProvisions(input);
   const rows = [['Annual leave provision', aud(r.annual)], ['Long service leave provision', aud(r.longService)],
     ['Total leave provisions', aud(r.total)], ['Current (AASB 101 para 69)', aud(r.current)], ['Non-current', aud(r.nonCurrent)]];

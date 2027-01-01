@@ -6,7 +6,7 @@
 // low-income and family reductions and the Medicare levy surcharge. Each rate and threshold is the Act's,
 // cited beside its table. Amounts are worked in tenths of a cent, where whole-dollar income times
 // a rate to one decimal place per cent is exact, and each amount rounds half up to the cent.
-import { number } from './money.mjs';
+import { count, number } from './money.mjs';
 
 /** The income years these tables cover, newest first. */
 export const INCOME_TAX_YEARS = ['2027-28', '2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21'];
@@ -274,7 +274,9 @@ export const PART_YEAR_YEARS = ['2026-27', '2025-26', '2024-25'];
  * Rates Act 1986 s 18(1): a part-year residency period is part of the year in which the person was
  * a resident, so each of the months had at least 1 resident day and the non-resident days are at
  * most the days in the year less the months; a person not resident at any time is a foreign
- * resident (ITAA 1936 s 251S(1)(a) levies no Medicare levy on them).
+ * resident (ITAA 1936 s 251S(1)(a) levies no Medicare levy on them). The days of residence fit in
+ * those months, so the non-resident days are at least the rest of the year: a year has 7 months of
+ * 31 days and 4 of 30, then February.
  * @param {string} year @param {PartYear | undefined} p */
 function partYearFacts(year, p) {
   if (!PART_YEAR_YEARS.includes(year)) throw new Error('The part-year resident option covers 2024-25 to 2026-27.');
@@ -283,10 +285,12 @@ function partYearFacts(year, p) {
     throw new Error('Enter the months in which you were a resident as a whole number from 1 to 12.');
   }
   if (typeof p.eligiblePensioner !== 'boolean') throw new Error('Say whether you were an eligible pensioner.');
-  const most = daysInYear(year) - p.months;
-  if (!Number.isInteger(p.nonResidentDays) || p.nonResidentDays < 0 || p.nonResidentDays > most) {
-    throw new Error(`Enter the days you were not a resident as a whole number from 0 to ${most}: each of the `
-      + `${p.months} months had at least 1 day of residence.`);
+  const days = daysInYear(year);
+  const longest = p.months === 12 ? days : Math.min(31 * p.months, 30 * p.months + 7);
+  const [least, most] = [days - longest, days - p.months];
+  if (!Number.isInteger(p.nonResidentDays) || p.nonResidentDays < least || p.nonResidentDays > most) {
+    throw new Error(`Enter the days you were not a resident as a whole number from ${least} to ${most}: at most `
+      + `${longest} days fall in ${count(p.months, 'month')}, and each month had at least 1 day of residence.`);
   }
   return { threshold: partYearThreshold(p.months, p.eligiblePensioner), nonResidentDays: p.nonResidentDays };
 }

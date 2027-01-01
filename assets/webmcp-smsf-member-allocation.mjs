@@ -17,7 +17,8 @@ export function smsfMemberAllocationTool(kit, calculate) {
   }, ['date', 'type', 'amount']);
   const account = record({
     label: { type: 'string', minLength: 1, maxLength: 200, description: 'Member or pension account label.' },
-    kind: choice([...calculate.SMSF_ACCOUNT_KINDS], 'Account phase: accumulation, account_based_pension or transition_to_retirement.'),
+    kind: choice([...calculate.SMSF_ACCOUNT_KINDS], 'Account phase: accumulation, account_based_pension or transition_to_retirement. Use account_based_pension for a TRIS already '
+      + 'in the retirement phase on 1 July, as it is once the member has reached 65 (ITAA 1997 s 307-80(3)).'),
     openingBalance: text('trillionCost', 'Opening balance on 1 July in AUD, at most 2 decimal places.'),
     age: { type: 'integer', minimum: 0, maximum: 150, description: 'Member age on 1 July (pension and TRIS accounts only).' },
     minimumException: { type: 'boolean', description: 'Optional: true only if the trustee has self-assessed or received ATO approval under the minimum pension payment exception.' },

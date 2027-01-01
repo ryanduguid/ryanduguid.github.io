@@ -248,16 +248,15 @@ export function deferredTax(x) {
 export const DEFERRED_TAX_ROWS = 4;
 const AMOUNT_FIELDS = [['carrying', 'carrying_amount'], ['base', 'tax_base'], ['opening-carrying', 'opening_carrying_amount'], ['opening-base', 'opening_tax_base']];
 
+/** The item rows with a name or an amount, in order. @param {(name: string) => string} value */
+const itemRows = (value) => Array.from({ length: DEFERRED_TAX_ROWS }, (_, i) => i + 1)
+  .filter((n) => ['label', ...AMOUNT_FIELDS.map(([field]) => field)].some((field) => value(`item-${n}-${field}`).trim()));
+
 /** The command's input from the form's fields: each item row with a name or an amount, in order.
  * @param {(name: string) => string} value */
 export function deferredTaxFormInput(value) {
-  const items = [];
-  for (let n = 1; n <= DEFERRED_TAX_ROWS; n += 1) {
-    const label = value(`item-${n}-label`);
-    const amounts = AMOUNT_FIELDS.map(([field]) => value(`item-${n}-${field}`));
-    if (!label.trim() && amounts.every((a) => !a.trim())) continue;
-    items.push({ label, class: value(`item-${n}-class`), ...Object.fromEntries(AMOUNT_FIELDS.map(([, key], i) => [key, amounts[i]])) }); // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
-  }
+  const items = itemRows(value).map((n) => ({ label: value(`item-${n}-label`), class: value(`item-${n}-class`),
+    ...Object.fromEntries(AMOUNT_FIELDS.map(([field, key]) => [key, value(`item-${n}-${field}`)])) }));
   const yes = (/** @type {string} */ name) => value(name) === 'yes';
   return { items, unused_tax_losses: value('losses'), opening_unused_tax_losses: value('opening-losses'),
     unrecognised_deductible: value('unrecognised'), opening_unrecognised_deductible: value('opening-unrecognised'), unrecognised_used: value('used'),
@@ -296,10 +295,31 @@ const RECONCILING = [['tax_at_applicable_rate', 'Accounting profit at the applic
   ['unrecognised_used_effect', 'Unrecognised amounts used'], ['tax_offsets_effect', 'Tax offsets'], ['reconciliation_difference', 'Difference left'],
   ['income_tax_expense', 'Income tax expense']];
 
+/** The field each refusal's message starts by naming. */
+const REFUSED_FIELDS = [['The tax offsets are more', 'offsets'], ['The previously unrecognised amount used', 'used'],
+  ['The unrecognised amount at the end', 'unrecognised'], ['The unrecognised amount at the start', 'opening-unrecognised']];
+
+/** A refusal with the field to mark; an item is numbered by its row on the page. @param {Error} error @param {(name: string) => string} value */
+function pageRefusal(error, value) {
+  const { message } = error;
+  const [, at, naming] = /^Item (\d): (give it a name|enter each amount)/.exec(message) ?? [];
+  if (at) {
+    const n = itemRows(value)[Number(at) - 1];
+    const amount = AMOUNT_FIELDS.map(([field]) => field).find((field) => !/^-?\d+(\.\d{1,2})?$/.test(value(`item-${n}-${field}`).trim())); // eslint-disable-line security/detect-unsafe-regex -- anchored, with no repetition over overlapping characters: linear
+    return Object.assign(error, { message: message.replace(/\d/, String(n)), field: `item-${n}-${naming === 'give it a name' ? 'label' : amount}` });
+  }
+  return Object.assign(error, { field: REFUSED_FIELDS.find(([start]) => message.startsWith(start))?.[1] });
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function deferredTaxResult(value, aud) {
   const input = deferredTaxFormInput(value);
-  const r = deferredTax(input);
+  let r;
+  try {
+    r = deferredTax(input);
+  } catch (error) {
+    throw pageRefusal(/** @type {Error} */ (error), value);
+  }
   const a = (/** @type {string} */ id) => aud(Number(r.amounts[id])); // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
   const pct = (/** @type {string} */ fraction) => `${(Number(fraction) * 100 || 0).toLocaleString('en-AU', { maximumFractionDigits: 2 })}%`;
   const rows = [[`Deferred tax liability, at ${pct(r.rates.closing_rate)}`, a('deferred_tax_liability')],

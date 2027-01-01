@@ -47,7 +47,7 @@ directory holding `_config.yml` or `scripts/`, or `SITE_ROOT` when set.
 | `check_tested_tree --repository R --commit C` | whether a successful pull request run tested the exact tree of a main commit |
 | `extract_xero_badge [certificate.pdf]` | the Xero badge from its certificate |
 | `favicon_render` | the favicon rasters from `assets/favicon.svg` |
-| `indexnow_batches DIR` | Compare previous and validated sitemaps and write request files for changed URLs |
+| `indexnow_batches DIR` | Compare the previous and validated sitemaps and page text and write request files for changed URLs |
 | `merge_driver <base> <current> <incoming>` | the `changelog-rows` Git merge driver (CONTRIBUTING.md) |
 | `minify_site [directory]` | minify the built site in place (defaults to `_site`) |
 | `mutation_check` | run the calculator mutation suite |

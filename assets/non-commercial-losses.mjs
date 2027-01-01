@@ -6,7 +6,9 @@
 // individual's loss from a business activity for 2020-21 to 2026-27: the income requirement
 // (s 35-10(2E)), the 4 tests (ss 35-30 to 35-45), the primary production and professional arts
 // exception (s 35-10(4)) and the amount deferred (ss 35-10(2) and 35-15), read in Compilation No. 268
-// (1 October 2026) on 22 November 2026; Division 35 reads the same in Compilations No. 210 and 223.
+// (1 October 2026) on 22 November 2026; Division 35 reads the same in Compilations No. 210 and 223,
+// except for the defined term real property in ss 35-40 and 35-45(4)(a), for income years starting on
+// or after 1 October 2026.
 // Every amount is the person's figure for the activity; the Commissioner's discretion (s 35-55) is
 // never decided here.
 import { commandCents, decimalParts } from './money.mjs';

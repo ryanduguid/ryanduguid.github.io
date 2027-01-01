@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { GLOBAL_INCOME_YEARS } from '../assets/calculator-state.mjs';
 import { copyButton, resultText } from '../assets/copy-result.mjs';
-import { clearFieldError, ensureControlId, reportFirstInvalid, showFieldError } from '../assets/field-errors.mjs';
+import { clearFieldError, ensureControlId, reportFirstInvalid, showFieldError, watchPastedNumbers } from '../assets/field-errors.mjs';
 import { toTabSeparated } from '../assets/rate-tables.mjs';
 import { directoryResults, directoryRows, ranked, words } from '../assets/directory-search.mjs';
 
@@ -20,6 +20,7 @@ class Element {
       textContent: '', listeners: new Map(), offsetHeight: 44, offsetTop: NaN });
   }
   replaceChildren() { this.children = []; }
+  scrollIntoView() { this.scrolled = true; }
   get tagName() { return this.tag.toUpperCase(); }
   get parentElement() { return this.parent; }
   get previousElementSibling() { return this.parent.children[this.parent.children.indexOf(this) - 1] ?? null; }
@@ -114,6 +115,44 @@ test('a shown field error follows the field’s label, is announced and is linke
   delete globalThis.document;
 });
 
+test('a pasted figure is read as written, and one a number field cannot hold is refused beside it', () => {
+  globalThis.document = new Document();
+  const { label, control } = numberField(document);
+  label.textContent = 'Rate (%)';
+  let numeric = true;
+  const events = [];
+  Object.assign(control, { labels: [label], matches: () => numeric, dispatchEvent: ({ type }) => events.push(type) });
+  const form = document.createElement('form');
+  watchPastedNumbers(form);
+  // The field's value after a paste, or 'browser' where the browser is left to paste the text.
+  const paste = (text) => {
+    let prevented = false;
+    const clipboardData = text === undefined ? null : { getData: () => text };
+    form.listeners.get('paste')({ target: control, clipboardData, preventDefault() { prevented = true; } });
+    return prevented ? control.value : 'browser';
+  };
+  const refusal = () => document.getElementById(`${control.id}-error`)?.textContent;
+  for (const text of [undefined, ' ', '12', '-.5', '+12.50']) assert.equal(paste(text), 'browser', String(text));
+  assert.equal(paste('1.2.3'), '');
+  assert.equal(refusal(), 'Not pasted. Enter a number using digits only.');
+  assert.deepEqual(events, []);
+  assert.equal(paste(' (1,250.50)\n'), '-1250.50');
+  assert.equal(paste('7.5%'), '7.5');
+  assert.deepEqual(events, ['input', 'input']);
+  assert.equal(paste('5 years'), '7.5');
+  assert.equal(refusal(), 'Not pasted, so this is still 7.5. Enter a number using digits only.');
+  // A text field may take a fraction or another unit, so its form decides.
+  control.type = 'text';
+  for (const text of ['7.5%', '6 2/3']) assert.equal(paste(text), 'browser', text);
+  assert.equal(paste('$85,000'), '85000');
+  numeric = false;
+  assert.equal(paste('$85,000'), 'browser');
+  // An amount field with its own pattern has no keypad to be known by.
+  control.matches = (selector) => selector.includes('input[data-decimal]');
+  assert.equal(paste('AUD 20,000'), '20000');
+  delete globalThis.document;
+});
+
 test('an error goes after every field on its row, so it moves none of them', () => {
   globalThis.document = new Document();
   const [first, hidden, second, below] = Array.from({ length: 4 }, () => numberField(document));
@@ -165,7 +204,30 @@ test('all invalid controls get errors, only the first is announced and focused a
   assert.equal(group[0].focused, true);
   assert.equal(reportFirstInvalid({ ...form, elements: [valid, date] }), false, 'a date before its min is invalid even if the browser passes it');
   assert.equal(document.getElementById(`${date.id}-error`).textContent, 'Enter 1 July 2018 or later.');
-  assert.equal(reportFirstInvalid({ elements: [valid, { willValidate: false, validity: { valid: false } }] }), true);
+  // A refusal marked this field, and another field has since settled it.
+  valid.setAttribute('aria-invalid', 'true');
+  const settled = { elements: [valid, { willValidate: false, validity: { valid: false } }], querySelectorAll: () => [valid] };
+  assert.equal(reportFirstInvalid(settled), true);
+  assert.equal(valid.getAttribute('aria-invalid'), null);
+  delete globalThis.document;
+});
+
+test('a refused field brings its label into view, a choice its question, and a field with neither itself', () => {
+  globalThis.document = new Document();
+  const { label, control } = numberField(document);
+  control.labels = [label];
+  const fieldset = document.createElement('fieldset');
+  const [radio, loose, bare] = [0, 1, 2].map(() => numberField(document).control);
+  for (const choice of [radio, loose]) Object.assign(choice, { type: 'radio', name: 'frequency', labels: [choice.parent] });
+  document.append(fieldset);
+  fieldset.append(radio.parent);
+  for (const [field, target] of [[control, label], [radio, fieldset], [loose, loose.parent], [bare, bare]]) {
+    const nodes = document.all;
+    for (const node of nodes) node.scrolled = false;
+    assert.equal(reportFirstInvalid({ elements: [field], querySelectorAll: () => [] }), false);
+    assert.deepEqual(nodes.flatMap((node, i) => (node.scrolled ? [i] : [])), [nodes.indexOf(target)]);
+    assert.equal(field.focused, true);
+  }
   delete globalThis.document;
 });
 
@@ -354,6 +416,126 @@ test('search lists 8 results, folds the rest, keeps only the latest query and re
     await search([]);
     assert.equal(status.textContent, '');
     assert.equal(directoryResults(null, status)(['lease']), undefined);
+  } finally {
+    globalThis.fetch = load;
+    delete globalThis.document;
+  }
+});
+
+test('search finds a page by an everyday, misspelt or longer phrase, and nothing for nonsense', async () => {
+  const { questions } = JSON.parse(readFileSync(new URL('../_data/accounting_questions.json', import.meta.url), 'utf8')); // eslint-disable-line security/detect-non-literal-fs-filename -- a fixed data file of this repository
+  const calculators = '/tools/business-calculators/';
+  const rows = [
+    [`${calculators}age-pension/`, 'Age pension calculator', 'Calculator', 'One fortnight’s age pension under both means tests.'],
+    [`${calculators}ato-penalties-interest/`, 'ATO penalties and interest calculator', 'Calculator', 'GIC, SIC, penalties and credit interest.'],
+    [`${calculators}casual-overtime/`, 'Casual and overtime pay calculator', 'Calculator', 'Casual, overtime and penalty pay.'],
+    [`${calculators}crypto-cgt/`, 'Crypto CGT calculator', 'Calculator', 'The capital gain on one crypto disposal.'],
+    [`${calculators}unused-leave/`, 'Unused leave on termination', 'Calculator', 'Tax on unused leave.'],
+    [`${calculators}break-even/`, 'Break-even sales calculator', 'Calculator', 'Whole units and sales required to cover fixed costs.'],
+    [`${calculators}cgt/`, 'Capital gains tax calculator', 'Calculator', 'The capital gain or loss on one sale.'],
+    [`${calculators}company-tax/`, 'Company tax and franking calculator', 'Calculator', 'A company’s 25% or 30% rate and the maximum franking credit.'],
+    [`${calculators}debt-forgiveness/`, 'Commercial debt forgiveness calculator', 'Calculator', 'The net forgiven amount.'],
+    [`${calculators}div7a/`, 'Division 7A loan calculator', 'Calculator', 'The minimum yearly repayment on one amalgamated Div 7A loan.'],
+    [`${calculators}franking-account/`, 'Franking account calculator', 'Calculator', 'What a company tax return shows as franking deficit tax due at its closing date.'],
+    [`${calculators}fuel-tax-credits/`, 'Fuel tax credit calculator', 'Calculator', 'Fuel tax credits at the ATO’s rate for each day.'],
+    [`${calculators}gst/`, 'GST calculator', 'Calculator', 'GST at 10%'],
+    [`${calculators}luxury-car-tax/`, 'Luxury car tax calculator', 'Calculator', 'LCT for one car, as a BAS reports it'],
+    [`${calculators}payroll-tax/`, 'Payroll tax calculator', 'Calculator', 'One employer’s annual payroll tax for 2026-27.'],
+    [`${calculators}rental-property/`, 'Rental property calculator', 'Calculator', 'Income, deductions and net rent for one rental property.'],
+    [`${calculators}sgc-payday/`, 'SGC and Payday Super calculator', 'Calculator', 'Payday Super due dates in business days, and the super guarantee charge.'],
+    [`${calculators}staff/`, 'Staff cost calculator', 'Calculator', 'Annual and monthly cost of a staff member.'],
+    [`${calculators}tax-invoice/`, 'Tax invoice generator', 'Calculator', 'A printable tax invoice.'],
+    [`${calculators}termination-payment/`, 'ETP and redundancy tax calculator', 'Calculator', 'The tax-free part of a genuine redundancy payment.'],
+    ['/tools/individual-tax/study-loan/', 'Study and training loan repayment calculator', 'Calculator', 'The compulsory repayment on a HELP debt.'],
+    ['/tools/individual-tax/take-home-pay/', 'Take-home pay calculator', 'Calculator', 'Pay after tax for a salary.'],
+    ['/tools/individual-tax/income-tax/', 'Income tax calculator', 'Calculator', 'Income tax, Medicare levy and offsets.'],
+    ['/rates/general-interest-charge/', 'General interest charge rate', 'Rate table', 'What is the GIC rate for January to March 2027? 11.93%'],
+    ['/rates/individual-income-tax/', 'Individual income tax rates', 'Rate table', 'What is the tax-free threshold for 2026-27?'],
+    ['/rates/super-guarantee/', 'Super guarantee rate history', 'Rate table', 'What is the super guarantee rate for 2026-27? 12%'],
+    ['/tools/bas-due-dates/', 'BAS due dates', 'Calendar', 'business activity statement'],
+    ...questions.filter(({ id }) => [5, 15, 29, 36, 51, 86].includes(id))
+      .map(({ id, topic, question, keywords }) => [`/tools/accounting-questions/${topic}/#q${id}`, question, 'Question', keywords]),
+  ];
+  globalThis.document = new Document();
+  const [list, status] = [document.createElement('ul'), document.createElement('p')];
+  const load = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => ({ ok: true, json: async () => rows });
+    // A module of its own, because the page keeps the first index it loads.
+    const { directoryResults: fresh } = await import('../assets/directory-search.mjs?everyday');
+    const search = fresh(list, status);
+    const first = async (query) => { await search(words(query)); return list.children[0]?.children[0].href ?? status.textContent; };
+    const none = 'No matches. Try fewer words or browse a collection.';
+    const expected = {
+      // These found nothing before.
+      'December quarter BAS': '/tools/bas-due-dates/',
+      'March quarter BAS': '/tools/bas-due-dates/',
+      'quarterly BAS': '/tools/bas-due-dates/',
+      'FBT due date': '/tools/bas-due-dates/',
+      'tax return deadline': '/tools/bas-due-dates/',
+      'company tax return due date': '/tools/bas-due-dates/',
+      'smsf annual return due date': '/tools/bas-due-dates/',
+      'when is super due': `${calculators}sgc-payday/`,
+      'work bonus': `${calculators}age-pension/`,
+      'second job': '/tools/individual-tax/take-home-pay/',
+      'two jobs': '/tools/individual-tax/take-home-pay/',
+      '2 jobs': '/tools/individual-tax/take-home-pay/',
+      'hecs second job': '/tools/individual-tax/study-loan/',
+      'super 7 business days': `${calculators}sgc-payday/`,
+      'diesel rebate': `${calculators}fuel-tax-credits/`,
+      'trust resolution': '/tools/accounting-questions/company-compliance/#q86',
+      'late BAS penalty': `${calculators}ato-penalties-interest/`,
+      'payroll tax threshold': `${calculators}payroll-tax/`,
+      'luxury car tax threshold': `${calculators}luxury-car-tax/`,
+      'SIC rate': '/rates/general-interest-charge/',
+      'shortfall interest charge': '/rates/general-interest-charge/',
+      'superanuation': '/rates/super-guarantee/',
+      'redundency': `${calculators}termination-payment/`,
+      'breakeven': `${calculators}break-even/`,
+      'made redundant': `${calculators}termination-payment/`,
+      'lost my job': `${calculators}termination-payment/`,
+      'pay rise': '/tools/individual-tax/take-home-pay/',
+      'franked dividend': `${calculators}company-tax/`,
+      'dividend statement': `${calculators}company-tax/`,
+      'rental loss': `${calculators}rental-property/`,
+      'invoice template': `${calculators}tax-invoice/`,
+      'selling shares': `${calculators}cgt/`,
+      'shares held over 12 months': `${calculators}cgt/`,
+      'late BAS': `${calculators}ato-penalties-interest/`,
+      'complete BAS': '/tools/accounting-questions/gst-bas/#q36',
+      'bitcoin tax': `${calculators}crypto-cgt/`,
+      'casual loading': `${calculators}casual-overtime/`,
+      'holiday pay': `${calculators}unused-leave/`,
+      'tax on 90000': '/tools/individual-tax/income-tax/',
+      'tax on 90k': '/tools/individual-tax/income-tax/',
+      'uber driver tax': '/tools/accounting-questions/business-setup/#q29',
+      'phone bill': '/tools/accounting-questions/deductions/#q15',
+      'bank reconciliation': '/tools/accounting-questions/bookkeeping-close/#q51',
+      'new employee': `${calculators}staff/`,
+      'hiring first employee': `${calculators}staff/`,
+      'hiring staff': `${calculators}staff/`,
+      // These already worked.
+      'bas': '/tools/bas-due-dates/',
+      'gst 2026-27': `${calculators}gst/`,
+      'income tax': '/tools/individual-tax/income-tax/',
+      'div 7a': `${calculators}div7a/`,
+      'super guarantee': '/rates/super-guarantee/',
+      'payroll tax': `${calculators}payroll-tax/`,
+      // 1 shared word of several is not close, and nonsense matches nothing.
+      'bad debts': none,
+      'gst registration': none,
+      'qwerty zxcvb': none,
+      'the of what': none,
+    };
+    const got = [];
+    for (const query of Object.keys(expected)) got.push([query, await first(query)]);
+    assert.deepEqual(Object.fromEntries(got), expected);
+    await first('late BAS penalty amount');
+    assert.equal(status.textContent, 'No page has every word. Closest: 1 result.');
+    await first('div 7a');
+    assert.equal(status.textContent, '1 result.');
+    await search(words('penalties credit'), [], calculators);
+    assert.equal(status.textContent, '1 result.', 'a page left out of the first search can still have every word');
   } finally {
     globalThis.fetch = load;
     delete globalThis.document;

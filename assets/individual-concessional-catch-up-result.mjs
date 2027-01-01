@@ -2,17 +2,30 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { CAP, CATCH_UP_YEARS, concessionalCatchUp } from './concessional-catch-up.mjs';
+import { fieldError } from './money.mjs';
 import { downsizer, downsizerFormArgs, downsizerFormPart, readDownsizerForm } from './downsizer.mjs';
 
 /** The earlier years the catch-up form asks about, from 2018-19 to the year before the latest it works. */
 const CATCH_UP_EARLIER = Object.keys(CAP).filter((year) => year < '2026-27').sort((a, b) => a.localeCompare(b));
+
+/** The command's result; a refusal that asks for a year's balance marks it.
+ * @param {Parameters<typeof concessionalCatchUp>} args */
+function catchUp(...args) {
+  try {
+    return concessionalCatchUp(...args);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    const [, year] = /^(\d{4}-\d{2})’s concessional contributions exceed its \$/.exec(refused.message) ?? [];
+    throw Object.assign(refused, year ? { field: `balance-${year}` } : {});
+  }
+}
 
 /** @param {(name: string) => string} value @param {(amount: number) => string} aud @returns {import('./individual-format.mjs').Result} */
 export function result(value, aud) {
   const earlier = [];
   for (const year of CATCH_UP_EARLIER) {
     const [contributions, balance] = [value(`contributions-${year}`).trim(), value(`balance-${year}`).trim()];
-    if (contributions === '' && balance !== '') throw new Error(`Enter ${year}’s concessional contributions, or clear its balance.`);
+    if (contributions === '' && balance !== '') throw fieldError(`Enter ${year}’s concessional contributions, or clear its balance.`, `contributions-${year}`);
     if (contributions !== '') earlier.push({ year, contributions, ...(balance === '' ? {} : { balance }) });
   }
   const proposed = value('proposed').trim();
@@ -20,7 +33,7 @@ export function result(value, aud) {
   const juneQuarter = year === '2026-27' ? value('june-quarter').trim() : '';
   const given = downsizerFormArgs(value);
   // The command reads the downsizer inputs before it checks the catch-up, and works the downsizer after it.
-  const r = concessionalCatchUp({ year, balance: value('balance'), concessional: value('concessional'),
+  const r = catchUp({ year, balance: value('balance'), concessional: value('concessional'),
     ...(juneQuarter === '' ? {} : { juneQuarter }), ...(proposed === '' ? {} : { proposed }), definedBenefit: value('defined-benefit') === 'yes', earlier },
   () => given && readDownsizerForm(given, year));
   const rows = [['General concessional cap', aud(r.cap)], ['Unused cap from the previous 5 years', aud(r.unusedCarried)],

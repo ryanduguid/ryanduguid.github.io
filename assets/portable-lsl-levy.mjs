@@ -330,8 +330,8 @@ export function plslFormInput(value) {
   const call = { jurisdiction, scheme, year: value('year'), scope_confirmed: true };
   const construction = scheme === 'construction';
   if (construction && ['nsw', 'qld', 'nt'].includes(jurisdiction)) {
-    Object.assign(call, { project_cost: formAmount(value('amount'), 'the project cost'), partial_exemption: yes(value('exemption')) });
-  } else call.ordinary_wages = formAmount(value('amount'), 'the ordinary wages');
+    Object.assign(call, { project_cost: formAmount(value('amount'), 'the project cost', 'amount'), partial_exemption: yes(value('exemption')) });
+  } else call.ordinary_wages = formAmount(value('amount'), 'the ordinary wages', 'amount');
   if (construction && jurisdiction === 'tas') call.paid_on_time = yes(value('onTime'));
   return call;
 }
@@ -340,7 +340,8 @@ export function plslFormInput(value) {
 export function plslInputsText(x, aud) {
   const place = PLACES[/** @type {keyof typeof PLACES} */ (x.jurisdiction)];
   const industry = INDUSTRIES[/** @type {keyof typeof INDUSTRIES} */ (x.scheme)];
-  const basis = 'project_cost' in x ? `project cost ${aud(Number(x.project_cost))}` : `ordinary wages ${aud(Number(x.ordinary_wages))}`;
+  const wages = x.jurisdiction === 'sa' ? 'gross remuneration' : 'ordinary wages';
+  const basis = 'project_cost' in x ? `project cost ${aud(Number(x.project_cost))}` : `${wages} ${aud(Number(x.ordinary_wages))}`;
   const extra = 'paid_on_time' in x ? `; ${x.paid_on_time ? 'paid on time' : 'not paid on time'}` : '';
   return `${x.year}; ${place} ${industry}; ${basis}${extra}${x.partial_exemption ? '; partial exemption' : ''}`;
 }
@@ -352,12 +353,6 @@ export function plslFigures(input) {
 
 const ROUNDING = 'Wage-based levies round half up to the cent; NSW construction rounds down to the whole dollar, and Queensland and NT construction round to the nearest dollar with 50 cents rounded down';
 
-const PAGE_REFUSALS = {
-  'input.amount_invalid': 'Enter the amount from $0 to $1,000,000,000,000, to the cent.',
-  'input.decimal_unreadable': 'Enter the amount as a number, such as 1250.50.',
-  'portable_lsl_levy.scheme_unavailable': 'There is no portable long service leave scheme for that industry in that state or territory here: choose another industry.',
-};
-
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function plslResult(value, aud) {
   const input = plslFormInput(value);
@@ -365,11 +360,15 @@ export function plslResult(value, aud) {
   try {
     r = portableLslLevy(input);
   } catch (error) {
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
-    throw words ? new Error(words) : error;
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    const [, years] = /levy rates are verified for (.*), not /.exec(message) ?? [];
+    if (years) throw Object.assign(new Error(`Choose another financial year: this calculator holds this scheme’s levy rates for ${years.replace(/, (?=[^,]*$)/, ' and ')} only.`), { code, field: 'year' });
+    if (code !== 'portable_lsl_levy.scheme_unavailable') throw error;
+    throw Object.assign(new Error('There is no portable long service leave scheme for that industry in that state or territory here: choose another industry.'), { field: 'scheme' });
   }
   const percent = (/** @type {string} */ rate) => `${String(Number((Number(rate) * 100).toFixed(4)))}%`;
-  const rows = [['Board', r.authority_board], ['Levied on', r.basis === 'project_cost' ? 'The cost of the building or construction work' : 'Ordinary wages']];
+  const wages = r.jurisdiction === 'sa' ? 'Gross remuneration, as the scheme defines it' : 'Ordinary wages';
+  const rows = [['Board', r.authority_board], ['Levied on', r.basis === 'project_cost' ? 'The cost of the building or construction work' : wages]];
   if (r.rates.rate) rows.push(['Rate', percent(r.rates.rate)]);
   else rows.push(['Rate', `${percent(r.rates.combined_rate)} in 3 parts`]);
   if (r.rates.threshold) rows.push(['No levy below', aud(Number(r.rates.threshold))]);

@@ -100,26 +100,37 @@ export function foreignPensionUpp(given) {
 /** The command's input from the page's form. @param {(name: string) => string} value */
 export function foreignPensionFormInput(value) {
   const method = value('method');
-  const base = { method, year: value('year'), scope_confirmed: true, annuity_derived: formAmount(value('annuity'), 'the pension or annuity you received in the year') };
+  const base = { method, year: value('year'), scope_confirmed: true, annuity_derived: formAmount(value('annuity'), 'the pension or annuity you received in the year', 'annuity') };
   if (method === 'uk_state_pension') return { ...base, uk_category: value('uk-category') };
   if (method !== 'formula') return base;
   const total = value('total').trim();
   return {
     ...base,
-    undeducted_purchase_price: formAmount(value('price'), 'the undeducted purchase price'),
-    residual_capital_value: formAmount(value('residual'), 'the residual capital value'),
+    undeducted_purchase_price: formAmount(value('price'), 'the undeducted purchase price', 'price'),
+    residual_capital_value: formAmount(value('residual'), 'the residual capital value', 'residual'),
     relevant_number: { basis: value('basis'), years: value('years').trim() },
     commuted: value('commuted') === 'yes', whole_year: value('whole-year') === 'yes',
-    ...(total === '' ? {} : { total_annuity_derived: formAmount(total, 'the whole annuity shared') }),
+    ...(total === '' ? {} : { total_annuity_derived: formAmount(total, 'the whole annuity shared', 'total') }),
   };
 }
 
 const METHOD_WORDS = new Map([['formula', 's 27H formula'], ['uk_state_pension', 'UK State Pension, 2025-26 instructions'], ['dutch_svb_fallback', 'Dutch SVB pension, 2025-26 instructions']]);
 
+/** The form's field for each refusal that 1 entry answers. */
+const REFUSED_FIELDS = new Map([['foreign_pension_upp.relevant_number_invalid', 'years'], ['foreign_pension_upp.share_invalid', 'total'],
+  ['foreign_pension_upp.method_year_unsupported', 'method']]);
+
 /** The page's result. @param {(name: string) => string} value */
 export function foreignPensionResult(value) {
   const input = foreignPensionFormInput(value);
-  const r = foreignPensionUpp(input);
+  let r;
+  try {
+    r = foreignPensionUpp(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string, field?: string }} */ (error);
+    refused.field ??= REFUSED_FIELDS.get(refused.code);
+    throw refused;
+  }
   const a = r.amounts;
   const rows = [['Deductible amount', formMoney(a.deductible_amount)], ['Excluded from assessable income', formMoney(a.excluded_amount)],
     ['Assessable foreign pension or annuity', formMoney(a.assessable_amount)]];

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, ratioCents } from './money.mjs';
+import { number, cents, fieldError, parseField, ratioCents } from './money.mjs';
 
 // An amortisation schedule for a loan, a hire purchase agreement or a chattel mortgage: level
 // payments weekly to yearly, in arrears or in advance, with an optional balloon, solving for
@@ -51,7 +51,7 @@ function startDay(text) {
   const day = Date.parse(`${text}T00:00:00Z`) / DAY;
   if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text) || !Number.isInteger(day)
     || isoDay(day) !== text || text < '1900-01-01' || text > '2099-12-31') {
-    throw new Error('Enter a start date from 1 January 1900 to 31 December 2099.');
+    throw fieldError('Enter a start date from 1 January 1900 to 31 December 2099.', 'start');
   }
   return day;
 }
@@ -103,7 +103,7 @@ function compareWorth(amount, payment, balloon, count, rate, advance) {
 function solveRate(amount, payment, balloon, count, perYear, advance) {
   const at = (/** @type {bigint} */ annual) => compareWorth(amount, payment, balloon, count, { num: annual, den: perYear * RATE_ONE }, advance);
   const atNil = at(0n);
-  if (atNil < 0) throw new Error('The payments and balloon add up to less than the amount financed, so no rate of nil or more fits.');
+  if (atNil < 0) throw fieldError('The payments and balloon add up to less than the amount financed, so no rate of nil or more fits.', 'payment');
   if (atNil === 0) return 0n;
   if (at(RATE_ONE) > 0) throw new Error('These payments need a rate above 100% a year, which this page does not work.');
   let [low, high] = [0n, RATE_ONE];
@@ -134,12 +134,12 @@ function scheduleCents(amount, balloon, payment, count, rate, advance, most) {
     const paid = last ? balance + interest - left : payment;
     const closing = balance + interest - paid;
     if (paid < 0n || closing < 0n) {
-      throw new Error('Rounding each period’s interest to the cent at this rate and term stops the schedule closing on the balloon. Use fewer payments, a lower rate or a larger amount.');
+      throw fieldError('Rounding each period’s interest to the cent at this rate and term stops the schedule closing on the balloon. Use fewer payments, a lower rate or a larger amount.', 'payments');
     }
     rows.push({ opening: balance, payment: paid, interest, closing });
     if (last) break;
-    if (count === null && closing >= balance) throw new Error('The payment does not cover a period’s interest, so the balance never falls to the balloon.');
-    if (count === null && k === most) throw new Error(`The payment does not reach the balloon within ${most} payments, 50 years.`);
+    if (count === null && closing >= balance) throw fieldError('The payment does not cover a period’s interest, so the balance never falls to the balloon.', 'payment');
+    if (count === null && k === most) throw fieldError(`The payment does not reach the balloon within ${most} payments, 50 years.`, 'payment');
     balance = closing;
   }
   return { rows, balloonRow: balloon ? { opening: left, payment: balloon, interest: balloon - left, closing: 0n } : null };
@@ -172,7 +172,7 @@ function amountFinanced(payment, count, rate, advance, share, balloon) {
     amount = rate.num === 0n ? ratioCents(payment * BigInt(count) * 10000n, 10000n - share)
       : ratioCents(payment * k * (growth - scale) * 10000n, rate.num * (10000n * growth - share * scale));
   }
-  if (amount > MOST_CENTS) throw new Error('The amount financed this gives is over $1,000,000,000. Use a smaller payment or fewer payments.');
+  if (amount > MOST_CENTS) throw fieldError('The amount financed this gives is over $1,000,000,000. Use a smaller payment or fewer payments.', 'payment');
   // Never nil: a payment of at least 1 cent discounted by at most a year at 100% is worth at least half a cent, which rounds up.
   return amount;
 }
@@ -195,10 +195,10 @@ export function financeSchedule(terms) {
   const given = (/** @type {FinanceSolve} */ field) => solve !== field;
   let amount = given('amount') ? BigInt(cents(terms.amount, 0.01)) : 0n;
   const rateUnits = given('rate') ? BigInt(Math.round(number(terms.rate, { max: 100, places: 4 }) * 10000)) : 0n;
-  let count = given('term') ? number(terms.payments, { min: 1, max: most, integer: true }) : null;
+  let count = given('term') ? parseField('payments', () => number(terms.payments, { min: 1, max: most, integer: true })) : null;
   let payment = given('payment') ? BigInt(cents(terms.payment, 0.01)) : 0n;
   // A percentage balloon is whole hundredths of 1% of the amount financed.
-  const share = balloonKind === 'percent' ? BigInt(Math.round(number(terms.balloon, { max: 100 }) * 100)) : null;
+  const share = balloonKind === 'percent' ? parseField('balloon', () => BigInt(Math.round(number(terms.balloon, { max: 100 }) * 100))) : null;
   const balloonOf = (/** @type {bigint} */ financed) => (share === null ? BigInt(cents(terms.balloon)) : ratioCents(financed * share, 10000n));
   /** @type {PeriodRate} */
   let rate = { num: rateUnits, den: BigInt(perYear) * ENTERED_ONE };
@@ -206,7 +206,7 @@ export function financeSchedule(terms) {
 
   if (solve === 'amount') amount = amountFinanced(payment, /** @type {number} */ (count), rate, advance, share, share === null ? balloonOf(0n) : 0n);
   const balloon = balloonOf(amount);
-  if (balloon > amount) throw new Error('The balloon cannot be more than the amount financed.');
+  if (balloon > amount) throw fieldError('The balloon cannot be more than the amount financed.', 'balloon');
   if (solve === 'rate') {
     const units = solveRate(amount, payment, balloon, /** @type {number} */ (count), BigInt(perYear), advance);
     rate = { num: units, den: BigInt(perYear) * RATE_ONE };
@@ -250,6 +250,7 @@ export function interestByIncomeYear(terms, schedule = financeSchedule(terms)) {
     years.set(year, (years.get(year) ?? 0n) + value);
   };
   for (const row of [...schedule.rows, ...(schedule.balloonRow ? [schedule.balloonRow] : [])]) {
+    if (row.date > '2099-12-31') throw fieldError('Enter an earlier start date: the last payment, balloon or residual falls after 31 December 2099.', 'start');
     const to = startDay(row.date);
     // The period before the payment: one payment interval back, from the start date's day.
     const from = periodsAfter(start, (terms.timing === 'advance' ? row.period - 1 : row.period) - 1, terms.frequency);
@@ -297,6 +298,8 @@ export function financeResult(terms, aud, agreement = null) {
       + `${solved === 'payment' ? '' : ` of ${aud(r.payment)}`} in ${terms.timing}`,
     balloon, `starting ${longDate(terms.start)}`].filter(Boolean).join(', ');
   const last = r.rows[r.rows.length - 1];
+  // Interest by income year takes dates to the end of 2099.
+  if (agreement && (r.balloonRow ?? last).date > '2099-12-31') throw fieldError('Enter an earlier start date: the last payment or balloon falls after 31 December 2099.', 'start');
   const notes = [solved === 'rate' && `The rate is the annual nominal rate at which the payments and balloon, discounted, equal the amount financed, `
     + 'found by bisection to within 0.0000000000004% a year and shown to 4 decimal places',
   last.payment !== r.payment && `The last payment is ${aud(last.payment)}, not ${aud(r.payment)}: it is what the balance needs after each period’s interest is rounded to the cent`]

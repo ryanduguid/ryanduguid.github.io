@@ -252,6 +252,11 @@ test('page edges and gaps that the visual evaluation found touching', async ({ p
     const share = await page.locator('.changelog-section tbody tr').first().evaluate((row) => (
       row.querySelector('td').getBoundingClientRect().width / row.getBoundingClientRect().width));
     expect(share).toBeGreaterThanOrEqual(0.6);
+    // One long command name in any row had widened the whole table, so every
+    // change ran off the right edge.
+    const sideways = await page.locator('.changelog-section .table-scroll').evaluateAll((regions) => regions
+      .map((region) => region.scrollWidth - region.clientWidth));
+    expect(sideways).toEqual([0, 0]);
     // WebKit can drop table semantics from stacked cells, so each hand-written
     // row names its roles, as the cash example's stacked table does.
     const unnamed = await page.locator('.changelog-section tbody tr').evaluateAll((rows) => rows
@@ -326,6 +331,19 @@ test('figure comparison tables right-align their values', async ({ page }) => {
   const employees = page.locator('#employee-table');
   await expect(employees.locator('tbody tr')).toHaveCount(1);
   expect(await notRight(employees, ['Eligible wages', 'Levy'])).toEqual([]);
+});
+
+test('the tax agent dates keep a readable condition column, so no row is mostly blank', async ({ page }) => {
+  await page.goto('/tools/bas-due-dates/');
+  const table = page.getByRole('region', { name: /^Lodgment and payment dates for returns/ }).locator('table');
+  const { condition, tallest } = await table.evaluate((node) => ({
+    condition: node.rows[1].cells[3].offsetWidth,
+    tallest: Math.max(...[...node.rows].map((row) => row.offsetHeight)),
+  }));
+  expect(condition).toBeGreaterThanOrEqual(280);
+  // The tallest row was over 640px with narrow columns.
+  expect(tallest).toBeLessThan(400);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
 // A focused radio or checkbox kept a 1px outline (10 November 2026): the shared

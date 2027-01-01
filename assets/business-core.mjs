@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, ratioCents, ratioMoney, ratioPercent } from './money.mjs';
+import { number, cents, fieldError, fiveCentsDown, ratioCents, ratioMoney, ratioPercent } from './money.mjs';
 import { fbtGrossUp } from './fbt-benefits.mjs';
 import { assertRawJsonSafe, assertSafeJsonTree } from './calculator-state-validate.mjs';
 
@@ -42,7 +42,7 @@ export function breakEven(fixed, price, variable) {
   const cost = cents(fixed);
   const selling = cents(price);
   const contribution = selling - cents(variable);
-  if (contribution <= 0) throw new Error('Price must exceed variable cost per unit to reach break-even.');
+  if (contribution <= 0) throw fieldError('Price must exceed variable cost per unit to reach break-even.', 'price');
   const units = Math.ceil(cost / contribution);
   if (!Number.isSafeInteger(units * selling)) throw new Error('Required sales exceed the supported range. Use smaller amounts.');
   return { contribution: contribution / 100, units, sales: units * selling / 100 };
@@ -208,7 +208,8 @@ const TRANSFER_DUTY_RULES = ['excess-rounded-up-to-100', 'excess', 'whole-value'
  * nt-formula: Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2)(a): (0.06571441 x V squared)
  * + 15V, V being the value divided by 1,000.
  * A fraction of a cent rounds half up. A rule ending -to-dollar then takes the duty to the nearest
- * whole dollar, 50 cents down (Duties Act 2000 (Vic) s 28(1), read 24 November 2026).
+ * whole dollar, 50 cents down (Duties Act 2000 (Vic) s 28(1), read 24 November 2026). The Northern
+ * Territory's duty, on the scale that starts with nt-formula, goes down to a multiple of 5 cents.
  * @param {string} value the dutiable value in whole dollars
  * @param {readonly (readonly string[])[]} scale
  *   [over, to, base, rate per cent, rule] for each bracket, lowest first */
@@ -238,8 +239,9 @@ export function transferDuty(value, scale) {
   else exact = [6571441n * whole * whole + 1500000000000n * whole, 1000000000000n];
   const [numerator, denominator] = exact;
   // To the dollar, 50 cents down: the whole dollars above (cents - 50) / 100.
-  const duty = toDollar ? (numerator + 50n * denominator - 1n) / (100n * denominator) * 100n
+  let duty = toDollar ? (numerator + 50n * denominator - 1n) / (100n * denominator) * 100n
     : ratioCents(numerator, denominator);
+  if (scale[0][4] === 'nt-formula') duty = fiveCentsDown(numerator, denominator);
   return { duty: Number(duty) / 100, bracket };
 }
 
@@ -361,7 +363,7 @@ export function fbtCar(car, year) {
     : null;
   // Operating costs always include the car's deemed depreciation and interest or its lease
   // charges, so nil means none were entered, not a car that cost nothing to run.
-  if (operating !== null && cents(car.costs) === 0) throw new Error('Enter the car’s operating costs for the year to use the operating cost method.');
+  if (operating !== null && cents(car.costs) === 0) throw fieldError('Enter the car’s operating costs for the year to use the operating cost method.', 'costs');
   const taxable = Math.min(statutory, operating ?? statutory);
   const { grossedUp, fbt } = fbtGrossUp(BigInt(taxable), year.type, year.fbtRate);
   return { baseValue: ratioMoney(base, 3n), statutory: statutory / 100, operating: operating === null ? null : operating / 100,
@@ -444,7 +446,7 @@ export function cashForecast(opening, weeks, buffer, scenario = NO_DEFERRAL) {
   const delay = number(String(scenario.delay), { max: 13, integer: true });
   const delayed = cents(scenario.amount);
   const { [week]: scheduled } = rows;
-  if (delayed > scheduled.receipts) throw new Error('The delayed receipt cannot exceed that week\'s receipts.');
+  if (delayed > scheduled.receipts) throw fieldError('The delayed receipt cannot exceed that week\'s receipts.', 'amount');
   scheduled.receipts -= delayed;
   const deferred = week + delay >= rows.length ? delayed : 0;
   if (week + delay < rows.length) rows[week + delay].receipts += delayed;
@@ -514,8 +516,8 @@ export function objectionDeadline(decision, group, notice, first, amended = '') 
     // assessment's notice where the assessment had been amended before; it does not reach (1BA).
     const amendedDay = noticeDay(amended);
     const firstDay = noticeDay(first);
-    if (amendedDay.getTime() > day.getTime()) throw new Error('The notice of the assessment amended cannot be later than the amended assessment’s.');
-    if (firstDay.getTime() > amendedDay.getTime()) throw new Error('The first assessment’s notice cannot be later than the notice of the assessment amended.');
+    if (amendedDay.getTime() > day.getTime()) throw fieldError('The notice of the assessment amended cannot be later than the amended assessment’s.', 'amended');
+    if (firstDay.getTime() > amendedDay.getTime()) throw fieldError('The first assessment’s notice cannot be later than the notice of the assessment amended.', 'first');
     const sixty = sixtyDaysAfter(day);
     const original = yearsAfter(years === 2 ? amendedDay : firstDay, years);
     amendedEnds = isoDay(sixty);
@@ -557,7 +559,7 @@ export function paygInstalment(inputs) {
   }
   const earlierLessCredits = () => {
     const [earlier, credits] = [cents(inputs.earlier), cents(inputs.credits)];
-    if (credits > earlier) throw new Error('Earlier credits cannot exceed the earlier instalments.');
+    if (credits > earlier) throw fieldError('Earlier credits cannot exceed the earlier instalments.', 'credits');
     return BigInt(earlier - credits);
   };
   if (method === 'varied-amount') {
@@ -565,9 +567,9 @@ export function paygInstalment(inputs) {
     // 25%, 50%, 75% or 100% of estimated tax, less earlier instalments net of credits claimed. Only the
     // third and fourth add back credits (s 45-410(4) and (5)); none can exist before the second.
     const share = BigInt(cents(inputs.estimatedTax)) * BigInt(instalment);
-    if (instalment === 1 && cents(inputs.earlier)) throw new Error('The first instalment of the year has no earlier instalments.');
+    if (instalment === 1 && cents(inputs.earlier)) throw fieldError('The first instalment of the year has no earlier instalments.', 'earlier');
     const net = earlierLessCredits();
-    if (instalment < 3 && cents(inputs.credits)) throw new Error('The first and second instalments of the year add back no credits.');
+    if (instalment < 3 && cents(inputs.credits)) throw fieldError('The first and second instalments of the year add back no credits.', 'credits');
     // In quarter cents; BigInt division drops the rest toward nil.
     const amount = share - 4n * net;
     return { amount: shownCents(amount, 4n), instalment: Number(amount > 0n ? amount / 400n : 0n),
@@ -617,7 +619,10 @@ export function paygInstalment(inputs) {
  * whole-of-income cap less the payer's other taxable payments (Schedule 11, 'Steps to work out
  * smallest cap' and example 4). Each part is withheld at the rate within its cap, set by
  * whether the employee is their preservation age by the year's end, and the top rate above
- * it, rounded to the nearest dollar with 50 cents up.
+ * it, rounded to the nearest dollar with 50 cents up. A redundancy or scheme payment has a
+ * tax-free part only if the employee leaves before pension age (ss 83-175(2)(a) and 83-180(2)(a)),
+ * 67 if born after 1956 and lower before: turns67 is that birthday where it could decide the
+ * payment, otherwise null.
  * @param {TerminationPayment} payment the payment's parts as entered, money in AUD
  * @param {EtpYear} year the income year's last day, caps, amounts and Table A rates, from the caller */
 export function terminationPayment(payment, year) {
@@ -645,13 +650,21 @@ export function terminationPayment(payment, year) {
   const etpCap = cents(year.etpCap);
   const limit = cents(year.baseAmount) + cents(year.serviceAmount) * number(payment.years, { max: 150, integer: true });
   const redundancy = cents(payment.redundancy);
+  // A 29 February birthday falls on 1 March 67 years on.
+  const birthday = new Date(Date.UTC(date.getUTCFullYear() + 67, date.getUTCMonth(), date.getUTCDate())).toISOString().slice(0, 10);
+  // Already 67 a year before the income year starts, so before every leaving day in the 12 months to a payment in it.
+  if (redundancy && birthday <= `${Number(year.yearEnd.slice(0, 4)) - 2}${year.yearEnd.slice(4)}`) {
+    throw Object.assign(new Error('Someone with this date of birth was already age pension age if they left in the 12 months before the payment, '
+      + 'so none of it is tax-free. Enter a redundancy payment as other code R, or an early retirement scheme payment as code O.'), { field: 'born' });
+  }
   const taxFree = Math.min(redundancy, limit);
   const excluded = redundancy - taxFree + cents(payment.excluded);
   const [excludedWithin, excludedWithholding] = part(excluded, etpCap);
   const wholeOfIncomeCap = Math.max(0, cents(year.wholeOfIncomeCap) - cents(payment.other));
   const cap = Math.min(etpCap - excludedWithin, wholeOfIncomeCap);
   const [, nonExcludedWithholding] = part(cents(payment.nonExcluded), cap);
-  return { reached, rate: Number(within) / 100, taxFreeLimit: limit / 100, taxFree: taxFree / 100,
+  return { reached, turns67: redundancy && birthday <= year.yearEnd ? birthday : null,
+    rate: Number(within) / 100, taxFreeLimit: limit / 100, taxFree: taxFree / 100,
     excluded: excluded / 100, excludedWithholding: excludedWithholding / 100, wholeOfIncomeCap: wholeOfIncomeCap / 100,
     cap: cap / 100, nonExcludedWithholding: nonExcludedWithholding / 100,
     withholding: (excludedWithholding + nonExcludedWithholding) / 100 };

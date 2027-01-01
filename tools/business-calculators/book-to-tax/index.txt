@@ -36,6 +36,13 @@ Net exempt income includes exempt shipping income (sections 36-10(5) and 36-17(4
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; accounting profit $100,000.00; Entertainment (permanent, add) $4,000.00; Depreciation above the accounts (temporary, subtract) $5,000.00; Increase in leave provision (temporary, add) $2,000.00; Prepayment deducted (temporary, subtract) $1,000.00; net exempt income $0.00; earlier tax losses $30,000.00; tax losses chosen $30,000.00. Taxable income $70,000.00 Net income before tax losses $100,000.00 Permanent differences added $4,000.00 Permanent differences subtracted $0.00 Temporary differences added $2,000.00 Temporary differences subtracted $6,000.00 Tax losses deducted from net exempt income $0.00 Tax loss for the year $0.00 Tax losses carried forward $0.00 Change in net taxable temporary differences $4,000.00
 
+## Sources applied
+
+- Taxable income, and the tax losses deducted from it: Income Tax Assessment Act 1997 section 4-15 (with item 1 and item 1B of its table, Subdivision 165-B and Part 3-90), Subdivision 165-A and sections 36-10 and 36-17(2) to (4) (with sections 36-10(5) and 36-17(4A)), on the ATO’s legal database, read 1 December 2026.
+- Accounting profit, and the temporary differences that arise when income or expense falls in accounting profit in one period and taxable profit in another: AASB 112 Income Taxes paragraphs 5 and 17, compilation 7 (F2023C00930, from 29 September 2023), read 1 December 2026.
+- The reconciling items a company adds back or subtracts: the ATO’s Company tax return 2025 instructions, worksheet 2: other reconciliation items (last updated 29 May 2025), read 1 December 2026.
+- Supplied by you: the accounting profit, each reconciling item and whether it is permanent or temporary, net exempt income, the earlier tax losses, the amount the company chooses to deduct and each fact outside the worksheet.
+
 ## How the book-to-tax calculator works
 
 The calculator starts from accounting profit, the profit before tax expense (AASB 112 paragraph 5), and adds or subtracts each reconciling item you enter. Permanent differences never reverse; temporary differences fall in accounting profit in one year and in taxable income in another (paragraph 17). The result is net income before tax losses: assessable income less deductions other than tax losses (section 4-15, steps 1 to 3).
@@ -91,6 +98,9 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- ATO’s legal database: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/36-17
+- F2023C00930: https://www.legislation.gov.au/F2015L01601/latest/text
+- Company tax return 2025 instructions, worksheet 2: other reconciliation items: https://www.ato.gov.au/forms-and-instructions/company-tax-return-2025-instructions/worksheet-2-other-reconciliation-items
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/book-to-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

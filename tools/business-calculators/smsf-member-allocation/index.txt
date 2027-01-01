@@ -22,11 +22,19 @@ Allocation method Daily weighted balance
 
 Member accounts (label | kind | opening | age on 1 July | minimum exception)Member A | account_based_pension | 400000 | 70 Member B | accumulation | 200000 Transactions (account label | YYYY-MM-DD | type | amount)Member A | 2025-12-31 | pension_payment | 20000 Member B | 2025-07-01 | concessional_contribution | 20000
 
-Account kinds: accumulation (omit age), account_based_pension or transition_to_retirement (age on 1 July required; optional fifth cell yes only after self-assessing or receiving the ATO pension shortfall exception).
+Account kinds: accumulation (omit age), account_based_pension or transition_to_retirement (age on 1 July required; optional fifth cell yes only after self-assessing or receiving the ATO pension shortfall exception). Use transition_to_retirement only for a TRIS that is not in the retirement phase. Enter a TRIS as account_based_pension if it was in the retirement phase by 1 July: the member had reached 65, it was being paid to a reversionary beneficiary, or the member had retired, was permanently incapacitated or was terminally ill and had told the fund. A TRIS that enters that phase during the year is not covered.
 
 Transaction types: concessional_contribution, non_concessional_contribution, rollover_in (accumulation only), pension_payment (pension or TRIS only), lump_sum and rollover_out. Leave transactions blank if none occurred.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; 2 accounts (Member A (account-based pension, $400,000.00), Member B (accumulation, $200,000.00)); 2 transactions; net earnings $30,000.00, income tax $4,500.00. Opening member balances $600,000.00 Fund net earnings $30,000.00 Contributions tax (15% on concessional) $3,000.00 Earnings tax allocated $1,500.00 Closing member balances $625,500.00
+
+## Sources applied
+
+- Fair and reasonable allocation of investment returns: Superannuation Industry (Supervision) Regulations 1994 regulation 5.03(2), Schedule 7 (minimum pension payment factors and $10 rounding) and regulation 6.01(2) (10% transition to retirement cap), compilation 159 (1 July 2026), read 1 December 2026.
+- Complying superannuation fund 15% low tax rate and assessable contributions: Income Tax Rates Act 1986 section 26(1)(a) (compilation 66, 1 July 2026) and Income Tax Assessment Act 1997 section 295-160, read 1 December 2026.
+- Exempt current pension income and retirement phase rules: Income Tax Assessment Act 1997 sections 295-385, 295-390 and 307-80, read 1 December 2026.
+- Pension standards, TRIS caps and the shortfall exception: ATO’s Income stream (pension) rules and payments (30 April 2026), Exception to minimum pension payment requirements (5 November 2025), Transition to retirement income streams (TRIS) (2 April 2025) and Exempt current pension income (16 September 2025), read 1 December 2026.
+- Supplied by you: account balances, pension ages, transactions, fund net earnings, total income tax and any minimum pension exception stated.
 
 ## How the SMSF member allocation calculator works
 
@@ -36,7 +44,7 @@ Before allocating fund income tax, the calculator reserves 15% of each account�
 
 ## What the SMSF member allocation calculator does not cover
 
-The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), TRIS recipients aged 64 or over on 1 July under section 307-80(3), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
+The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), accounts entered as transition_to_retirement for a member aged 64 or over on 1 July (section 307-80(3)), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -82,6 +90,16 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Superannuation Industry (Supervision) Regulations 1994: https://www.legislation.gov.au/F1996B00580/latest/text
+- Income Tax Rates Act 1986: https://www.ato.gov.au/law/view/document?docid=PAC/19860107/26
+- Income Tax Assessment Act 1997: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-160
+- 295-385: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-385
+- 295-390: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-390
+- 307-80: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/307-80
+- Income stream (pension) rules and payments: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments
+- Exception to minimum pension payment requirements: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments/exception-to-minimum-pension-payment-requirements
+- Transition to retirement income streams (TRIS): https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments/transition-to-retirement-income-streams
+- Exempt current pension income: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/smsf-administration-and-reporting/exempt-current-pension-income
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/smsf-member-allocation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

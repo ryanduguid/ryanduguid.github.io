@@ -128,3 +128,44 @@ test('Menu stays unenhanced when listener registration fails', async () => {
   }), /listener failure/);
   assert.equal(root.dataset.navReady, undefined);
 });
+
+test('a page script that cannot load says so and retries past the cache', async () => {
+  const replace = (name, value) => {
+    const old = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
+    return () => Object.defineProperty(globalThis, name, old ?? { configurable: true, writable: true, value: undefined });
+  };
+  const calculator = (disabled) => ({ message: [], disabled, querySelector(selector) {
+    return selector === 'fieldset' ? this : { replaceChildren: (...parts) => { this.message = parts; } };
+  } });
+  const dead = calculator(true);
+  const working = calculator(false);
+  const calls = [];
+  let fail;
+  const document = {
+    querySelectorAll: () => [dead, working],
+    createElement: () => ({ addEventListener(type, fn) { if (type === 'click') this.click = fn; } }),
+  };
+  await bootWithDoc(stored(null), document, { addEventListener(type, fn) { if (type === 'error') fail = fn; } });
+  const restore = [
+    replace('performance', { getEntriesByType: () => [{ name: '/assets/money.mjs' }, { name: '/assets/site.css' }] }),
+    replace('fetch', async (...args) => { calls.push(args); throw new Error('offline'); }),
+    replace('location', { reload: () => calls.push('reload') }),
+  ];
+  try {
+    for (const event of [{ target: { src: '/assets/copy-commands.mjs' } }, { target: {}, filename: '/other.js' }, { target: {} }]) fail(event);
+    assert.deepEqual(dead.message, []);
+    for (const event of [{ target: { src: '/assets/accounting-pages.mjs?v=1' } }, { target: {}, filename: '/assets/calculator-state.mjs' }]) {
+      dead.message = [];
+      fail(event);
+      assert.equal(dead.message[0], 'Calculators could not load. ');
+      assert.equal(dead.message[1].textContent, 'Retry loading calculators');
+    }
+    assert.deepEqual(working.message, []);
+    await dead.message[1].click();
+    assert.equal(dead.message[1].disabled, true);
+    assert.deepEqual(calls, [['/assets/money.mjs', { cache: 'reload' }], 'reload']);
+  } finally {
+    for (const undo of restore) undo();
+  }
+});

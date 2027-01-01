@@ -37,6 +37,10 @@ year-to-date roll-forward check was not run, because the 2 report dates fall in
 different financial years. The website carries that run's exceptions.csv;
 client-queries.csv is unchanged.
 
+Reproduced on 29 December 2026 with close-control 2.2.0, from the published
+x86_64 Windows archive: exit 2, REVIEW, 9 exceptions and 6 draft queries. Both
+CSV files match the website's copies apart from line endings.
+
 Workpaper Review Gate source: tag review-ready-gate/v0.1.3, commit
 2de565b3ce3916afe718b2b895d5474930030aee, packages/review-ready-gate,
 captured on 17 October 2026 using Python 3.15.0:

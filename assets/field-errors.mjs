@@ -7,6 +7,10 @@
 // Served as an external module so every page can run under a script-src
 // 'self' Content Security Policy with no inline script.
 
+import { pastedNumber } from './calculator-state-validate.mjs';
+
+export { pastedNumber };
+
 let generatedFieldId = 0;
 
 export function ensureControlId(control) {
@@ -26,14 +30,32 @@ export function isMoneyField(control) {
   return control.getAttribute('data-money') !== null || /\bAUD\b|\$/.test(control.labels?.[0]?.textContent ?? '');
 }
 
-export function pastedNumber(text, money) {
-  const value = text.trim();
-  if (value.length > 200 || (!money && value.includes('$'))) return null;
-  const parts = value.replace(/^-?\$?/, '').split('.', 3);
-  if (parts.length > 2 || (parts.length === 2 && !/^\d+$/.test(parts[1]))) return null;
-  const [first, ...groups] = parts[0].split(',');
-  if (!/^\d+$/.test(first) || (groups.length && first.length > 3) || groups.some(group => !/^\d{3}$/.test(group))) return null;
-  return value.replace(/[$,]/g, '');
+/** Reads a pasted figure as written. A number field that cannot hold it says so; a text field takes the text. */
+export function watchPastedNumbers(form) {
+  form.addEventListener('paste', event => {
+    const control = event.target;
+    if (!control.matches('input[type="number"], input[inputmode="decimal"], input[data-decimal], input[data-money]')) return;
+    const text = event.clipboardData?.getData('text/plain').trim();
+    if (!text || (/^[+-]?[\d.]+$/.test(text) && text.indexOf('.') === text.lastIndexOf('.'))) return;
+    // A text field may take a fraction or a term in other units, so it keeps any unit for its form to refuse.
+    const digits = pastedNumber(text, control.type === 'number' ? control.labels?.[0]?.textContent : undefined);
+    if (digits === null && control.type !== 'number') return;
+    event.preventDefault();
+    if (digits === null) {
+      showFieldError(control, `Not pasted${control.value && `, so this is still ${control.value}`}. Enter a number using digits only.`);
+      return;
+    }
+    control.value = digits;
+    control.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+/** Opens a phone's number pad for each number field that takes no minus sign, which the pad may lack. */
+export function showKeypads(form) {
+  for (const control of form.elements) {
+    if (control.type !== 'number' || control.inputMode || !(Number.parseFloat(control.min) >= 0)) continue;
+    control.inputMode = Number.isInteger(Number(control.step)) ? 'numeric' : 'decimal';
+  }
 }
 
 // A browser without date or month inputs reports type 'text' for them, so the
@@ -46,6 +68,9 @@ function calendarType(control) {
   );
 }
 
+// A year is written without a thousands comma. The depreciation schedule takes one up to 2300.
+const isYear = ({ min, max }) => Number(min) >= 1900 && max !== '' && Number(max) <= 2300;
+
 function formatBound(control, bound) {
   const calendar = calendarType(control);
   if (calendar) {
@@ -55,6 +80,7 @@ function formatBound(control, bound) {
       ...parts, month: 'long', year: 'numeric',
     });
   }
+  if (isYear(control)) return bound;
   const value = Number(bound);
   if (isMoneyField(control)) {
     return value.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
@@ -62,12 +88,10 @@ function formatBound(control, bound) {
   return value.toLocaleString('en-AU', { maximumFractionDigits: 15 });
 }
 
-// Dates and months read "or later" and "or earlier"; amounts read "or more" and "or less".
+// Dates, months and years read "or later" and "or earlier"; amounts read "or more" and "or less".
 function rangeMessage(control, bound, direction) {
-  const dateWords = { min: 'later', max: 'earlier' };
-  const numberWords = { min: 'more', max: 'less' };
-  const word = (calendarType(control) ? dateWords : numberWords)[direction];
-  return `Enter ${formatBound(control, bound)} or ${word}.`;
+  const [atLeast, atMost] = calendarType(control) || isYear(control) ? ['later', 'earlier'] : ['more', 'less'];
+  return `Enter ${formatBound(control, bound)} or ${direction === 'min' ? atLeast : atMost}.`;
 }
 
 // A browser without date or month inputs enforces neither min nor max, so an ISO
@@ -84,6 +108,8 @@ function dateOutOfRange(control) {
 // field, so each validity state maps to the page's wording instead.
 export function fieldErrorMessage(control) {
   const validity = control.validity;
+  // Firefox keeps a typed '85,000' on screen and reports it as missing too.
+  if (validity.badInput) return 'Enter a number using digits only.';
   if (validity.valueMissing) {
     const calendar = calendarType(control);
     if (calendar) return `Enter a ${calendar}.`;
@@ -91,7 +117,6 @@ export function fieldErrorMessage(control) {
     if (control.type === 'radio') return 'Choose an option.';
     return control.type.startsWith('select') ? 'Choose an option.' : 'Enter a value.';
   }
-  if (validity.badInput) return 'Enter a number using digits only.';
   if (validity.patternMismatch) {
     if (control.pattern === '[0-9]{4}-[0-9]{2}') return 'Enter an income year such as 2026-27.';
     if (control.pattern === '[A-Za-z]{3}') return 'Enter a 3-letter code.';
@@ -143,8 +168,10 @@ export function showFieldError(control, text = fieldErrorMessage(control), annou
   control.setAttribute('aria-describedby', [...tokens].join(' '));
 }
 
-// Mark every invalid field but announce and focus only the first.
+// Mark every invalid field but announce and focus only the first. An earlier refusal goes: another
+// field may have settled it.
 export function reportFirstInvalid(form) {
+  for (const control of form.querySelectorAll('[aria-invalid]')) clearFieldError(control);
   let first;
   const radioGroups = new Set();
   for (const control of form.elements) {
@@ -158,6 +185,8 @@ export function reportFirstInvalid(form) {
   }
   if (!first) return true;
   for (const drawer of form.querySelectorAll('details')) if (drawer.contains(first)) drawer.open = true;
-  first.focus();
+  // Focus alone can leave the label out of sight, so bring the label into view, or the question for a choice.
+  first.focus({ preventScroll: true });
+  ((first.type === 'radio' && first.closest('fieldset')) || (first.labels?.[0] ?? first)).scrollIntoView({ behavior: 'instant', block: 'nearest' });
   return false;
 }

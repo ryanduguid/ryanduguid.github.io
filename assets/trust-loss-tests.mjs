@@ -268,7 +268,7 @@ export function trustLossInputsText(x) {
 /** The page's result. @param {(name: string) => string} value */
 export function trustLossResult(value) {
   const input = trustLossFormInput(value);
-  if (/** @type {number} */ (input.loss_year) >= /** @type {number} */ (input.financial_year)) throw new Error('Choose a loss year earlier than the income year deducting it.');
+  if (/** @type {number} */ (input.loss_year) >= /** @type {number} */ (input.financial_year)) throw Object.assign(new Error('Choose a loss year earlier than the income year deducting it.'), { field: 'loss-year' });
   const r = trustLossTests(input);
   const state = (/** @type {LossTest} */ t) => (t.applies === false ? 'Does not apply' : t.passed === true ? (t.applies === null ? 'Passed; whether it applies not stated' : 'Passed')
     : t.passed === false ? (t.applies === null ? 'Failed; whether it applies not stated' : 'Failed') : 'Not established');

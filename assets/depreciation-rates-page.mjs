@@ -219,10 +219,10 @@ function drawBrowse(data) {
     return el('details', {}, el('summary', {}, `${sentence(division.heading)}, ANZSIC ${division.anzsic}`), ...sections);
   });
   const tableB = data.table_b.map((section) => sectionOf(section, `Assets beginning with ${section.heading}`));
-  browse.replaceChildren(
-    el('h3', {}, 'Table A: industry categories'), ...tableA,
-    el('h3', {}, 'Table B: asset categories'), ...tableB,
-  );
+  // The page holds both closed folds, so filling them moves nothing below.
+  for (const [index, fold] of [...browse.querySelectorAll('details')].entries()) {
+    fold.querySelector('p')?.replaceWith(...(index === 0 ? tableA : tableB));
+  }
 }
 
 /** Keeps the address in step with the search, so a result can be linked. */

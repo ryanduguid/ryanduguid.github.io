@@ -3,6 +3,7 @@
 
 // business-core.mjs re-exports this module, so GIC_QUARTERS is read inside functions only.
 import { GIC_QUARTERS } from './business-core.mjs';
+import { fieldError, need, requireFields } from './money.mjs';
 
 // ATO interest and penalties, each before any remission: the `ato-interest-penalties` command of
 // ryanduguid/australian-accounting ported line for line (its inputs, exact arithmetic, rounding and
@@ -33,9 +34,9 @@ const SIC_FROM = '2005-04-01';
 const REMISSION = 'Before remission: the Commissioner may remit GIC (TAA 1953 s 8AAG), SIC (TAA Sch 1 s 280-160) and administrative '
   + 'penalties (s 298-20), which this calculator does not estimate';
 
-/** A refusal with the command's code. @param {string} code @param {string} message @returns {never} */
-function refuse(code, message) {
-  throw Object.assign(new Error(message), { code });
+/** A refusal with the command's code and, where 1 entry answers it, the page's field. @param {string} code @param {string} message @param {string} [field] @returns {never} */
+function refuse(code, message, field) {
+  throw Object.assign(new Error(message), { code, field });
 }
 
 /** @param {unknown} value @returns {value is Record<string, unknown>} */
@@ -160,10 +161,10 @@ function inYear(day, year, key) {
   const found = financialYear(day);
   if (found !== year) refuse('ato_interest_penalties.year_mismatch', `${key} (${longDay(isoOf(day))}) is in ${found}, not ${year}.`);
 }
-/** @param {string} message @returns {never} */
-const dateOrder = (message) => refuse('ato_interest_penalties.date_order', message);
-/** @param {string} message @returns {never} */
-const unpublished = (message) => refuse('ato_interest_penalties.rate_unpublished', message);
+/** @param {string} message @param {string} [field] @returns {never} */
+const dateOrder = (message, field) => refuse('ato_interest_penalties.date_order', message, field);
+/** @param {string} message @param {string} [field] @returns {never} */
+const unpublished = (message, field) => refuse('ato_interest_penalties.rate_unpublished', message, field);
 
 /** @typedef {{from: string, to: string, days: number, rate: number, assumed: boolean}} Stretch */
 /** @typedef {{from: number, to: number, rate: number, assumed: boolean}} DayStretch */
@@ -222,7 +223,7 @@ function gic(f, year) {
   const owed = f.cents('amount');
   const [due, to] = [f.date('due_date'), f.date('to')];
   inYear(to, year, 'to');
-  if (to < due) dateOrder('Enter a last day on or after the due date, the first day GIC accrues.');
+  if (to < due) dateOrder('Enter a last day on or after the due date, the first day GIC accrues.', 'gic-to');
   if (due < gicTable().rows[0][0]) unpublished('GIC rates are published from 1 July 1999.');
   let assumed = null;
   if (f.given('assumed_annual_rate')) {
@@ -230,17 +231,15 @@ function gic(f, year) {
     if (rate === 0n || rate > 10000n) refuse('ato_interest_penalties.fact_invalid', 'Enter an assumed annual rate above 0% and at most 100%.');
     assumed = Number(rate);
   }
-  const listed = f.given('payments') && !(Array.isArray(f.map.payments) && f.map.payments.length === 0);
-  const payments = listed ? datedAmounts(f, 'date') : [];
+  const payments = f.given('payments') && !(Array.isArray(f.map.payments) && f.map.payments.length === 0) ? datedAmounts(f, 'date') : [];
   const outside = payments.findIndex(([day]) => day < due || day > to);
   if (outside >= 0) dateOrder(`Payment ${outside + 1}: enter a date from the due date to the last day.`);
-  const end = gicTable().end;
   /** @param {number} day @returns {[number, boolean]} */
   const rateOf = (day) => {
     const rate = gicOn(day);
     if (rate !== null) return [rate, false];
-    if (assumed !== null && day > end) return [assumed, true];
-    return unpublished(`The ATO has published GIC rates to 31 March 2027; enter an assumed rate to project ${longDay(isoOf(day))} and later.`);
+    if (assumed !== null && day > gicTable().end) return [assumed, true];
+    return unpublished(`The ATO has published GIC rates to 31 March 2027; enter an assumed rate to project ${longDay(isoOf(day))} and later.`, 'gic-assumed');
   };
   const { numerator, denominator, stretches } = compound(rateOf, owed, due, to, payments);
   const balance = halfUp(numerator, denominator);
@@ -497,8 +496,9 @@ const blank = (/** @type {string} */ text) => text.trim() === '';
 function formPayments(value, prefix, key) {
   const out = [];
   for (let i = 1; i <= ATO_FORM_PAYMENTS; i += 1) {
-    const [on, paid] = [value(`${prefix}-paid-on-${i}`), value(`${prefix}-paid-${i}`)];
-    if (!blank(on) || !blank(paid)) out.push({ [key]: on, amount: paid });
+    const [on, paid] = [`${prefix}-paid-on-${i}`, `${prefix}-paid-${i}`];
+    if (blank(value(on)) && blank(value(paid))) continue;
+    out.push({ [key]: need(value, on, `the date of payment ${i}`), amount: need(value, paid, `the amount of payment ${i}`) });
   }
   return out;
 }
@@ -527,28 +527,33 @@ function formStatement(value) {
   /** @type {Record<string, unknown>} */
   const facts = { statement_date: value('st-date'), significant_global_entity: value('st-sge') === 'yes', parts };
   if (value('st-trust') === 'yes') facts.trust_or_partnership = true;
-  if (parts.some((p) => p.not_reasonably_arguable)) facts.income_tax_payable = value('st-tax');
-  if (parts.some((p) => p.disclosure === 'before_examination' && p.shortfall_amount !== null)) facts.other_disclosed_before_examination = value('st-other');
+  if (parts.some((p) => p.not_reasonably_arguable)) facts.income_tax_payable = need(value, 'st-tax', 'the income tax payable on the return');
+  const disclosed = parts.some((p) => p.disclosure === 'before_examination' && p.shortfall_amount !== null);
+  if (disclosed) facts.other_disclosed_before_examination = need(value, 'st-other', 'the other shortfall amounts disclosed before an examination, or 0');
   return facts;
 }
 
 /** Each question's facts from the form. @type {Record<string, (value: (name: string) => string) => Record<string, unknown>>} */
 const FORM_FACTS = {
   gic: (value) => {
+    requireFields(value, [['gic-amount', 'the amount unpaid at the start of the due day']]);
     const payments = formPayments(value, 'gic', 'date');
     return { amount: value('gic-amount'), due_date: value('gic-due'), to: value('gic-to'), ...(payments.length ? { payments } : {}),
       ...(blank(value('gic-assumed')) ? {} : { assumed_annual_rate: value('gic-assumed') }) };
   },
-  sic: (value) => ({ amount: value('sic-amount'), due_date: value('sic-due'), notice_date: value('sic-notice') }),
-  failure_to_lodge: (value) => ({ due_date: value('ftl-due'), given_on: value('ftl-given'), size: value('ftl-size') }),
+  sic: (value) => ({ amount: need(value, 'sic-amount', 'the additional income tax on the amended assessment'),
+    due_date: need(value, 'sic-due', 'the day the first assessment’s tax was due'), notice_date: value('sic-notice') }),
+  failure_to_lodge: (value) => ({ due_date: need(value, 'ftl-due', 'the day the document was due'), given_on: value('ftl-given'), size: value('ftl-size') }),
   statement_penalty: formStatement,
   early_payment_interest: (value) => {
     const fsa = value('ep-fsa') === 'yes';
-    return { amount: value('ep-amount'), liability: value('ep-liability'), paid_on: value('ep-paid'), due_date: value('ep-due'),
-      full_self_assessment: fsa, ...(fsa ? {} : { notice_issued: value('ep-notice') }) };
+    return { amount: need(value, 'ep-amount', 'the amount paid early'), liability: value('ep-liability'),
+      paid_on: need(value, 'ep-paid', 'the day the amount was paid'), due_date: value('ep-due'), full_self_assessment: fsa,
+      ...(fsa ? {} : { notice_issued: need(value, 'ep-notice', 'the day the notice of assessment issued') }) };
   },
-  overpayment_interest: (value) => ({ payments: formPayments(value, 'op', 'paid_on'), refunded: value('op-refunded'),
-    refunded_on: value('op-refunded-on'), notice_issued: value('op-notice'), relevant_tax: value('op-relevant') === 'yes',
+  overpayment_interest: (value) => ({ refunded: need(value, 'op-refunded', 'the amount refunded or applied'),
+    notice_issued: need(value, 'op-notice', 'the day the notice of the assessment or decision under review issued'),
+    payments: formPayments(value, 'op', 'paid_on'), refunded_on: value('op-refunded-on'), relevant_tax: value('op-relevant') === 'yes',
     decision_to_which_act_applies: value('op-decision') === 'yes' }),
 };
 const FORM_FACTS_OF = new Map(Object.entries(FORM_FACTS));
@@ -640,7 +645,16 @@ const RESULT_OF = new Map(Object.entries(RESULT));
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function atoPenaltiesInterestResult(value, aud) {
   const input = atoPenaltiesFormInput(value);
-  const r = atoPenaltiesInterest(input);
+  let r;
+  try { r = atoPenaltiesInterest(input); } catch (thrown) {
+    const error = /** @type {Error & { code?: string }} */ (thrown);
+    if (error.code === 'period.unsupported') Object.assign(error, { field: LAST_DATE[/** @type {keyof typeof LAST_DATE} */ (input.question)] });
+    const [, place, rest] = /^Payment (\d)(: enter a date from the due date.*)$/.exec(error.message) ?? [];
+    if (!place) throw error;
+    // The command numbers only the payments entered.
+    const n = [1, 2, 3].filter((i) => !blank(value(`gic-paid-on-${i}`))).at(Number(place) - 1);
+    throw fieldError(`Payment ${n}${rest}`, `gic-paid-on-${n}`);
+  }
   const { rows, working } = /** @type {NonNullable<ReturnType<typeof RESULT_OF.get>>} */ (RESULT_OF.get(r.question))(r, aud);
   const note = [...r.warnings, r.remission].join('. ');
   return { inputs: atoPenaltiesInputsText(input, aud), rows, principal: 0, note, tables: { working } };

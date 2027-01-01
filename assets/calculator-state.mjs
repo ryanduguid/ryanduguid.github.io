@@ -16,6 +16,7 @@ import {
   hasInvalidText,
   isSensitiveFieldName,
   isValidIsoDate,
+  pastedNumber,
   validateFieldValue,
 } from './calculator-state-validate.mjs';
 
@@ -506,6 +507,17 @@ function isValidValue(spec, value) {
 }
 
 /**
+ * A control's value, with the 0 that a typed '.5' leaves out and the calculators need, and 1e5 in digits.
+ * @param {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement} control
+ */
+export function typedValue(control) {
+  const { inputMode, type, value } = control;
+  // A number field accepts 1e5, and only some calculators read it.
+  if (type === 'number' && /e/i.test(value)) return String(Number(value));
+  return type === 'number' || inputMode === 'decimal' || control.pattern ? value.replace(/^-?(?=\.)/, '$&0') : value;
+}
+
+/**
  * Reads current field values from a calculator form into a Map. A field out of use is left out if it holds pasted rows,
  * or a value its limits refuse: neither the calculation nor the visitor sees it, so it must not stop a link or file.
  * A form marked data-share-shown leaves out every field of a set that is not on show.
@@ -530,7 +542,9 @@ export function readFormValues(form, schema) {
       const el = form.elements.namedItem(name);
       if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) continue;
       if (el.closest(':disabled, [hidden]') && (el instanceof HTMLTextAreaElement || !isValidValue(spec, el.value))) continue;
-      values.set(name, el.value);
+      const typed = typedValue(el);
+      // '$140,000' works in a calculation, so a link or file takes it as 140000.
+      values.set(name, spec.kind === 'number' ? pastedNumber(typed) ?? typed : typed);
     }
   }
   return values;

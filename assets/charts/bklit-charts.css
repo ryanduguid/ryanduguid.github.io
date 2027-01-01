@@ -397,8 +397,15 @@
 }
 
 @media (forced-colors: active) {
+  /* A contrast theme leaves SVG alone, so the chart takes the theme's text and page colours here. */
   .bklit-chart-root {
     forced-color-adjust: auto;
+    --colour-ink: CanvasText;
+    --colour-ink-soft: CanvasText;
+    --colour-ink-mid: CanvasText;
+    --colour-alert: CanvasText;
+    --colour-pass: CanvasText;
+    --colour-paper: Canvas;
   }
 
   .bklit-chart-root .bg-chart-tooltip-background,
@@ -420,8 +427,12 @@
   }
 }
 
+/* A chart keeps its screen width on paper and covers the text below it. The
+   page's own table or result prints the figures. */
 @media print {
-  .bklit-chart-root .z-50 {
+  .bklit-chart-root,
+  .site-shell:has(> .rate-chart),
+  h2:has(+ .calculator-chart) {
     display: none;
   }
 }

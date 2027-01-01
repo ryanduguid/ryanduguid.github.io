@@ -18,6 +18,11 @@ Sales (AUD) Direct cost (AUD)
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: sales $100.00, direct cost $80.00. Gross profit $20.00 Margin 20.00% Markup 25.00%
 
+## Sources applied
+
+- Formulas: gross profit = sales − direct cost; margin = gross profit / sales × 100; markup = gross profit / direct cost × 100.
+- Figures: supplied by you. No statutory rate or threshold is applied. Gross profit and margin follow Business Queensland: break-even and profit; markup follows Business Queensland: pricing products and services; both read 13 November 2026.
+
 ## How the margin and markup calculator works
 
 The margin and markup calculator works out gross profit, margin and markup from one sales figure and one direct cost figure. Gross profit = sales − direct cost. Margin = gross profit / sales × 100. Markup = gross profit / direct cost × 100. A zero denominator leaves that percentage undefined.

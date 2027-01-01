@@ -8,6 +8,7 @@
 // 328-181 on the ATO's legal database, and Treasury Laws Amendment (Tax Reform No. 2) Act 2026 (No. 71 of 2026)
 // Sch 2 items 3 and 15. The rule texts below are the command's own.
 
+import { pageWords } from './money.mjs';
 import { parseDay, refuse } from './gst-adjustments.mjs';
 
 export const IAWO_YEARS = ['2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26', '2026-27'];
@@ -202,14 +203,23 @@ export function iawoInputsText(x, aud) {
     + `${longDate(x.first_used)}; cost ${aud(Number(x.cost))}, taxable use ${usePercent(x.taxable_use)}`;
 }
 
+/** The form field a refusal's code is about. */
+const REFUSAL_FIELDS = new Map([['instant_asset_write_off.first_use_outside_year', 'used'], ['instant_asset_write_off.acquired_after_first_use', 'acquired']]);
+
 /** The page's result: the taxable purpose proportion, the deduction, the limit and its rule.
  * @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function instantAssetWriteOffResult(value, aud) {
   const input = iawoFormInput(value);
-  const r = instantAssetWriteOff(input);
+  let r;
+  try {
+    r = instantAssetWriteOff(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw Object.assign(refused, { field: REFUSAL_FIELDS.get(refused.code) });
+  }
   const limit = LIMITS[r.limit] ?? `less than ${aud(Number(r.limit))}`;
   const rows = [['Taxable purpose proportion of the cost', aud(r.taxablePurposeCost)],
     [r.written ? 'Instant asset write-off deduction' : 'Instant asset write-off deduction: not written off', aud(r.deduction)],
     ['Cost limit', limit]];
-  return { inputs: iawoInputsText(input, aud), rows, principal: 1, note: [r.rule, ...r.warnings].join('. ').replace(/\.\./g, '.') };
+  return { inputs: iawoInputsText(input, aud), rows, principal: 1, note: pageWords([r.rule, ...r.warnings].join('. ').replace(/\.\./g, '.').replace(/\.$/, '')) };
 }

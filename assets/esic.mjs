@@ -11,6 +11,7 @@
 
 import { add, cmp, decText, flag, int, isZero, money, mul, readCall, refuse, rendered, scopeYear, sub, yearFirst } from './aa-port.mjs';
 import { formAmount } from './form-amount.mjs';
+import { fieldError } from './money.mjs';
 
 export const ESIC_YEARS = ['2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21', '2019-20', '2018-19',
   '2017-18', '2016-17'];
@@ -226,7 +227,7 @@ const yes = (/** @type {string} */ value) => value === 'yes';
 
 /** The command's call from the page's form. @param {(name: string) => string} value */
 export function esicFormInput(value) {
-  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label);
+  const amount = (/** @type {string} */ name, /** @type {string} */ label) => formAmount(value(name), label, name);
   const items = value('items').split(',').map((s) => s.trim()).filter(Boolean).map(Number);
   /** @type {Record<string, unknown>} */
   const call = { investor: value('investor'), affiliate_of_company: yes(value('affiliate')), ess_interests: yes(value('ess')),
@@ -274,11 +275,22 @@ export function esicResult(value, aud) {
   try {
     r = esic(input);
   } catch (error) {
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
+    if (error instanceof Error && error.message.endsWith('_year is after the income year of the test.')) {
+      const registered = error.message.startsWith('abr');
+      throw Object.assign(new Error(`Choose a year no later than ${input.year}, the income year the shares were issued, for when the company was ${
+        registered ? 'registered in the ABR' : 'incorporated'}.`), { code: 'esic.incorporation_after_year', field: registered ? 'registered' : 'incorporated' });
+    }
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    if (code === 'esic.amount_above_income') {
+      throw fieldError('Enter an Accelerating Commercialisation Grant and an R&D clawback that together are no more than the assessable income of the previous year.',
+        Number(value('grant')) > Number(value('income')) ? 'grant' : 'clawback');
+    }
+    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (code)]; // eslint-disable-line security/detect-object-injection -- the code is the engine's own
+    if (code?.startsWith('esic.innovation_items')) throw fieldError(words ?? message, 'items');
     throw words ? new Error(words) : error;
   }
   const a = r.amounts;
-  const failed = r.tests.filter((t) => t.met === false).map((t) => t.finding);
+  const failed = r.tests.filter((t) => t.met === false).map((t) => t.finding.replace(/\$(\d{4,}(?:\.\d+)?)/, (_, n) => aud(Number(n)).replace(/\.00$/, ''))); // eslint-disable-line security/detect-unsafe-regex -- starts at a $ sign, with no repetition over overlapping characters: linear
   const rows = [['Early stage innovation company', r.esic ? 'Yes' : 'No'], ['Innovation points', String(r.innovation_points)],
     ['Amount for the issue of the shares', aud(Number(a.offset_base))], ['20% of that amount', aud(Number(a.gross_offset))],
     ['Room under the $200,000 cap', aud(Number(a.cap_room))]];

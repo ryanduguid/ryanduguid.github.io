@@ -11,6 +11,7 @@
 // which this page refuses rather than works.
 
 import { field, flag, money as moneyCheck, parseDecimal, readFields, refuse, scope } from './aa-command.mjs';
+import { fieldError } from './money.mjs';
 
 export const THIN_CAPITALISATION_YEARS = ['2023-24', '2024-25', '2025-26', '2026-27'];
 const MOST_DEDUCTIONS = 200;
@@ -563,10 +564,32 @@ export function thinCapitalisationInputsText(x, aud) {
   return parts.join('; ');
 }
 
+/** The associates' debt deductions, the assets, the outward investor's answer and a worldwide average refused in the page's words; any
+ * other refusal as it stands. @param {unknown} error @returns {never} */
+export function associatesRefusal(error) {
+  const { message } = /** @type {Error} */ (error);
+  const [, part] = /^average_worldwide_(debt|equity) is needed/.exec(message) ?? [];
+  if (part) throw Object.assign(new Error(`Enter the average worldwide ${part}: the worldwide gearing debt amount uses both the debt and the equity.`), { field: `ww-${part}` });
+  if (message.startsWith('average_total_assets must')) throw fieldError('Enter average total assets above nil and no less than the average Australian assets.', 'total-assets');
+  const [, sections] = /^outward_investor_only cannot be true for .* \((ss? .*)\)\.$/.exec(message) ?? [];
+  if (sections) throw fieldError(`An inward investing entity or an inward investment vehicle (financial) is not an outward investor only: choose No (${sections}).`, 'outward');
+  if (!message.startsWith('associate_inclusive_debt_deductions includes')) throw error;
+  throw Object.assign(new Error('The debt deductions of the entity and its associate entities include the entity’s own, so they cannot be less than the total of its debt deductions.'), { field: 'associates' });
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function thinCapitalisationResult(value, aud) {
   const input = thinCapitalisationFormInput(value);
-  const r = thinCapitalisation(input);
+  let r;
+  try {
+    r = thinCapitalisation(input);
+  } catch (error) {
+    const [, at, why] = /^entry (\d): (.* is not one of the 15 income years before .*)$/.exec(/** @type {Error} */ (error).message) ?? [];
+    if (!at) return associatesRefusal(error);
+    // The command counts only the rows with an amount.
+    const n = CARRY_ROWS.filter((row) => value(`frt-amount-${row}`) !== '')[Number(at) - 1];
+    throw Object.assign(new Error(`Earlier disallowed amount ${n}: ${why}`), { field: `frt-year-${n}` });
+  }
   const money = (/** @type {string} */ text) => aud(Number(text));
   const a = new Map(Object.entries(r.amounts));
   /** @type {Array<[string, string]>} */

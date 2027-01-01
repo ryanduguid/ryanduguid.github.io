@@ -3,6 +3,7 @@
 
 import { ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, excessContributions } from './excess-contributions.mjs';
 import { GIC_TABLE_END, TBA_KINDS, TBA_YEARS, dayOf, label, transferBalance, yearOf } from './transfer-balance.mjs';
+import { fieldError, requireFields } from './money.mjs';
 
 export { ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf };
 
@@ -22,7 +23,9 @@ export function tbaFormInput(value) {
   const events = [];
   for (let i = 1; i <= TBA_EVENT_ROWS; i += 1) {
     const [date, amount] = [value(`event-${i}-date`).trim(), value(`event-${i}-amount`).trim()];
-    if (date !== '' || amount !== '') events.push({ date, kind: value(`event-${i}-kind`), amount });
+    if (date === '' && amount === '') continue;
+    requireFields(value, [[`event-${i}-date`, `the date of event ${i}`], [`event-${i}-amount`, `the amount of event ${i}`]]);
+    events.push({ date, kind: value(`event-${i}-kind`), amount });
   }
   const to = value('to').trim();
   const last = dayOf(to);
@@ -44,10 +47,26 @@ const HOW = {
   exceeded: () => 'Last year’s cap: no proportional indexation once the balance has exceeded the cap',
 };
 
+/** The account from the form's input, with the entry a refusal is about marked.
+ * @param {(name: string) => string} value @param {ReturnType<typeof tbaFormInput>} input */
+function workedAccount(value, input) {
+  try {
+    return transferBalance(input);
+  } catch (error) {
+    const { code, message } = /** @type {Error & { code?: string }} */ (error);
+    if (code === 'transfer_balance.rate_unpublished') throw fieldError(message.replace(/\d{4}-\d{2}-\d{2}/g, (iso) => day(iso)), 'to');
+    const [, at, problem] = /^event (\d)(: an income stream held just before| is after the last day)/.exec(message) ?? [];
+    if (!at) throw error;
+    // The command counts only the events filled in.
+    const n = [1, 2, 3, 4, 5].filter((row) => value(`event-${row}-date`) !== '')[Number(at) - 1];
+    throw fieldError(message.replace(`event ${at}`, `Event ${n}`), problem.startsWith(':') ? `event-${n}-date` : 'to');
+  }
+}
+
 /** @param {(name: string) => string} value @param {(value: number) => string} aud */
 function accountResult(value, aud) {
   const input = tbaFormInput(value);
-  const r = transferBalance(input);
+  const r = workedAccount(value, input);
   const money = (/** @type {string} */ text) => aud(Number(text));
   const rows = [[`Transfer balance at the end of ${day(r.to)}`, money(r.amounts.transfer_balance)],
     ['Personal transfer balance cap', money(r.amounts.transfer_balance_cap)], ['Cap space', money(r.amounts.cap_space)],

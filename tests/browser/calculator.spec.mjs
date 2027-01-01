@@ -7,7 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { COAL_LSL_PROOF } from '../../scripts/coal-lsl-proof-fixture.mjs';
 import { waitForCalculator } from './calculator-ready.mjs';
 import { observePageHealth } from './health.mjs';
-import { gotoForVisualSnapshot, waitForVisualFonts } from './visual.mjs';
+import { gotoForVisualSnapshot, waitForPendingFonts, waitForVisualFonts } from './visual.mjs';
 import { firstScreen, projectKind } from './project-kind.mjs';
 
 async function calculateFormulaB(page, { visualSnapshot = false } = {}) {
@@ -138,6 +138,18 @@ for (const calculator of PRIVACY_PAGES) {
     });
   }
 }
+
+test('a calculator whose script cannot load says so, and Retry recovers it', async ({ page }) => {
+  const start = '**/assets/calculator-state.mjs*';
+  await page.route(start, (route) => route.abort());
+  await page.goto('/tools/business-calculators/gst/');
+  const calculate = page.getByRole('button', { name: 'Calculate', exact: true });
+  await expect(page.getByText('Calculators could not load.')).toBeVisible();
+  await expect(calculate).toBeDisabled();
+  await page.unroute(start);
+  await page.getByRole('button', { name: 'Retry loading calculators' }).click();
+  await expect(calculate).toBeEnabled();
+});
 
 test.describe('calculator privacy check', () => {
   test.use({ javaScriptEnabled: false });
@@ -997,29 +1009,65 @@ test('editing during the GST engine download keeps the new amount', async ({ pag
   await expect(form.locator('output')).toContainText('GST: $20.00');
 });
 
-for (const calculator of ['gst', 'div7a']) for (const width of [390, 1280]) test(`the ${calculator} page does not move when its calculator loads at ${width} pixels`, async ({ page }) => {
+// Each page once moved for its own reason: its buttons, the list of inputs that a link omits, the
+// loading line, the first line of its result, its download button or the fields that its opening answers show. The fonts are
+// optional, so a slow first visit keeps the fallback font, whose narrower buttons can take fewer rows.
+for (const path of ['business-calculators/gst', 'business-calculators/div7a', 'business-calculators/abn-acn-check', 'business-calculators/cash', 'business-calculators/cgt', 'business-calculators/loan',
+  'individual-tax/division-293', 'individual-tax/income-tax', 'individual-tax/sole-trader', 'coal-lsl-levy',
+]) for (const [width, font] of [[390, ''], [390, ' in the fallback font'], [1280, '']]) test(`the ${path} page does not move when its calculator loads at ${width} pixels${font}`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
+  if (font) await page.route('**/*.woff2', route => route.abort());
   let release;
   const held = new Promise(resolve => { release = resolve; });
   await page.route('**/assets/field-errors.mjs', async route => {
     await held;
     await route.continue();
   });
-  const form = page.locator(`form[data-calculator="${calculator}"]`);
-  const tops = () => page.evaluate(() => ['form[data-calculator] [type="submit"]', 'form[data-calculator] output', '.business-calculator > h2']
-    .map(selector => document.querySelector(selector).getBoundingClientRect().top + window.scrollY));
+  const levy = path === 'coal-lsl-levy';
+  const loading = page.locator('main output [data-loading]');
+  const tops = () => page.evaluate(() => [...document.querySelectorAll('main [type="submit"], main output, main [data-csv], main h2, footer')]
+    .map(element => element.getBoundingClientRect().top + window.scrollY));
   let before;
   try {
-    await page.goto(`/tools/business-calculators/${calculator}/`, { waitUntil: 'commit' });
-    await expect(form.locator('output')).toContainText('Loading calculator');
-    await expect(page.locator('#boundary-cases')).toBeAttached();
+    await page.goto(`/tools/${path}/`, { waitUntil: 'commit' });
+    if (!levy) await expect(loading.first()).toBeVisible();
+    await expect(page.locator('footer')).toBeAttached();
+    await waitForPendingFonts(page);
     before = await tops();
   } finally {
     release();
   }
-  await waitForCalculator(form);
-  await expect(form.locator('.calc-utility-bar')).toBeVisible();
-  (await tops()).forEach((top, index) => expect(Math.abs(top - before[index])).toBeLessThan(3)); // eslint-disable-line security/detect-object-injection -- the name is fixed in this file or read from the page the site built
+  if (levy) await expect(page.locator('#reportingMonth')).not.toHaveValue('');
+  else {
+    await expect(loading).toHaveCount(0);
+    await expect(page.locator('main .calc-example-actions').first()).toBeVisible();
+  }
+  const after = await tops();
+  expect(after).toHaveLength(before.length);
+  after.forEach((top, index) => expect(Math.abs(top - before[index])).toBeLessThan(3)); // eslint-disable-line security/detect-object-injection -- both lists come from the page the site built
+});
+
+test('the Coal LSL form keeps an amount typed before its script loads and blanks it on a change of branch', async ({ page }) => {
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/field-errors.mjs', async route => {
+    await held;
+    await route.continue();
+  });
+  const base = page.locator('#baseRate');
+  try {
+    await page.goto('/tools/coal-lsl-levy/', { waitUntil: 'commit' });
+    await base.fill('6000');
+  } finally {
+    release();
+  }
+  await expect(page.locator('#reportingMonth')).not.toHaveValue('');
+  await expect(base).toHaveValue('6000');
+  await page.getByRole('radio', { name: 'An annual salary (section 3B(2))', exact: true }).check();
+  await expect(base).toHaveCount(0);
+  await expect(page.locator('#annualSalary')).toBeVisible();
+  await page.getByRole('radio', { name: 'A base rate of pay (section 3B(1))', exact: true }).check();
+  await expect(base).toHaveValue('');
 });
 
 function stubModelContext(host = 'document') {

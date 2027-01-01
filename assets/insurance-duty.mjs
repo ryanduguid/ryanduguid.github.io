@@ -6,8 +6,9 @@
 // line, with its inputs, rounding and refusal codes in the order the command checks them. Every rate was read
 // on 24 November 2026 (New South Wales from Revenue NSW, its Act not being readable at the legislation site).
 
-import { dateArg, field, flag, formatDay, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
+import { dateArg, field, flag, longDay, money, parseDate, readFields, refuse, scope } from './aa-command.mjs';
 import { cents, div, fromInput, lit, mul, quantize, text } from './aa-decimal.mjs';
+import { requireFields } from './money.mjs';
 
 export const INSURANCE_DUTY_YEARS = ['2026-27'];
 export const INSURANCE_PLACES = ['nsw', 'vic', 'qld', 'wa', 'sa', 'tas', 'act', 'nt'];
@@ -116,18 +117,24 @@ export function insuranceDutyFormInput(value) {
 export function insuranceDutyInputsText(x, aud) {
   const found = INSURANCE_CLASSES.find((c) => c.place === x.jurisdiction && c.code === x.class);
   return `${String(x.jurisdiction).toUpperCase()} ${found ? found.label.split(':')[0] : x.class}; premium ${aud(Number(x.premium))}; effected `
-    + `${x.effected_date}${x.policy_taken_out ? `; policy taken out ${x.policy_taken_out}` : ''}`;
+    + `${x.effected_date}${x.policy_taken_out ? `; policy taken out ${x.policy_taken_out}` : ''}`.replace(/\d{4}-\d\d-\d\d/g, (iso) => longDay(iso));
 }
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function insuranceDutyResult(value, aud) {
   const input = insuranceDutyFormInput(value);
-  const r = insuranceDuty(input);
+  let r;
+  try {
+    r = insuranceDuty(input);
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith('policy_taken_out must be a YYYY')) requireFields(value, [['taken', 'the day the policy was taken out']]);
+    throw error;
+  }
   /** @type {[string, string][]} */
   const rows = [['Premium', aud(Number(input.premium))]];
   if (r.rates.rate_percent) rows.push(['Rate', `${r.rates.rate_percent}%`]);
   rows.push(['Insurance duty', aud(r.duty)]);
-  const note = r.rates.abolished_from ? `${r.authority}; abolished from ${formatDay(/** @type {number} */ (parseDate(r.rates.abolished_from)))}`
+  const note = r.rates.abolished_from ? `${r.authority}; abolished from ${longDay(r.rates.abolished_from)}`
     : r.authority;
   return { inputs: insuranceDutyInputsText(input, aud), rows, principal: rows.length - 1, note };
 }

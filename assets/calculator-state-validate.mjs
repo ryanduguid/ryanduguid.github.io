@@ -34,6 +34,29 @@ const LONE_SURROGATE_RE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF
  * }} FieldSpec
  */
 
+// Accounts write a loss as '(1,250.50)', and results here print U+2212 for a minus. A browser drops
+// what a number field cannot hold, so either one would arrive as a positive amount. A unit is dropped
+// only if the field's label names it: '5 years' is not 5 monthly payments.
+/** @param {string} text @param {string} [label] */
+export function pastedNumber(text, label = '') {
+  if (text.length > 200) return null;
+  const last = text.match(/[a-z]{2,}|%/gi)?.at(-1) ?? '';
+  const unit = text.trim().endsWith(last) ? last.toLowerCase() : '';
+  if (unit && unit !== 'aud' && !label.toLowerCase().replace('dollars and cents', 'dollars').replace(/per ?cent(age)?/g, '%').split(/[^a-z%]+/).includes(unit)) return null;
+  const value = text.trim().slice(0, -unit.length || undefined).trim()
+    .replace(/^AUD\s*|^AU?(?=\$)/i, '')
+    .replace(/\s+/g, ' ').replace(/([-+\u2212\u2013$(]) | (?=\))/g, '$1')
+    .replace(/^\$\(/, '($')
+    .replace(/^\((.+)\)$/, '-$1')
+    .replace(/^(\$?)[-\u2212\u2013]/, '-$1')
+    .replace(/^\+(?=[$\d.])/, '');
+  const parts = value.replace(/^-?\$?/, '').replace(/^\./, '0.').split('.', 3);
+  if (parts.length > 2 || (parts.length === 2 && !/^\d+$/.test(parts[1]))) return null;
+  const [first, ...groups] = parts[0].split(',');
+  if (!/^\d+$/.test(first) || (groups.length && first.length > 3) || groups.some(group => !/^\d{3}$/.test(group))) return null;
+  return value.replace(/[$,]/g, '').replace(/^-?(?=\.)/, '$&0');
+}
+
 /** @param {string} str */
 function isUnsignedDecimal(str) {
   if (!str) return false;
@@ -55,7 +78,9 @@ function isUnsignedDecimal(str) {
 export const ALLOWED_PATTERN_VALIDATORS = new Map([
   ['[A-Za-z]{3}', (str) => /^[A-Za-z]{3}$/.test(str)],
   ['[0-9]{4}-[0-9]{2}', (str) => /^[0-9]{4}-[0-9]{2}$/.test(str)],
-  ['\\d+(\\.\\d+)?', isUnsignedDecimal],
+  ['\\d*\\.?\\d+', isUnsignedDecimal],
+  ['[0-9.,;$\\s]*', (str) => /^[0-9.,;$\s]*$/.test(str)],
+  ['[0-9.\\/\\s\\u00BD\\u2153\\u2154]*', (str) => /^[0-9./\s\u00BD\u2153\u2154]*$/.test(str)],
 ]);
 
 /** @param {string} text */
@@ -288,7 +313,7 @@ function checkValue(spec, raw) {
     }
     return str;
   }
-  if (spec.kind === 'number') return validateNumberField(spec, str);
+  if (spec.kind === 'number' && !spec.pattern) return validateNumberField(spec, str);
   if (spec.kind === 'date') return validateDateField(spec, str);
 
   if (spec.maxLength !== undefined && str.length > spec.maxLength) {

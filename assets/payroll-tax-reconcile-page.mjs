@@ -104,7 +104,13 @@ function buildRows(a, aud, place, australian) {
 /** @param {(name: string) => string} value @param {(n: number) => string} aud */
 export function payrollTaxReconcileResult(value, aud) {
   const call = payrollReconcileFormInput(value);
-  const { amounts: a } = payrollTaxReconcile(call);
+  let a;
+  try {
+    a = payrollTaxReconcile(call).amounts;
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'payroll_tax.wages_conflict')) throw error;
+    throw Object.assign(new Error('Australian wages are the taxable and interstate wages together, so they cannot be less than the taxable wages in the jurisdiction.'), { field: 'australian-wages' });
+  }
   const rows = buildRows(a, aud, call.jurisdiction, call.australian_wages);
   let principal = rows.length - 1;
   if ('periodic_tax' in a) {

@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/home-guarantee/
 
 Test a loan against the price cap, loan-to-value ratio and borrower rules for a First Home Guarantee or Family Home Guarantee.
 
-Published 2 December 2026. Last checked 2 December 2026.
+Published 2 December 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -45,6 +45,12 @@ Calculate
 Enter each fact as established.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 3 August 2026. Loan-to-value ratio 95.00% Eligible on these figures Yes Deposit $75,000.00 Price cap for the area $1,500,000.00 Conditions not met None Housing Australia and the lender decide each guarantee; the price cap tests the property value, and Housing Australia also tests the purchase price.
+
+## Sources applied
+
+- Price caps, loan-to-value limits, borrower limits and eligibility rules: section 4A and Part 5A (sections 29C, 29D, 29F, 29I and 29IB) of the Housing Australia Investment Mandate Direction 2018 (F2018L00994, compilation 24, F2026C01336, read 29 December 2026), with the 1 October 2025 price caps and unlimited places from compilation 20 (F2025L00984, s 44) and the 1 July 2026 Northern Territory split and ratio band amendment (F2026L00542, s 46), read 2 December 2026.
+- Program guidance and public naming as the Australian Government 5% Deposit Scheme: Housing Australia, Australian Government 5% Deposit Scheme (formerly Home Guarantee Scheme), read 2 December 2026.
+- Supplied by you: the stream, issue day, area, property value, loan amount, borrower count and each eligibility fact as established.
 
 ## How the Home Guarantee Scheme calculator works
 
@@ -104,6 +110,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Housing Australia Investment Mandate Direction 2018: https://www.legislation.gov.au/F2018L00994/latest/text
+- F2025L00984: https://www.legislation.gov.au/F2018L00994/2026-02-07/text
+- F2026L00542: https://www.legislation.gov.au/F2026L00542/asmade/text
+- Australian Government 5% Deposit Scheme: https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/home-guarantee/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

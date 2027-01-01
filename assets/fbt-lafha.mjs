@@ -3,7 +3,7 @@
 
 // Division 7, Fringe Benefits Tax Assessment Act 1986. The caller determines
 // eligibility and supplies only expenses accepted under s 31G.
-import { number, ratioCents } from './money.mjs';
+import { fieldError, number, ratioCents } from './money.mjs';
 import { fbtGrossUp, standaloneRfba } from './fbt-benefits.mjs';
 
 export const FBT_LAFHA_METHODS = ['maintains-home', 'fly-in-fly-out', 'other'];
@@ -56,7 +56,7 @@ function reductions(input, allowance) {
   const rent = cents(input.accommodationComponent);
   const meals = cents(input.foodComponent);
   if (rent + meals > allowance) {
-    throw new Error('The accommodation and food components together cannot exceed the allowance.');
+    throw fieldError('The accommodation and food components together cannot exceed the allowance.', 'allowance');
   }
   // $42 and $21 per week are exactly $6 and $3 per eligible person-day.
   const statutory = days(input.adultDays) * 600n + days(input.childDays) * 300n;

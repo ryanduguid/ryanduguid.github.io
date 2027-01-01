@@ -169,15 +169,15 @@ test('the form sends one interest, its deferral facts only once one is entered, 
 
 test('the form refuses a blank amount it would need rather than reading it as 0', () => {
   const right = { kind: 'right', valuation: 'market', 'exercise-price': '1', 'share-market-value': '5000', 'market-value': '3000' };
-  const blanks = [[{ 'market-value': '' }, 'the market value when acquired'], [{ 'market-value': '2500', consideration: ' ' }, 'the amount you paid'],
-    [{ 'market-value': '2500', 'start-up': 'yes', turnover: '' }, 'the aggregated turnover'],
-    [{ ...right, 'exercise-price': '' }, 'the total exercise price'],
-    [{ ...right, 'share-market-value': '' }, 'the market value of the shares the rights may acquire'],
-    [{ ...right, valuation: 'regulations', 'exercise-price': '' }, 'the total exercise price'],
-    [{ 'market-value': '4000', consideration: '1000', 'real-risk': 'yes', disposed: '2026-01-01' }, 'the cost base'],
-    [{ 'market-value': '2500', 'taxable-income': '90000', 'fringe-benefits': '' }, 'your reportable fringe benefits']];
-  for (const [fields, label] of blanks) {
-    assert.throws(() => essDiscountFormInput(ask(fields)), { code: 'input.missing_field', message: `Enter ${label}, or 0.` }, label);
+  const blanks = [[{ 'market-value': '' }, 'the market value when acquired', 'market-value'], [{ 'market-value': '2500', consideration: ' ' }, 'the amount you paid', 'consideration'],
+    [{ 'market-value': '2500', 'start-up': 'yes', turnover: '' }, 'the aggregated turnover', 'turnover'],
+    [{ ...right, 'exercise-price': '' }, 'the total exercise price', 'exercise-price'],
+    [{ ...right, 'share-market-value': '' }, 'the market value of the shares the rights may acquire', 'share-market-value'],
+    [{ ...right, valuation: 'regulations', 'exercise-price': '' }, 'the total exercise price', 'exercise-price'],
+    [{ 'market-value': '4000', consideration: '1000', 'real-risk': 'yes', disposed: '2026-01-01' }, 'the cost base', 'cost-base'],
+    [{ 'market-value': '2500', 'taxable-income': '90000', 'fringe-benefits': '' }, 'your reportable fringe benefits', 'fringe-benefits']];
+  for (const [fields, label, field] of blanks) {
+    assert.throws(() => essDiscountFormInput(ask(fields)), { code: 'input.missing_field', message: `Enter ${label}, or 0.`, field }, label);
   }
 });
 
@@ -185,8 +185,14 @@ test('the result shows each label, the taxing point when deferred and where anot
   const plain = essDiscountResult(ask({ 'market-value': '2500', 'taxable-income': '90000' }), aud);
   assert.deepEqual(plain.rows[plain.principal], ['Assessable discount for 2025-26 (label B)', '$1,500.00']);
   const later = essDiscountResult(ask({ 'market-value': '2500', 'real-risk': 'yes', 'cost-base': '0', 'restrictions-lifted': '2026-08-01' }), aud);
-  assert.deepEqual(later.rows.slice(1, 3), [['Treatment', 'Deferred (s 83A-105(3))'], ['Deferred taxing point', '2026-08-01 (s 83A-115(4))']]);
+  assert.deepEqual(later.rows.slice(1, 3), [['Treatment', 'Deferred (s 83A-105(3))'], ['Deferred taxing point', '1 August 2026 (s 83A-115(4))']]);
   assert.equal(later.note, 'The interest’s amount is included in 2026-27, not 2025-26');
+  assert.throws(() => essDiscountResult(ask({ 'market-value': '2500', 'taxable-income': '90000', 'cost-base': '0' }), aud),
+    { message: 'Clear the deferred taxing point fields: they apply only where the discount is deferred (Subdivision 83A-C), and this interest’s is not.', field: 'cost-base' });
+  assert.throws(() => essDiscountResult(ask({ 'market-value': '2500', 'real-risk': 'yes' }), aud),
+    { message: 'The discount on this interest is deferred (Subdivision 83A-C). Fill in the deferred taxing point fields, leaving blank any day that has not happened.', field: 'restrictions-lifted' });
+  assert.throws(() => essDiscountResult(ask({ 'market-value': '2500', 'taxable-income': '90000', acquired: '' }), aud),
+    (error) => error.code === 'ess_discount.interests_invalid' && error.field === undefined);
   const startUp = essDiscountResult(ask({ 'market-value': '100', consideration: '90', 'start-up': 'yes', unlisted: 'yes',
     'under-ten-years': 'yes', turnover: '1000', 'employer-resident': 'yes', 'taxable-income': '1' }), aud);
   assert.deepEqual(startUp.rows[2], ['Start-up discount not included', '$10.00']);

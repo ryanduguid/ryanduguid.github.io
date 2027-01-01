@@ -313,7 +313,8 @@ export function frankingAccountTool(kit, frankingAccount, frankingEvents) {
       + 'Part 3-6: running ledger, franking deficit tax (s 205-45) including refunds within 3 months after year end '
       + '(s 205-50(2)), franking deficit tax offset and 30% reduction (s 205-70), benchmark rule over-franking tax and '
       + 'under-franking debits (ss 203-20 to 203-55), significant variation test (s 204-70), R&D deferral (s 205-15(4)) and '
-      + 'franking return labels and due dates. Does not cover consolidated groups, substituted accounting periods or whole-dollar return rounding.',
+      + 'franking return labels and due dates as the Act states them: a payment due on a weekend or public holiday moves to the '
+      + 'next business day (TAA 1953 s 8AAZMB), so tax due 31 July 2027 is payable by Tuesday 3 August 2027. Does not cover consolidated groups, substituted accounting periods or whole-dollar return rounding.',
     inputSchema: record({
       incomeYear: choice(['2025-26', '2026-27'], 'Income year ending 30 June: "2025-26" or "2026-27".'),
       entity: choice(['private', 'public', 'exempt'], '"private" (1 franking period), "public" (2 half-year periods) or "exempt" (s 203-20).'),

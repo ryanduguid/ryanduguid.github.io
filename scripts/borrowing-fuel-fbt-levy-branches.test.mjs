@@ -42,7 +42,7 @@ test('the borrowing accounting column sets each loan’s effective rate and the 
 test('a borrowing form with use by year leaves a schedule refusal to the calculation', () => {
   const value = formReader(borrowingForm, { 'start-1': '2030-01-01', 'use-by-year-1': '2024-25 50' });
   assert.deepEqual(borrowingFormInput(value).loans[0].loan_start, '2030-01-01');
-  assert.throws(() => borrowingResult(value, aud), { code: 'borrowing.loan_starts_after_year' });
+  assert.throws(() => borrowingResult(value, aud), { message: /^The money for loan 1 was first borrowed after the /, field: 'start-1' });
 });
 
 test('the fuel tax credit basic method shows the public road and other litres at their own rates', () => {
@@ -204,6 +204,8 @@ test('the borrowing page gives nil for a year after the loans end, and no note b
   const rows = new Map(after.rows);
   assert.deepEqual([rows.get('Section 25-25 amount for 2024-25'), rows.get('Accounting borrowing costs for 2024-25'),
     rows.get('Section 25-25 amount less accounting costs, 2024-25')], ['$0.00', '$0.00', '$0.00']);
+  // The accounting note writes its own dates in words too.
+  assert.doesNotMatch(borrowingResult(borrowingField({ 'repaid-1': '2037-04-15', accounting: 'yes' }), aud).note, /\d{4}-\d{2}-\d{2}/);
   const early = borrowingResult(borrowingField({ year: '2017-18', 'start-1': '2017-07-01', 'term-end-1': '2018-06-30' }), aud);
   assert.equal(early.note, undefined);
   assert.equal(borrowingInputsText({ year: '2017-18', loans: [loan({ loan_start: '2017-07-01' })], accounting: [

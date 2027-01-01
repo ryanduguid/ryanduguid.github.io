@@ -270,14 +270,14 @@ export function nrwFigures(input) {
   return { withholdingBase: Number(r.amounts.withholding_base), withholding: Number(r.amounts.withholding), netPayment: Number(r.amounts.net_payment) };
 }
 
-/** The page's words for refusals that name the command's fields. */
-const PAGE_REFUSALS = {
-  'input.amount_invalid': 'Enter each amount from $0 to $1,000,000,000,000, to the cent.',
-  'input.decimal_unreadable': 'Enter each amount as a number, such as 1250.50.',
-  'non_resident_withholding.treaty_rate_invalid': 'Enter the treaty rate as a decimal no more than the domestic rate (0.15 for 15%), or leave it blank.',
-  'non_resident_withholding.already_withheld_exceeds_payment': 'Enter an amount already withheld no more than the payment.',
-  'non_resident_withholding.exempt_exceeds_payment': 'Enter a franked amount and conduit foreign income that together are no more than the dividend.',
-};
+/** The page's words for refusals that name the command's fields, and the field to mark. */
+const PAGE_REFUSALS = new Map([
+  ['input.amount_invalid', ['Enter each amount from $0 to $1,000,000,000,000, to the cent.']],
+  ['input.decimal_unreadable', ['Enter each amount as a number, such as 1250.50.']],
+  ['non_resident_withholding.treaty_rate_invalid', ['Enter the treaty rate as a decimal no more than the domestic rate (0.15 for 15%), or leave it blank.', 'treaty']],
+  ['non_resident_withholding.already_withheld_exceeds_payment', ['Enter an amount already withheld no more than the payment.', 'already']],
+  ['non_resident_withholding.exempt_exceeds_payment', ['Enter a franked amount and conduit foreign income that together are no more than the dividend.', 'franked']],
+]);
 
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function nrwResult(value, aud) {
@@ -286,8 +286,10 @@ export function nrwResult(value, aud) {
   try {
     r = nonResidentWithholding(input);
   } catch (error) {
-    const words = PAGE_REFUSALS[/** @type {keyof typeof PAGE_REFUSALS} */ (/** @type {{ code?: string }} */ (error).code)];
-    throw words ? new Error(words) : error;
+    const [words, field] = PAGE_REFUSALS.get(String(/** @type {{ code?: string }} */ (error).code)) ?? [];
+    if (!words) throw error;
+    // The larger of the 2 parts is the one to change.
+    throw Object.assign(new Error(words), { field: field === 'franked' && Number(value('cfi')) > Number(value('franked')) ? 'cfi' : field });
   }
   const a = r.amounts;
   const rows = [['Withholding base', aud(Number(a.withholding_base))], ['Payment used (whole dollars)', aud(Number(a.payment_used))],
