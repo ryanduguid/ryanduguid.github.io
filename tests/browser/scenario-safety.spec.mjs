@@ -103,6 +103,19 @@ test('a second share link opened in the same tab replaces the first, and back re
   await expect(output).toContainText('Previous result. Inputs changed.');
 });
 
+for (const button of ['Clear all inputs', 'Reload the example']) {
+  test(`a share link opens again after '${button}'`, async ({ page }) => {
+    await page.goto(loanAddress({}));
+    const form = page.locator('#loan form');
+    await expect(form.locator('output')).toContainText('amount financed $111,111.00');
+    await form.getByRole('button', { name: button, exact: true }).click();
+    await expect(form.locator('[name=amount]')).not.toHaveValue('111111');
+    await page.goto(loanAddress({}));
+    await expect(form.locator('output')).toContainText('amount financed $111,111.00');
+    await expect(form.locator('[name=amount]')).toHaveValue('111111');
+  });
+}
+
 test('the address of a shared scenario follows a new result, and an address without one stays as it was', async ({ page }) => {
   const form = page.locator('#loan form');
   const output = form.locator('output');

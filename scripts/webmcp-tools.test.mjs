@@ -2032,6 +2032,10 @@ test('FBT return and instalment tools send the engines each stated input and ret
   const { entertainment: _, ...taxableBenefit } = benefits[0];
   const plain = await ret.execute({ yearEnded: '2026', benefits: [taxableBenefit] });
   assert.equal(plain.employerKind, 'taxable');
+  for (const label of ['23C', '23D', '23J']) {
+    await assert.rejects(ret.execute({ yearEnded: '2027', benefits: [{ ...taxableBenefit, label }] }), new RegExp(`gstType must be type_2 for ${label}:`));
+  }
+  assert.equal((await ret.execute({ yearEnded: '2027', benefits: [{ ...taxableBenefit, label: '23C', gstType: 'type_2' }] })).employerKind, 'taxable');
   const inst = tools['fbt-instalment'];
   // The command's own case (tests/fbt_instalment.rs): a $8,000 estimate at quarter 2 is $4,000 due, less $5,000 already paid,
   // so nil at 6A and $1,000 at 6B.
