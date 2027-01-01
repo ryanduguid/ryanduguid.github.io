@@ -36,6 +36,12 @@ Enter Section B and C amounts in whole dollars, as the return does. The actuary�
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; assessable contributions $60,000.00, other income $120,000.00, deductions $8,000.00, refundable offsets $3,000.00, PAYG instalments $2,000.00; actuary’s proportion 0.25. Gross income (W) $180,000.00 Exempt current pension income (Y) $30,000.00 Total assessable income (V) $150,000.00 Taxable income (A) $142,000.00 Tax on taxable income (T1) $21,300.00 Gross tax (B) $21,300.00 Subtotal 1, after non-refundable offsets (T2) $21,300.00 Subtotal 2, after carry forward offsets (T3) $21,300.00 Tax payable (T5) $18,300.00 Supervisory levy (L) $259.00 Amount due (S) $16,559.00 Low tax component at 15% and any non-arm’s length component at 45% (Income Tax Rates Act 1986 s 26(1)).
 
+## Sources applied
+
+- Taxable income and exempt current pension income: sections 295-10, 295-385, 295-387 and 295-390 of the Income Tax Assessment Act 1997, on the ATO’s legal database, and the ATO’s Exempt current pension income, read 22 November 2026.
+- The components and rates: sections 295-545, 295-550, 295-605 and 295-610 of the Income Tax Assessment Act 1997; sections 26 and 29 of the Income Tax Rates Act 1986; Schedule 7 of Act No. 52 of 2024 (section 295-545(2A), for income derived from 2018-19), read 22 November 2026.
+- The levy and the statement: section 6 of the Superannuation (Self Managed Superannuation Funds) Supervisory Levy Imposition Regulations 2018 and the ATO’s Instructions to complete your SMSF annual return 2026, Section D (last updated 30 May 2026), read 22 November 2026.
+
 ## How the SMSF tax calculator works
 
 The calculator works the income tax calculation statement at item 13 of a complying self managed superannuation fund’s annual return for an income year from 2020-21 to 2026-27. Gross income is the assessable contributions, net non-arm’s length income and the fund’s other income. Exempt current pension income is the income from segregated current pension assets plus the actuary’s proportion of the other income, rounded down to the dollar. Taxable income is the assessable income less deductions; a loss gives nil. The non-arm’s length component is the lesser of the non-arm’s length income and the taxable income less the assessable contributions and plus the deductions attributable to them (section 295-545(2A)), taxed at 45%; the rest of the taxable income is the low tax component, taxed at 15%. No-TFN contributions income is taxed at a further 32%. Non-refundable, carry forward and refundable offsets come off in that order, and the $259 supervisory levy, the interest charge, credits and PAYG instalments give the amount due or refundable at label S. A newly registered fund also pays the levy for its first year (label N); an existing fund wound up in the year pays none for the next (label M). Each amount is worked exactly and rounded to the cent once. If the fund lodges its own 2025-26 annual return, it is generally due by 28 February 2027; see the due dates.
@@ -86,6 +92,20 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- 295-10: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-10
+- 295-385: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-385
+- 295-387: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-387
+- 295-390: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-390
+- Exempt current pension income: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/smsf-administration-and-reporting/exempt-current-pension-income
+- 295-545: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-545
+- 295-550: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-550
+- 295-605: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-605
+- 295-610: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/295-610
+- 26: https://www.ato.gov.au/law/view/document?docid=PAC/19860107/26
+- 29: https://www.ato.gov.au/law/view/document?docid=PAC/19860107/29
+- Act No. 52 of 2024: https://www.legislation.gov.au/C2024A00052/asmade/text
+- Superannuation (Self Managed Superannuation Funds) Supervisory Levy Imposition Regulations 2018: https://www.legislation.gov.au/F2018L00605/latest/text
+- Instructions to complete your SMSF annual return 2026, Section D: https://www.ato.gov.au/forms-and-instructions/self-managed-superannuation-fund-annual-return-2026-instructions/instructions-to-complete-your-smsf-annual-return-2026/section-d-income-tax-calculation-statement-item-13
 - see the due dates: https://duguid.com.au/tools/bas-due-dates/#own-returns
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/smsf-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

@@ -28,6 +28,12 @@ Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; tax free and taxed $140,000.00; untaxed $0.00; other defined benefit income $0.00. Defined benefit income cap $125,000.00 Tax free and taxed amounts over the cap $15,000.00 Assessable income: 50% of the excess $7,500.00 Untaxed element offset after the reduction $0.00 Cap: the general transfer balance cap of $2,000,000.00 / 16; offset of $0.00 reduced by $1,500.00.
 
+## Sources applied
+
+- The cap and its effects: Income Tax Assessment Act 1997 s 303-4, s 303-2 and s 303-3 on the ATO’s legal database, read 27 November 2026, with LCR 2017/1, read the same day: the sources the australian-accounting defined-benefit-income-cap command cites.
+- The calculator agrees with the command on 192 test cases, refusals included.
+- Supplied by you: the year, the 3 amounts and any first day.
+
 ## How the defined benefit income cap calculator works
 
 The defined benefit income cap is the general transfer balance cap for the year divided by 16, rounded up to the dollar: $125,000 for 2025-26 and $131,250 for 2026-27. If the concessional treatment first applied to you during the year, the cap is pro-rated by the days from that day to 30 June. Defined benefit income that is not concessionally treated reduces the cap, but not below nil.
@@ -84,6 +90,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997 s 303-4: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-4
+- s 303-2: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-2
+- s 303-3: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/303-3
+- LCR 2017/1: https://www.ato.gov.au/law/view/document?docid=COG/LCR20171/NAT/ATO/00001
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/defined-benefit-income-cap/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

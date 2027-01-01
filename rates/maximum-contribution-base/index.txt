@@ -42,7 +42,7 @@ Income year | Base per quarter | Maximum SG per quarter
 2022-23 | $60,220 | $6,323.10
 2021-22 | $58,920 | $5,892.00
 
-The base is indexed to average weekly ordinary time earnings. Earlier years are on the ATO page and are not listed here because they were not read from it.
+The base is indexed to average weekly ordinary time earnings. The ATO page starts at 2021-22, so earlier years are not listed here.
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Every row also quotes the ATO page. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. Where the source is a table, the quote is the cells of one row or more, read left to right; find the row by its first cell. Cite as Duguid, R. (2026). Maximum super contribution base by year [Data set]. https://duguid.com.au/rates/maximum-contribution-base/. Verify against current ATO guidance before relying on a figure.
 
@@ -50,7 +50,7 @@ Download the table as CSV. Each row of the CSV gives the ATO page it was read fr
 
 $99.60 super guarantee on a $1,000.00 payday, $32,499.60 annual cap. In a fictional 2026-27 example, an employee paid $270,000.00 earlier in the year and $1,000.00 on 3 September 2026 reaches the $270,830 annual cap after $830.00, attracting 12% on $830.00 ($99.60).
 
-Period: 2026-27 income year (annual base from 1 July 2026 under Payday Super). Basis: per-employer annual $270,830 qualifying earnings ceiling at 12% super guarantee; model paydays on the SGC and Payday Super calculator. Primary source: ATO super guarantee Tables 23 and 24 and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
+Period: 2026-27 income year (annual base from 1 July 2026 under Payday Super). Basis: per-employer annual $270,830 qualifying earnings ceiling at 12% super guarantee; model paydays on the Payday Super due date and SGC calculator. Primary source: ATO super guarantee Tables 23 and 24 and Superannuation Guarantee (Administration) Act 1992 (checked 13 November 2026).
 
 ## Common questions
 
@@ -89,10 +89,10 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Superannuation Guarantee (Administration) Act 1992: https://www.legislation.gov.au/C2004A04402/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/maximum-contribution-base/
 - Download the table as CSV: https://duguid.com.au/rates/maximum-contribution-base/maximum-contribution-base.csv
-- SGC and Payday Super calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
+- Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
+- When is payday super due: https://duguid.com.au/tools/payday-super/business-days/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - About Ryan Duguid: https://duguid.com.au/about/

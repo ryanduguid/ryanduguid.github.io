@@ -72,6 +72,10 @@ Scale 2 if the payee claimed the tax-free threshold on their TFN declaration, sc
 
 Halve the fortnightly earnings, ignore the cents and add 99 cents to get x, work out the rounded weekly amount, then multiply it by 2. The ATO’s Working out the weekly earnings page gives the monthly and quarterly steps.
 
+### Are there 53 or 27 pays in 2026-27?
+
+Yes, if you pay on Wednesdays. Weekly Wednesday paydays fall 53 times in 2026-27, and fortnightly ones starting on 1 July 2026 fall 27 times. Schedule 1 is based on 52 or 26 pays, so too little may be withheld over the year. The ATO says to let your payees know. If a payee asks, withhold the extra amount in its tables: $3 to $12 a week on weekly earnings from $875, or $12 to $48 a fortnight on fortnightly earnings from $1,700.
+
 ### What if the payee gave no TFN?
 
 Scale 4 has no coefficients: withhold 47% of the earnings for a resident or 45% for a foreign resident, ignoring cents in the earnings and in the result.

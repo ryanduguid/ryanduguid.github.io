@@ -148,6 +148,16 @@ A downsizer contribution from the sale of a home does not count towards either c
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2024-25, total super balance $450,000.00, concessional contributions $97,500.00, earlier years 2019-20 $11,000.00, 2020-21 $12,000.00, 2021-22 $13,000.00, 2022-23 $14,000.00, 2023-24 $15,000.00. General concessional cap $30,000.00 Unused cap from the previous 5 years $67,500.00 Concessional cap available $97,500.00 Carried-forward cap applied $67,500.00 Cap left after this year’s contributions $0.00 Excess concessional contributions $0.00 2019-20 unused cap left, lapses after 2024-25 $0.00 2020-21 unused cap left, lapses after 2025-26 $0.00 2021-22 unused cap left, lapses after 2026-27 $0.00 2022-23 unused cap left, lapses after 2027-28 $0.00 2023-24 unused cap left, lapses after 2028-29 $0.00 2024-25 unused cap left, lapses after 2029-30 $0.00 Unused cap applies earliest year first, and only to contributions above the general cap.
 
+## Sources applied
+
+- The carry-forward: subsections 291-20(1) to (7) of the Income Tax Assessment Act 1997 (Compilation No. 268, 1 October 2026, the latest), read 19 November 2026 on the ATO Legal Database. A year’s cap is increased only when its contributions would otherwise exceed it, the total superannuation balance just before the year is less than $500,000 and unapplied unused cap remains from one or more of the previous 5 years (subsection (3)); the increase is no more than the excess (subsection (4)), earliest year first (subsection (5)). A year’s unused cap is its shortfall below its cap (subsection (6)), and there is none before 2018-19 (subsection (7)).
+- Super for the June 2026 quarter paid in July 2026: section 291-25 of the Income Tax (Transitional Provisions) Act 1997, inserted by Schedule 6 to the Treasury Laws Amendment (Tax Reform No. 3) Act 2026 (Act No. 112 of 2026, commencing 1 January 2027), read 23 December 2026. Its example leaves out $7,500 of $40,000 of contributions, $10,000 of them qualifying.
+- The general caps: Table 1.1 of ATO: Contributions caps (last updated 11 September 2026), read 19 November 2026: $25,000 for 2018-19 to 2020-21, $27,500 for 2021-22 to 2023-24, $30,000 for 2024-25 and 2025-26 and $32,500 for 2026-27, the $25,000 of paragraph 291-20(2)(a) indexed. Its Table 2 is among the boundary cases.
+- Sam’s example: ATO: Concessional contributions cap (last updated 7 December 2026), read 23 December 2026.
+- A defined benefit interest is refused: Subdivision 291-C of the same Act counts its notional taxed contributions (section 291-170, read 19 November 2026) as concessional contributions.
+- The downsizer test: section 292-102 of the same Act on the ATO Legal Database, with its history notes, the source the australian-accounting contribution-caps command cites, read for it on 24 November 2026: age 55 or more for a contribution from 1 January 2023, a sale contract entered into on or after 1 July 2018, a contribution within 90 days after the change of ownership unless the Commissioner allows longer, and the lesser of $300,000 less your contributions already covered and the capital proceeds less contributions already covered from them. The test agrees with the command on 693 test cases, refusals included.
+- Supplied by you: every contribution and balance, as your fund reports them. A year over its cap without its balance, a gap in the years or a year missing from the previous 5 is refused.
+
 ## How the concessional catch-up calculator works
 
 The concessional catch-up calculator works out each earlier year’s unused concessional contributions cap, the shortfall of that year’s contributions below its general cap, from 2018-19. Where an earlier year’s contributions went over its cap and the balance just before it was under $500,000, it applies the unused cap of the 5 years before that one, earliest first, as subsections 291-20(4) and (5) required for that year. What is left of the previous 5 years’ unused cap is carried into the year you choose.
@@ -214,6 +224,11 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
+- Treasury Laws Amendment (Tax Reform No. 3) Act 2026: https://www.legislation.gov.au/C2026A00112/asmade/text
+- ATO: Contributions caps: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps
+- ATO: Concessional contributions cap: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/concessional-contributions-cap
+- ATO Legal Database: https://www.ato.gov.au/law/view/document?DocID=PAC/19970038/292-102
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/concessional-catch-up/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
@@ -273,6 +288,28 @@ Claim the foreign income tax offset? No Yes
 Taxable income is assessable income less deductions; from 2026-27 those include the standard deduction of up to $1,000 for work-related expenses that the ATO applies. If you are eligible for the seniors and pensioners tax offset, answer yes to that question, or the result can show too much tax. If only your spouse is, do not rely on the levy shown for a family. Enter 0 for any amount you do not have.
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, Australian resident, taxable income $90,000.00, reportable fringe benefits $27,000.00, reportable super contributions $0.00, total net investment loss $0.00, no study or training loan, 365 days without private hospital cover, no spouse and no dependent children, tax withheld $21,000.00. Tax on taxable income $17,520.00 Low income tax offset $0.00 Medicare levy $1,800.00 Medicare levy surcharge $1,170.00 Total tax, levies and repayment $20,490.00 Tax withheld $21,000.00 Refund estimate $510.00 MLS break-even: private hospital cover under $97.50 a month ($1,170.00 a year) costs less than this surcharge before any rebate or excess. Income for surcharge purposes $117,000 against a singles threshold of $105,000: 1% for the days without cover.
+
+## Sources applied
+
+- Rates: Schedule 7 of the Income Tax Rates Act 1986 (Compilation No. 66, 1 July 2026): Part I for residents above the tax-free threshold of $18,200 (section 3(1)), at 16%, 30%, 37% and 45% for 2024-25 and 2025-26 and 15%, 30%, 37% and 45% for 2026-27, and 14%, 30%, 37% and 45% for 2027-28 as Schedule 1 item 2 to the Treasury Laws Amendment (More Cost of Living Relief) Act 2025 (C2025A00028) sets it; Part II for foreign residents, 30% to $135,000, 37% to $190,000 and 45% above; Part III for working holiday makers, 15% to $45,000, then 30%, 37% and 45%. Read 17 November 2026, with the ATO’s tables for Australian residents (last updated 13 August 2026), foreign residents and working holiday makers (both last updated 1 June 2026). For 2020-21 to 2023-24, the same 3 ATO tables, read 18 November 2026: residents 19% to $45,000, 32.5% to $120,000, 37% to $180,000 and 45% above; foreign residents 32.5% to $120,000, then 37% and 45%; working holiday makers 15% to $45,000, then 32.5%, 37% and 45%.
+- Working Australians tax offset, from 2027-28: sections 61-150 to 61-160 and 63-10(1) item 3 of the Income Tax Assessment Act 1997, as Schedule 3 to the Treasury Laws Amendment (Tax Reform No. 1) Act 2026 (C2026A00049) inserts them: for an Australian resident whose net labour income exceeds $18,200, the lesser of $250 and the tax at the resident rates on that income. Net labour income is labour income less the deductions against it (section 61-155(2)); you enter it, and at or below $18,200 there is no offset. It comes off the tax on taxable income before every other offset, never below nil, and is neither refundable nor transferable. For 2027-28 a part-year resident is refused, as australian-accounting’s personal-tax-estimate refuses one: no ATO guidance says whether the pro-rated tax-free threshold applies to the tax on net labour income.
+- Low income tax offset: sections 61-110 and 61-115 of the Income Tax Assessment Act 1997 (Compilation No. 268, 1 October 2026), read 17 November 2026: from 2020-21, $700 up to $37,500, less 5% of the excess to $45,000, then $325 less 1.5% of the excess, nil above $66,667, for an Australian resident. Step 4 of section 4-10(3) subtracts it from the tax on taxable income, and it can reduce that tax to nil but no further, as ATO: Low income tax offset (last updated 1 December 2026) says; the Medicare levy is worked out separately. Half a cent rounds up; the Act prescribes no rounding.
+- Low and middle income tax offset, 2020-21 and 2021-22 only: sections 61-105 and 61-107 of the Income Tax Assessment Act 1997 (Compilation No. 233, 22 June 2022), read 18 November 2026: $255 up to $37,000, plus 7.5% of the excess to $48,000, $1,080 to $90,000, then $1,080 less 3% of the excess, and none above $126,000. Section 61-107(1A) adds $420 for 2021-22 unless taxable income is exactly $126,000. ATO: Low and middle income earner tax offsets (last updated 16 June 2025), read 18 November 2026, gives the 2021-22 offset as $1,500 less 3 cents a dollar over $90,000 up to $126,000, which is $420 at $126,000; this calculator follows the Act and gives nil there. It applies after the low income tax offset and also cannot take the tax below nil.
+- Seniors and pensioners tax offset, 2024-25 to 2027-28: sections 6(1) (rebate income) and 160AAAA of the Income Tax Assessment Act 1936 (Compilation No. 193, 1 October 2026) and sections 9 to 12 of the Income Tax Assessment (1936 Act) Regulations 2025, or of the 2015 Regulation before 2026-27, as australian-accounting’s evidence records them, read 14 and 15 November 2026. The most is $2,230 for a single person, $1,602 for each of a couple and $2,040 for each of a couple who had to live apart because of illness. It falls by 12.5 cents for each dollar of your own rebate income above a threshold that follows from the year’s tax rates: $34,919, $30,994 and $33,732 for 2024-25 and 2025-26, $36,034, $31,847 and $34,767 for 2026-27, and $37,137, $32,822 and $35,950 for 2027-28. There is none unless your rebate income, or for a couple half of your joint rebate income, is below the cut-out: $52,759, $43,810 and $50,052 for 2024-25 and 2025-26, $53,874, $44,663 and $51,087 for 2026-27, and $54,977, $45,638 and $52,270 for 2027-28. An eligible spouse’s unused offset can raise yours (section 12): all of it up to $6,000 of their taxable and exempt pension income, then less 15% of the excess. The offset rounds up to the dollar, as ATO: Seniors and pensioners tax offset, read 23 December 2026, says; that page gives the 2025-26 figures, and the ATO had not published 2026-27 or 2027-28 ones. With at least $1 of the offset, the Medicare levy threshold is $44,268 and the family threshold $61,623 for 2025-26 to 2027-28, and $43,020 and $59,886 for 2024-25 (sections 3(1) and 8(7) of the Medicare Levy Act 1986). Checked: the offset, tax, levy, surcharge and total agree to the cent with the australian-accounting commands seniors-pensioners-tax-offset, personal-tax-estimate and medicare-levy on 543 cases, 6 of them refusals.
+- Medicare levy: sections 6(1) and 7 of the Medicare Levy Act 1986 (Compilation No. 53, 1 July 2026), read 17 November 2026: 2% of taxable income, nil up to the threshold amount and no more than 10% of the excess up to the phase-in limit. The thresholds in section 3(1), read 18 November 2026 in the compilation that set each year’s: $28,011 and $35,013 for 2025-26 (No. 53, Act No. 58, 2026), which 2026-27 and 2027-28 take until the Act is amended (Act No. 58, 2026, Schedule 5 item 14); $27,222 and $34,027 for 2024-25 (No. 52); $26,000 and $32,500 for 2023-24 (No. 50); $24,276 and $30,345 for 2022-23 (No. 49); $23,365 and $29,206 for 2021-22 (No. 48); $23,226 and $29,032 for 2020-21 (No. 47). Foreign residents pay no Medicare levy (ATO: Tax rates for foreign residents).
+- Medicare levy family reduction: section 8 of the same Act, read 22 December 2026 in the same compilations. For a person with a spouse on 30 June, or with sole care of a child and no spouse, no levy is payable where family taxable income does not exceed the family income threshold. Above it the levy is reduced by 2% of the threshold less 8% of the excess. If the spouse is also liable to the levy, each takes the reduction in proportion to taxable income, and what the spouse’s levy cannot use reduces yours. The threshold, and its increase for each dependent child: $47,238 and $4,338 for 2025-26, which 2026-27 and 2027-28 take until the Act is amended; $45,907 and $4,216 for 2024-25; $43,846 and $4,027 for 2023-24; $40,939 and $3,760 for 2022-23; $39,402 and $3,619 for 2021-22; $39,167 and $3,597 for 2020-21. Without a spouse, a child raises the threshold only if Family Tax Benefit was payable to you for that child for any part of the year (section 8(6)). ATO: Medicare levy reduction for family income (last updated 30 June 2026), read 22 December 2026, gives the 2025-26 figures and says which children count: an Australian resident you maintained, under 21 or a full-time student under 25, whose own adjusted taxable income is under its limit.
+- Medicare levy surcharge: sections 8B, 8C and 8D of the same Act (Compilation No. 53) and sections 12, 13 and 15 of the A New Tax System (Medicare Levy Surcharge-Fringe Benefits) Act 1999, which levy the surcharge on reportable fringe benefits, read 18 November 2026: 1%, 1.25% or 1.5% of taxable income and reportable fringe benefits, times the days without private patient hospital cover over the days in the year (366 in 2023-24). A single person tests their own income for surcharge purposes, a person with dependants but no spouse tests theirs against the family threshold, and a person with a spouse all year tests the couple’s combined income, and pays nothing unless their own exceeds that year’s Medicare levy threshold amount (section 8D(3)(c)). Income for surcharge purposes is taxable income, reportable fringe benefits, reportable super contributions and total net investment loss (section 995-1 of the Income Tax Assessment Act 1997). Thresholds: sections 22-30 to 22-45 of the Private Health Insurance Act 2007 (Compilation No. 42, 19 September 2026); the family thresholds double the singles thresholds and rise by $1,500 for each dependent child after the first. Singles tier 1, 2 and 3 thresholds from ATO: Medicare levy surcharge income, thresholds and rates (last updated 22 June 2026), read 18 November 2026: $105,000, $123,000 and $164,000 for 2026-27; $101,000, $118,000 and $158,000 for 2025-26; $97,000, $113,000 and $151,000 for 2024-25; $93,000, $108,000 and $144,000 for 2023-24; $90,000, $105,000 and $140,000 for 2022-23, as for 2021-22 and 2020-21 in the ATO’s 2021 and 2022 return instructions. The arrival example is the ATO’s: Tom, single, $90,000 of taxable income and $27,000 of reportable fringe benefits in 2026-27 with no cover, pays $1,170. The surcharge rounds half up to the cent. The 2027-28 thresholds are indexed and not yet published, so for 2027-28 the calculator works only with 0 days without cover, when no surcharge applies (sections 8B(1)(c), 8C(1)(c) and 8D(1)(b)), and refuses any day without cover.
+- Study and training loan repayment: as the study and training loan repayment calculator works it out and cites it, on repayment income of taxable income, reportable fringe benefits, total net investment loss, reportable super contributions and exempt foreign employment income. Where the Medicare levy family reduction leaves no levy payable or reduces it, there is no repayment: section 154-1(2) of the Higher Education Support Act 2003 and ATO: Compulsory repayments (last updated 3 June 2026), read 22 December 2026. The 2027-28 repayment thresholds are not yet published, so that year is refused.
+- Order of the offsets: section 63-10(1) of the Income Tax Assessment Act 1997 (Compilation No. 268), read 22 November 2026, takes the working Australians tax offset (item 3) first, then the seniors and pensioners tax offset (item 5) or the beneficiary tax offset (item 15) before the low income, low and middle income, invalid and invalid carer, and zone or overseas forces tax offsets (item 20), and those before the foreign income tax offset (item 22). None of them can take the tax on taxable income below nil. Of the offsets worked out here, only the foreign income tax offset goes on to reduce the Medicare levy and then the surcharge, never below nil (item 22), as the ATO’s Guide to foreign income tax offset rules 2026 says under ‘About the FITO limit’; what is left is neither refunded nor carried forward.
+- Beneficiary tax offset: section 160AAA of the Income Tax Assessment Act 1936 (Compilation No. 193, 1 October 2026) and section 13 of the Income Tax Assessment (1936 Act) Regulations 2025, with section 13 of the 2015 Regulation for years before 2026-27, read 22 November 2026: the rebatable benefit rounded down to the dollar, 15% of it over $6,000, plus 15% of it over $45,000, the top of the lowest rate band in every year from 2020-21 to 2026-27, rounded up to the dollar. A person entitled to the seniors and pensioners tax offset as well gets only the greater (section 160AAA(4)); this calculator does not compare them, so it refuses rebatable benefits with that offset.
+- Invalid and invalid carer tax offset: Subdivision 61-A of the Income Tax Assessment Act 1997 (Compilation No. 268), read 22 November 2026, with the amounts the ATO publishes in its T5 instructions for each year, such as T5 Invalid and invalid carer 2026 (last updated 30 May 2026): $2,816, $2,833, $2,943, $3,152, $3,300 and $3,396 for 2020-21 to 2025-26, or for part of the year the days times $7.72, $7.76, $8.06, $8.61, $9.04 or $9.30. There is no offset when your adjusted taxable income for offsets, with that of a spouse who is not the dependant, is more than the Family Tax Benefit Part B limit of $100,000, $100,900, $104,432, $112,578, $117,194 or $120,007 (section 61-20). The offset falls by $1 for every $4 of the dependant’s adjusted taxable income over $282 (section 61-45), and is nil below $1. The 2026-27 Family Tax Benefit Part B income limit is $124,327 (indexed from 1 July 2026), but the 2026-27 indexed offset amount (section 61-30) had not been published when checked on 18 December 2026, so that year is refused.
+- Zone and overseas forces tax offsets: sections 79A and 79B of the Income Tax Assessment Act 1936 (Compilation No. 193) and Division 961 of the Income Tax Assessment Act 1997, read 22 November 2026, with the ATO’s worksheets in T4 Zone or overseas forces 2026 (last updated 30 May 2026): $1,173 plus 50% of the relevant rebate amount in a special area, $338 plus 50% in Zone A, $57 plus 20% in Zone B and $338 plus 50% for overseas forces. The relevant rebate amount is the invalid and invalid carer tax offset worked out above plus notional offsets of $376 for each full-time student under 25 and the oldest other child under 21, $282 for each further child, and $1,607 for a sole parent, each for part of the year by its days and each dependant’s reduced by $1 for every $4 of their adjusted taxable income over $282. Dependant notional tax offsets require the claimant to be an Australian resident (section 961-5(1)(b) of the 1997 Act), so they are refused for a full-year foreign resident and for a working holiday maker, whom this calculator takes as a foreign resident. You are a resident of the area with more than one-half of the year there, or under section 79A(3B) with days from the year before or from a year 2 to 4 years back; the offset is reduced by any remote area allowance. Overseas service for more than one-half of the year gives the full amount, and otherwise the full amount times the days over 183. The result has no cents. A 2023-24 year of 366 days needs 184 days where the ATO says 183, so 183 days in that year is refused, as is a year 5 years back, which the Act and the ATO’s example read differently. The ATO’s Australian zone list (last updated 1 July 2026) names places in each zone.
+- Foreign income tax offset: sections 770-10, 770-70, 770-75 and 770-80 of the Income Tax Assessment Act 1997 (Compilation No. 268, and No. 210 for 2020-21, which reads the same), read 22 November 2026, with the ATO’s legal database text of section 770-75: the foreign income tax that counts, up to a limit of $1,000, or of the greater of $1,000 and the income tax payable less the income tax payable without foreign-source income and its deductions, each before tax offsets and with the Medicare levy and surcharge, plus the tax on non-assessable non-exempt income (section 770-80). The tax above the limit is lost: it is not refunded or carried forward (section 63-10(1) item 22). The worked limit takes this estimate’s taxable income at the year’s resident rates, with its Medicare levy and surcharge, as the ATO’s Guide to foreign income tax offset rules for 2024, 2025 and 2026 does in its Examples 16 and 17; earlier years need the stated figures. A part-year resident’s tax-free threshold under the Income Tax Rates Act 1986 (section 18 and section 20, with the ATO’s examples for newcomers and people leaving) is reduced, so the worked limit, which uses the full-year threshold, is not offered for a part-year resident: give the stated figures instead.
+- Part-year resident, 2024-25 to 2026-27: sections 16, 18 and 20(1) of the Income Tax Rates Act 1986 (Compilation No. 66): with a part-year residency period the tax-free threshold is $13,464 plus $4,736 times the months in which you were a resident over 12, kept exact, and an eligible pensioner keeps $18,200 (section 18(2)(a)); the other rate thresholds do not change. The ATO’s Tax-free threshold for newcomers to Australia (last updated 3 June 2026), read 26 November 2026, gives John, a resident from 17 April, 3 months and $14,648, as this calculator does. The low income tax offset applies in full to a person resident at any time in the year (section 61-110(1)(a) of the Income Tax Assessment Act 1997). The Medicare levy is reduced by its share for each day you were not a resident: a non-resident is a prescribed person (section 251U(1)(d) of the Income Tax Assessment Act 1936, a whole day under section 251U(3)) and section 9(1) of the Medicare Levy Act 1986 reduces the levy for those days. Checked: the threshold, tax, offset, levy and total agree with the australian-accounting commands resident-tax and personal-tax-estimate on 346 part-year cases, each case of their part-year tests that the page can express among them, and every refusal. Not worked out for a part-year resident: the Medicare levy surcharge, a study loan repayment, the private health insurance rebate, the worked foreign income tax offset limit, a dependant who was not a prescribed person on a non-resident day, or a year before 2024-25. Eligible pensioner (section 16): paid a taxable pension, allowance or benefit under the Social Security Act 1991 (other than Youth Allowance, JobSeeker Payment or Special Benefit), the Veterans’ Entitlements Act 1986 or the Military Rehabilitation and Compensation Act 2004.
+- Private health insurance rebate: Subdivision 61-G of the Income Tax Assessment Act 1997 (Compilation No. 268) and sections 22-15 to 22-45 and 282-18 of the Private Health Insurance Act 2007 (Compilation No. 42), read 22 November 2026: 30%, 35% or 40% by the age of the oldest person insured, less 10 or 20 percentage points at tier 1 or 2 and nil at tier 3, each adjusted from 1 April. The tier tests income for surcharge purposes, with a spouse’s, against the surcharge thresholds above; a person with no spouse who maintained a dependent child or sibling is tested on the family thresholds. Percentages from ATO: Income thresholds and rates for the private health insurance rebate (last updated 22 June 2026) and its pages for 2020-21 to 2023-24, read 22 November 2026, for the base tier, tier 1 and tier 2: from 1 April 2020, 25.059%, 16.706% and 8.352% under 65, 29.236%, 20.883% and 12.529% at 65 to 69 and 33.413%, 25.059% and 16.706% at 70 or over; from 1 April 2021 to 31 March 2025, 24.608%, 16.405% and 8.202%, 28.710%, 20.507% and 12.303%, and 32.812%, 24.608% and 16.405%; from 1 April 2025, 24.288%, 16.192% and 8.095%, 28.337%, 20.240% and 12.143%, and 32.385%, 24.288% and 16.192%; from 1 April 2026, 24.118%, 16.079% and 8.038%, 28.139%, 20.098% and 12.058%, and 32.158%, 24.118% and 16.079%. The percentages from 1 April 2027 (under the Private Health Insurance Amendment Act 2026, Act No. 116 of 2026) had not been published when checked on 18 December 2026, so benefit codes 31, 36 and 41 are refused for 2026-27. Each line’s entitlement rounds half up to the cent, as the ATO’s worked examples do; the rebate received is taken from it, a shortfall being a refundable offset (section 67-23) and an excess repaid with the tax (section 282-18), each line on its own.
+- Checked: the 4 offsets agree with the australian-accounting commands private-health-insurance-rebate, beneficiary-tax-offset, invalid-carer-tax-offset and zone-tax-offset, and the total with the rebate agrees with personal-tax-estimate, on 1,148 cases, including the ATO’s examples and every refusal. The foreign income tax offset agrees with foreign-income-tax-offset on 302 cases, each case of its tests among them. These offsets and the rebate are not worked out for 2027-28, which australian-accounting also refuses for each of them.
+- Refund or amount owing: the tax withheld you enter less the total of tax after offsets, the Medicare levy, the surcharge, any study loan repayment and any excess private health insurance rebate, and plus any private health insurance tax offset, to the cent.
+- Supplied by you: the income year, your residency (and, for part of the year, the months you were a resident, the days you were not and whether you were an eligible pensioner), your taxable income and the other income amounts in whole dollars, your net labour income for 2027-28, your days without cover, your family, your spouse’s taxable income, your sole care of children, the children for whom Family Tax Benefit was payable to you, whether you and your spouse are eligible for the seniors and pensioners tax offset, your spouse’s rebate income and exempt pension income, and the tax withheld, and for the offsets your rebatable benefits, statement lines, adjusted taxable incomes, zone and days, and the foreign income tax and the figures for its limit. Whether you are a resident, what your taxable income is, whether a payment is a rebatable benefit, which zone a place is in, what each adjusted taxable income is and which foreign income tax counts are not worked out here.
 
 ## How the income tax calculator works
 
@@ -346,6 +383,14 @@ Deductions only for the other assessable income come off it first, then the rela
 
 Calculate Enter the inputs and calculate.
 
+### Sources applied
+
+- Who is taxed at the special rates and on what: Division 6AA of Part III (sections 102AA to 102AGA) of the Income Tax Assessment Act 1936 (Compilation No. 193, 1 October 2026), read 22 November 2026, which reads the same in Compilation No. 169 (1 July 2020): a person under 18 on 30 June who is not an excepted person (section 102AC), and eligible taxable income, which is assessable income that is not excepted, less the deductions in section 102AD.
+- Rates: sections 3, 13 and 15 and Schedules 7 and 11 of the Income Tax Rates Act 1986 (Compilation No. 66, 1 July 2026), read 22 November 2026, which read the same but for editorial changes in Compilation No. 55 (1 July 2020). For a resident, no special rate on eligible taxable income of $416 or less; above it, 45%, but up to the phase-out limit of $1,307 no more than the greater of 66% of the excess over $416 and the top slice of ordinary tax. For a foreign resident, 45%, but no more than the greater of the top slice of ordinary tax and 30% of eligible taxable income up to $416, or $124.80 plus 66% of the excess over $416 up to the phase-out limit of $713. The rest of taxable income is taxed at ordinary rates as if it were all the taxable income. Apportionable deductions: section 995-1 of the Income Tax Assessment Act 1997 (Compilation No. 268, 1 October 2026).
+- The ATO’s Tax rates if you’re under 18 years old (last updated 1 June 2026), A1 Under 18 2026 (last updated 30 May 2026) and TR 92/12 Example 5A, read 22 November 2026. A prescribed person’s low income tax offset cannot exceed the tax on other taxable income (section 61-115(2) and (3) of the 1997 Act); no offset is applied here.
+- Checked: the tax agrees with the australian-accounting command minors-income on 829 cases, including every case of its tests and each refusal this form can meet.
+- Supplied by you: the year, residency, whether the person was under 18 on 30 June and any excepted person ground with its facts, taxable income, each kind of income and the deductions. Whether a ground applies, which income is excepted and each amount the Act leaves to the Commissioner are not worked out here. A special income component, a part-year resident and a trustee assessed under section 98 are not covered; years before 2024-25 are not covered.
+
 ## Foreign income conversion
 
 Converts a foreign currency amount into Australian dollars for 2020-21 to 2026-27, at the rate for the day the tax law names for that kind of amount, or at an average rate over up to 12 months that includes it.
@@ -366,6 +411,15 @@ The ATO publishes daily, monthly and yearly rates from the Reserve Bank, given a
 
 Calculate Enter the inputs and calculate.
 
+### Sources applied
+
+- Translation: section 960-50 of the Income Tax Assessment Act 1997 (Compilation No. 268, and No. 210 for 2020-21, which reads the same), read 22 November 2026: an amount in a foreign currency is translated into Australian dollars at the rate when ordinary income is derived, or when received if that is earlier (subsection (6) item 6); statutory income other than a capital gain when it first has to be included, or when received if earlier (item 7); a deduction, other than under section 25-35 or Division 40, when it becomes deductible, or when paid if earlier (item 8, as the regulations substitute it); a depreciating asset’s cost when you begin to hold it, or when the obligation is satisfied if that is before (item 2); a CGT amount at the time of the event (item 5); and another payment, such as foreign income tax, when paid (item 11).
+- Average rates, from 2021-22: item 12 and Schedule 2 of the Income Tax Assessment (1997 Act) Regulations 2021 (clause 3), read 22 November 2026: an average of the rates during a period of up to 12 months, for amounts relating to that period, where it appears on reasonable grounds to approximate the rate the item gives, from a source that is not an associate.
+- Average rates, 2020-21: item 12 and Schedule 2 of the Income Tax Assessment Regulations 1997 (clause 1.3), read 22 November 2026: an average of the rates during a period of up to 12 months, for amounts relating to that period, where it appears on reasonable grounds to approximate the rate the item gives, from a source that is not an associate.
+- Rates and rounding: the ATO’s Translation (conversion) rules, General information on average rates and Foreign exchange rates (last updated 14 August 2026) explain the rates. The amount is the foreign amount divided by the rate, rounded half up to the cent; the ATO’s rental examples give NZ$1,000 at 1.10 as A$909.
+- Checked: the conversion agrees with the australian-accounting command foreign-income-conversion on 251 cases, among them each case of its tests and every refusal those tests reach.
+- Supplied by you: the year, what the amount is, its currency, amount and dates, and the rate with its source. The calculator does not look up a rate, and leaves out trading stock, a functional currency, foreign exchange gains and losses and the other rules of section 960-50 not listed above.
+
 ## Net medical expenses tax offset, 2016-17 to 2018-19
 
 For a return for 2016-17, 2017-18 or 2018-19: the offset for net medical expenses for disability aids, attendant care or aged care. It ended after 2018-19, so the income tax calculator above does not include it.
@@ -381,6 +435,16 @@ Dependent children at any time in the year
 Net medical expenses are what you paid in the year for yourself or a dependant who was an Australian resident, less what a government, a public authority, or a society, association or fund, such as Medicare or a health fund, paid or must pay back for them (section 159P(1)). Only disability aids, attendant care for a person with a disability and aged care from an approved provider count. For a person who died in the year, give the spouse’s income on the day of death.
 
 Calculate Enter the inputs and calculate.
+
+### Sources applied
+
+- Net medical expenses tax offset: sections 159P and 159Q of the Income Tax Assessment Act 1936 (Compilation No. 161, 6 April 2019), read 22 November 2026: 20% of the net medical expenses over the lower phase-in limit, or 10% of them over the higher limit where the income tested exceeds the threshold (section 159P(3AA)). Only disability aids, attendant care and aged care count from 2013-14 (section 159P(1B)), and there is no offset for 2019-20 or a later year (section 159P(1A)). The income tested is your adjusted taxable income for rebates, with your spouse’s if you had a spouse on 30 June (section 159Q(1) and (2)); the threshold is $90,000, or $180,000 plus $1,500 for each dependent child after the first if you had a spouse on 30 June or a dependent child at any time in the year. Income at the threshold takes the lower limit.
+- Phase-in limits, 2018-19: $2,377 and $5,609, from sections 159Q(5) and (6), indexed, as the ATO’s T5 Total net medical expenses instructions for 2019 (last updated 30 May 2019) publish them, read 23 November 2026.
+- Phase-in limits, 2017-18: $2,333 and $5,504, from sections 159Q(5) and (6), indexed, as the ATO’s T5 Total net medical expenses instructions for 2018 (last updated 31 May 2018) publish them, read 23 November 2026.
+- Phase-in limits, 2016-17: $2,299 and $5,423, from sections 159Q(5) and (6), indexed, as the ATO’s T5 Total net medical expenses instructions for 2017 (last updated 25 May 2017) publish them, read 23 November 2026.
+- Rounding: no provision rounds the offset; half a cent rounds up.
+- Checked: the offset agrees with the australian-accounting command net-medical-expenses-tax-offset on 570 cases, including every case of its tests except the one that checks a confirmation this form does not ask for, and every refusal.
+- Supplied by you: the year, your net medical expenses, the adjusted taxable incomes, whether you had a spouse on 30 June and your dependent children. Which expenses count and what each adjusted taxable income is are not worked out here, and the offset is not taken off any tax. A trustee’s offset (section 159P(3)) and 2015-16 and earlier years are not covered.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -474,9 +538,56 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - who is eligible: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-n-z/seniors-and-pensioners-tax-offset
+- Schedule 7 of the Income Tax Rates Act 1986: https://www.legislation.gov.au/C2004A03348/latest/text
+- Australian residents: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents
+- foreign residents: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-foreign-residents
+- working holiday makers: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-working-holiday-makers
+- sections 61-110 and 61-115 of the Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
+- ATO: Low income tax offset: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-a-m/low-income-tax-offset
+- sections 61-105 and 61-107 of the Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/2022-06-22/text
+- ATO: Low and middle income earner tax offsets: https://www.ato.gov.au/forms-and-instructions/low-and-middle-income-earner-tax-offsets
+- Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
+- Income Tax Assessment (1936 Act) Regulations 2025: https://www.legislation.gov.au/F2025L01060/latest/text
+- Medicare Levy Act 1986: https://www.legislation.gov.au/C2004A03351/latest/text
+- ATO: Medicare levy reduction for family income: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income
+- A New Tax System (Medicare Levy Surcharge-Fringe Benefits) Act 1999: https://www.legislation.gov.au/C2004A00412/latest/text
+- Private Health Insurance Act 2007: https://www.legislation.gov.au/C2007A00031/latest/text
+- ATO: Medicare levy surcharge income, thresholds and rates: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy-surcharge/medicare-levy-surcharge-income-thresholds-and-rates
+- 2021: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2021/medicare-and-private-health-insurance/medicare-levy-surcharge
+- 2022: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/mytax-instructions/2022/medicare-and-private-health-insurance/medicare-levy-surcharge
+- study and training loan repayment calculator: https://duguid.com.au/tools/individual-tax/study-loan/
+- ATO: Compulsory repayments: https://www.ato.gov.au/individuals-and-families/study-and-training-support-loans/compulsory-repayments
+- Guide to foreign income tax offset rules 2026: https://www.ato.gov.au/api/public/content/0-54c8ecca-9ca0-43c3-9de6-100ac2156e26
+- T5 Invalid and invalid carer 2026: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/individual-supplementary-tax-return-2026-instructions/tax-offset-questions-t3-t9-supplementary-tax-return-2026/t5-invalid-and-invalid-carer-2026
+- T4 Zone or overseas forces 2026: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/individual-supplementary-tax-return-2026-instructions/tax-offset-questions-t3-t9-supplementary-tax-return-2026/t4-zone-or-overseas-forces-2026
+- Australian zone list: https://www.ato.gov.au/calculators-and-tools/tax-offsets-australian-zones
+- section 770-75: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/770-75
+- section 18: https://www.ato.gov.au/law/view/document?docid=PAC/19860107/18
+- section 20: https://www.ato.gov.au/law/view/document?docid=PAC/19860107/20
+- newcomers: https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/coming-to-australia/tax-free-threshold-for-newcomers-to-australia
+- people leaving: https://www.ato.gov.au/individuals-and-families/coming-to-australia-or-going-overseas/living-overseas-and-becoming-a-foreign-tax-resident
+- ATO: Income thresholds and rates for the private health insurance rebate: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/private-health-insurance-rebate/income-thresholds-and-rates-for-the-private-health-insurance-rebate
 - Medicare levy reduction for low-income earners: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
 - CGT calculator: https://duguid.com.au/tools/business-calculators/cgt/
 - Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
+- Division 6AA of Part III (sections 102AA to 102AGA) of the Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_2/document_2.html
+- Compilation No. 169: https://www.legislation.gov.au/C1936A00027/2020-07-01/2020-07-01/text/original/epub/OEBPS/document_2/document_2.html
+- sections 3, 13 and 15 and Schedules 7 and 11 of the Income Tax Rates Act 1986: https://www.legislation.gov.au/C2004A03348/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html
+- Compilation No. 55: https://www.legislation.gov.au/C2004A03348/2020-07-01/2020-07-01/text/original/epub/OEBPS/document_1/document_1.html
+- section 995-1 of the Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub/OEBPS/document_2/document_2.html
+- Tax rates if you’re under 18 years old: https://www.ato.gov.au/tax-rates-and-codes/tax-rates-if-you-re-under-18-years-old
+- A1 Under 18 2026: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/adjustment-questions-a1-a4-individual-tax-return-2026/a1-under-18-2026
+- TR 92/12: https://www.ato.gov.au/law/view/document?docid=TXR/TR9212/NAT/ATO/00001
+- section 960-50: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/960-50
+- Income Tax Assessment (1997 Act) Regulations 2021: https://www.legislation.gov.au/F2021L00206/latest/text
+- Income Tax Assessment Regulations 1997: https://www.legislation.gov.au/F1997B02703/2020-04-01/2020-04-01/text/original/epub/OEBPS/document_1/document_1.html
+- Translation (conversion) rules: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/foreign-exchange-gains-and-losses/translation-conversion-rules
+- General information on average rates: https://www.ato.gov.au/businesses-and-organisations/corporate-tax-measures-and-assurance/foreign-exchange-gains-and-losses/in-detail/general-information-on-average-rates
+- Foreign exchange rates: https://www.ato.gov.au/tax-rates-and-codes/foreign-exchange-rates-overview
+- sections 159P and 159Q of the Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/2019-04-06/text
+- T5 Total net medical expenses instructions for 2019: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2019/supplementary-tax-return/tax-offset-questions-t3-t11/t5-total-net-medical-expenses-for-disability-aids-attendant-care-or-aged-care-2019
+- T5 Total net medical expenses instructions for 2018: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2018/supplementary-tax-return/tax-offset-questions-t3-t11/t5-total-net-medical-expenses-for-disability-aids-attendant-care-or-aged-care-2018
+- T5 Total net medical expenses instructions for 2017: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2017/supplementary-tax-return/tax-offset-questions-t3-t11/t5-total-net-medical-expenses-for-disability-aids-attendant-care-or-aged-care-2017
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/income-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
@@ -484,372 +595,3 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
 - Take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
-
----
-
-# Take-home pay calculator from 2021-22: PAYG, super and HELP
-
-Source: https://duguid.com.au/tools/individual-tax/take-home-pay/
-
-> Take-home pay after tax, Medicare levy, surcharge and study loan, with salary sacrifice, super guarantee and PAYG withholding from 2021-22, each step cited.
-
-# Take-home pay calculator
-
-Take-home pay for 2021-22 to 2026-27 after salary sacrifice, tax, levies and study loan, with super guarantee and the PAYG withheld from each pay under that year’s schedules.
-
-Published 17 November 2026. Last checked 19 November 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-Take-home pay inputs for one full income year
-
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22
-
-Residency for tax purposes, all year Australian resident Foreign resident Working holiday maker (visa 417 or 462)
-
-Salary for each pay period (dollars and cents) Pay period of the salary and sacrifice A year A month A fortnight A week
-
-Does that amount include super? No, super is paid on top Yes, it is a package including super guarantee
-
-Salary sacrificed to super each pay period (dollars and cents) Do you have a study or training loan, such as HELP? No Yes
-
-Did you have private patient hospital cover all year? Yes No
-
-Tax withheld on a payslip for one pay, to check it (optional)
-
-For a weekly, fortnightly or monthly salary, the calculator compares the payslip’s tax with the year’s Schedule 1 amount, and Schedule 8 with a study loan.
-
-## Withholding under another schedule (optional)
-
-For 2024-25 to 2026-27, the calculator can also work the amount to withhold from one payment under another schedule, beside the year’s result.
-
-Also work out withholding under another schedule? No, Schedule 1 only Daily or casual pay (tax table for daily and casual workers) Schedule 2: horticulture or shearing Schedule 3: actors, variety artists and other entertainers Schedule 4: a return to work payment Schedule 6: an annuity Schedule 9: a senior or pensioner Schedule 10: a payment under a voluntary agreement Schedule 14: an extra amount the payee asked for in writing Schedule 15: a working holiday maker A supplier who quoted no ABN
-
-Use dated earnings for super
-
-For one employer with super paid on top, enter one payment per line as date, gross salary before sacrifice and earnings for super. Separate the 3 entries with spaces, for example 2026-07-09 3000.00 2500.00. Use ordinary time earnings through 2025-26 and qualifying earnings from 2026-27. Gross payments must add up to the salary for the year. For an extra pay, enter the total salary and sacrifice for the year.
-
-Dated payments (optional)
-
-Tax and PAYG assume one job paid evenly all year, a single person with no dependants, no other income and no claimed deductions. For weekly, fortnightly or monthly pay, the calculator shows withholding under that year’s schedules.
-
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, Australian resident, salary $75,000.00 a year plus super, $0.00 a year sacrificed to super, no study or training loan, with private hospital cover. Salary for the year $75,000.00 Salary sacrificed to super $0.00 Estimated employer super guarantee $9,000.00 Standard deduction for work-related expenses $1,000.00 Income tax less offsets $12,720.00 Medicare levy $1,480.00 Medicare levy surcharge $0.00 Study and training loan repayment $0.00 Take-home pay for the year $60,800.00 Each month, a twelfth $5,066.67 Each fortnight, a 26th $2,338.46 Each week, a 52nd $1,169.23 The year’s tax on this salary spread evenly, not the amounts an employer withholds each pay.
-
-## How the take-home pay calculator works
-
-The take-home pay calculator takes one salary for a year, month, fortnight or week and works out the year’s income tax, offsets, Medicare levy, any Medicare levy surcharge and any study or training loan repayment on it. Salary sacrificed to super comes off first. From 2026-27 it also takes off the standard deduction of up to $1,000 for work-related expenses. It then gives what is left for the year, a month, a fortnight and a week, and an estimate of employer super guarantee. Supply dated earnings to calculate super using the applicable quarters or paydays. Employer super goes to a fund and is separate from take-home pay.
-
-Those take-home amounts are the year’s tax spread evenly: the year’s net amount divided by 12, 26 and 52. They are not the amounts an employer withholds each pay. For a weekly, fortnightly or monthly pay, the calculator also works the PAYG amount withheld from one pay under the year’s Schedule 1, and Schedule 8 with a study loan, and the year’s withholding less the year’s tax, which is the refund or amount owing when the tax return is assessed. Enter a payslip’s tax withheld to compare it with those schedules. Withholding does not allow for the low and middle income tax offset, so in 2021-22 the offset comes back as part of the refund: $3,000 a fortnight has $670 withheld each pay and $1,543 back. For other payments, choose another schedule: the calculator then also works the amount to withhold from one payment under the tax table for daily and casual workers, Schedule 2 (horticulture and shearing), 3 (performers), 4 (return to work payments), 6 (annuities), 9 (seniors and pensioners), 10 (voluntary agreements), 14 (an extra amount the payee asked for), 15 (working holiday makers) or the no ABN rule, for 2024-25 to 2026-27. Each is a port of the matching australian-accounting command, checked against it as the sources below say.
-
-The example on arrival is 2025-26, before the standard deduction: on $75,000 the Medicare levy is $1,500, as the ATO’s example of Matthew on What is the Medicare levy gives. In 2026-27 the same salary is $74,000 of taxable income.
-
-When the salary includes super, the calculator splits it: at 12%, a package of $112,000 is $100,000 of salary and $12,000 of super. For the package estimate, the annual earnings limit caps the estimate of employer super.
-
-## What the take-home pay calculator does not compute
-
-The tax and PAYG estimates assume one employer, a salary paid evenly over the full year and no other income, deductions or offsets. Dated super can use irregular payments that add up to the year’s gross salary.
-
-- separate tax or withholding treatment for overtime, bonuses, allowances or leave loading. PAYG estimates use 52 weekly or 26 fortnightly pays and omit withholding under scales 1, 5 and 6, offsets claimed in a withholding declaration and Medicare levy variations;
-- in the other schedules option, which refuses rather than guesses: payments before 2024-25, a dependants’ Medicare levy adjustment or 53 or 27 pays under Schedules 6 and 14, offsets or a levy adjustment under Schedule 9, a foreign resident with a TFN under Schedule 3 or the daily table, Pacific Australia Labour Mobility workers, a voluntary agreement not in force or without an ABN, and whether the payment belongs under the schedule;
-- 2025-26 withholding with a study loan that mixes the 2 Schedule 8s: the year’s withholding and refund take the one from 24 September 2025 for every pay, and the component before that date is shown beside it;
-- work-related deductions you claim, which reduce the standard deduction dollar for dollar except those section 25-130(3) disregards, such as professional association fees;
-- salary sacrifice of anything but super, reportable fringe benefits, excess concessional contributions or Division 293 tax;
-- the Medicare levy reduction or surcharge for families or the seniors and pensioners tax offset, which the income tax calculator works out, or anything that calculator leaves out. The surcharge here is for a single person with no dependants;
-- a study loan debt smaller than the repayment, which section 154-20(1)(c) of the Higher Education Support Act 2003 caps at what is still owed;
-- whether an employee is entitled to super guarantee, the lower transitional rate for employees on Norfolk Island (11% for 2026-27), or a second employer’s separate maximum contribution base;
-- actual PAYG withholding from the optional dated earnings. Those entries calculate super only. Without dates, super is estimated on the year’s earnings and rounded once. For example, $260,000 from 26 fortnightly $10,000 pays beginning 8 July 2025 gives $29,400 using the quarterly caps against the $30,000 annual estimate.
-
-Confirm the figures with the ATO’s Simple tax calculator or a registered tax agent.
-
-Wrong figure or missing case? Report it on GitHub, without client details.
-
-## Worked example
-
-A resident with no study loan or salary sacrifice, paid $75,000 a year plus super in 2026-27, takes home $60,800 after $12,720 of income tax and $1,480 of Medicare levy. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-16 boundary cases
-
-Boundary cases: Take-home pay calculator
-
-Case | Inputs | Result
-2026-27: the $1,000 standard deduction comes off the salary | 2026-27, Australian resident, $75,000 a year plus super | Take-home $60,800.00 a year, $2,338.46 a fortnight; super $9,000.00
-ATO example: Matthew’s Medicare levy on $75,000, 2025-26 | 2025-26, Australian resident, $75,000 a year plus super | Take-home $60,212.00 a year, $2,315.85 a fortnight; super $9,000.00
-Package including super | 2026-27, Australian resident, $112,000 a year including super | Take-home $77,800.00 a year, $2,992.31 a fortnight; super $12,000.00
-With a study loan | 2026-27, Australian resident, $90,000 a year plus super, study loan | Take-home $68,079.20 a year, $2,618.43 a fortnight; super $10,800.00
-Above the 2026-27 maximum contribution base | 2026-27, Australian resident, $300,000 a year plus super | Take-home $193,600.00 a year, $7,446.15 a fortnight; super $32,499.60; Division 293 on $32,499.60
-Package above the base: super stops at the cap | 2026-27, Australian resident, $340,000 a year including super | Take-home $197,575.40 a year, $7,599.05 a fortnight; super $32,499.60; Division 293 on $32,499.60
-2024-25 at 11.5%, with a half-cent offset | 2024-25, Australian resident, $60,001 a year plus super | Take-home $50,112.67 a year, $1,927.41 a fortnight; super $6,900.12
-Foreign resident: no Medicare levy | 2026-27, foreign resident, $80,000 a year plus super | Take-home $56,000.00 a year, $2,153.85 a fortnight; super $9,600.00
-Fortnightly with sacrifice and a study loan: Schedules 1 and 8 | 2026-27, Australian resident, $3,000 a fortnight plus super, $200 sacrificed, study loan | Take-home $58,183.20 a year, $2,237.82 a fortnight; super $9,360.00; withheld $554.00 a pay, owing $212.80
-Weekly, foreign resident: scale 3 | 2026-27, foreign resident, $1,500 a week plus super | Take-home $54,600.00 a year, $2,100.00 a fortnight; super $9,360.00; withheld $450.00 a pay, refund $0.00
-Monthly, no hospital cover: surcharge | 2026-27, Australian resident, $10,000 a month plus super, no hospital cover | Take-home $90,210.00 a year, $3,469.62 a fortnight; super $14,400.00; withheld $2,414.00 a pay, owing $822.00
-Working holiday maker: no withholding worked | 2026-27, working holiday maker, $2,000 a fortnight plus super | Take-home $43,150.00 a year, $1,659.62 a fortnight; super $6,240.00
-Above the cap and in Division 293 | 2026-27, Australian resident, $260,000 a year plus super, $10,000 sacrificed | Take-home $167,100.00 a year, $6,426.92 a fortnight; super $31,200.00; $8,700.00 over the cap; Division 293 on $40,200.00
-2021-22 at 10%, with LMITO | 2021-22, Australian resident, $70,000 a year plus super | Take-home $56,883.00 a year, $2,187.81 a fortnight; super $7,000.00
-2021-22 fortnightly: withholding leaves the low and middle income tax offset to the return | 2021-22, Australian resident, $3,000 a fortnight plus super | Take-home $62,123.00 a year, $2,389.35 a fortnight; super $7,800.00; withheld $670.00 a pay, refund $1,543.00
-2025-26 fortnightly with a study loan: Schedule 8 from 24 September 2025 | 2025-26, Australian resident, $3,000 a fortnight plus super, study loan | Take-home $60,602.00 a year, $2,330.85 a fortnight; super $9,360.00; withheld $672.00 a pay, refund $74.00
-
-One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Common questions
-
-### How do I enter an hourly rate?
-
-Multiply your hourly rate before tax by your usual paid hours each week. At $32 an hour for 25 hours, enter $800 as the salary and select ‘A week’. If your employer pays super on top, choose ‘No, super is paid on top’. The annual estimate assumes the same pay each week.
-
-### Why did my weekly gross pay rise by $200?
-
-Sam’s weekly gross pay rose from $600 (20 hours at $30) to $800 (25 hours at $32). The extra 5 hours at the old rate added $150. The $2 pay rise added $40 for the original 20 hours and $10 for the extra 5. That accounts for the full $200 before tax.
-
-### Does the take-home pay calculator include the 12% super guarantee rate?
-
-Yes. From 1 July 2025 the general super guarantee rate is 12%, and earlier years from 2021-22 use each income year’s published statutory rate.
-
-### Which PAYG withholding schedules does it use?
-
-The take-home pay calculator applies the ATO’s Schedule 1 and Schedule 8 coefficients for weekly, fortnightly and monthly pay periods from 2021-22 to 2026-27. For 2024-25 to 2026-27 it can also work one payment under the daily and casual table, Schedule 2, 3, 4, 6, 9, 10, 14 or 15, or the no ABN rule.
-
-## Related
-
-- PAYG withholding coefficients
-- Income tax calculator
-- Super guarantee rate history
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- What is the Medicare levy: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy
-- income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-- Simple tax calculator: https://www.ato.gov.au/calculators-and-tools/tax-return-simple-tax-calculator
-- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/take-home-pay/
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
-- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- PAYG withholding coefficients: https://duguid.com.au/rates/payg-withholding/
-- Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
-
----
-
-# Lump sum in arrears tax offset calculator (LSPIA)
-
-Source: https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
-
-> Calculate the lump sum payment in arrears (LSPIA) tax offset under ITAA 1936 ss 159ZR to 159ZRD, with the 10% test and each accrual year's notional tax.
-
-# Lump sum in arrears tax offset calculator
-
-The tax offset on back pay received as a lump sum, for 2024-25 to 2026-27.
-
-Published 19 November 2026. Last checked 19 November 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-Lump sum payments in arrears received in one income year
-
-Year you received the arrears 2026-27 2025-26 2024-25
-
-Taxable income of that year, including the arrears (whole dollars) Net capital gain included in it (whole dollars) Were you an Australian resident for the whole of that year and of the 2 latest accrual years, with the full tax-free threshold? Yes No Did those years include a termination payment, unused leave, a super benefit, special professional income or primary producer averaging? No Yes The latest year in which part of the arrears accrued Income year, such as 2023-24 Arrears that accrued in it (whole dollars) Its taxable income, without these arrears (whole dollars) Its net capital gain, only with 3 or more accrual years (whole dollars) If you got this offset for it: its total arrears amount (whole dollars) Arrears of an earlier offset year that accrued in it (whole dollars)
-
-The accrual year before it, if any Income year, such as 2023-24 Arrears that accrued in it (whole dollars) Its taxable income, without these arrears (whole dollars) Its net capital gain, only with 3 or more accrual years (whole dollars) If you got this offset for it: its total arrears amount (whole dollars) Arrears of an earlier offset year that accrued in it (whole dollars)
-
-Earlier accrual years, every payer’s arrears together.
-
-Year | Income year | Arrears (whole dollars)
-1 | |
-2 | |
-3 | |
-4 | |
-
-Leave unused rows blank; over 6 accrual years, put the oldest years’ total in row 4.
-
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26, taxable income $100,000.00, net capital gain $0.00, accrual years 2023-24 $3,000.00 on taxable income $30,000.00, 2022-23 $2,500.00 on taxable income $17,000.00, 2021-22 $1,400.00, 2020-21 $1,700.00, 2019-20 $1,400.00, 2018-19 $1,000.00. Total arrears amount $11,000.00 Normal taxable income $100,000.00 10% of normal taxable income less the arrears $8,900.00 Tax on arrears in 2025-26 $3,300.00 Notional tax for 2023-24 $570.00 Notional tax for 2022-23 $247.00 Notional tax for the distant years $794.75 Notional tax on arrears $1,611.75 Lump sum payment in arrears tax offset $1,688.25 The distant years 2021-22, 2020-21, 2019-20 and 2018-19 take the average rate on recent arrears, 14.45%: 19% for 2023-24 and 9.9% for 2022-23.
-
-## How the lump sum in arrears calculator works
-
-Salary, wages or a Centrelink or compensation payment that you receive as a lump sum, for earlier years, is taxed in the year you receive it, often at a higher rate than it would have been in the years it was for. The tax offset gives back the difference. The calculator first tests whether the arrears are at least 10% of the rest of your normal taxable income for the year. If they are, it works out the tax the arrears add this year and the tax they would have added in the years they accrued in, and the offset is the amount by which the first exceeds the second.
-
-For the 2 latest accrual years it adds the arrears to that year’s taxable income at that year’s resident rates. Arrears from any earlier years are taxed at the average of those 2 years’ rates, so the oldest years’ arrears can share one row. Where a recent year was itself a year you got this offset for, or arrears of such a year accrued in it, its income is adjusted as the Act directs.
-
-The ATO’s page on lump sum payments in arrears works Yan’s breakdown of arrears by year, received in 2025-26. The calculator opens on it; the ATO does not give Yan’s taxable incomes, so the $100,000, $30,000 and $17,000 are fictional. Anthony’s, Sudeep’s and Heather’s examples are among the boundary cases. The ATO’s table for Anthony rounds each year’s tax to the dollar, which gives a 2023-24 rate of 0.374 and an offset of $3,422. Section 159ZRD on the unrounded tax gives 0.375, so the calculator gives $3,412.47.
-
-## What the lump sum in arrears calculator does not cover
-
-The calculator works the offset for a person resident in Australia for the whole of the year of receipt and of each recent accrual year, entitled to the full tax-free threshold, for a year of receipt of 2024-25, 2025-26 or 2026-27. It does not decide what is a lump sum in arrears: it takes the arrears you enter as eligible income that accrued more than 12 months before you received it. It refuses an employment termination payment, unused leave paid on termination, a super lump sum or income stream, above-average special professional income or primary producer averaging in the year of receipt or a recent accrual year, and does not cover a minor’s income or a trustee.
-
-It does not work out the Medicare levy or surcharge on the arrears, which have their own rules, or apply the offset against your tax. The ATO works the offset when you lodge with the amounts for each year; confirm the figures with the ATO or a registered tax agent.
-
-Wrong figure or missing case? Report it on GitHub, without client details.
-
-## Worked example
-
-In 2025-26, a resident with $100,000.00 of taxable income who receives $11,000.00 of arrears for earlier years pays $3,300.00 of tax on them against $1,611.75 of notional tax, so the offset is $1,688.25. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-9 boundary cases
-
-Boundary cases: Lump sum in arrears tax offset calculator
-
-Case | Inputs | Result
-ATO example: Yan’s 4 distant years take the average of the recent years’ rates | 2025-26, taxable $100,000.00; 2023-24 $3,000.00 on $30,000.00, 2022-23 $2,500.00 on $17,000.00, 2021-22 $1,400.00, 2020-21 $1,700.00, 2019-20 $1,400.00, 2018-19 $1,000.00 | Tax on arrears $3,300.00, notional tax $1,611.75, offset $1,688.25
-ATO example: Anthony’s 2022-23 arrears take the average of the 2 later years’ rates | 2025-26, taxable $314,166.00, net capital gain $111,231.00; 2024-25 $12,252.00 on $175,650.00, 2023-24 $13,194.00 on $167,550.00, 2022-23 $18,533.00 | Tax on arrears $19,790.55, notional tax $16,378.08, offset $3,412.47
-ATO example: Sudeep’s $3,500 is less than 10% of $49,500, so no offset | 2025-26, taxable $53,000.00; 2023-24 $3,500.00 on $50,000.00 | Arrears $3,500.00 below $4,950.00, offset $0.00
-ATO example: Heather meets the test but paid less tax in 2025-26 | 2025-26, taxable $34,000.00; 2022-23 $4,000.00 on $28,000.00, 2023-24 $4,500.00 on $30,000.00 | Tax on arrears $1,360.00, notional tax $1,615.00, offset $0.00
-A rate of exactly 0.0985 rises to 0.099, and 0.0984 stays 0.098 | 2025-26, taxable $40,000.00; 2023-24 $3,800.00 on $16,370.00, 2022-23 $3,800.00 on $16,368.00, 2021-22 $1,000.00 | Tax on arrears $1,376.00, notional tax $846.72, offset $529.28
-The distant years’ rate uses normal taxable income, without the net capital gain | 2025-26, taxable $60,000.00; 2023-24 $3,000.00 on $50,000.00 with a gain of $10,000.00, 2022-23 $2,500.00 on $17,000.00, 2021-22 $1,000.00 | Tax on arrears $1,950.00, notional tax $1,366.50, offset $583.50
-A recent year that was a rebate year itself is adjusted both ways | 2025-26, taxable $30,000.00; 2023-24 $3,000.00 on $46,000.00, less $4,000.00 as a rebate year, plus $1,000.00 of an earlier one | Tax on arrears $480.00, notional tax $705.00, offset $0.00
-2016-17’s arrears above $180,000 carry the 2% budget repair levy | 2025-26, taxable $100,000.00; 2016-17 $10,000.00 on $200,000.00 | Tax on arrears $3,000.00, notional tax $4,700.00, offset $0.00
-2026-27’s 15% band: $20,000 from 2024-25 at 16% and 30% against 30% and 37% | 2026-27, taxable $150,000.00; 2024-25 $20,000.00 on $30,000.00 | Tax on arrears $7,050.00, notional tax $3,900.00, offset $3,150.00
-
-One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Common questions
-
-### When do you qualify for the lump sum payment in arrears (LSPIA) tax offset?
-
-Under paragraph 159ZRA(1)(b) of the ITAA 1936, the offset applies when total arrears received in the income year are at least 10% of normal taxable income (excluding net capital gains) less those arrears.
-
-### How are recent and distant accrual years taxed in the LSPIA calculation?
-
-For 3 or more accrual years, each of the 2 latest accrual years takes the extra tax its arrears would have added to that year’s taxable income under section 159ZRC. Earlier distant years take the average of those recent-year rates under section 159ZRD.
-
-## Related
-
-- Income tax calculator
-- Bonus withholding calculator
-- Individual income tax rates
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/lump-sum-arrears/
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
-- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-- Bonus withholding calculator: https://duguid.com.au/tools/individual-tax/bonus-withholding/
-- Individual income tax rates: https://duguid.com.au/rates/individual-income-tax/
-
----
-
-# HELP repayment calculator for 2026-27: marginal rates
-
-Source: https://duguid.com.au/tools/individual-tax/study-loan/
-
-> Compulsory HELP, VSL, SSL and AASL repayments for 2020-21 to 2026-27 from repayment income, by section 154-20 of the Higher Education Support Act 2003.
-
-# Study and training loan calculator
-
-The compulsory HELP (HECS) or other study loan repayment for 2020-21 to 2026-27, marginal from 2025-26.
-
-Published 17 November 2026. Last checked 18 November 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-Study and training loan repayment inputs for one income year
-
-Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
-
-Taxable income, without any FHSS released amount (whole dollars) Reportable fringe benefits total (whole dollars) Total net investment loss, including net rental losses (whole dollars) Reportable super contributions (whole dollars) Exempt foreign employment income (whole dollars)
-
-Enter 0 for any part you do not have. Your income tax return or income statement shows each of them.
-
-Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27, taxable income $60,470.00, reportable fringe benefits $5,400.00, total net investment loss $1,330.00, reportable super contributions $16,500.00, exempt foreign employment income $2,680.00. Repayment income $86,380.00 Compulsory repayment $2,527.80 15% of repayment income over $69,528 up to $129,717, and 17% of any part above it.
-
-## How the study and training loan repayment calculator works
-
-The study and training loan repayment calculator works out the compulsory repayment on a HELP, VET Student Loan, Student Start-up Loan or Australian Apprenticeship Support Loan debt for one income year. It first adds up repayment income: taxable income, reportable fringe benefits, total net investment loss, reportable super contributions and exempt foreign employment income.
-
-From 2025-26 the repayment is marginal: nothing up to the minimum repayment income, then 15 cents for each dollar above it up to a second threshold and 17 cents above that, unless 10% of all repayment income is less. For 2026-27 the minimum repayment income is $69,528 and the second threshold $129,717, and 10% is the lesser amount from $186,051. For 2024-25 one percentage of the whole repayment income applied, from 1% above $54,434 to 10% from $159,664.
-
-The boundary cases below take the inputs of the 4 worked examples on the ATO’s thresholds and rates page, read 17 November 2026, and work each one from section 154-20. For Barry’s 2026-27 repayment income of $137,064, section 154-20(2) gives 15% of the $60,189 from $69,528 to $129,717, which is $9,028.35, plus 17% of the $7,347 above $129,717, which is $1,248.99: $10,277.34 in all. For Branson’s 2024-25 repayment income of $99,736, the 5.5% rate gives $5,485.48.
-
-## What the study and training loan repayment calculator does not compute
-
-The calculator gives the compulsory repayment for one income year. It does not compute:
-
-- the cap at the debt you still owe, or voluntary repayments;
-- the overseas debtors repayment levy on worldwide income for a foreign resident (section 154-16);
-- whether no repayment is due because your Medicare levy is not payable or is reduced under section 8 of the Medicare Levy Act 1986 (section 154-1(2));
-- the amounts an employer withholds each pay for a loan, which the take-home pay calculator works for 2026-27, or indexation of the debt;
-- years before 2020-21.
-
-Confirm the figure with the ATO’s Study and training loan repayment calculator or a registered tax agent.
-
-Wrong figure or missing case? Report it on GitHub, without client details.
-
-## Worked example
-
-In 2026-27, $86,380.00 of repayment income, $60,470.00 of it taxable income, gives a $2,527.80 compulsory HELP or other study loan repayment. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-15 boundary cases
-
-Boundary cases: Study and training loan calculator
-
-Case | Inputs | Result
-ATO example 1: Christina, 2026-27 | 2026-27: taxable income $60,470, fringe benefits $5,400, net investment loss $1,330, super contributions $16,500, exempt foreign employment income $2,680 | Repayment income $86,380.00, repayment $2,527.80
-ATO example 2: Barry, 2026-27, by section 154-20 | 2026-27: taxable income $118,450, super contributions $18,614 | Repayment income $137,064.00, repayment $10,277.34
-ATO example 3: Priya, 2026-27 | 2026-27: taxable income $227,123, super contributions $27,657 | Repayment income $254,780.00, repayment $25,478.00
-At the minimum repayment income | 2026-27: taxable income $69,528 | Repayment income $69,528.00, repayment $0.00
-Last dollar where the marginal amount is less | 2026-27: taxable income $186,050 | Repayment income $186,050.00, repayment $18,604.96
-First dollar where 10% is less | 2026-27: taxable income $186,051 | Repayment income $186,051.00, repayment $18,605.10
-2025-26 top of the 15% band | 2025-26: taxable income $125,000 | Repayment income $125,000.00, repayment $8,700.00
-ATO example 4: Branson, 2024-25, at 5.5% by section 154-20 | 2024-25: taxable income $89,450, super contributions $10,286 | Repayment income $99,736.00, repayment $5,485.48
-2024-25 at 2.5%: half a cent rounds up | 2024-25: taxable income $66,621 | Repayment income $66,621.00, repayment $1,665.53
-2024-25 at the minimum repayment income | 2024-25: taxable income $54,434 | Repayment income $54,434.00, repayment $0.00
-2023-24 at the minimum repayment income | 2023-24: taxable income $51,549 | Repayment income $51,549.00, repayment $0.00
-2023-24 at 10% | 2023-24: taxable income $151,201 | Repayment income $151,201.00, repayment $15,120.10
-2022-23 at 4.5% | 2022-23: taxable income $74,723 | Repayment income $74,723.00, repayment $3,362.54
-2021-22 at 1% | 2021-22: taxable income $47,014 | Repayment income $47,014.00, repayment $470.14
-2020-21 a dollar below 10% | 2020-21: taxable income $136,739 | Repayment income $136,739.00, repayment $12,990.21
-
-One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Common questions
-
-### What is the compulsory HELP repayment threshold for 2026-27?
-
-For 2026-27 under section 154-20 of the Higher Education Support Act 2003, compulsory repayments start above $69,528 of repayment income at 15 cents per dollar up to $129,717, then 17 cents per dollar, capped at 10% of total repayment income.
-
-### What components are included in HELP repayment income?
-
-Repayment income is taxable income plus reportable fringe benefits, total net investment losses, reportable super contributions and exempt foreign employment income.
-
-## Related
-
-- Study loan repayment thresholds
-- Take-home pay calculator
-- Income tests calculator
-- Scholarship exemption check for whether a scholarship or bursary is exempt
-
-Planning estimates in AUD. Confirm tax treatment, liability amounts and dates separately. Amounts round to the nearest cent, with exact half cents rounded up.
-
-## Links
-
-- take-home pay calculator: https://duguid.com.au/tools/individual-tax/take-home-pay/
-- Study and training loan repayment calculator: https://www.ato.gov.au/calculators-and-tools/study-and-training-loan-repayment-calculator
-- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/study-loan/
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
-- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- Study loan repayment thresholds: https://duguid.com.au/rates/study-loan-repayment/
-- Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
-- Scholarship exemption check for whether a scholarship or bursary is exempt: https://duguid.com.au/tools/individual-tax/scholarship-exemption/

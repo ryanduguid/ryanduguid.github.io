@@ -619,7 +619,10 @@ export function paygInstalment(inputs) {
  * whole-of-income cap less the payer's other taxable payments (Schedule 11, 'Steps to work out
  * smallest cap' and example 4). Each part is withheld at the rate within its cap, set by
  * whether the employee is their preservation age by the year's end, and the top rate above
- * it, rounded to the nearest dollar with 50 cents up.
+ * it, rounded to the nearest dollar with 50 cents up. A redundancy or scheme payment has a
+ * tax-free part only if the employee leaves before pension age (ss 83-175(2)(a) and 83-180(2)(a)),
+ * 67 if born after 1956 and lower before: turns67 is that birthday where it could decide the
+ * payment, otherwise null.
  * @param {TerminationPayment} payment the payment's parts as entered, money in AUD
  * @param {EtpYear} year the income year's last day, caps, amounts and Table A rates, from the caller */
 export function terminationPayment(payment, year) {
@@ -647,13 +650,21 @@ export function terminationPayment(payment, year) {
   const etpCap = cents(year.etpCap);
   const limit = cents(year.baseAmount) + cents(year.serviceAmount) * number(payment.years, { max: 150, integer: true });
   const redundancy = cents(payment.redundancy);
+  // A 29 February birthday falls on 1 March 67 years on.
+  const birthday = new Date(Date.UTC(date.getUTCFullYear() + 67, date.getUTCMonth(), date.getUTCDate())).toISOString().slice(0, 10);
+  // Already 67 a year before the income year starts, so before every leaving day in the 12 months to a payment in it.
+  if (redundancy && birthday <= `${Number(year.yearEnd.slice(0, 4)) - 2}${year.yearEnd.slice(4)}`) {
+    throw Object.assign(new Error('Someone with this date of birth was already age pension age if they left in the 12 months before the payment, '
+      + 'so none of it is tax-free. Enter a redundancy payment as other code R, or an early retirement scheme payment as code O.'), { field: 'born' });
+  }
   const taxFree = Math.min(redundancy, limit);
   const excluded = redundancy - taxFree + cents(payment.excluded);
   const [excludedWithin, excludedWithholding] = part(excluded, etpCap);
   const wholeOfIncomeCap = Math.max(0, cents(year.wholeOfIncomeCap) - cents(payment.other));
   const cap = Math.min(etpCap - excludedWithin, wholeOfIncomeCap);
   const [, nonExcludedWithholding] = part(cents(payment.nonExcluded), cap);
-  return { reached, rate: Number(within) / 100, taxFreeLimit: limit / 100, taxFree: taxFree / 100,
+  return { reached, turns67: redundancy && birthday <= year.yearEnd ? birthday : null,
+    rate: Number(within) / 100, taxFreeLimit: limit / 100, taxFree: taxFree / 100,
     excluded: excluded / 100, excludedWithholding: excludedWithholding / 100, wholeOfIncomeCap: wholeOfIncomeCap / 100,
     cap: cap / 100, nonExcludedWithholding: nonExcludedWithholding / 100,
     withholding: (excludedWithholding + nonExcludedWithholding) / 100 };

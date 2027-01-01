@@ -105,6 +105,28 @@ test('an SG payday with no base shortfall shows the nil shortfall and why', () =
   assert.match(capped.note, /reached the maximum contributions base of \$270,830, so the SG amount is nil$/);
 });
 
+test('an SG payday with only the payday and earnings gives the due date and the SG amount, and asks for the assessment date', () => {
+  const only = { payday: '2027-01-14', earnings: '2000', 'next-payday': '', determination: '', earlier: '', 'on-time': '', late: '', received: '', assessment: '' };
+  const r = calculations.sgcPaydayResult(page('sgc-payday', only), aud);
+  assert.deepEqual([r.rows, r.principal], [[['Fund must receive it by (7 business days after payday)', 'Monday 25 January 2027'],
+    ['SG amount, 12%', '$240.00'], ['Base shortfall, from the on-time amount entered', '$240.00']], 0]);
+  assert.equal(r.note, 'To work out the charge, enter an assessment date from 26 January 2027');
+  assert.equal(r.inputs, 'payday 14 January 2027, the usual 7 business days, qualifying earnings $2,000.00, on time $0.00, late $0.00, no assessment date, '
+    + 'no disqualifying ATO assessment or estimate, no approved voluntary disclosure');
+  // A blank amount is nil only where the form allows one: the earnings and a late amount's date are still asked for.
+  assert.throws(() => calculations.sgcPaydayResult(page('sgc-payday', { ...only, earnings: '' }), aud));
+  assert.throws(() => calculations.sgcPaydayResult(page('sgc-payday', { ...only, late: '10' }), aud), /^Error: Enter the day the fund received the late contributions\.$/);
+  // A blank amount counts as nil only for the due date alone.
+  const refused = (changes, field, words) => assert.throws(() => calculations.sgcPaydayResult(page('sgc-payday', { ...only, ...changes }), aud),
+    (error) => error.field === field && words.test(error.message), JSON.stringify(changes));
+  refused({ received: '2027-02-10' }, 'late', /^Enter the contributions received late, or 0 if there were none\.$/);
+  refused({ 'on-time': '0', assessment: '2027-03-01' }, 'late', /received late/);
+  refused({ late: '0', assessment: '2027-03-01' }, 'on-time', /received on time, or 0/);
+  refused({ late: '10' }, 'received', /^Enter the day the fund received the late contributions\.$/);
+  const charged = calculations.sgcPaydayResult(page('sgc-payday', { ...only, 'on-time': '0', late: '0', assessment: '2027-03-01' }), aud);
+  assert.ok(charged.rows.length > 3, JSON.stringify(charged.rows));
+});
+
 test('a capital gain shows the current and earlier capital losses applied', () => {
   const rows = rowsOf(calculations.cgtResult(page('cgt', { 'current-losses': '1000', 'prior-losses': '2000' }), () => false, aud));
   assert.deepEqual([rows.get('Capital losses of this year applied'), rows.get('Net capital losses of earlier years applied')], ['$1,000.00', '$2,000.00']);

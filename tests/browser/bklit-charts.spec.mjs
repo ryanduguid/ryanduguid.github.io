@@ -339,6 +339,45 @@ test('under forced colors each legend swatch is a line in the text colour, solid
   await context.close();
 });
 
+test('under a light contrast theme the dark site’s chart lines and labels take the theme’s text colour', async ({ browser }) => {
+  const context = await browser.newContext({ forcedColors: 'active', colorScheme: 'light' });
+  const page = await context.newPage();
+  await page.goto('/examples/profit-vs-cash-flow/');
+  const theme = await page.locator('body').evaluate((body) => [getComputedStyle(body).color, getComputedStyle(body).backgroundColor]);
+  const paint = (locator, property) => locator.evaluateAll((els, name) => [...new Set(els.map((el) => getComputedStyle(el)[name]))], property); // eslint-disable-line security/detect-object-injection -- a CSS property this file names
+  const cash = page.locator('.cash-chart').first();
+  expect(await paint(cash.locator('.cash-chart__line'), 'stroke')).toEqual([theme[0]]);
+  for (const label of ['axis', 'label', 'label--strong', 'label--low']) {
+    expect(await paint(cash.locator(`.cash-chart__${label}`), 'fill'), label).toEqual([theme[0]]);
+  }
+  expect(await paint(cash.locator('.cash-chart__dot:not(.cash-chart__dot--low)'), 'fill')).toEqual([theme[1]]);
+  await page.goto('/tools/business-calculators/loan/');
+  await waitForCalculators(page);
+  const figure = page.locator('[data-bklit-chart="calculator"]');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-bklit-mounted', 'true');
+  const line = figure.locator('.bklit-chart-surface svg path[stroke="var(--chart-line-primary)"]');
+  await expect(line).not.toHaveCount(0);
+  expect(await paint(line, 'stroke')).toEqual([theme[0]]);
+  await context.close();
+});
+
+test('under a dark contrast theme the light site’s calculator chart line takes the theme’s text colour', async ({ browser }) => {
+  const context = await browser.newContext({ forcedColors: 'active', colorScheme: 'dark' });
+  const page = await context.newPage();
+  await page.goto('/tools/business-calculators/loan/');
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+  await waitForCalculators(page);
+  const figure = page.locator('[data-bklit-chart="calculator"]');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-bklit-mounted', 'true');
+  const line = figure.locator('.bklit-chart-surface svg path[stroke="var(--chart-line-primary)"]');
+  await expect(line).not.toHaveCount(0);
+  const text = await page.locator('body').evaluate((body) => getComputedStyle(body).color);
+  expect(await line.evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).stroke))])).toEqual([text]);
+  await context.close();
+});
+
 test('super projection prints the yearly balances its chart plots', async ({ page }) => {
   await page.goto('/tools/individual-tax/super-projection/');
   await waitForCalculators(page);

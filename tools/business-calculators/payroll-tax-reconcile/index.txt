@@ -38,6 +38,17 @@ Enter established taxable and Australian wages for one non-grouped employer empl
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: Victoria, 2026-27, wages all year; taxable wages $4,200,000.00; Australian wages $4,200,000.00; periodic tax $180,000.00; other refunds $0.00. Australian deduction $400,000.00 Deduction for jurisdiction $400,000.00 Taxable amount $3,800,000.00 Payroll tax $184,300.00 Mental health and wellbeing surcharge $0.00 COVID-19 debt temporary surcharge $0.00 Total annual liability $184,300.00 Periodic tax paid or payable $180,000.00 Adjustment payable $4,300.00 Adjustment refund $0.00 Any refund under s 83 is reduced by other payroll tax refunds already made for the year.
 
+## Sources applied
+
+- New South Wales: Payroll Tax Act 2007 (NSW) ss 82 and 83 and Sch 1 cl 1 ($1,200,000 threshold, 5.45% rate), read with Revenue NSW’s Lodge your annual return for payroll tax (updated 8 October 2026) and thresholds and rates, read 2 December 2026.
+- Victoria: Payroll Tax Act 2007 (Vic) ss 3A, 82 and 83 and Sch 1 (authorised version 041 as at 1 May 2026), with SRO Victoria’s payroll tax current rates, read 2 December 2026. Sch 2 cl 23, read 24 December 2026, drops the cents of the wages in the formulas, the deduction and each surcharge.
+- Queensland: Payroll Tax Act 1971 (Qld) ss 10, 29 to 31 and 43G to 43K (reprint current as at 22 October 2026) and QRO’s rates and thresholds, read 2 December 2026. Section 95, read 24 December 2026, drops the cents of the wages in the formulas, the deduction and each levy amount.
+- Western Australia: Pay-roll Tax Assessment Act 2002 (WA) ss 8, 13 and 16 (version 04-d0-03) and Pay-roll Tax Act 2002 (WA) s 5 (version 00-d0-02), read 2 December 2026.
+- South Australia: Payroll Tax Act 2009 (SA) ss 82 and 83 and Sch 1 (version 31.3.2026), read 2 December 2026. Sch 2 cl 21, read 24 December 2026, drops the cents of the wages in the formulas.
+- Tasmania: Payroll Tax Act 2008 (Tas) ss 82 and 83 and Sch 1 and SRO Tasmania’s rates and thresholds, read 2 December 2026.
+- Australian Capital Territory: Payroll Tax Act 2011 (ACT) ss 81A to 83 and Sch 1 (republication R20) and DI2026-151 s 5 and Table 1, read 2 December 2026.
+- Northern Territory: Payroll Tax Act 2009 (NT) ss 7A and 83 and Sch 1 (as in force 1 July 2026), read 2 December 2026.
+
 ## How the annual payroll tax reconciliation calculator works
 
 The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and Victoria and Queensland those of the deduction and each surcharge or levy. The Northern Territory’s tax is rounded down to a multiple of 5 cents.
@@ -99,6 +110,21 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - annual payroll tax calculator: https://duguid.com.au/tools/business-calculators/payroll-tax/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
+- Payroll Tax Act 2007 (NSW): https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2007-021
+- Lodge your annual return for payroll tax: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/annual-return
+- thresholds and rates: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/payroll-tax/lodge-and-pay-returns/thresholds-and-rates
+- Payroll Tax Act 2007 (Vic): https://www.legislation.vic.gov.au/in-force/acts/payroll-tax-act-2007
+- payroll tax current rates: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/payroll-tax-current-rates
+- Payroll Tax Act 1971 (Qld): https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-10-22/act-1971-037
+- rates and thresholds: https://qro.qld.gov.au/payroll-tax/calculate/rates-thresholds/
+- Pay-roll Tax Assessment Act 2002 (WA): https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a6335.html
+- Pay-roll Tax Act 2002 (WA): https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a6336.html
+- Payroll Tax Act 2009 (SA): https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/payroll-tax-act-2009/current/2009.22.auth.pdf
+- Payroll Tax Act 2008 (Tas): https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2008-016
+- rates and thresholds: https://www.sro.tas.gov.au/payroll-tax/rates-thresholds
+- Payroll Tax Act 2011 (ACT): https://www.legislation.act.gov.au/a/2011-18/
+- DI2026-151: https://www.legislation.act.gov.au/View/di/2026-151/current/html/2026-151.html
+- Payroll Tax Act 2009 (NT): https://legislation.nt.gov.au/en/Legislation/PAYROLL-TAX-ACT-2009
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

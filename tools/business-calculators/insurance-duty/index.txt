@@ -30,6 +30,17 @@ Enter the premium the duty is charged on, as the insurer states it. Only the que
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: VIC General insurance other than business insurance; premium $1,000.00; effected 1 September 2026. Premium $1,000.00 Rate 10% Insurance duty $100.00 Duties Act 2000 (Vic) s 179(1): 10% of the premium.
 
+## Sources applied
+
+- New South Wales: Revenue NSW, Types of insurance, read 24 November 2026 (Duties Act 1997 (NSW) Chapter 8).
+- Victoria: sections 3(1) and 179 of the Duties Act 2000 (Vic) (authorised version 141), read 24 November 2026.
+- Queensland: section 362 of the Duties Act 2001 (Qld), read 24 November 2026.
+- Western Australia: section 215 of the Duties Act 2008 (WA), read 24 November 2026.
+- South Australia: section 34 of the Stamp Duties Act 1923 (SA) (version 15.9.2026), read 24 November 2026.
+- Tasmania: section 166 of the Duties Act 2001 (Tas), read 24 November 2026.
+- ACT: the Duties Act 1999 (ACT) endnotes (chapter 8 omitted from 1 July 2017), read 24 November 2026.
+- Northern Territory: Schedule 1 clause 6(3) of the Stamp Duty Act 1978 (NT), read 24 November 2026.
+
 ## How the insurance duty calculator works
 
 The calculator works out the duty on one general insurance premium for a contract effected or renewed in 2026-27, at the rate each state’s Act sets for the class you choose. New South Wales charges 9% (Type A) or 5% (Type B), and Type C at 2.5% only for a policy taken out by 31 December 2017; Victoria 10%, or 7% for business insurance; Queensland 9% for class 1 and class 2, and 10 cents on each CTP premium; Western Australia, Tasmania and the Northern Territory 10%; South Australia 11%; and nil in the ACT, whose duty ended on 1 July 2017. The duty is rounded to the cent, half up, with the exact figure kept. It is a port of the insurance-duty command in the australian-accounting repository, checked against that command case by case.
@@ -80,6 +91,14 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Types of insurance: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/insurance-duty/types-of-insurance
+- Duties Act 2000 (Vic): https://www.legislation.vic.gov.au/in-force/acts/duties-act-2000
+- Duties Act 2001 (Qld): https://www.legislation.qld.gov.au/view/html/inforce/current/act-2001-071
+- Duties Act 2008 (WA): https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a147233.html
+- Stamp Duties Act 1923 (SA): https://www.legislation.sa.gov.au/lz?path=/c/a/stamp%20duties%20act%201923
+- Duties Act 2001 (Tas): https://www.legislation.tas.gov.au/view/html/inforce/current/act-2001-015
+- Duties Act 1999 (ACT): https://www.legislation.act.gov.au/a/1999-7/
+- Stamp Duty Act 1978 (NT): https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/insurance-duty/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

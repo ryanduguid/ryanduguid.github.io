@@ -52,6 +52,14 @@ Are you the producer: you made the wine, or had it made from source product you 
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; dealing 1: retail sale at a retail price of $20,000.00 including WET and GST, rebate claimed; dealing 2: wholesale sale at $30,000.00 excluding WET and GST, rebate claimed; dealing 3: sale under quote at $15,000.00 excluding WET and GST, quote states a taxable dealing of its own, rebate claimed; dealing 4: sale under quote at $20,000.00 excluding WET and GST, quote states a GST-free supply, such as an export, rebate claimed; dealing 5: own use at a retail price of $2,000.00 including WET and GST, rebate claimed; rebates claimed earlier this year $0.00. Wine tax for the period $11,890.00 Label 1C, WET payable, in whole dollars $11,890.00 Producer rebate earned on these dealings $16,240.00 Cap left for 2026-27, of $400,000 $400,000.00 Producer rebate within the cap $16,240.00 Label 1D, WET refundable, in whole dollars $16,240.00 The rebates already claimed reduce what is left of the year’s cap: the ATO accepts rebates claimed in the activity statement for the period the wine tax is attributed to (WETR 2009/2 paragraph 67). No rebate on dealing 4: a condition of subsection 19-5(1) is not met, or the quote states the purchaser will not make a taxable dealing (paragraph 5-50(1)(b)). Report 1C and 1D separately; do not net them.
 
+## Sources applied
+
+- The tax: section 5-5 of the A New Tax System (Wine Equalisation Tax) Act 1999 (29% of the taxable value), section 7-10 and section 5-50 (quoting), section 9-25, section 9-30, section 9-35 and section 9-40 (the half retail price and average wholesale price methods), read on the ATO Legal Database 22 November 2026.
+- The producer rebate: section 19-5 (the conditions), section 19-15 (29%, and the cap) and section 19-25 (claims above the cap), read on the ATO Legal Database 22 November 2026, and Schedule 6 of the Treasury Laws Amendment (Supporting Choice in Superannuation and Other Measures) Act 2026, which raised the cap from $350,000 to $400,000 for assessable dealings on or after 1 July 2026, read on the Federal Register of Legislation 22 November 2026.
+- The ATO’s Wholesale sales and Retail sales and own use (last updated 19 March 2025), Producer rebate (last updated 30 June 2026), Calculate and claim your rebate (last updated 2 July 2026) and Reporting and paying WET, read 22 November 2026; their worked examples are among the tested cases.
+- Labels 1C and 1D in whole dollars, rounded down: the ATO’s Instructions for completing your BAS (last updated 14 September 2026), read 22 November 2026.
+- Supplied by you: each dealing, its price and quote, the period’s wholesale sales for the average method, the rebate conditions, the rebates already claimed and whether you are an associated producer.
+
 ## How the wine equalisation tax calculator works
 
 Wine equalisation tax (WET) is 29% of the taxable value of each assessable dealing in wine (section 5-5). A wholesale sale’s taxable value is its price excluding WET and GST, and GST is then 10% of the price including WET: the ATO’s $120 dozen bears WET of $34.80 and GST of $15.48, $170.28 in all. A retail sale or own use, such as wine used for tastings, is valued at a notional wholesale selling price; own use of wine bought under quote is valued at its purchase price excluding GST (section 5-5, items AD3c and AD13c). By the half retail price method that is 50% of the retail price including WET and GST (section 9-35), so the ATO’s $140 dozen at the cellar door bears WET of $20.30. Grape wine may instead use the average wholesale price method, the weighted average of the tax period’s wholesale prices for wine of the same vintage and variety (section 9-40), but only if at least 10% by value of those sales are wholesale sales (subsection 9-25(3)); wine that is not grape wine must use half retail (section 9-30). A sale under quote bears no WET (section 7-10). The worksheet displays the taxable value to cents. It applies 29% to the unrounded value and rounds each dealing’s WET and eligible rebate half up to the cent.
@@ -122,6 +130,22 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- section 5-5: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/5-5
+- section 7-10: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/7-10
+- section 5-50: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/5-50
+- section 9-25: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/9-25
+- section 9-30: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/9-30
+- section 9-35: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/9-35
+- section 9-40: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/9-40
+- section 19-5: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/19-5
+- section 19-15: https://www.ato.gov.au/law/view/document?docid=PAC/19990062/19-15
+- Schedule 6 of the Treasury Laws Amendment (Supporting Choice in Superannuation and Other Measures) Act 2026: https://www.legislation.gov.au/C2026A00012/asmade/text
+- Wholesale sales: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/wine-equalisation-tax/how-much-to-pay/wholesale-sales
+- Retail sales and own use: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/wine-equalisation-tax/how-much-to-pay/retail-sales-and-own-use
+- Producer rebate: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/wine-equalisation-tax/producer-rebate
+- Calculate and claim your rebate: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/wine-equalisation-tax/producer-rebate/calculate-and-claim-your-rebate
+- Reporting and paying WET: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/wine-equalisation-tax/reporting-and-paying-wet
+- Instructions for completing your BAS: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/completing-your-bas-for-gst/complete-your-bas
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/wine-equalisation-tax/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

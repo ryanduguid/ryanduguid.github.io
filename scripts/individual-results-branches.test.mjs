@@ -20,6 +20,13 @@ const result = (page, changes) => individualResult(page, formReader(FORMS.get(pa
 const row = (r, label) => r.rows.find(([name]) => name === label)?.[1];
 const money = (text) => Number(text.replace(/[$,]/g, ''));
 
+test('2 jobs are entered as 1 yearly total, which shows a study loan repayment neither job shows alone', () => {
+  const repayment = (salary) => row(result('take-home-pay', { year: '2026-27', period: 'year', salary, 'study-loan': 'yes' }), 'Study and training loan repayment');
+  assert.deepEqual(['55000', '25000', '80000'].map(repayment), ['$0.00', '$0.00', '$1,420.80']);
+  assert.match(FORMS.get('take-home-pay'), /With 2 jobs, enter the total of both as a yearly salary/);
+  assert.match(FORMS.get('study-loan'), /With 2 jobs, enter the taxable income from both together/);
+});
+
 test('a fortnightly take-home pay shows the PAYG withheld each pay and the year’s difference', () => {
   const r = result('take-home-pay', { year: '2025-26', period: 'fortnight', salary: '3000', 'study-loan': 'yes' });
   const each = money(row(r, 'PAYG withheld each fortnight, with the study loan component'));

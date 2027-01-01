@@ -30,6 +30,13 @@ Calculate
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; debt on 1 June 2025 $30,000.00. Accumulated HELP debt on 1 June 2025 $30,000.00 Plus debts incurred 1 January to 30 June 2025 $0.00 Less voluntary and compulsory repayments $0.00 Amount indexed $30,000.00 Indexation at 2.8% $840.00 Plus debts incurred 1 July to 31 December 2025 $0.00 Accumulated HELP debt on 1 June 2026 $30,840.00 Cents are dropped from the debt on 1 June 2026.
 
+## Sources applied
+
+- The steps: Higher Education Support Act 2003 ss 137-19A, 140-5, 140-10, 140-25, 140-26 and 140-30, Compilation No. 105 (17 October 2026), read 27 November 2026, the source the australian-accounting help-indexation command cites.
+- The rates: the ATO’s Study and training loan indexation rates (last updated 17 April 2026), read 27 November 2026: 2.8% for 2026, 3.2% for 2025, 4% for 2024 (previously 4.7%), 3.2% for 2023 (previously 7.1%), 3.9% for 2022, 0.6% for 2021 and 1.8% for 2020.
+- The calculator agrees with the command on 671 test cases, refusals included.
+- Supplied by you: the year, the earlier balance, each debt, each repayment and its day.
+
 ## How the HELP indexation calculator works
 
 Each 1 June your HELP debt is indexed. The calculator follows the method statement in s 140-5 of the Higher Education Support Act 2003. It takes your accumulated HELP debt from the 1 June a year earlier, adds debts incurred from 1 January to 30 June before that day (each course’s total cut to whole dollars), and subtracts voluntary repayments made from that earlier 1 June to 31 May and compulsory repayments assessed in the same period. It multiplies the result by the indexation factor for the year, then adds debts incurred from 1 July to 31 December, which are not indexed until the next year. Cents are dropped.
@@ -85,6 +92,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Higher Education Support Act 2003: https://www.legislation.gov.au/C2004A01234/latest/text
+- Study and training loan indexation rates: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-indexation-rates
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/help-indexation/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

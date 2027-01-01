@@ -70,6 +70,12 @@ Enter capital expenditure only, as established for the business. The questions a
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; item 1: $10,000.00 incurred in 2023-24 for your business, 80% taxable purpose; item 2: $2,500.00 incurred in 2025-26 for a proposed business, 100% taxable purpose, a start-up cost. Item 1: deductible expenditure $8,000.00 Item 1: deduction for 2025-26 (a fifth a year from 2023-24 to 2027-28) $1,600.00 Item 2: deductible expenditure $2,500.00 Item 2: deduction for 2025-26 (in full in 2025-26, a start-up cost) $2,500.00 Deduction for 2025-26 $4,100.00 Left to deduct in later income years $3,200.00 Section 40-880(2) deducts a fifth in each of 5 income years from the year incurred, not apportioned for part of a year.
 
+## Sources applied
+
+- The deduction: section 40-880 of the Income Tax Assessment Act 1997 on the ATO’s legal database, read 26 November 2026: subsection (2) (a fifth over 5 income years), (2A) and (2B) (start-up costs deducted at once), (3) and (4) (the taxable purpose and another entity’s business) and (5) to (9) (what is excluded); subsections (2A) and (2B) as amended by Schedule 3 to Act No. 92 of 2020, for expenditure incurred from 1 July 2020.
+- Part-year: the ATO’s view in Taxation Ruling TR 2011/6, paragraph 10, that the fifth is not apportioned for part of an income year.
+- Supplied by you: each item’s amount, the year incurred, the business, its taxable purpose and the exclusions and start-up facts that apply.
+
 ## How the blackhole expenditure calculator works
 
 Section 40-880 of the Income Tax Assessment Act 1997 lets a business deduct capital expenditure that no other provision deals with, often called blackhole expenditure: the costs of setting up, restructuring or winding up a business. The calculator ports the business-capital-expenditure command of australian-accounting. For each item it takes the expenditure to the extent of the business’s taxable purpose (subsections (3) and (4)), then deducts a fifth in the year incurred and in each of the next 4 income years (subsection (2)). A start-up cost of a proposed business, meaning advice or services on its structure or operation or a government agency’s fee, tax or charge, is deducted in full in the year incurred by a small business entity, an entity covered by subsection (2B), or an entity not in business and not connected with, or an affiliate of, a business other than a small business entity or one covered by subsection (2B) (subsection (2A)).
@@ -125,6 +131,8 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- section 40-880 of the Income Tax Assessment Act 1997: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-880
+- Act No. 92 of 2020: https://www.legislation.gov.au/C2020A00092/asmade/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/blackhole-expenditure/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

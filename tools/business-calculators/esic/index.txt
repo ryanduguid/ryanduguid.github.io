@@ -54,6 +54,11 @@ The other ESICs’ fields apply only where this offer needed a disclosure docume
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; individual investing $100,000.00; company incorporated 2024-25, expenses $300,000.00, income $20,000.00; items 1, 6. Early stage innovation company Yes Innovation points 125 Amount for the issue of the shares $100,000.00 20% of that amount $20,000.00 Room under the $200,000 cap $200,000.00 Tax offset $20,000.00 Modified CGT treatment Applies to these shares The offset is 20% of the amount for the issue, capped so the year’s offsets with affiliates and carried forward amounts do not exceed $200,000.
 
+## Sources applied
+
+- The offset and the company tests: Subdivision 360-A (sections 360-15 to 360-45) of the Income Tax Assessment Act 1997, with the changes of Act No. 8 of 2020 for income years from 2018-19 and Act No. 92 of 2020 from 2021-22, as the ATO legal database gives them with their history notes, read 24 November 2026 for the command.
+- Supplied by you: the investor and its facts, the amounts for the shares, the company’s years, expenses, income and status, the innovation items or principles-based test that apply, and the other offsets for the year.
+
 ## How the ESIC tax offset calculator works
 
 An investor in new shares of an early stage innovation company (ESIC) gets a non-refundable tax offset of 20% of the amount for the issue, under Subdivision 360-A of the Income Tax Assessment Act 1997. The calculator ports the esic command of australian-accounting. It checks the company tests of section 360-40 for the year of issue: incorporated or registered recently enough, expenses of $1 million or less and assessable income of $200,000 or less in the previous year, not listed, from 2018-19 not a foreign company, and 100 innovation points under section 360-45 or the principles-based test. It then checks the investor tests of sections 360-15 and 360-20, including the $50,000 limit where an offer needed a disclosure document. The offset is capped so the year’s offsets with affiliates and carried forward amounts do not exceed $200,000. Where the investor is entitled, the shares also take the modified CGT treatment of Subdivision 360-B.
@@ -105,6 +110,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1997: https://www.legislation.gov.au/C2004A05138/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/esic/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
