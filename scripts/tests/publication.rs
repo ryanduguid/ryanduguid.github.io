@@ -625,6 +625,10 @@ fn every_rust_suite_check_site_names_runs_in_ci() {
             "rust-coverage",
             "sort \"$RUNNER_TEMP\"/linux/*/suites | diff \"$RUNNER_TEMP/expected\" - ||\n",
         ),
+        (
+            "rust-coverage",
+            "awk 1 \"$RUNNER_TEMP\"/linux/*/coverage.lcov",
+        ),
         ("rust-coverage", "exit hit < 0.8 * found\n"),
     ] {
         assert!(job(&workflow, name).contains(line), "{name}: {line}");

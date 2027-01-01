@@ -644,7 +644,8 @@ jobs:
             { echo "::error::The groups did not run each Rust suite once"; exit 1; }
           # A line counts as covered when either group ran it. Codecov and SonarCloud
           # merge a file's 2 records in the same way.
-          cat "$RUNNER_TEMP"/linux/*/coverage.lcov > "$RUNNER_TEMP/rust.lcov"
+          # LLVM omits the final newline. Print each record on its own line.
+          awk 1 "$RUNNER_TEMP"/linux/*/coverage.lcov > "$RUNNER_TEMP/rust.lcov"
           awk -F '[:,]' '
             /^SF:/ { file = $0 }
             /^DA:/ { hits[file, $2] += $3 }
