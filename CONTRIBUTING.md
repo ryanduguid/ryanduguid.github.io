@@ -24,8 +24,9 @@ site-tools check_site
 ```
 
 Use `site-tools check_site --offline` to skip external requests whilst
-checking the built pages and local links. CI runs `--links` and `--rest` alongside
-4 groups of calculator mutations. Run `site-tools check_site --mutations`
+checking the built pages and local links. CI runs `--links` and `--quick` alongside
+4 groups of calculator mutations, and the Rust suites that `--quick` leaves out in the
+`rust-tests` jobs, with coverage. Run `site-tools check_site --mutations`
 for the whole set. To reproduce the first group, run `site-tools build_site`
 then `site-tools mutation_check --write inputs` with a new directory name.
 Run `SITE_ROOT="$PWD/inputs" site-tools mutation_check --shard 1/4`.

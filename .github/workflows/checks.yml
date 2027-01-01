@@ -18,12 +18,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# The site tools are the Rust crate in scripts/; scripts/rust-toolchain.toml pins
-# the compiler that RUST_TOOLCHAIN installs.
+# The site tools are the Rust crate in scripts/. Each job that builds them installs
+# the compiler scripts/rust-toolchain.toml pins, so no second version is downloaded.
 env:
   CARGO_TERM_COLOR: never
-  RUST_TOOLCHAIN: "1.100.1"
-  # Stable Rust has no coverage(off), so both Rust coverage steps drop from their
+  # Stable Rust has no coverage(off), so the Rust coverage steps drop from their
   # LCOV report each source line marked "// LCOV_EXCL_LINE: <reason>": lines that
   # cannot run in a passing suite, need the network or need a full stderr. Run it
   # from scripts/ as: awk "$LCOV_EXCL_LINE" in.lcov > out.lcov
@@ -109,7 +108,8 @@ jobs:
       - name: Lint the workflows with actionlint and shellcheck
         run: ./actionlint -shellcheck "./shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
       - name: Install the pinned Rust toolchain
-        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy,rustfmt
+        working-directory: scripts
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: |
@@ -196,7 +196,7 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
       - name: Install the pinned Rust toolchain
-        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: runner.os == 'Windows'
         with:
@@ -245,30 +245,6 @@ jobs:
         run: bundle install
         env:
           BUNDLE_FROZEN: "true"
-      - name: Check that the effective life pages are reproducible
-        if: ${{ runner.os == 'Linux' && steps.metadata.outputs.metadata_only == 'false' }}
-        working-directory: .
-        run: |
-          set -euo pipefail
-          family=tools/depreciation-rates
-          folders=("$family/industry" "$family/asset" "$family/compare")
-          digest() { find "${folders[@]}" -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum; }
-          pages() { scripts/target/debug/site-tools build_effective_life_pages "$1"; }
-          pages --generate
-          first=$(digest)
-          rm -r "${folders[@]}"
-          # The second build also rewrites the sitemap, address map and other committed files,
-          # so the comparison with Git covers them and the 5 sample pages.
-          pages --write
-          test "$(digest)" = "$first"
-          git diff --exit-code
-          test -z "$(git ls-files --others --exclude-standard -- "$family")"
-          test "$(git ls-files -- "${folders[@]}" | wc -l)" -eq 10
-          expected=$(jq '.pages | length' "$family/effective-life-pages.json")
-          test "$expected" -gt 0
-          test "$(find "${folders[@]}" -name index.html | wc -l)" -eq "$expected"
-          test "$(find "${folders[@]}" -name index.txt | wc -l)" -eq "$expected"
-          test "$(grep -c '<loc>' "$family/sitemap.xml")" -eq "$expected"
       # Mutation checks also run on metadata-only changes. Keep their inputs
       # separate from served-site, which proves the browser checks ran.
       - name: Build the site and collect mutation inputs
@@ -327,8 +303,8 @@ jobs:
           retention-days: 7
 
   rust-windows:
-    # The 3 slow site suites take about as long as building and testing the
-    # remaining targets. Both jobs render their own site and check their profiles.
+    # rust-windows-site takes 4 slow suites, which run for about as long as building
+    # and testing the remaining targets. Both jobs render their own site and check their profiles.
     timeout-minutes: 45
     runs-on: windows-2025
     defaults: &windows-defaults
@@ -349,7 +325,9 @@ jobs:
         with:
           node-version: "24"
       - name: Install the pinned Rust toolchain
-        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component llvm-tools
+        run: |
+          rustup toolchain install
+          rustup component add llvm-tools
       - name: Install the pinned cargo-llvm-cov
         uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
         with:
@@ -360,11 +338,37 @@ jobs:
           workspaces: scripts -> target/llvm-cov-target
           shared-key: windows-llvm-cov
           save-if: ${{ github.ref == 'refs/heads/main' }}
+      # The tests' own build makes the site-tools that renders the site. Building that alone
+      # first would compile the crate twice, as the test dependencies change its features.
+      - name: Build this job's suites
+        run: |
+          set -euo pipefail
+          # Assign new integration targets to the general job automatically.
+          cargo metadata --locked --no-deps --format-version 1 |
+            jq -bre '.packages[].targets[] | select(.kind == ["test"] and .test) | .name' > "$RUNNER_TEMP/suites"
+          args=()
+          if [[ "$GITHUB_JOB" == rust-windows ]]; then
+            args=(--lib --bins --examples)
+          fi
+          while read -r suite; do
+            case "$suite" in
+              about_portrait|contracts|design|effective_life_pages) job=rust-windows-site ;;
+              *) job=rust-windows ;;
+            esac
+            if [[ "$job" == "$GITHUB_JOB" ]]; then
+              args+=(--test "$suite")
+            fi
+          done < "$RUNNER_TEMP/suites"
+          (( ${#args[@]} > 0 )) || { echo "::error::No Windows suites selected"; exit 1; }
+          printf '%s\n' "${args[@]}" > "$RUNNER_TEMP/selected"
+          log="$RUNNER_TEMP/build.log"
+          cargo llvm-cov --locked --no-report "${args[@]}" -- --list > "$log" 2>&1 || { cat "$log"; exit 1; }
       - name: Render site for tests
         run: |
           set -euo pipefail
-          # Git ignores most effective life pages. This builds site-tools as the tests do.
-          cargo llvm-cov run --locked --no-report --bin site-tools -- build_effective_life_pages --generate
+          # Git ignores most effective life pages. This run's coverage counts too.
+          LLVM_PROFILE_FILE="$(cygpath -m "$PWD")/target/llvm-cov-target/scripts-%p-%m.profraw" \
+            target/llvm-cov-target/debug/site-tools build_effective_life_pages --generate
           cd ..
           checked="$RUNNER_TEMP/site-checked"
           rm -rf "$checked"
@@ -379,23 +383,7 @@ jobs:
         run: |
           set -euo pipefail
           report="$GITHUB_WORKSPACE/coverage-$GITHUB_JOB.lcov"
-          # Assign new integration targets to the general job automatically.
-          cargo metadata --locked --no-deps --format-version 1 |
-            jq -bre '.packages[].targets[] | select(.kind == ["test"] and .test) | .name' > "$RUNNER_TEMP/suites"
-          args=()
-          if [[ "$GITHUB_JOB" == rust-windows ]]; then
-            args=(--lib --bins --examples)
-          fi
-          while read -r suite; do
-            case "$suite" in
-              contracts|design|effective_life_pages) job=rust-windows-site ;;
-              *) job=rust-windows ;;
-            esac
-            if [[ "$job" == "$GITHUB_JOB" ]]; then
-              args+=(--test "$suite")
-            fi
-          done < "$RUNNER_TEMP/suites"
-          (( ${#args[@]} > 0 )) || { echo "::error::No Windows suites selected"; exit 1; }
+          mapfile -t args < "$RUNNER_TEMP/selected"
           # Through a file, as a Git Bash pipe can abort the test processes that write to it.
           log="$RUNNER_TEMP/llvm-cov.log"
           cargo llvm-cov --locked --no-report "${args[@]}" > "$log" 2>&1 || { cat "$log"; exit 1; }
@@ -433,12 +421,13 @@ jobs:
     steps: *windows-steps
 
   checks:
-    # The mutations job covers the third part of check_site.
+    # The mutations job covers the third part of check_site, and rust-tests the Rust
+    # suites that --quick leaves out.
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        part: [rest, links]
+        part: [quick, links]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -458,12 +447,13 @@ jobs:
         with:
           node-version: "24"
       - name: Review security contact, signed canary and hosted connector expiry dates
-        if: github.event_name == 'schedule' && matrix.part == 'rest'
+        if: github.event_name == 'schedule' && matrix.part == 'quick'
         env:
           CHECK_PUBLIC_EXPIRY: "1"
         run: node --test --test-name-pattern="scheduled review of public expiry dates" scripts/canary.test.mjs
       - name: Install the pinned Rust toolchain
-        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+        working-directory: scripts
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: github.event_name != 'push'
         with:
@@ -474,7 +464,7 @@ jobs:
         working-directory: scripts
         run: cargo build --locked
       - name: Verify charts bundle
-        if: matrix.part == 'rest'
+        if: matrix.part == 'quick'
         shell: bash
         run: |
           npm --prefix charts-src ci --ignore-scripts
@@ -486,6 +476,30 @@ jobs:
             printf 'Untracked chart output:\n%s\n' "$untracked" >&2
             exit 1
           fi
+      # Here rather than in tools, whose length every browser job waits for.
+      - name: Check that the effective life pages are reproducible
+        if: matrix.part == 'quick'
+        run: |
+          set -euo pipefail
+          family=tools/depreciation-rates
+          folders=("$family/industry" "$family/asset" "$family/compare")
+          digest() { find "${folders[@]}" -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum; }
+          pages() { scripts/target/debug/site-tools build_effective_life_pages "$1"; }
+          pages --generate
+          first=$(digest)
+          rm -r "${folders[@]}"
+          # The second build also rewrites the sitemap, address map and other committed files,
+          # so the comparison with Git covers them and the 5 sample pages.
+          pages --write
+          test "$(digest)" = "$first"
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard -- "$family")"
+          test "$(git ls-files -- "${folders[@]}" | wc -l)" -eq 10
+          expected=$(jq '.pages | length' "$family/effective-life-pages.json")
+          test "$expected" -gt 0
+          test "$(find "${folders[@]}" -name index.html | wc -l)" -eq "$expected"
+          test "$(find "${folders[@]}" -name index.txt | wc -l)" -eq "$expected"
+          test "$(grep -c '<loc>' "$family/sitemap.xml")" -eq "$expected"
       - name: Site checks
         env:
           CI_EVENT: ${{ github.event_name }}
@@ -493,13 +507,7 @@ jobs:
           # Lifts the unauthenticated GitHub API rate limit for the
           # archived-repository lookups in site-tools check_links.
           GITHUB_TOKEN: ${{ github.token }}
-        # Run a copy outside scripts/target so cargo test inside check_site
-        # never replaces the running binary. Line coverage runs in parallel in
-        # the rust-coverage job.
-        shell: bash
-        run: |
-          cp scripts/target/debug/site-tools "$RUNNER_TEMP/site-tools"
-          "$RUNNER_TEMP/site-tools" check_site --ci "--$PART"
+        run: scripts/target/debug/site-tools check_site --ci "--$PART"
 
   mutations:
     needs: tools
@@ -531,13 +539,15 @@ jobs:
           chmod +x "$tools"
           SITE_ROOT="$PWD" "$tools" mutation_check --shard "$MUTATION_SHARD"
 
-  rust-coverage:
-    # Runs in parallel with checks so llvm-cov instrumentation and the suites
-    # check_site omits do not run serially after Site checks. The floor is
-    # site-tools' measured line coverage, rounded down (80.54% on 3 November
-    # 2026). Raise it with the tests, never lower it to pass.
+  rust-tests:
+    # Runs every Rust suite with line coverage, in 2 groups of similar length. No other
+    # Linux job repeats them. rust-coverage checks that each suite ran and merges the reports.
     timeout-minutes: 45
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [site, rest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -551,7 +561,10 @@ jobs:
         with:
           node-version: "24"
       - name: Install the pinned Rust toolchain
-        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component llvm-tools
+        working-directory: scripts
+        run: |
+          rustup toolchain install
+          rustup component add llvm-tools
       - name: Install the pinned cargo-llvm-cov
         uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
         with:
@@ -565,18 +578,85 @@ jobs:
       - name: Rust tests with line coverage
         working-directory: scripts
         shell: bash
+        env:
+          GROUP: ${{ matrix.group }}
         run: |
-          cargo llvm-cov --locked --no-report
-          cargo llvm-cov report --fail-under-lines 80
-          cargo llvm-cov report --lcov --output-path "$GITHUB_WORKSPACE/coverage-rust.lcov"
+          set -euo pipefail
+          out="$RUNNER_TEMP/coverage-linux"
+          mkdir "$out"
+          cargo metadata --locked --no-deps --format-version 1 |
+            jq -re '.packages[].targets[] | select(.kind == ["test"] and .test) | .name' > "$RUNNER_TEMP/suites"
+          args=()
+          if [[ "$GROUP" == rest ]]; then
+            args=(--lib --bins --examples)
+          fi
+          while read -r suite; do
+            # A new suite joins the rest group by itself.
+            case "$suite" in
+              design|effective_life_pages) group=site ;;
+              *) group=rest ;;
+            esac
+            if [[ "$group" == "$GROUP" ]]; then
+              args+=(--test "$suite")
+              printf '%s\n' "$suite" >> "$out/suites"
+            fi
+          done < "$RUNNER_TEMP/suites"
+          (( ${#args[@]} > 0 )) || { echo "::error::No Rust suites selected"; exit 1; }
+          cargo llvm-cov --locked --no-report "${args[@]}"
+          cargo llvm-cov report --lcov --output-path "$out/coverage.lcov"
           # Codecov needs repository paths, not the runner's.
-          sed -i "s|^SF:${GITHUB_WORKSPACE}/|SF:|" "$GITHUB_WORKSPACE/coverage-rust.lcov"
-          if grep -q '^SF:/' "$GITHUB_WORKSPACE/coverage-rust.lcov"; then
+          sed -i "s|^SF:${GITHUB_WORKSPACE}/|SF:|" "$out/coverage.lcov"
+          if grep -q '^SF:/' "$out/coverage.lcov"; then
             echo "::error::Coverage source is outside the repository"
             exit 1
           fi
-          awk "$LCOV_EXCL_LINE" "$GITHUB_WORKSPACE/coverage-rust.lcov" > coverage-rust.kept
-          mv coverage-rust.kept "$GITHUB_WORKSPACE/coverage-rust.lcov"
+      - name: Keep this group's suites and coverage report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-linux-${{ matrix.group }}
+          path: ${{ runner.temp }}/coverage-linux
+          if-no-files-found: error
+          retention-days: 7
+
+  rust-coverage:
+    # The floor is site-tools' measured line coverage, rounded down (80.54% on
+    # 3 November 2026). Raise it with the tests, never lower it to pass.
+    needs: rust-tests
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: coverage-linux-*
+          path: ${{ runner.temp }}/linux
+      - name: Require every Rust suite once and the line coverage floor
+        working-directory: scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for suite in tests/*.rs; do basename "$suite" .rs; done | sort > "$RUNNER_TEMP/expected"
+          sort "$RUNNER_TEMP"/linux/*/suites | diff "$RUNNER_TEMP/expected" - ||
+            { echo "::error::The groups did not run each Rust suite once"; exit 1; }
+          # A line counts as covered when either group ran it. Codecov and SonarCloud
+          # merge a file's 2 records in the same way.
+          cat "$RUNNER_TEMP"/linux/*/coverage.lcov > "$RUNNER_TEMP/rust.lcov"
+          awk -F '[:,]' '
+            /^SF:/ { file = $0 }
+            /^DA:/ { hits[file, $2] += $3 }
+            END {
+              for (line in hits) { found++; if (hits[line] > 0) hit++ }
+              if (!found) exit 1
+              printf "%d of %d lines covered (%.2f%%)\n", hit, found, 100 * hit / found
+              exit hit < 0.8 * found
+            }' "$RUNNER_TEMP/rust.lcov" ||
+            { echo "::error::Rust line coverage is missing or below 80%"; exit 1; }
+          awk "$LCOV_EXCL_LINE" "$RUNNER_TEMP/rust.lcov" > "$GITHUB_WORKSPACE/coverage-rust.lcov"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
       # The calculator engines' Node suites, as check_site runs them, plus
       # super-lump-sum-options and cgt-parcels, which only site-tools mutation_check runs. Page modules that
       # only the browser tests load are not measured here. c8 merges the test
@@ -1044,7 +1124,7 @@ jobs:
     # unless every job it needs succeeded, when a job in this file is missing
     # from needs, or when a pull request removes a job without adding a
     # "# removed-jobs: <job>" comment to this file.
-    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-coverage, browser, lighthouse]
+    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-tests, rust-coverage, browser, lighthouse]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -1251,7 +1331,7 @@ jobs:
   # each open one issue or comment on the open one, and the next clean run of the same
   # kind closes it. Holds the only issue permission and runs no repository code.
   report-failure:
-    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, tested-tree, deploy-tested, publication, deploy]
+    needs: [coal-lsl-service, lint, check-llms, tools, rust-windows, rust-windows-site, checks, mutations, rust-tests, rust-coverage, browser, lighthouse, checks-gates, codecov, cross-browser, fuzzing, tested-tree, deploy-tested, publication, deploy]
     if: ${{ !cancelled() && github.repository == 'ryanduguid/ryanduguid.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push') }}
     timeout-minutes: 5
     runs-on: ubuntu-24.04

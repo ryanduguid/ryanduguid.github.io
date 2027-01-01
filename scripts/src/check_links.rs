@@ -356,9 +356,11 @@ pub type PrefetchedVerdicts = HashMap<String, (Verdict, Vec<String>)>;
 /// A fresh transport and clock for one prefetch worker.
 pub type Transport<'a> = dyn Fn() -> (Box<dyn Opener>, Box<dyn Clock>) + Sync + 'a;
 
-/// Requests in flight at once to one host, and overall.
+/// Requests in flight at once to one host, and overall. A silent `.gov.au` host holds its
+/// requests for up to 165 s each. 6 such hosts held 9 workers at once on 1 January 2027, so
+/// with 8 every other host waited.
 const PER_HOST: usize = 3;
-const WORKERS: usize = 8;
+const WORKERS: usize = 16;
 
 /// Links in a row to one `.gov.au` host that time out before the rest are not asked for. One
 /// more than can be in flight, so neighbouring dead links alone never stop a host that answers.
