@@ -333,23 +333,23 @@ test('each refusal in refusal-fields.json marks its field', () => {
   const forms = new Map(globSync('_includes/**/*.html', { cwd: new URL('..', import.meta.url) }).map(read)
     .map((html) => html.replace(/\{% include ([\w/-]+\.html)[^%]*%\}/g, (_, path) => read(`_includes/${path}`)))
     .flatMap((html) => [...html.matchAll(/<form\b[^>]*data-calculator="([^"]+)"/g)].map(([, calc]) => [calc, html])));
-  const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]; // eslint-disable-line security/detect-non-literal-regexp -- the name is an attribute this file names
+  const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]; // eslint-disable-line security/detect-non-literal-regexp, security-node/non-literal-reg-expr -- the name is an attribute this file names
   const dataset = (tag) => Object.fromEntries([...tag.matchAll(/\sdata-([a-z\d-]+)="([^"]*)"/g)]
     .map(([, key, value]) => [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]));
   for (const { calc, change, field, message } of JSON.parse(read('scripts/refusal-fields.json'))) {
-    const html = forms.get(calc);
-    const tags = [...html.matchAll(/<(?:input|select|textarea)\b[^>]*>/g)].map(([tag]) => tag);
+    const markup = forms.get(calc);
+    const tags = [...markup.matchAll(/<(?:input|select|textarea)\b[^>]*>/g)].map(([tag]) => tag);
     const named = (name) => tags.filter((tag) => attribute(tag, 'name') === name);
     for (const name of Object.keys(change)) assert.ok(named(name).length, `${calc} has no field named ${name}`);
     // A radio group with no choice made reads as ''.
-    const fields = new Map([...openingFields(html), ...Object.entries(change)]);
+    const fields = new Map([...openingFields(markup), ...Object.entries(change)]);
     const v = (name) => {
       const [tag] = named(name);
       return typedValue({ type: attribute(tag, 'type'), inputMode: attribute(tag, 'inputmode'), pattern: attribute(tag, 'pattern'), value: fields.get(name) ?? '' });
     };
     const checked = (name) => change[name] ?? /\schecked\b/.test(named(name)[0]); // eslint-disable-line security/detect-object-injection -- the names come from refusal-fields.json and the page
     const radios = (name) => named(name).map((tag) => [attribute(tag, 'value'), dataset(tag)]);
-    const form = { dataset: dataset(html.match(/<form\b[^>]*>/)[0]), elements: { namedItem: (name) => named(name)[0] ?? null } };
+    const form = { dataset: dataset(markup.match(/<form\b[^>]*>/)[0]), elements: { namedItem: (name) => named(name)[0] ?? null } };
     const run = () => {
       if (simple.has(calc)) return c[simple.get(calc)](v, aud);
       const own = OWN_CALLS.get(calc);
