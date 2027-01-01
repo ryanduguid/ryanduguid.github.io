@@ -12,17 +12,49 @@ fn say(line: &str) -> Result<(), String> {
     crate::print_text(&format!("{line}\n"), false).map_err(|e| e.to_string())
 }
 
-pub fn run(root: &Path) -> Result<u8, String> {
-    let paths = core::html_files(root);
+// A separate buffer per chunk keeps diagnostics and the first reported error
+// in input order even when the workers finish out of order.
+fn check_in_order<T: Sync, R: Send>(
+    pages: &[T],
+    workers: usize,
+    check: impl Fn(&T) -> R + Sync,
+) -> Vec<R> {
+    let chunks = pages.chunks(pages.len().div_ceil(workers).max(1));
+    std::thread::scope(|scope| {
+        let check = &check;
+        let mut jobs = Vec::with_capacity(chunks.len());
+        for (i, chunk) in chunks.enumerate() {
+            let run = move || -> Vec<_> { chunk.iter().map(check).collect() };
+            // Keep one chunk on this thread. It also covers any worker the OS refuses.
+            let worker = if i == 0 {
+                None
+            } else {
+                std::thread::Builder::new().spawn_scoped(scope, run).ok()
+            };
+            jobs.push((run, worker));
+        }
+        jobs.into_iter()
+            .flat_map(|(run, worker)| match worker {
+                Some(handle) => handle.join().expect("a worker panicked"),
+                None => run(),
+            })
+            .collect()
+    })
+}
+
+fn check_pages(
+    paths: &[std::path::PathBuf],
+    root: &Path,
+    not_indexed: &HashSet<String>,
+) -> Result<(Vec<String>, Vec<String>), String> {
     let mut vocabulary = Vocabulary::load(root)?;
     vocabulary.allow_pending(&contracts::ALLOWED_PENDING_SCHEMA_TERMS)?;
-    let not_indexed: HashSet<String> = contracts::NOT_INDEXED
-        .iter()
-        .map(|s| (*s).to_owned())
-        .collect();
     let mut warnings = Vec::new();
     let mut failures = Vec::new();
-    for path in &paths {
+    let workers = std::thread::available_parallelism()
+        .map_or(1, usize::from)
+        .min(4);
+    let results = check_in_order(paths, workers, |path| -> Result<_, String> {
         let rel = core::rel(path, root);
         let (image, alt) = contracts::social_metadata_for_page(&rel);
         let context = MetadataContext {
@@ -32,18 +64,35 @@ pub fn run(root: &Path) -> Result<u8, String> {
                 .contains(&rel.as_str())
                 .then_some(contracts::TIGHT_META_DESCRIPTION_LIMITS),
         };
-        failures.extend(core::check_file_metadata(
+        let mut warnings = Vec::new();
+        let mut failures = core::check_file_metadata(
             path,
             contracts::SITE,
-            &not_indexed,
+            not_indexed,
             &mut warnings,
             &context,
             &vocabulary,
             root,
-        )?);
+        )?;
         failures.extend(contracts::check_file_contracts(path, root)?);
+        Ok((rel, warnings, failures))
+    });
+    for result in results {
+        let (rel, page_warnings, page_failures) = result?;
+        warnings.extend(page_warnings);
+        failures.extend(page_failures);
         say(&format!("checked {rel}"))?;
     }
+    Ok((warnings, failures))
+}
+
+pub fn run(root: &Path) -> Result<u8, String> {
+    let paths = core::html_files(root);
+    let not_indexed: HashSet<String> = contracts::NOT_INDEXED
+        .iter()
+        .map(|s| (*s).to_owned())
+        .collect();
+    let (warnings, mut failures) = check_pages(&paths, root, &not_indexed)?;
     let (sitemap_failures, listed) =
         core::check_sitemap(&paths, contracts::SITE, &not_indexed, root)?;
     failures.extend(sitemap_failures);
@@ -133,6 +182,24 @@ fn check_orphan_pages(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn one_worker_stays_on_the_calling_thread_and_two_use_another() {
+        let caller = std::thread::current().id();
+        let ids = check_in_order(&[1, 2, 3], 1, |_| std::thread::current().id());
+        assert_eq!(ids, [caller; 3]);
+        let ids = check_in_order(&[(), ()], 2, |()| std::thread::current().id());
+        assert_ne!(ids[0], ids[1]);
+    }
+
+    #[test]
+    fn page_results_keep_input_order_across_uneven_chunks_and_errors() {
+        let pages = [Ok(3), Err("first"), Ok(1), Err("second"), Ok(2)];
+        for workers in [1, 2, 4, 8] {
+            assert_eq!(check_in_order(&pages, workers, |page| *page), pages);
+        }
+        assert!(check_in_order(&pages[..0], 2, |page| *page).is_empty());
+    }
 
     #[test]
     fn inbound_links_ignore_placeholders_and_normalise_local_pages() {
