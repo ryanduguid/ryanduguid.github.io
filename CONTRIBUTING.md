@@ -153,9 +153,11 @@ fails the run; with no drift elsewhere, that leaves the issue as it was. When an
 job of the Monday run fails, the last job opens or comments on an issue titled
 'The weekly source freshness run failed', which the next clean Monday run closes.
 
-The Monday run also keeps one issue open, titled 'Calculator rates are about to run
+The daily run also keeps one issue open, titled 'Calculator rates are about to run
 out', for the limits that `scripts/rate-limits.mjs` finds past or ending in the next
-45 days, with what to read for each. The first run with none due closes it. The
+45 days, with what to read for each. It lists the rate pages whose stated period has
+ended or ends in that window too, and says whether the CSV already holds a later row.
+The first run with none due closes it. The
 script reads each limit from its engine in `assets`. A limit the engine does not
 export goes in its `STATED` list. `scripts/rate-limits.test.mjs` fails when a dated
 limit in `assets`, or a form with years to choose, is in neither. It cannot see a year
@@ -261,7 +263,11 @@ suite reads the row of the page's CSV in force today in Sydney and fails if the
 title lacks that period and value, if the headline or the `/rates/` entry shows
 another value, or if a Source checked date differs from `checked_at`. A row for a
 later period can go in early: the page may state it second, and the check asks for
-it first from the day it starts. After a new row or a recheck,
+it first from the day it starts. For that day and the next 6, a page that still
+agrees throughout with the row before it also passes, so other pull requests and
+the deployment of `main` carry on whilst the prepared change lands. A page that
+mixes the 2 rows fails, and from the eighth day only the row in force passes.
+The daily source-freshness issue above lists the page meanwhile. After a new row or a recheck,
 update the front matter, the page's CSV note and the `/rates/` entry together.
 Last reviewed is this page's editorial check. `date_modified` is the day the
 content last changed; it sets `dateModified`, and the sitemap date matches it.

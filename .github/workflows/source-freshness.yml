@@ -6,8 +6,8 @@ name: source-freshness
 # visitor request ever reaches the GitHub API.
 # A separate job flags newer stable releases for editorial review in a tracking
 # issue; it never rewrites capability descriptions or evaluation references.
-# Each Monday another job lists the calculators whose rates are about to run out,
-# in an issue of its own.
+# Each day another job lists the calculators and rate pages whose rates are about to
+# run out, in an issue of its own.
 # The last job reports a failed weekly run in an issue of its own.
 #
 # GitHub holds pull_request runs raised with GITHUB_TOKEN for a maintainer's
@@ -28,8 +28,9 @@ name: source-freshness
 on:
   schedule:
     - cron: "0 6 * * 1"
-    # The other six days run the release check alone, so a new release is
-    # flagged within a day. The production and stamp jobs skip this schedule.
+    # The other six days run the release check and the rates list alone, so a new
+    # release or a late rate page is flagged within a day. The production and stamp
+    # jobs skip this schedule.
     - cron: "0 6 * * 0,2-6"
   workflow_dispatch:
     inputs:
@@ -432,11 +433,13 @@ jobs:
           chmod +x "$RUNNER_TEMP/site-tools/site-tools"
           "$RUNNER_TEMP/site-tools/site-tools" check_production --check-embed
 
-  # Keeps one issue open that lists the calculator limits past or ending in the
-  # next 45 days: opened when one is due, rewritten whilst any is and closed by the
-  # first run that finds none. A due limit leaves the run green.
+  # Keeps one issue open that lists the calculator limits, and the periods rate pages
+  # state, past or ending in the next 45 days: opened when one is due, rewritten
+  # whilst any is and closed by the first run that finds none. A due limit leaves the
+  # run green. It runs daily because pull requests pass for 7 days after a rate page's
+  # period ends (GRACE_DAYS in scripts/tests/fact_check.rs).
   rate-limits:
-    if: github.ref == 'refs/heads/main' && github.event.schedule != '0 6 * * 0,2-6' && (github.event_name != 'workflow_dispatch' || !inputs.releases_only)
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || !inputs.releases_only)
     timeout-minutes: 5
     runs-on: ubuntu-24.04
     permissions:
@@ -469,7 +472,9 @@ jobs:
           fi
           {
             echo "Each calculator below refuses dates past its limit, or has figures only up to it."
-            echo "Read the official page, update the figures and move the limit. The first Monday run with none due closes this issue."
+            echo "Each rate page below leads with a period that has ended or is about to."
+            echo "Pull requests fail from the eighth day after a rate page's period ends if its next row is in and the page still leads with the old one."
+            echo "Read the official page, update the figures and move the limit. The first daily run with none due closes this issue."
             echo
             cat "$RUNNER_TEMP/limits.md"
             echo

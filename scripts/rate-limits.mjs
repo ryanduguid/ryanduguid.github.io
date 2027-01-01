@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 /* eslint-disable security/detect-object-injection, security/detect-non-literal-fs-filename, security/detect-unsafe-regex, no-unsanitized/method, xss/no-mixed-html -- every key, file name and pattern comes from this repository's own files, and the page text it reads is never shown as HTML */
 
-// The last day each calculator's rates or supported years run to. The weekly source-freshness
-// run keeps one issue open that lists the limits past or ending in the next 45 days.
+// The last day each calculator's rates or supported years run to. The daily source-freshness
+// run keeps one issue open that lists the limits past or ending in the next 45 days, and the
+// rate pages whose stated period is.
 // Run node scripts/rate-limits.mjs [YYYY-MM-DD]: it prints the issue's list, or nothing when no
 // limit is due. scripts/rate-limits.test.mjs fails when a new dated limit in assets is not here.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -146,25 +147,57 @@ export async function limits() {
   return found.sort((a, b) => String(a.until).localeCompare(String(b.until)) || a.page.localeCompare(b.page));
 }
 
+// A page's heading, in its source or the built page.
+const HEADING = /^(?:heading: "|.*<h1>)([^"<]+)/m;
+
 /** The calculator's heading, from the page's source or the built page, and its address on the site. */
 export function pageOf(slug) {
   const hub = ['business-calculators', 'individual-tax'].find(name => existsSync(new URL(`tools/${name}/${slug}/index.html`, root)));
   if (!hub) throw new Error(`No calculator page is named ${slug}.`);
-  const [, heading] = /^(?:heading: "|.*<h1>)([^"<]+)/m.exec(read(`tools/${hub}/${slug}/index.html`));
+  const [, heading] = HEADING.exec(read(`tools/${hub}/${slug}/index.html`));
   return { heading, url: `https://duguid.com.au/tools/${hub}/${slug}/` };
 }
 
 const longDate = date => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
 
-/** The issue's Markdown list of the limits due on a day, or '' when there are none. */
+/** Each rate page with the last day of the period in its title: { until, heading, url, file, csv, next, source }. */
+export function ratePages() {
+  return readdirSync(new URL('rates/', root)).flatMap(slug => {
+    // The announced measures are dated by their Budget, which ends no rate.
+    if (slug === 'announced-not-yet-law' || !existsSync(new URL(`rates/${slug}/index.html`, root))) return [];
+    // The whole table, not one year's copy. The list of rate changes has none.
+    const name = readdirSync(new URL(`rates/${slug}/`, root)).find(entry => entry.endsWith('.csv') && !/-20\d\d-\d\d\.csv$/.test(entry));
+    if (!name) return [];
+    const [file, csv] = [`rates/${slug}/index.html`, `rates/${slug}/${name}`];
+    const page = read(file);
+    const [, month, year, incomeYear] = /(?:^title: "|<title>).*(?:([A-Z][a-z]+) (20\d\d)|(20\d\d-\d\d))\? /m.exec(page);
+    const last = new Date(`1 ${month} ${year} UTC`);
+    const until = incomeYear ? yearEnd(incomeYear) : new Date(last.setUTCMonth(last.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
+    // A row names its period by income year or by a date, after the state if it has one.
+    const rows = [...read(csv).matchAll(/^(AU-\w+,)?(20\d\d-\d\d(?:-\d\d)?),.*?(https:[^,"]+)/gm)]
+      .map(([, state, period, source]) => ({ state, day: period.length === 7 ? `${period.slice(0, 4)}-07-01` : period, source }));
+    const newest = rows.map(row => row.day).sort((a, b) => a.localeCompare(b)).at(-1);
+    const sources = new Set(rows.filter(row => row.state || row.day === newest).map(row => row.source));
+    return [{ until, heading: HEADING.exec(page)[1], url: `https://duguid.com.au/rates/${slug}/`, file, csv,
+      next: newest > until, source: sources.size === 1 ? [...sources][0] : null }];
+  });
+}
+
+/** The issue's Markdown list of the limits and rate pages due on a day, or '' when there are none. */
 export async function dueList(today) {
   const horizon = new Date(Date.parse(today) + NOTICE_DAYS * 86400000).toISOString().slice(0, 10);
-  const due = (await limits()).filter(({ until }) => until && until <= horizon);
-  return due.map(({ until, page, name, file, exported, source = SOURCES[name] ?? SOURCES[page] }) => {
+  const isDue = ({ until }) => until && until <= horizon;
+  const ends = until => `- ${until < today ? 'Ended' : 'Ends'} ${longDate(until)}:`;
+  const calculators = (await limits()).filter(isDue).map(({ until, page, name, file, exported, source = SOURCES[name] ?? SOURCES[page] }) => {
     const { heading, url } = pageOf(page);
-    return `- ${until < today ? 'Ended' : 'Ends'} ${longDate(until)}: [${heading}](${url}), ${exported ? `\`${name}\`` : name}. `
+    return `${ends(until)} [${heading}](${url}), ${exported ? `\`${name}\`` : name}. `
       + `Read ${source ? `[${source[0]}](${source[1]})` : `the sources on [its page](${url})`}, then update \`${file}\`${exported ? '' : ' and `scripts/rate-limits.mjs`'}.\n`;
-  }).join('');
+  });
+  const pages = ratePages().filter(isDue).map(({ until, heading, url, file, csv, next, source }) =>
+    `${ends(until)} [${heading}](${url}), the period this rate page states. `
+      + `${next ? 'The next row is already' : 'No later row is'} in \`${csv}\`. `
+      + `Read ${source ? `[the official source](${source})` : `the sources on [its page](${url})`}, then update \`${file}\`.\n`);
+  return [...calculators, ...pages].join('');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
