@@ -1910,10 +1910,10 @@ test('insurance duty page works its example and South Australia offline', async 
 test('Victorian property taxes page works its example and windfall gains tax offline', async ({ page, context }) => {
   const form = await openOffline(page, context, 'vic-property-taxes');
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('2026 vacant residential land tax: $8,000.00.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('2027 vacant residential land tax: $8,000.00.');
   await form.locator('[name="tax"][value="windfall_gains"]').check();
   await form.getByRole('button', { name: 'Calculate', exact: true }).click();
-  await expect(form.locator('output .result-row--principal')).toHaveText('2026 windfall gains tax: $187,500.00.');
+  await expect(form.locator('output .result-row--principal')).toHaveText('2027 windfall gains tax: $187,500.00.');
 });
 
 // GSTR 2000/24's Bill is the form's default; the bad debt worksheet shows its own fields and the conditions table.

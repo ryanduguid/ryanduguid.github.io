@@ -36,7 +36,7 @@ NSW, Queensland or NT construction: a partial or special exemption applies No Ye
 
 Calculate
 
-NSW construction takes the cost of work including GST, Queensland excluding GST and the NT the total contract price including GST. Every other scheme takes the ordinary wages for the return.
+NSW construction takes the cost of work including GST, Queensland excluding GST and the NT the total contract price including GST. South Australia takes gross remuneration as each scheme defines it, which includes some allowances and leaves out overtime, bonuses and leave loading. Every other scheme takes the ordinary wages for the return.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; Victoria community services; ordinary wages $500,000.00. Board Portable Long Service Authority (Victoria) Levied on Ordinary wages Rate 1.65% Levy payable $8,250.00 Wage-based levies round half up to the cent; NSW construction rounds down to the whole dollar, and Queensland and NT construction round to the nearest dollar with 50 cents rounded down.
 
@@ -51,8 +51,8 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - Construction in Queensland: QLeave: construction and the Building and Construction Industry (Portable Long Service Leave) Act 1991 (Qld), read 24 November 2026.
 - Contract cleaning in Queensland: QLeave: contract cleaning, read 24 November 2026.
 - Community services in Queensland: QLeave: community services, read 24 November 2026.
-- Construction in South Australia: SA Portable Long Service Leave: construction, read 24 November 2026.
-- Community services in South Australia: SA Portable Long Service Leave: community services, read 24 November 2026.
+- Construction in South Australia: SA Portable Long Service Leave: construction, read 29 December 2026.
+- Community services in South Australia: SA Portable Long Service Leave: community services, read 29 December 2026.
 - Construction in Western Australia: MyLeave, read 24 November 2026.
 - Construction in the Australian Capital Territory: levy determination DI2024-12, read 24 November 2026.
 - Security in the Australian Capital Territory: levy determination DI2024-15, read 24 November 2026.
@@ -60,11 +60,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - Contract cleaning in the Australian Capital Territory: levy determinations DI2024-224 and, from 1 January 2027, DI2026-228, read 24 November 2026; industries added on that date: ACT Leave, read 29 December 2026.
 - Construction in Tasmania: TasBuild, read 24 November 2026.
 - Construction in the Northern Territory: NT Build, read 24 November 2026.
-- Supplied by you: the state or territory, the industry scheme, the financial year, the ordinary wages or the project’s cost of work, for Tasmania whether the return was paid on time, and for NSW, Queensland and NT construction whether an exemption applies.
+- Supplied by you: the state or territory, the industry scheme, the financial year, the ordinary wages, gross remuneration or the project’s cost of work, for Tasmania whether the return was paid on time, and for NSW, Queensland and NT construction whether an exemption applies.
 
 ## How the portable LSL levy calculator works
 
-Each state and territory runs portable long service leave schemes for some industries, funded by a levy. The calculator ports the state and territory part of the portable-lsl-levy command of australian-accounting. The construction levies in New South Wales, Queensland and the Northern Territory are on the project’s cost of work: 0.25% from $250,000 in NSW, rounded down to the dollar; 0.575% from $150,000 in Queensland, in 3 parts (0.35% portable leave, 0.1% CSQ training and 0.125% WHSQ), each worked on the exact cost and rounded to the nearest dollar with 50 cents down, as section 72(2) of the Building and Construction Industry (Portable Long Service Leave) Act 1991 (Qld) sets (QLeave’s own guide of $5.75 for every $1,000 or part of $1,000 can come to a few dollars more, and the levy QLeave works out when the work is notified is the amount payable); and 0.1% from $1 million to $5 billion in the NT. Every other scheme is a rate on ordinary wages, rounded half up to the cent: Victoria, South Australia, Western Australia, the ACT and Tasmania for construction, and the community services, contract cleaning and security schemes where they run. Each scheme has the years whose rate was read.
+Each state and territory runs portable long service leave schemes for some industries, funded by a levy. The calculator ports the state and territory part of the portable-lsl-levy command of australian-accounting. The construction levies in New South Wales, Queensland and the Northern Territory are on the project’s cost of work: 0.25% from $250,000 in NSW, rounded down to the dollar; 0.575% from $150,000 in Queensland, in 3 parts (0.35% portable leave, 0.1% CSQ training and 0.125% WHSQ), each worked on the exact cost and rounded to the nearest dollar with 50 cents down, as section 72(2) of the Building and Construction Industry (Portable Long Service Leave) Act 1991 (Qld) sets (QLeave’s own guide of $5.75 for every $1,000 or part of $1,000 can come to a few dollars more, and the levy QLeave works out when the work is notified is the amount payable); and 0.1% from $1 million to $5 billion in the NT. Every other scheme is a rate on ordinary wages, or in South Australia on gross remuneration, rounded half up to the cent: Victoria, South Australia, Western Australia, the ACT and Tasmania for construction, and the community services, contract cleaning and security schemes where they run. Each scheme has the years whose rate was read.
 
 ## What the portable LSL levy calculator does not cover
 
@@ -98,7 +98,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ### Which state construction portable LSL levies are based on project cost rather than wages?
 
-New South Wales charges 0.25% from $250,000 including GST (rounded down to the dollar) and Northern Territory charges 0.1% from $1 million to $5 billion including GST (50 cents down). Queensland charges 0.575% from $150,000 excluding GST in 3 separately rounded parts (0.35% leave, 0.1% CSQ and 0.125% WHSQ, 50 cents down); all other schemes charge ordinary wages rounded half up to the cent.
+New South Wales charges 0.25% from $250,000 including GST (rounded down to the dollar) and Northern Territory charges 0.1% from $1 million to $5 billion including GST (50 cents down). Queensland charges 0.575% from $150,000 excluding GST in 3 separately rounded parts (0.35% leave, 0.1% CSQ and 0.125% WHSQ, 50 cents down); all other schemes charge ordinary wages, or gross remuneration in South Australia, rounded half up to the cent.
 
 ### Does this calculator cover the national Coal LSL levy?
 
@@ -328,7 +328,7 @@ Source: https://duguid.com.au/tools/business-calculators/franking-account/
 
 Free, no sign-up: work out a company’s franking account balance for 2025-26 or 2026-27, its franking deficit tax and offset, the benchmark rule and the franking return’s labels and due date.
 
-Published 20 November 2026. Last checked 19 November 2026.
+Published 20 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -367,7 +367,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - The account: s 205-15 (credits, and the R&D deferral in subsection (4)), s 205-30 (debits), s 205-40, s 205-45 and s 205-50 (franking deficit tax, and refunds received in the 3 months after the year’s end) of the Income Tax Assessment Act 1997, read on the ATO Legal Database 19 November 2026. For deficit tax, a refund that would put the account into deficit or increase the deficit is treated as received just before year end.
 - Distributions and the benchmark rule: s 202-60 and s 202-65 (the maximum franking credit, the distribution over the gross-up rate, and the credit capped at it), s 203-20 to s 203-55 (the exemption, franking periods, the benchmark and the consequences of departing from it) and s 204-70 (significant variations), read on the ATO Legal Database 19 November 2026. A private company’s franking period is its income year; any other entity’s is each half of it. Over-franking tax and the under-franking debit are each the distribution times the percentage differential over the gross-up rate.
 - The offset: s 205-70, read on the ATO Legal Database 19 November 2026. Step 1 takes 30% off the part of the tax attributable to item 1, 2, 3, 5 and 6 debits where it exceeds 10% of the year’s credits; there is no reduction without an item 1, 3, 5 or 6 debit, for a private company in its first year of income tax liability where that liability is at least 90% of the deficit, or under the Commissioner’s determination. The part is taken by the method in section B of the ATO’s instructions. The offset used is the least of it, with any brought forward, and the income tax left after the offsets applied first.
-- The taxes: the New Business Tax System (Franking Deficit Tax) Act 2002 and (Over-franking Tax) Act 2002, section 5 of each, read on the Federal Register of Legislation 19 November 2026. Due dates: s 214-150 and s 214-45. The ordinary deadline is 31 July. When a refund increases deficit tax, a separate return and payment are due 14 days after receipt if no return is outstanding. If an annual return is outstanding and the refund arrives in the 14 days ending on its due date, you can include the refund in that return or lodge a further return within 14 days of receipt.
+- The taxes: the New Business Tax System (Franking Deficit Tax) Act 2002 and (Over-franking Tax) Act 2002, section 5 of each, read on the Federal Register of Legislation 19 November 2026. Due dates: s 214-150 and s 214-45. The ordinary deadline is 31 July. Tax due on a day that is not a business day is payable on the next one (Taxation Administration Act 1953 s 8AAZMB, read 29 December 2026): 31 July 2027 is a Saturday and Monday 2 August 2027 is Picnic Day in the Northern Territory, so tax for 2026-27 is payable by 3 August 2027. When a refund increases deficit tax, a separate return and payment are due 14 days after receipt if no return is outstanding. If an annual return is outstanding and the refund arrives in the 14 days ending on its due date, you can include the refund in that return or lodge a further return within 14 days of receipt.
 - The return: ATO: Franking account tax return 2026 instructions (published 30 May 2026), read 19 November 2026: labels A to F and K, codes S, D, F and P, and the examples the tests check: EKW Ltd (example 4), Salomon Pty Ltd (example 5), RI Pty Ltd (example 2) and XYZ, Dombey, Isanini and Acolmal (section C).
 - Supplied by you: the entity’s kind and corporate tax rate, each event and its type, the R&D part of a refund, each distribution and the credit allocated to it, and the earlier benchmark. Amounts are worked exactly and shown half up to the cent; the return’s whole dollars are not worked out.
 
@@ -465,6 +465,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - (Over-franking Tax) Act 2002: https://www.legislation.gov.au/C2004A00981/latest
 - s 214-150: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/214-150
 - s 214-45: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/214-45
+- Taxation Administration Act 1953 s 8AAZMB: https://www.ato.gov.au/law/view/document?docid=PAC/19530001/8AAZMB
 - ATO: Franking account tax return 2026 instructions: https://www.ato.gov.au/forms-and-instructions/franking-account-tax-return-2026-instructions/instructions-to-complete-the-franking-account-tax-return-2026
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/franking-account/

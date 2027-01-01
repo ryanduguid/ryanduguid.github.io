@@ -9,7 +9,7 @@ import { typedValue } from '../assets/calculator-state.mjs';
 import { cgtParcelsResult } from '../assets/cgt-parcels-page.mjs';
 import { dbIncomeCapFormInput, dbIncomeCapResult } from '../assets/defined-benefit-income-cap.mjs';
 import { essDiscountResult } from '../assets/ess-discount.mjs';
-import { fbtBenefitResult } from '../assets/fbt-benefit-forms.mjs';
+import { fbtBenefitResult, fbtEvResult } from '../assets/fbt-benefit-forms.mjs';
 import { fhssResult } from '../assets/fhss-result.mjs';
 import { fieldErrorMessage, pastedNumber, showKeypads } from '../assets/field-errors.mjs';
 import { foreignPensionFormInput, foreignPensionResult } from '../assets/foreign-pension-upp.mjs';
@@ -246,9 +246,9 @@ const OWN_CALLS = new Map(Object.entries({
   'psi-determination': ({ v, checked }) => c.psiDeterminationResult(v, checked, aud),
   'franking-account': ({ v }) => c.frankingAccountResult(v, aud),
   'defined-benefit-income-cap': ({ v }) => dbIncomeCapResult(v),
-  'fbt-car': ({ v, yes, form }) => c.fbtCar({ method: v('method'), cost: v('cost'), accessories: v('accessories'), reduced: yes('reduced'),
+  'fbt-car': ({ v, yes, form }) => [c.fbtCar({ method: v('method'), cost: v('cost'), accessories: v('accessories'), reduced: yes('reduced'),
     days: v('days'), costs: v('costs'), businessUse: v('business-use'), contribution: v('contribution') },
-  { days: form.dataset.yearDays, type: v('type'), fbtRate: form.dataset.fbtRate }),
+  { days: form.dataset.yearDays, type: v('type'), fbtRate: form.dataset.fbtRate }), fbtEvResult(form, c, { aud, value: v, money: v })],
   'residency-days': ({ v }) => residencyDaysResult(v),
   'trust-loss-tests': ({ v }) => c.trustLossResult(v),
   'salary-dividend': ({ v, yes }) => c.salaryDividendResult({ year: v('year'), profit: v('profit'), baseRate: yes('base-rate'),

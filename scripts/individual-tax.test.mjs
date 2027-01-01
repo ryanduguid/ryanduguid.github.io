@@ -254,7 +254,7 @@ const OUTPUTS = {
     + `${r.proposed_repayment ? `; paid before 1 June ${dollars(r.accumulated_debt_if_paid_before_1_june)}, `
       + `after ${dollars(r.accumulated_debt_if_paid_on_or_after_1_june)}` : ''}`,
   residencyDaysCases: (r) => `${r.days_in_australia} days, ${r.days_needed} needed${r.exception_applies ? ', exception applies' : ''}: ${r.days_183 ? 'met' : 'not met'}`,
-  lodgmentRequiredCases: (r) => (r.lodgment_required ? `Required by ${r.required_by.join(', ')}, due ${longDay(r.due_date)}`
+  lodgmentRequiredCases: (r) => (r.lodgment_required ? `Required by ${r.required_by.join(', ')}`
     : `Not required${r.exceptions_applied.length ? `: ${r.exceptions_applied.join(', ')} applies` : ''}`),
   governmentSuperAmounts: (r) => `Co-contribution ${dollars(r.amounts.co_contribution_paid)}, LISTO ${dollars(r.amounts.listo_paid)}`
     + (r.amounts.spouse_contribution_offset === undefined ? '' : `, spouse offset ${dollars(r.amounts.spouse_contribution_offset)}`),
@@ -932,6 +932,14 @@ test('the take-home and salary packaging results word a study loan, no cover and
   // Type 1 benefits gross up at 2.0802 under s 5B(1F) of the FBTAA: $1,000 is $2,080 to the dollar.
   const packaged = individualResult('salary-packaging', reader('salary-packaging', { 'type-one': '1000' }), aud);
   assert.deepEqual(packaged.rows.find(([label]) => label.startsWith('Type 1')), ['Type 1 benefits grossed up under s 5B(1F), to the dollar', '$2,080.00']);
+});
+
+test('a salary taxed at nil shows no minus sign on the salary packaging and novated lease pages', () => {
+  for (const [page, changes, lines] of [['salary-packaging', { salary: '18000', 'type-two': '0' }, 2], ['novated-lease', { salary: '16000' }, 3]]) {
+    const fields = { ...formDefaults(readInclude(page)), ...changes };
+    const shown = individualResult(page, (name) => fields[name] ?? '', aud).rows.filter(([label]) => /tax, levies and study loan/i.test(label)); // eslint-disable-line security/detect-object-injection -- the name is read from the page's own form
+    assert.deepEqual(shown.map(([, amount]) => amount), Array(lines).fill('$0.00'), page);
+  }
 });
 
 // Fringe Benefits Tax Assessment Act 1986 s 9(2)(a), 'held by the provider or an associate of the provider': the lessor's years do not count.

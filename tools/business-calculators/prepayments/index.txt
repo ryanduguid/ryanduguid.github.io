@@ -32,7 +32,7 @@ Section 82KZME applies to the agreement (a tax shelter arrangement) No Yes
 
 Calculate
 
-Enter the amount and the dates of the services it pays for. The eligible service period starts on the later of the first service day and the day incurred, and runs for at most 10 years.
+Enter the amount and the dates of the services it pays for. Leave out any GST you can claim as a credit. The eligible service period starts on the later of the first service day and the day incurred, and runs for at most 10 years.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; another taxpayer; $24,000.00 business expenditure incurred 1 March 2026 for services from 1 March 2026 to 28 February 2027. Expenditure $24,000.00 Eligible service period, 1 March 2026 to 28 February 2027 365 days Deduction in 2025-26 $8,021.92 Deduction in 2026-27 (243 days) $15,978.08 Apportioned by days of the service period in each year (sections 82KZMA and 82KZMD).
 

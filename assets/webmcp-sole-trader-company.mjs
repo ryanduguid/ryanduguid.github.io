@@ -20,7 +20,8 @@ export function soleTraderCompanyTool(kit, soleTraderCompany, years) {
       + 'a base rate entity or 30%, the rest of the amount taken out as a fully franked dividend with the owner\'s top-up '
       + 'tax, the remainder retained, 15% contributions tax and Division 293 tax). States figures only and recommends no '
       + 'structure. Assumes no other income, private hospital cover and no study loan; leaves out PSI rules, Division 7A, '
-      + 'CGT concessions, state taxes, the cost of running a company and the later tax on retained profit.',
+      + 'CGT concessions, state taxes, the cost of running a company, the later tax on retained profit and the low income '
+      + 'super tax offset, up to $500 back on the contributions tax.',
     inputSchema: record({
       incomeYear: choice([...years].reverse(), `Income year from ${years.at(-1)} to ${years[0]}.`),
       businessProfit: text('cost', 'Business taxable profit before anything is paid to the owner, in AUD.'),

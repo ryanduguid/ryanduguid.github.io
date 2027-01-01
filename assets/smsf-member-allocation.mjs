@@ -130,8 +130,9 @@ function parseAccounts(given, span) {
       age = ageRaw;
       minimumException = excRaw ?? false;
       if (kind === 'transition_to_retirement' && age >= 64) {
-        refuse('smsf_member_allocation.transition_reaches_65', `account ${n}: a member aged ${age} on 1 July reaches 65 during the year `
-          + '(ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet.');
+        refuse('smsf_member_allocation.transition_reaches_65', `account ${n}: a member aged ${age} on 1 July ${age === 64
+          ? 'reaches 65 during the year (ITAA 1997 s 307-80(3)); work the exempt and taxed parts of the year outside this worksheet.'
+          : 'has reached 65, so the TRIS is in the retirement phase (ITAA 1997 s 307-80(3)). Enter it as account_based_pension.'}`);
       }
     }
     const txs = parseTransactions(o.get('transactions'), span);
@@ -446,6 +447,7 @@ function pageRefusal(error, input, aud) {
   if (code === 'smsf_member_allocation.account_invalid' && message.startsWith('account ')) {
     return Object.assign(error, { message: `Write ${message.slice(0, message.indexOf(':'))} as label | kind | opening | age on 1 July | minimum exception, with a kind this page lists and an opening balance of 0 or more, to the cent. Give a whole age from 0 to 150 for a pension only, with yes as the minimum exception where one applies.`, field: 'accounts' });
   }
+  if (message.includes(' on 1 July has reached 65')) return fieldError(`A${message.slice(1)}`, 'accounts');
   if (code === 'smsf_member_allocation.pension_not_whole_year') {
     const label = message.slice(0, message.indexOf(': a pension account must'));
     const opensAtNil = input.accounts.some((a) => a.label === label && Number(a.opening_balance) === 0);

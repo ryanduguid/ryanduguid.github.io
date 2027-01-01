@@ -112,4 +112,4 @@ export function result(value, aud) {
   rows, note: notes.join('. ') };
 }
 
-export const engines = { takeHomePay, payYears: Object.keys(SUPER_GUARANTEE), withholdingSchedule, withholdingCommands: WITHHOLDING_COMMANDS };
+export const engines = { takeHomePay: pagePay, payYears: Object.keys(SUPER_GUARANTEE), withholdingSchedule, withholdingCommands: WITHHOLDING_COMMANDS };

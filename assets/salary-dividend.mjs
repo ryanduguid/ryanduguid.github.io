@@ -140,11 +140,8 @@ function candidates(profit, other, largest, y) {
 /** Cents as dollars. @param {number} value */
 const dollars = (value) => value / 100;
 
-/** The owner's split with the company profit paid out, against all salary, all dividends and the
- * split that keeps the most cash and super after tax, to the dollar of salary. Super counts at its
- * value after tax, though it is preserved until retirement.
- * @param {OwnerPay} pay */
-export function salaryDividend(pay) {
+/** The split, its refusals from the income tax calculator as that gives them. @param {OwnerPay} pay */
+function compared(pay) {
   const y = law(pay.year, pay.baseRate);
   const profit = cents(pay.profit);
   const salary = cents(pay.salary);
@@ -168,20 +165,26 @@ export function salaryDividend(pay) {
     bestSalary: dollars(best.salary), bestKept: dollars(best.kept), bestCash: dollars(best.cash), bestSuper: dollars(best.superNet) };
 }
 
-/** Each amount is within its field's limit, so the owner's income is over the income tax calculator's. The split with
- * no salary is always worked, and its taxable income is the profit and the other income.
- * @param {unknown} error @param {OwnerPay} pay @returns {never} */
-function pageRefusal(error, pay) {
-  if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
-  throw fieldError('Enter a profit and other taxable income that total less than $1,000,000,000.',
-    Number(pay.other) > Number(pay.profit) ? 'other' : 'profit');
+/** The owner's split with the company profit paid out, against all salary, all dividends and the
+ * split that keeps the most cash and super after tax, to the dollar of salary. Super counts at its
+ * value after tax, though it is preserved until retirement.
+ * @param {OwnerPay} pay */
+export function salaryDividend(pay) {
+  try {
+    return compared(pay);
+  } catch (error) {
+    // Each amount is within its own limit, so the owner's income is over the income tax calculator's. The split with
+    // no salary is always worked, and its taxable income is the profit and the other income.
+    if (!(/** @type {Error} */ (error).message.startsWith('Enter a whole number'))) throw error;
+    throw fieldError('Enter a profit and other taxable income that total less than $1,000,000,000.',
+      Number(pay.other) > Number(pay.profit) ? 'other' : 'profit');
+  }
 }
 
 /** The page's result: its inputs sentence, labelled rows and note.
  * @param {OwnerPay} pay @param {(value: number) => string} aud */
 export function salaryDividendResult(pay, aud) {
-  let r;
-  try { r = salaryDividend(pay); } catch (error) { return pageRefusal(error, pay); }
+  const r = salaryDividend(pay);
   const { rate } = SUPER_GUARANTEE[pay.year];
   const notes = ['The split that keeps the most counts super after tax, though it stays in the fund until retirement'];
   if (r.division293) notes.push('Division 293 tax is counted against the super');

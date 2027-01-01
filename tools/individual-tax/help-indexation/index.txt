@@ -24,7 +24,7 @@ Debts and repayments
 
 Debt incurred from 1 January to 30 June a year before Day it was incurred (the census date) Debt incurred from 1 July to 31 December Day it was incurred Voluntary repayment from the earlier 1 June to 31 May Day it was made Compulsory repayments assessed in that period A voluntary repayment you are thinking of making
 
-Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after.
+Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after. The rate for 1 June 2027 comes after the December 2026 CPI and WPI are released; until it is added here, the result compares a planned repayment at an earlier year’s rate.
 
 Calculate
 

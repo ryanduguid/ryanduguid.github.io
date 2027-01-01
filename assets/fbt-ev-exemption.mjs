@@ -10,7 +10,7 @@
 // the first retail sale, not its financial year, and reads one after the FBT year ends as coming after
 // every benefit in it.
 
-import { cents, number } from './money.mjs';
+import { cents, fieldError, number } from './money.mjs';
 
 /** The luxury car tax threshold for fuel-efficient vehicles in whole dollars, by the financial year
  * of the sale: the ATO's 'Luxury car tax rate and thresholds' (last updated 1 June 2026), read
@@ -46,6 +46,15 @@ export function carFirstUseDate(value, ended) {
     throw new Error(`The car was first held and used after 31 March ${ended}, so it gave no car benefit in the FBT year.`);
   }
   return firstUsed;
+}
+
+/** Refuses more days of private use than there are from first use to the end of the FBT year.
+ * @param {number} days @param {string} firstUsed @param {number} ended */
+export function checkDaysFromFirstUse(days, firstUsed, ended) {
+  const most = 1 + (Date.parse(`${ended}-03-31`) - Date.parse(firstUsed)) / 86_400_000;
+  if (days > most) {
+    throw fieldError(`Days available for private use cannot exceed ${most} between first use and 31 March ${ended}.`, 'days');
+  }
 }
 
 /** The financial year, 1 July to 30 June, a date falls in: '2026-27' for 2026-07-01.

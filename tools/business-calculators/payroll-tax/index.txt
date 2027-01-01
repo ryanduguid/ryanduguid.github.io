@@ -8,7 +8,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 
 Free, no sign-up: one employer’s annual payroll tax for 2026-27, compared across all 8 Australian states and territories, each step cited to its Act or revenue office.
 
-Published 17 November 2026. Last checked 24 December 2026.
+Published 17 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -32,8 +32,8 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - South Australia: Schedule 1 of the Payroll Tax Act 2009 (SA) (version 31.3.2026), read 17 November 2026: no tax unless Australian wages are more than $1,500,000; a $600,000 deduction apportioned by SA wages; and 4.95%, phased in from $1,500,000 to $1,700,000 as (Australian wages − $1,500,000) ÷ $200,000 × 4.95% (clause 5(2)). RevenueSA’s guide and rate table cut the phased rate to 2 decimal places; this calculator applies the Act’s rate. Schedule 2 clause 21, read 24 December 2026, disregards the cents of each amount in a formula and of an amount it gives, so the wages drop theirs; the annual deduction is a term of the tax formula, not a formula of its own, so it keeps its cents. The clause can also be read to drop the tax’s cents; this calculator keeps them, a difference of under $1 a charge.
 - Tasmania: Schedule 1 of the Payroll Tax Act 2008 (version current from 1 April 2020), read 17 November 2026, with the State Revenue Office’s 2026-27 rates: 4% on the share of Australian wages from $1,250,000 to $2,000,000 and 6.1% on the share above $2,000,000 (clause 4).
 - Australian Capital Territory: Schedule 1 section 1.5 of the Payroll Tax Act 2011 (republication R20) and the payroll tax determination DI2026-151, in force from 1 July 2026, read 17 November 2026: a $1,750,000 threshold apportioned by ACT wages, and a rate on the whole taxable amount set by total Australian wages, from 6.75% up to $20 million to 8.75% above $150 million.
-- Northern Territory: section 7A and Schedule 1 of the Payroll Tax Act 2009 (NT) as in force at 1 July 2026, read 17 November 2026: a $2,500,000 deduction less $1 for every $2 of Australian wages above it, apportioned by NT wages, and 5.5%, or 6.5% when Australian wages are $100 million or more.
-- Supplied by you: the state or territory, its taxable wages and total Australian wages, in dollars and cents. Except where an Act drops cents, each amount is worked exactly and rounds half up to the cent once, and the payroll tax and the total add the amounts shown, so an amount shown can differ by a cent from the one above it times its rate. Revenue offices that round the deduction to the dollar first can differ by a few cents.
+- Northern Territory: section 7A and Schedule 1 of the Payroll Tax Act 2009 (NT) as in force at 1 July 2026, read 17 November 2026: a $2,500,000 deduction less $1 for every $2 of Australian wages above it, apportioned by NT wages, and 5.5%, or 6.5% when Australian wages are $100 million or more. The tax is rounded down to a multiple of 5 cents: section 27 of the Taxation Administration Act 2007 (NT) (as in force at 1 July 2024), read 29 December 2026.
+- Supplied by you: the state or territory, its taxable wages and total Australian wages, in dollars and cents. Except where an Act drops cents or, in the Northern Territory, rounds the tax down to 5 cents, each amount is worked exactly and rounds half up to the cent once, and the payroll tax and the total add the amounts shown, so an amount shown can differ by a cent from the one above it times its rate. Revenue offices that round the deduction to the dollar first can differ by a few cents.
 
 ## How payroll tax compares by state and territory
 
@@ -75,7 +75,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 24 December 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
+As at 29 December 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -143,6 +143,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payroll Tax Act 2008: https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2008-016
 - payroll tax determination DI2026-151: https://www.legislation.act.gov.au/View/di/2026-151/current/html/2026-151.html
 - Payroll Tax Act 2009 (NT): https://legislation.nt.gov.au/en/Legislation/PAYROLL-TAX-ACT-2009
+- Taxation Administration Act 2007: https://legislation.nt.gov.au/en/Legislation/TAXATION-ADMINISTRATION-ACT-2007
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly or other periodic returns: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax/

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { flag, refuse } from './aa-command.mjs';
+import { flag, longDay, refuse } from './aa-command.mjs';
 import { fieldError } from './money.mjs';
 
 // Whether one individual must lodge their own income tax return for an income year from 2020-21 to
@@ -318,7 +318,17 @@ function seniors(sheet, given, sapto, held) {
 
 /** @typedef {{year: string, lodgment_required: boolean, required_by: string[], exceptions_applied: string[],
  *   due_date: string | null, instrument: {id: string, title: string}, tests: Record<string, string>,
- *   steps: {step: string, finding: string}[], required: string[], applied: string[]}} LodgmentWorked */
+ *   steps: {step: string, finding: string}[], required: string[], applied: string[],
+ *   unnamed: string[]}} LodgmentWorked `unnamed` cites each condition met that no exception names and that is an ATO reason */
+
+/** The conditions met for which the ATO's instructions give this person no reason to lodge, once an exception applies: its
+ * reason for tax withheld or instalments covers Australian residents, and its $416 reason leaves out anyone who received a
+ * listed payment, other than for dividends ('Do you need to lodge a tax return?', 2021 to 2026, read 29 December 2026).
+ * @param {ReturnType<typeof factsOf>} facts @param {string[]} applied */
+function noReason(facts, applied) {
+  return [...(facts.resident.status === 'none' ? ['payg_withheld', 'payg_instalment'] : []),
+    ...(applied.includes('listed_payment') && facts.dividends.cents <= centsOf(416) ? ['under_18'] : [])];
+}
 
 /** Whether a return is required, from the command's input. @param {unknown} given @returns {LodgmentWorked} */
 export function lodgmentRequired(given) {
@@ -347,6 +357,7 @@ export function lodgmentRequired(given) {
     else push(key, 'covered by no provision it names, so it relieves nothing');
   }
   const left = applied.length === 0 ? conditions : [];
+  const lifted = new Set([...held.flatMap(([, names]) => names), ...(applied.length === 0 ? [] : noReason(facts, applied))]);
   if (left.length === 0 && facts.parent) {
     refuse('lodgment_required.child_support_parent',
       'This instrument does not require a return, but a parent liable for or entitled to child support may be required to lodge under the separate instrument for parents for the year; the worksheet does not apply it.');
@@ -354,7 +365,53 @@ export function lodgmentRequired(given) {
   const title = notice ? `Notice of Requirement to Lodge a Return for the Income Year Ended 30 June ${end}`
     : `Taxation Laws (Requirement to Lodge a Return for the ${end} Year) Instrument ${end}`;
   return { year, lodgment_required: left.length > 0, required_by: left.map(cite), exceptions_applied: applied.map(cite),
-    due_date: left.length > 0 ? `${end}-10-31` : null, instrument: { id, title }, tests, steps, required: left, applied };
+    due_date: left.length > 0 ? `${end}-10-31` : null, instrument: { id, title }, tests, steps, required: left, applied,
+    unnamed: conditions.filter((k) => !lifted.has(k)).map((k) => cite(k)) };
+}
+
+/** The due date for a person who lodges their own return, as the days after 31 October: 0, or enough to reach the Monday
+ * after a weekend (the ATO's 'Preparing your tax return' page, read 29 December 2026). @param {number} year its calendar year */
+function daysAfterWeekend(year) {
+  const weekday = new Date(Date.UTC(year, 9, 31)).getUTCDay();
+  if (weekday === 6) return 2;
+  return weekday === 0 ? 1 : 0;
+}
+
+/** The ATO's reason to lodge for a person of whom the instrument asks no return, from 'Do you need to lodge a tax return?' for 2021 to 2026 (read
+ * 29 December 2026): Reason 2 for a person eligible for the seniors and pensioners offset, Reason 3 for anyone else with a
+ * listed payment, or the other reason for a person under 18. The return is in whole dollars, so cents never take an amount
+ * over a limit. @param {string} year @param {Record<string, unknown>} input @param {boolean} listed whether s 7(2) applied
+ * @returns {string | null} */
+function atoReason(year, input, listed) {
+  const [, , limit, , sapto] = /** @type {[string, number, number, boolean, number[]]} */ (INSTRUMENTS.get(year));
+  const over = (/** @type {unknown} */ amount, /** @type {number} */ most) => Math.floor(Number(amount)) > most;
+  // To 2023-24 the ATO's 'more than $21,884' is the instrument's 'less than $21,885' the other way round, and so for rebate income.
+  const under = year < '2024-25' ? 1 : 0;
+  if (input.under_18 && over(input.dividends_and_franking_credits, 416)) {
+    return 'you were under 18 and had more than $416 of dividends or distributions, with franking credits or tax withheld from them';
+  }
+  const senior = /** @type {{rebate_income: string, category: string} | null} */ (input.sapto ?? null);
+  if (senior) {
+    const most = /** @type {number} */ (sapto.at(['single', 'apart', 'together'].indexOf(senior.category))) - under;
+    return over(senior.rebate_income, most) ? `you were eligible for the seniors and pensioners tax offset and your rebate income was more than ${grouped(`$${most}`)}` : null;
+  }
+  const most = limit - under;
+  return listed && over(input.taxable_income, most) ? `you received a listed payment and your taxable income was more than ${grouped(`$${most}`)}` : null;
+}
+
+/** The site's answer, for the page and its agent tool. The command takes an exception that applies to leave no requirement at
+ * all. The ATO's instructions ('Do you need to lodge a tax return? 2026', read 29 December 2026) say to lodge if any of its
+ * reasons applies, such as tax withheld, so the site lifts only the conditions the exception names. The command's refusal
+ * for a child support parent stands only where no condition is left. The ATO can ask for a return where the instrument asks
+ * for none: `atoReason` is then the ATO's reason, in words.
+ * @param {Record<string, unknown>} input @returns {LodgmentWorked & {answer: boolean, due: string | null, atoReason: string | null}} */
+export function lodgmentAnswer(input) {
+  let r = lodgmentRequired({ ...input, child_support_parent: false });
+  if (r.unnamed.length === 0) r = lodgmentRequired(input);
+  const year = Number(r.year.slice(0, 4)) + 1;
+  const late = daysAfterWeekend(year);
+  const answer = r.unnamed.length > 0;
+  return { ...r, answer, atoReason: answer ? null : atoReason(r.year, input, r.applied.includes('listed_payment')), due: answer ? `${year}-${late ? `11-0${late}` : '10-31'}` : null };
 }
 
 /** The command's input from the page's fields. @param {(name: string) => string} value
@@ -386,6 +443,27 @@ const AMOUNT_LABELS = new Map(Object.entries({ 'taxable-income': 'your taxable i
   'under-18-income': 'your income other than from work', 'study-loan-income': 'your income for the study loan test',
   'whm-taxable': 'your taxable income without super or ETP remainders', 'sapto-rebate': 'your rebate income' }));
 
+/** When to lodge, in words. @param {string} due the ISO due date */
+function dueText(due) {
+  if (due.endsWith('-10-31')) return `by ${longDay(due)} if you lodge yourself`;
+  return `by Monday ${longDay(due)} if you lodge yourself, as 31 October is a ${due.endsWith('2') ? 'Saturday' : 'Sunday'}`;
+}
+
+/** Where the ATO asks for a return the instrument does not. @param {string | null} reason */
+const atoNote = (reason) => (reason === null ? '' : `. But the ATO’s instructions say to lodge if ${reason}, so lodge or check with the ATO`);
+
+/** The result's note. @param {ReturnType<typeof lodgmentAnswer>} r */
+function lodgmentNote(r) {
+  const { title } = r.instrument;
+  const exceptions = r.exceptions_applied.join(' and ');
+  if (r.due) {
+    const kept = exceptions ? `. The ${r.exceptions_applied.length === 1 ? 'exception' : 'exceptions'} in ${exceptions} ${r.exceptions_applied.length === 1 ? 'does' : 'do'} not name ${r.unnamed.length === 1 ? 'it' : 'them'}, and the ATO says to lodge if any of its reasons applies` : '';
+    return `You must lodge for ${r.year} under ${r.unnamed.join(', ')} of the ${title}, ${dueText(r.due)}${kept}`;
+  }
+  if (exceptions) return `No return is required under the ${title}: the exception in ${exceptions} applies${atoNote(r.atoReason)}`;
+  return `No condition in the ${title} requires a return${atoNote(r.atoReason) || '; you may still lodge, for example to get a refund of tax withheld'}`;
+}
+
 /** The page's result. @param {(name: string) => string} value @param {(name: string) => boolean} checked */
 export function lodgmentRequiredResult(value, checked) {
   const input = lodgmentFormInput(value, checked);
@@ -401,7 +479,7 @@ export function lodgmentRequiredResult(value, checked) {
   }
   let r;
   try {
-    r = lodgmentRequired(input);
+    r = lodgmentAnswer(input);
   } catch (error) {
     const code = /** @type {{code?: string}} */ (error).code;
     if (code === 'input.amount_invalid' || code === 'input.decimal_unreadable') {
@@ -416,17 +494,11 @@ export function lodgmentRequiredResult(value, checked) {
     throw error;
   }
   const rows = r.steps.map((s) => [s.step, grouped(upper(s.finding))]);
-  rows.push(['Return required', r.lodgment_required ? 'Yes' : 'No']);
-  const due = r.due_date ? `${Number(r.due_date.slice(8))} October ${r.due_date.slice(0, 4)}` : '';
-  const note = r.lodgment_required
-    ? `You must lodge for ${r.year} under ${r.required_by.join(', ')} of the ${r.instrument.title}, by ${due} if you lodge yourself`
-    : r.exceptions_applied.length > 0
-      ? `No return is required under the ${r.instrument.title}: the exception in ${r.exceptions_applied.join(' and ')} applies`
-      : `No condition in the ${r.instrument.title} requires a return; you may still lodge, for example to get a refund of tax withheld`;
+  rows.push(['Return required', r.answer ? 'Yes' : 'No']);
   return {
     inputs: `${r.year}; ${status === 'whole_year' ? 'resident all year' : status === 'part_year'
       ? `resident ${months} ${months === 1 ? 'month' : 'months'}` : 'not a resident'}; taxable income ${grouped(`$${value('taxable-income').trim()}`)}; `
       + `${input.triggers.length} ${input.triggers.length === 1 ? 'condition' : 'conditions'} ticked`,
-    rows, principal: rows.length - 1, note,
+    rows, principal: rows.length - 1, note: lodgmentNote(r),
   };
 }

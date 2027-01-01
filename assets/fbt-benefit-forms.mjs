@@ -6,8 +6,9 @@
 // The year's rate, threshold and days come from the form's data attributes, which the Node
 // tests bind to the ATO's FBT rates and thresholds page as the include cites it.
 
+import { checkDaysFromFirstUse } from './fbt-ev-exemption.mjs';
 import { lafha } from './fbt-lafha-page.mjs';
-import { count } from './money.mjs';
+import { count, fieldError } from './money.mjs';
 
 const PARKING_METHODS = { station: 'commercial parking station method', market: 'market value method',
   average: 'average cost method', register: '12-week register method', spaces: 'spaces method' };
@@ -46,6 +47,17 @@ function parkingRows(r, aud) {
   ];
 }
 
+// What each method reads that opens at 0 and cannot be nil once a benefit was provided. s 39FB(5): the parking period starts
+// and ends on days a space gave a covered employee a benefit.
+const PARKING_NEEDS = new Map([
+  ['average', [['first-fee', 'the lowest all-day fee on the first day with a benefit'], ['last-fee', 'the lowest all-day fee on the last day with a benefit']]],
+  ['register', [['days', 'the days from the first to the last day with a benefit']]],
+  ['spaces', [['employees-start', 'at least 1 employee the election covers at the start of the parking period'],
+    ['employees-end', 'at least 1 employee the election covers at the end of the parking period'],
+    ['spaces-start', 'at least 1 eligible space at the start of the parking period'],
+    ['spaces-end', 'at least 1 eligible space at the end of the parking period'], ['rate', 'the daily rate amount of each space']]],
+]);
+
 function parking(form, calculate, { aud, value, money }) {
   const year = { threshold: form.dataset.threshold, days: form.dataset.yearDays, ended: form.dataset.yearEnded };
   const p = parkingInputs(value);
@@ -55,6 +67,8 @@ function parking(form, calculate, { aud, value, money }) {
     return { ...result, rows: [['Taxable value', aud(0)]], principal: 0,
       note: `No car parking benefit arises: the first business day fee is not more than the $${year.threshold} threshold` };
   }
+  const nil = PARKING_NEEDS.get(p.method)?.find(([name]) => Number(value(name)) === 0);
+  if (nil) throw fieldError(`Enter ${nil[1]}.`, nil[0]);
   const rows = parkingRows(r, aud);
   return { ...result, rows, principal: rows.length - 1, note: parkingNote(p, r, Number(year.ended) - 1) };
 }
@@ -128,11 +142,22 @@ export const RULES = {
   'in-house-residual-other': ['in-house residual other, 75% of the notional value', null],
 };
 
+/** Whether the rule reads the notional value. @param {string} method */
+const readsNotional = (method) => RULES[method][1] === null || method === 'in-house-acquired'; // eslint-disable-line security/detect-object-injection -- the method is 1 of the form's own choices
+
+/** Refuses a nil price or notional value the chosen rule reads: a box left at 0 would leave nothing taxable.
+ * @param {string} method @param {Function} value */
+function requireRuleValues(method, value) {
+  const [, price] = RULES[method]; // eslint-disable-line security/detect-object-injection -- the method is 1 of the form's own choices
+  if (price && Number(value('price')) === 0) throw fieldError(`Enter the ${price} to use this rule.`, 'price');
+  if (readsNotional(method) && Number(value('notional')) === 0) throw fieldError('Enter the notional value to use this rule.', 'notional');
+}
+
 /** The valuation rule's part of a result's inputs line: its name and the figures it reads.
  * @param {string} method @param {Function} money */
 function ruleSummary(method, money) {
   const [name, price] = RULES[method];
-  const notional = price === null || method === 'in-house-acquired' ? `, notional value ${money('notional')}` : '';
+  const notional = readsNotional(method) ? `, notional value ${money('notional')}` : '';
   return `${name}${price ? `, ${price} ${money('price')}` : ''}${notional}`;
 }
 
@@ -164,6 +189,7 @@ function property(_form, calculate, { aud, value, money }) {
   const method = value('method');
   const r = calculate.fbtProperty({ method, price: value('price'), notional: value('notional'), contribution: value('contribution'),
     incomeUse: value('income-use'), contributionDeduction: value('contribution-deduction'), available: value('available') });
+  requireRuleValues(method, value);
   const rows = valueRows(r, [['gross', 'Value before the contribution'], ['contributionApplied', 'Employee contribution applied'],
     ['excess', 'Excess contribution'], ['valueAfterContribution', 'Value after the contribution'],
     ...deductibleRows('Deduction for the contribution applied'), ...IN_HOUSE_ROWS], aud);
@@ -180,6 +206,7 @@ function expensePayment(_form, calculate, { aud, value, money }) {
     contribution: value('contribution'), incomeUse: value('income-use'), portionDeduction: value('portion-deduction'),
     price: value('price'), notional: value('notional'), available: value('available') });
   const external = method === 'external';
+  if (!external) requireRuleValues(method, value);
   const paid = `expenditure ${money('expenditure')}, paid or reimbursed ${money('paid')}, employee contribution ${money('contribution')}`;
   const rows = external
     ? valueRows(r, [['gross', 'Payment or reimbursement'], ['contributionApplied', 'Employee contribution applied'],
@@ -228,6 +255,7 @@ export function fbtEvResult(form, calculate, { aud, value, money }) {
   const e = calculate.fbtEvExemption({ vehicle: kind, currentEmployee: yes('current-employee'), firstUsed: value('first-used'),
     firstSale: value('first-sale'), lctValue: value('lct-value'), otherSupply: yes('other-supply'), ...(hybrid ? { hybrid } : {}) },
   { ended: form.dataset.yearEnded });
+  checkDaysFromFirstUse(Number(value('days')), value('first-used'), Number(form.dataset.yearEnded));
   const commitments = hybrid ? `, ${hybrid.committed ? '' : 'not '}committed before 1 April 2025, ${hybrid.newCommitment ? 'a' : 'no'} new `
     + `commitment since, ${hybrid.exemptBefore ? 'an' : 'no'} exempt car benefit before 1 April 2025` : '';
   return { exempt: e.exempt,

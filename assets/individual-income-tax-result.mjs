@@ -59,6 +59,7 @@ function estimated(input, value) {
   } catch (error) {
     const { message } = /** @type {Error} */ (error);
     if (message.startsWith('Enter the days without hospital cover')) Object.assign(/** @type {Error} */ (error), { field: 'uncovered' });
+    if (message.startsWith('Enter the days you were not a resident')) Object.assign(/** @type {Error} */ (error), { field: 'non-resident-days' });
     if (message.startsWith('The sole parent days must')) Object.assign(/** @type {Error} */ (error), { field: 'zone-sole-days' });
     if (message.startsWith('Continuous residence and the first day apply only with days')) {
       Object.assign(/** @type {Error} */ (error), { field: value('zone-continuous') === 'yes' ? 'zone-continuous' : 'zone-first-day' });

@@ -22,8 +22,8 @@ import { fhss } from '../assets/fhss-result.mjs';
 import { workExpenses, workExpensesYears } from '../assets/work-expenses-result.mjs';
 import { governmentSuperAmounts, governmentSuperYears } from '../assets/government-super-result.mjs';
 import { PENSION_MINIMUM_YEARS, pensionMinimum } from '../assets/pension-minimum.mjs';
-import { MAX_PERIODS, RESIDENCY_YEARS, residencyDays } from '../assets/residency-days.mjs';
-import { LODGMENT_YEARS, STATED, lodgmentRequired } from '../assets/lodgment-required.mjs';
+import { MAX_PERIODS, RESIDENCY_YEARS, daysOutside, residencyDays } from '../assets/residency-days.mjs';
+import { LODGMENT_YEARS, STATED, lodgmentAnswer, lodgmentRequired } from '../assets/lodgment-required.mjs';
 import { HELP_INDEXATION_YEARS, MAX_ENTRIES, helpIndexation } from '../assets/help-indexation.mjs';
 import { CAUSES, ESS_YEARS, MAX_INTERESTS, essDiscount } from '../assets/ess-discount.mjs';
 import { ATO_TABLE_5, CHARGE_YEARS, RELEASE_YEARS, excessContributions } from '../assets/excess-contributions.mjs';
@@ -503,8 +503,8 @@ const individual = {
   ...governmentSuperTools({ governmentSuperAmounts, governmentSuperYears }),
   ...pensionMinimumTools({ pensionMinimum, PENSION_MINIMUM_YEARS }),
   ...transferBalanceTools({ ATO_TABLE_5, CHARGE_YEARS, GIC_TABLE_END, RELEASE_YEARS, TBA_KINDS, TBA_YEARS, dayOf, excessContributions, label, transferBalance, yearOf }),
-  ...residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, residencyDays }),
-  ...lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentRequired }),
+  ...residencyDaysTools({ MAX_PERIODS, RESIDENCY_YEARS, daysOutside, residencyDays }),
+  ...lodgmentRequiredTools({ LODGMENT_YEARS, STATED, lodgmentAnswer }),
   ...dbIncomeCapTools({ DB_INCOME_CAP_YEARS, definedBenefitIncomeCap }),
   ...foreignPensionTools({ FOREIGN_PENSION_YEARS, foreignPensionUpp }),
   ...scholarshipTools({ SCHOLARSHIP_YEARS, PAYMENT_TYPES, COMMONWEALTH_PAYMENTS, scholarshipExemption }),
@@ -582,7 +582,8 @@ test('income tax tool works a part-year resident with the pro-rated threshold an
   await assert.rejects(tool.execute({ ...base, residency: 'resident', partYear }), /partYear with residency part-year only/);
   await assert.rejects(tool.execute({ ...base, incomeYear: '2023-24', partYear }), /covers 2024-25 to 2026-27/);
   await assert.rejects(tool.execute({ ...base, studyLoan: true, partYear }), /full-year resident only/);
-  await assert.rejects(tool.execute({ ...base, partYear: { ...partYear, nonResidentDays: 357 } }), /from 0 to 356/);
+  await assert.rejects(tool.execute({ ...base, partYear: { ...partYear, nonResidentDays: 357 } }), /from 88 to 356/);
+  await assert.rejects(tool.execute({ ...base, partYear: { ...partYear, nonResidentDays: 87 } }), /from 88 to 356/);
   assert.doesNotMatch(tool.description, /a part-year residency,/);
 });
 
@@ -2031,6 +2032,10 @@ test('FBT return and instalment tools send the engines each stated input and ret
   const { entertainment: _, ...taxableBenefit } = benefits[0];
   const plain = await ret.execute({ yearEnded: '2026', benefits: [taxableBenefit] });
   assert.equal(plain.employerKind, 'taxable');
+  for (const label of ['23C', '23D', '23J']) {
+    await assert.rejects(ret.execute({ yearEnded: '2027', benefits: [{ ...taxableBenefit, label }] }), new RegExp(`gstType must be type_2 for ${label}:`));
+  }
+  assert.equal((await ret.execute({ yearEnded: '2027', benefits: [{ ...taxableBenefit, label: '23C', gstType: 'type_2' }] })).employerKind, 'taxable');
   const inst = tools['fbt-instalment'];
   // The command's own case (tests/fbt_instalment.rs): a $8,000 estimate at quarter 2 is $4,000 due, less $5,000 already paid,
   // so nil at 6A and $1,000 at 6B.
@@ -2780,6 +2785,11 @@ test('pension minimum tool covers full years, pro-rating, 1 June nil and leap ye
   assert.equal(full.maximumPayment, null);
   const ttr = await tool.execute({ incomeYear: '2025-26', accountBalance: '400000', age: 62, startDate: '2026-01-01', transitionToRetirement: true });
   assert.deepEqual([ttr.minimumPayment, ttr.maximumPayment], ['7930.00', '40000.00']);
+  // Reaching 65 ends the 10% maximum (SISR reg 6.01(2) and Schedule 1 item 106).
+  const maximumAt = async (age) => (await tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age, transitionToRetirement: true })).maximumPayment;
+  assert.deepEqual([await maximumAt(64), await maximumAt(65), await maximumAt(66)], ['60000.00', null, null]);
+  assert.equal((await tool.execute({ incomeYear: '2026-27', accountBalance: '600000', age: 60 })).maximumPayment, null);
+  assert.match(confirmed.description, /maximumPayment is null at 65 or over/);
   assert.doesNotThrow(() => JSON.stringify(full));
   const thavi = await tool.execute({ incomeYear: '2024-25', accountBalance: '250000', age: 66, startDate: '2025-01-01' });
   assert.deepEqual([thavi.daysCounted, thavi.clause, thavi.minimumBeforeRounding, thavi.minimumPayment], [181, 'cl 3', '6198.63', '6200.00']);
@@ -2867,6 +2877,12 @@ test('residency day count tool counts broken periods, leap years and the excepti
   const leap = await tool.execute({ incomeYear: '2023-24', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
     periods: [{ arrival: '2023-01-01', departure: '2023-12-31' }, { arrival: '2023-12-01', departure: '2023-12-31' }] });
   assert.deepEqual([leap.daysInYear, leap.daysNeeded, leap.daysInAustralia, leap.test183Met], [366, 184, 184, true]);
+  assert.deepEqual([page.daysOutsideYearNotCounted, leap.daysOutsideYearNotCounted], [0, 181]);
+  await assert.rejects(tool.execute({ incomeYear: '2024-25', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
+    periods: [{ arrival: '2024-07-01', departure: '2024-07-02' }, { arrival: '2025-07-01', departure: '2025-09-30' }] }),
+  { message: 'Period 2 falls outside 2024-25 (1 July 2024 to 30 June 2025): check the dates or the income year.' });
+  await assert.rejects(tool.execute({ incomeYear: '2024-25', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
+    periods: [{ arrival: '2024-06-01', departure: '2024-06-30' }] }), /Period 1 falls outside 2024-25/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
     periods: [{ arrival: '2026-01-02', departure: '2026-01-01' }] }), /ends before it starts/);
   await assert.rejects(tool.execute({ incomeYear: '2025-26', usualPlaceOfAbodeOutsideAustralia: false, intendsToTakeUpResidence: false,
@@ -3121,7 +3137,7 @@ test('SMSF tax, trading stock, prepaid expenses and alcohol excise tools return 
     incurred: '2026-03-01', serviceStart: '2026-03-01', serviceEnd: '2027-02-28' });
   assert.deepEqual([prepaid.treatment, prepaid.deductionThisYear, prepaid.deductionLaterYears, prepaid.eligibleServicePeriod.days],
     ['apportioned_82kzmd', '8021.92', '15978.08', 365]);
-  const excise = await tools['alcohol-excise'].execute({ financialYear: '2026-27', lines: [
+  const excise = await tools['alcohol-excise'].execute({ financialYear: '2026-27', remissionUsedThisYear: '0', lines: [
     { date: '2026-09-01', product: 'beer', volumeLitres: '5000', strengthPercent: '4.8', containerLitres: '50' },
     { date: '2026-10-15', product: 'spirit', volumeLitres: '400', strengthPercent: '40', remission: true }] });
   assert.deepEqual([excise.exciseDuty, excise.netDuty, excise.amounts.remission, excise.returnLines.map((line) => line.subitem)],
@@ -3267,11 +3283,17 @@ test('lodgment tool applies the threshold, the exceptions and the due date, and 
     [false, [], null, 'https://duguid.com.au/tools/individual-tax/lodgment-required/']);
   const over = await tool.execute({ ...base, taxableIncome: '18200.01' });
   assert.deepEqual([over.lodgmentRequired, over.requiredBy, over.dueDate, over.instrument.id],
-    [true, ['subparagraph 6(3)(a)(i)'], '2026-10-31', 'F2026L00618']);
+    [true, ['subparagraph 6(3)(a)(i)'], '2026-11-02', 'F2026L00618']);
   assert.doesNotThrow(() => JSON.stringify(over));
   // 2021-22 Notice: a listed payment with taxable income under $21,885 relieves Table B.
   const listed = await tool.execute({ ...base, incomeYear: '2021-22', taxableIncome: '21884.99', listedPaymentOtherAssessableIncome: true });
-  assert.deepEqual([listed.lodgmentRequired, listed.exceptionsApplied], [false, ['Table K item (1)']]);
+  assert.deepEqual([listed.lodgmentRequired, listed.exceptionsApplied, listed.atoReason], [false, ['Table K item (1)'], null]);
+  // The ATO's Reason 3 asks for a return above the limit, though the instrument excuses a person with no other assessable income.
+  const only = await tool.execute({ ...base, taxableIncome: '30000', listedPaymentOtherAssessableIncome: false });
+  assert.deepEqual([only.lodgmentRequired, only.dueDate, only.atoReason], [false, null, 'you received a listed payment and your taxable income was more than $22,575']);
+  // The tool answers as the page does: tax withheld is not a condition that Table K names, and 31 October 2021 was a Sunday.
+  const withheld = await tool.execute({ ...base, incomeYear: '2020-21', taxableIncome: '20000', listedPaymentOtherAssessableIncome: true, conditions: ['payg_withheld'] });
+  assert.deepEqual([withheld.lodgmentRequired, withheld.requiredBy, withheld.dueDate], [true, ['Table A item (1)'], '2021-11-01']);
   const part = await tool.execute({ ...base, residency: 'part_year', monthsResident: 5, taxableIncome: '15439.01', conditions: ['business'] });
   assert.deepEqual(part.requiredBy, ['paragraph 6(2)(f)', 'subparagraph 6(3)(a)(ii)']);
   await assert.rejects(tool.execute({ ...base, incomeYear: '2026-27', taxableIncome: '1' }), /incomeYear does not match/);

@@ -668,7 +668,10 @@ function initialiseCalculators({
       button.className = 'calc-utility-btn';
       button.textContent = clear ? 'Clear all inputs' : 'Reload the example';
       button.addEventListener('click', () => {
-        if (addressHoldsScenario()) history.replaceState(history.state, '', location.pathname + location.search);
+        if (addressHoldsScenario()) {
+          history.replaceState(history.state, '', location.pathname + location.search);
+          heldScenario = location.hash;
+        }
         delete form.dataset.scenarioYearLocked;
         form.reset();
         for (const control of form.elements) {

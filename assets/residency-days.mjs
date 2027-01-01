@@ -170,9 +170,10 @@ function checkOneDateRows(rows, first, last) {
   }
 }
 
-/** The distinct days entered outside the year; refuses a period with no day in it. Runs after the command has
- * accepted every date. @param {ReturnType<typeof formRows>} rows @param {number} first @param {number} last @param {string} year */
-function daysOutside(rows, first, last, year) {
+/** The distinct days entered outside the result's year; refuses a period with no day in it. Runs after the command has
+ * accepted every date. @param {{n: number, period: {from: string, to: string}}[]} rows @param {ReturnType<typeof residencyDays>} r */
+export function daysOutside(rows, { year, income_year: { first_day: firstDay, last_day: lastDay } }) {
+  const [first, last] = [/** @type {number} */ (dayOf(firstDay)), /** @type {number} */ (dayOf(lastDay))];
   const outside = new Set();
   for (const { n, period } of rows) {
     const [from, to] = [/** @type {number} */ (dayOf(period.from)), /** @type {number} */ (dayOf(period.to))];
@@ -208,7 +209,7 @@ export function residencyDaysResult(value) {
     throw error;
   }
   const [first, last] = [/** @type {number} */ (dayOf(r.income_year.first_day)), /** @type {number} */ (dayOf(r.income_year.last_day))];
-  const dropped = daysOutside(rows, first, last, year);
+  const dropped = daysOutside(rows, r);
   const t = r.tests;
   const reached = t.days_in_australia >= t.days_needed;
   const table = [['Days in Australia in the income year', `${t.days_in_australia} of ${r.income_year.days}`],

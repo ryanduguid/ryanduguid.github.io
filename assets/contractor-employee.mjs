@@ -76,6 +76,15 @@ const superGuarantee = (earnings, sg) => nearest(Math.min(earnings, sg.cap * 100
  * more than half the fee. Payroll tax and workers compensation are the stated rates on the stated wages.
  * @param {Engagement} e */
 export function contractorEmployee(e) {
+  try {
+    return bothSides(e);
+  } catch (error) {
+    throw refusal(/** @type {Error} */ (error), e);
+  }
+}
+
+/** Both sides, their refusals as each engine gives them. @param {Engagement} e */
+function bothSides(e) {
   if (!CONTRACTOR_YEARS.includes(e.year)) throw new Error('Choose an income year from 2021-22 to 2026-27.');
   const unanswered = QUESTIONS.find(([field]) => typeof Reflect.get(e, field) !== 'boolean');
   if (unanswered) throw new Error(unanswered[1]);
@@ -186,14 +195,14 @@ export function section12Note(r) {
     + 'The super guarantee is still owed if the person is an employee in the ordinary meaning';
 }
 
-/** How a sole trader engine's refusal starts, the field to mark and the page's words, as the engine's name another form's entries. */
+/** How a sole trader engine's refusal starts, the field to mark and this calculator's words, as the engine's name another form's entries. */
 const FIELD_REFUSALS = [
   ['Enter business expenses', 'expenses', 'Enter business expenses no more than the contractor’s fee for the year: a loss is not worked here.'],
   ['Enter other deductions and super', 'own-super', 'Enter the contractor’s own super no more than the fee less the business expenses.'],
 ];
 
 /** A refusal with the field to mark. @param {Error} error @param {Engagement} input */
-function pageRefusal(error, input) {
+function refusal(error, input) {
   const { message } = error;
   if (message.startsWith('Enter leave of fewer')) {
     return fieldError(message, Number(input.otherLeave) > Number(input.annualLeave) ? 'other-leave' : 'annual-leave');
@@ -211,12 +220,7 @@ function pageRefusal(error, input) {
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function contractorEmployeeResult(value, aud) {
   const input = contractorFormInput(value);
-  let r;
-  try {
-    r = contractorEmployee(input);
-  } catch (error) {
-    throw pageRefusal(/** @type {Error} */ (error), input);
-  }
+  const r = contractorEmployee(input);
   const hours = r.hoursWorked.toLocaleString('en-AU', { maximumFractionDigits: 2 });
   const signed = (/** @type {number} */ n) => (n < 0 ? `-${aud(-n)}` : aud(n));
   const gstLabel = { none: 'Contractor: GST, none as not registered', cost: 'Contractor: GST, not claimable',

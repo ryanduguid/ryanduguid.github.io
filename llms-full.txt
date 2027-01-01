@@ -14178,7 +14178,7 @@ Closing pool balance for the previous year (AUD) Cost of low-cost assets allocat
 
 Calculate
 
-Enter each pool amount after applying the taxable use percentage or taxable purpose proportion. The days for capital works run from the later of 1 July and the day construction began, to 30 June: 365, or 366 in 2023-24.
+Enter each pool amount after applying the taxable use percentage or taxable purpose proportion, leaving out any GST you can claim as a credit. The days for capital works run from the later of 1 July and the day construction began, to 30 June: 365, or 366 in 2023-24.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26 low-value pool; previous closing pool balance $5,000.00, low-cost assets $594.00, low-value assets $0.00, second element costs $0.00, termination values $0.00. Decline for low-cost assets and second elements, at 18.75% $111.38 Decline for the pool and low-value assets, at 37.5% $1,875.00 Decline in value, the deduction $1,986.38 Closing pool balance before disposals $3,607.62 Closing pool balance $3,607.62 The decline is rounded to the cent once, after its 2 parts are added.
 
@@ -14325,7 +14325,7 @@ A small business entity has aggregated turnover under $10 million and has chosen
 
 The limits turn on the dates: the asset is written off in the income year it is first used or installed ready for use, and some limits apply only to an asset first acquired after a budget’s 7.30 pm announcement. Where the limit turns on acquisition after a budget, an asset acquired on that budget day itself (12 May 2015, 2 April 2019 or 6 October 2020) is refused, as the calculator takes dates, not times.
 
-The cost is the asset’s whole cost, less any GST credit you can claim; it must be less than the limit. The deduction is the cost times the share of use for a taxable purpose. An asset at or above the limit goes into the small business pool, or for other entities is depreciated under Division 40.
+The cost is the asset’s whole cost; it must be less than the limit. Leave out any GST you can claim as a credit; include GST you cannot claim. The deduction is the cost times the share of use for a taxable purpose. An asset at or above the limit goes into the small business pool, or for other entities is depreciated under Division 40.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; a small business entity using simplified depreciation; first acquired 18 November 2025, first used 18 November 2025; cost $6,800.00, taxable use 80%. Taxable purpose proportion of the cost $5,440.00 Instant asset write-off deduction $5,440.00 Cost limit less than $20,000.00 IT(TP)A 1997 s 328-180(4)(d): less than $20,000 for an asset first acquired from 7.30 pm on 12 May 2015 and first used or installed ready for use from 1 July 2023 to 30 June 2026.
 
@@ -18691,7 +18691,7 @@ Calculate
 
 Choose the tax and fill in its own questions; the others are not used. For windfall gains tax, give each title the rezoning rezoned; leave unused titles blank.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no. Rate 1% of the capital improved value 2026 vacant residential land tax $8,000.00 Land Tax Act 2005 (Vic) ss 19(1A), 34A, 37A and 35(3)(b)(i): 1% of the capital improved value, the land not liable in the preceding tax year.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no. Rate 1% of the capital improved value 2027 vacant residential land tax $8,000.00 Land Tax Act 2005 (Vic) ss 19(1A), 34A, 37A and 35(3)(b)(i): 1% of the capital improved value, the land not liable in the preceding tax year.
 
 ## Sources applied
 
@@ -18720,7 +18720,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-For the 2026 tax year, vacant residential land tax on a vacant home with a capital improved value of $800,000, not liable in the previous tax year or the one before, is $8,000. The calculator above opens on this case.
+For the 2027 tax year, vacant residential land tax on a vacant home with a capital improved value of $800,000, not liable in the previous tax year or the one before, is $8,000. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -18733,10 +18733,10 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Victorian property taxes calculator
 
 Case | Inputs | Result
-Vacant residential land tax in the first liable year: 1% | 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no | Total $8,000.00
+2027 vacant residential land tax in the first liable year: 1% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no | Total $8,000.00
 Vacant residential land tax, liable in both earlier years: 3% | 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: yes | Total $24,000.00
 Windfall gains tax on a $400,000 uplift: 62.5% over $100,000 | 2026 windfall gains tax; $1,000,000.00 to $1,400,000.00 | Total $187,500.00
-2027 vacant residential land tax in the first liable year: 1% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no | Total $8,000.00
+Vacant residential land tax in the first liable year: 1% | 2026 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: no; the one before: no | Total $8,000.00
 2027 vacant residential land tax in the second liable year: 2% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: no | Total $16,000.00
 2027 vacant residential land tax from the third liable year: 3% | 2027 vacant residential land tax; capital improved value $800,000.00; vacant home; liable in the preceding tax year: yes; the one before: yes | Total $24,000.00
 2027 vacant residential land tax on undeveloped residential land: 1% | 2027 vacant residential land tax; capital improved value $800,000.00; undeveloped; undeveloped land | Total $8,000.00
@@ -19010,7 +19010,7 @@ Source: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
 Free, no sign-up: stamp duty (transfer duty) on residential, farm or commercial land in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
 
-Published 15 November 2026. Last checked 23 December 2026.
+Published 15 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -19048,7 +19048,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - South Australia: RevenueSA: rate of stamp duty on conveyances, read 15 November 2026.
 - Tasmania: State Revenue Office: rates of duty payable on or after 21 October 2013, read 15 November 2026.
 - Australian Capital Territory: Table 2 of the ACT duty determination DI2026-155, in force from 1 July 2026, read 15 November 2026.
-- Northern Territory: Schedule 1, clause 1(2) of the Stamp Duty Act 1978 as in force at 27 November 2026, read 23 December 2026.
+- Northern Territory: Schedule 1, clause 1(2) of the Stamp Duty Act 1978 as in force at 27 November 2026, read 23 December 2026. The duty is rounded down to a multiple of 5 cents: section 27 of the Taxation Administration Act 2007 (NT) (as in force at 1 July 2024), read 29 December 2026.
 - First home buyers in New South Wales: Revenue NSW: First Home Buyers Assistance Scheme, contracts from 1 July 2023, the NSW Government’s reduced rate table for 2026-27 and Revenue NSW’s First Home Buyers Assistance calculator, read 16 November 2026.
 - First home buyers in Victoria: section 57JA of the Duties Act 2000, version 141 from 24 June 2026, and the State Revenue Office: first home buyer duty exemption or concession, read 16 November 2026.
 - First home buyers in Queensland: Queensland Revenue Office: home concession rates, the first home concession for contracts from 9 June 2024 and the first home (new home) concession from 1 May 2025, read 16 November 2026.
@@ -19057,7 +19057,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - First home buyers in Tasmania: State Revenue Office: first home buyers of established homes duty relief, not available for transactions settling after 30 June 2026, read 16 November 2026.
 - Home buyers in the Australian Capital Territory: ACT Revenue Office: about the Home Buyer Concession Scheme, transaction dates from 1 July 2026, read 16 November 2026.
 - First home buyers in the Northern Territory: NT Government: home owner assistance, grants and the house and land package exemption only, read 16 November 2026.
-- Supplied by you: the dutiable value, in whole dollars. A fraction of a cent rounds half up, and in New South Wales the first home concession rounds to the cent before it comes off, as Revenue NSW’s calculator does; no revenue office’s rounding of the amount it assesses is applied.
+- Supplied by you: the dutiable value, in whole dollars. A fraction of a cent rounds half up, except that Victoria’s duty goes to the nearest dollar and the Northern Territory’s down to a multiple of 5 cents, as their Acts say. In New South Wales the first home concession rounds to the cent before it comes off, as Revenue NSW’s calculator does. No other rounding by a revenue office is applied.
 - Foreign purchaser surcharge on residential property in New South Wales, 9%: Revenue NSW: surcharge purchaser duty, checked 14 December 2026.
 - Foreign purchaser surcharge on residential property in Victoria, 8%: State Revenue Office: foreign purchaser additional duty, checked 14 December 2026.
 - Foreign purchaser surcharge on residential property in Queensland, 8%: Queensland Revenue Office: additional foreign acquirer duty, checked 14 December 2026.
@@ -19136,7 +19136,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 23 December 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
+As at 29 December 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -19219,6 +19219,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - State Revenue Office: rates of duty: https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty
 - ACT duty determination DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
+- Taxation Administration Act 2007: https://legislation.nt.gov.au/en/Legislation/TAXATION-ADMINISTRATION-ACT-2007
 - Revenue NSW: First Home Buyers Assistance Scheme: https://www.revenue.nsw.gov.au/grants-schemes/assistance-scheme
 - NSW Government’s reduced rate table: https://www.nsw.gov.au/housing-and-construction/buying-and-selling-property/home-buying-assistance/first-home-buyers-assistance-scheme
 - First Home Buyers Assistance calculator: https://www.apps09.revenue.nsw.gov.au/erevenue/calculators/fhba.php
@@ -20030,7 +20031,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - Invalid and invalid carer tax offset: Subdivision 61-A of the Income Tax Assessment Act 1997 (Compilation No. 268), read 22 November 2026, with the amounts the ATO publishes in its T5 instructions for each year, such as T5 Invalid and invalid carer 2026 (last updated 30 May 2026): $2,816, $2,833, $2,943, $3,152, $3,300 and $3,396 for 2020-21 to 2025-26, or for part of the year the days times $7.72, $7.76, $8.06, $8.61, $9.04 or $9.30. There is no offset when your adjusted taxable income for offsets, with that of a spouse who is not the dependant, is more than the Family Tax Benefit Part B limit of $100,000, $100,900, $104,432, $112,578, $117,194 or $120,007 (section 61-20). The offset falls by $1 for every $4 of the dependant’s adjusted taxable income over $282 (section 61-45), and is nil below $1. The 2026-27 Family Tax Benefit Part B income limit is $124,327 (indexed from 1 July 2026), but the 2026-27 indexed offset amount (section 61-30) had not been published when checked on 18 December 2026, so that year is refused.
 - Zone and overseas forces tax offsets: sections 79A and 79B of the Income Tax Assessment Act 1936 (Compilation No. 193) and Division 961 of the Income Tax Assessment Act 1997, read 22 November 2026, with the ATO’s worksheets in T4 Zone or overseas forces 2026 (last updated 30 May 2026): $1,173 plus 50% of the relevant rebate amount in a special area, $338 plus 50% in Zone A, $57 plus 20% in Zone B and $338 plus 50% for overseas forces. The relevant rebate amount is the invalid and invalid carer tax offset worked out above plus notional offsets of $376 for each full-time student under 25 and the oldest other child under 21, $282 for each further child, and $1,607 for a sole parent, each for part of the year by its days and each dependant’s reduced by $1 for every $4 of their adjusted taxable income over $282. Dependant notional tax offsets require the claimant to be an Australian resident (section 961-5(1)(b) of the 1997 Act), so they are refused for a full-year foreign resident and for a working holiday maker, whom this calculator takes as a foreign resident. You are a resident of the area with more than one-half of the year there, or under section 79A(3B) with days from the year before or from a year 2 to 4 years back; the offset is reduced by any remote area allowance. Overseas service for more than one-half of the year gives the full amount, and otherwise the full amount times the days over 183. The result has no cents. A 2023-24 year of 366 days needs 184 days where the ATO says 183, so 183 days in that year is refused, as is a year 5 years back, which the Act and the ATO’s example read differently. The ATO’s Australian zone list (last updated 1 July 2026) names places in each zone.
 - Foreign income tax offset: sections 770-10, 770-70, 770-75 and 770-80 of the Income Tax Assessment Act 1997 (Compilation No. 268, and No. 210 for 2020-21, which reads the same), read 22 November 2026, with the ATO’s legal database text of section 770-75: the foreign income tax that counts, up to a limit of $1,000, or of the greater of $1,000 and the income tax payable less the income tax payable without foreign-source income and its deductions, each before tax offsets and with the Medicare levy and surcharge, plus the tax on non-assessable non-exempt income (section 770-80). The tax above the limit is lost: it is not refunded or carried forward (section 63-10(1) item 22). The worked limit takes this estimate’s taxable income at the year’s resident rates, with its Medicare levy and surcharge, as the ATO’s Guide to foreign income tax offset rules for 2024, 2025 and 2026 does in its Examples 16 and 17; earlier years need the stated figures. A part-year resident’s tax-free threshold under the Income Tax Rates Act 1986 (section 18 and section 20, with the ATO’s examples for newcomers and people leaving) is reduced, so the worked limit, which uses the full-year threshold, is not offered for a part-year resident: give the stated figures instead.
-- Part-year resident, 2024-25 to 2026-27: sections 16, 18 and 20(1) of the Income Tax Rates Act 1986 (Compilation No. 66): with a part-year residency period the tax-free threshold is $13,464 plus $4,736 times the months in which you were a resident over 12, kept exact, and an eligible pensioner keeps $18,200 (section 18(2)(a)); the other rate thresholds do not change. The ATO’s Tax-free threshold for newcomers to Australia (last updated 3 June 2026), read 26 November 2026, gives John, a resident from 17 April, 3 months and $14,648, as this calculator does. The low income tax offset applies in full to a person resident at any time in the year (section 61-110(1)(a) of the Income Tax Assessment Act 1997). The Medicare levy is reduced by its share for each day you were not a resident: a non-resident is a prescribed person (section 251U(1)(d) of the Income Tax Assessment Act 1936, a whole day under section 251U(3)) and section 9(1) of the Medicare Levy Act 1986 reduces the levy for those days. Checked: the threshold, tax, offset, levy and total agree with the australian-accounting commands resident-tax and personal-tax-estimate on 346 part-year cases, each case of their part-year tests that the page can express among them, and every refusal. Not worked out for a part-year resident: the Medicare levy surcharge, a study loan repayment, the private health insurance rebate, the worked foreign income tax offset limit, a dependant who was not a prescribed person on a non-resident day, or a year before 2024-25. Eligible pensioner (section 16): paid a taxable pension, allowance or benefit under the Social Security Act 1991 (other than Youth Allowance, JobSeeker Payment or Special Benefit), the Veterans’ Entitlements Act 1986 or the Military Rehabilitation and Compensation Act 2004.
+- Part-year resident, 2024-25 to 2026-27: sections 16, 18 and 20(1) of the Income Tax Rates Act 1986 (Compilation No. 66): with a part-year residency period the tax-free threshold is $13,464 plus $4,736 times the months in which you were a resident over 12, kept exact, and an eligible pensioner keeps $18,200 (section 18(2)(a)); the other rate thresholds do not change. The ATO’s Tax-free threshold for newcomers to Australia (last updated 3 June 2026), read 26 November 2026, gives John, a resident from 17 April, 3 months and $14,648, as this calculator does. The low income tax offset applies in full to a person resident at any time in the year (section 61-110(1)(a) of the Income Tax Assessment Act 1997). The Medicare levy is reduced by its share for each day you were not a resident: a non-resident is a prescribed person (section 251U(1)(d) of the Income Tax Assessment Act 1936, a whole day under section 251U(3)) and section 9(1) of the Medicare Levy Act 1986 reduces the levy for those days. Checked: the threshold, tax, offset, levy and total agree with the australian-accounting commands resident-tax and personal-tax-estimate on 210 part-year cases, each case of their part-year tests that the page can express among them, and every refusal. The page also refuses non-resident days too few for the months entered. Not worked out for a part-year resident: the Medicare levy surcharge, a study loan repayment, the private health insurance rebate, the worked foreign income tax offset limit, a dependant who was not a prescribed person on a non-resident day, or a year before 2024-25. Eligible pensioner (section 16): paid a taxable pension, allowance or benefit under the Social Security Act 1991 (other than Youth Allowance, JobSeeker Payment or Special Benefit), the Veterans’ Entitlements Act 1986 or the Military Rehabilitation and Compensation Act 2004.
 - Private health insurance rebate: Subdivision 61-G of the Income Tax Assessment Act 1997 (Compilation No. 268) and sections 22-15 to 22-45 and 282-18 of the Private Health Insurance Act 2007 (Compilation No. 42), read 22 November 2026: 30%, 35% or 40% by the age of the oldest person insured, less 10 or 20 percentage points at tier 1 or 2 and nil at tier 3, each adjusted from 1 April. The tier tests income for surcharge purposes, with a spouse’s, against the surcharge thresholds above; a person with no spouse who maintained a dependent child or sibling is tested on the family thresholds. Percentages from ATO: Income thresholds and rates for the private health insurance rebate (last updated 22 June 2026) and its pages for 2020-21 to 2023-24, read 22 November 2026, for the base tier, tier 1 and tier 2: from 1 April 2020, 25.059%, 16.706% and 8.352% under 65, 29.236%, 20.883% and 12.529% at 65 to 69 and 33.413%, 25.059% and 16.706% at 70 or over; from 1 April 2021 to 31 March 2025, 24.608%, 16.405% and 8.202%, 28.710%, 20.507% and 12.303%, and 32.812%, 24.608% and 16.405%; from 1 April 2025, 24.288%, 16.192% and 8.095%, 28.337%, 20.240% and 12.143%, and 32.385%, 24.288% and 16.192%; from 1 April 2026, 24.118%, 16.079% and 8.038%, 28.139%, 20.098% and 12.058%, and 32.158%, 24.118% and 16.079%. The percentages from 1 April 2027 (under the Private Health Insurance Amendment Act 2026, Act No. 116 of 2026) had not been published when checked on 18 December 2026, so benefit codes 31, 36 and 41 are refused for 2026-27. Each line’s entitlement rounds half up to the cent, as the ATO’s worked examples do; the rebate received is taken from it, a shortfall being a refundable offset (section 67-23) and an excess repaid with the tax (section 282-18), each line on its own.
 - Checked: the 4 offsets agree with the australian-accounting commands private-health-insurance-rebate, beneficiary-tax-offset, invalid-carer-tax-offset and zone-tax-offset, and the total with the rebate agrees with personal-tax-estimate, on 1,148 cases, including the ATO’s examples and every refusal. The foreign income tax offset agrees with foreign-income-tax-offset on 302 cases, each case of its tests among them. These offsets and the rebate are not worked out for 2027-28, which australian-accounting also refuses for each of them.
 - Refund or amount owing: the tax withheld you enter less the total of tax after offsets, the Medicare levy, the surcharge, any study loan repayment and any excess private health insurance rebate, and plus any private health insurance tax offset, to the cent.
@@ -20392,7 +20393,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - Super guarantee rates: the general rates, not the Norfolk Island transitional rates. Rates and bases from ATO: Super guarantee (Tables 21, 23 and 24, last updated 17 April 2026), read 18 November 2026, and this site’s super guarantee and maximum contribution base tables. Table 24 starts at 2021-22, so 2020-21 is not offered here.
 - For dated payments from 1 July 2026, section 10A(6) caps cumulative qualifying earnings and section 17A(2) combines qualifying earnings on the same payday. The ATO’s How to work out and pay super, last updated 20 October 2026 and read 21 November 2026, gives rounding to 2 decimal places. For earlier dates, the calculator caps ordinary time earnings separately in each quarter.
 - A package including super splits so that salary and super add back to it: super is the rate ÷ (100 + the rate) of the package, or the most the base allows. Each amount rounds half up to the cent.
-- Withholding under another schedule, 2024-25 to 2026-27: a port of the australian-accounting commands daily-casual-withholding, horticulture-shearing-withholding, entertainer-withholding, return-to-work-withholding, annuity-withholding, seniors-pensioners-withholding, voluntary-agreement-withholding, upward-variation-withholding, working-holiday-maker-withholding and no-abn-withholding, with their inputs, rounding and refusals. Schedules 2, 3, 4, 6, 9, 10, 14 and 15 and Schedule 1’s daily or casual steps, scales 1 to 6, tax offsets and Medicare levy adjustment: the Taxation Administration (Withholding Schedules) Instrument 2024, 2025 and (No. 2) 2025 for 2024-25 and 2025-26, and the 2026 instrument for 2026-27, each as made, read 26 November 2026: their coefficients and rates are those the calculator holds. The ATO’s Tax table for daily and casual workers (for payments from 1 July 2026) and its version from 1 July 2024 (last updated 17 June 2024), read 26 November 2026: 5 times the day’s earnings in whole dollars plus 99 cents on scale 2, a fifth of the weekly amount, less 0.38% of the tax offsets claimed, each rounded to the nearest dollar. The ATO’s Schedule 15, Schedule 9, Schedule 10 and Schedule 4 pages, read the same day, give the same rates. No ABN: section 12-190 of Schedule 1 to the Taxation Administration Act 1953, sections 4, 26 and 38 of the Taxation Administration Regulations 2017 and section 29-80.01 of the A New Tax System (Goods and Services Tax) Regulations 2019, as australian-accounting read them on 22 November 2026, and the ATO’s Withholding if ABN not provided (last updated 11 June 2025), read 26 November 2026: the top rate of 47% of the payment, cents ignored, unless the payments for the supply are $75 or less excluding GST. The port agrees with a release build of the commands on 3,983 cases (and on all 203,956 calls the commands’ own tests make).
+- Withholding under another schedule, 2024-25 to 2026-27: a port of the australian-accounting commands daily-casual-withholding, horticulture-shearing-withholding, entertainer-withholding, return-to-work-withholding, annuity-withholding, seniors-pensioners-withholding, voluntary-agreement-withholding, upward-variation-withholding, working-holiday-maker-withholding and no-abn-withholding, with their inputs, rounding and refusals; this page adds the Schedule 8 study loan component to Schedule 14. Schedules 2, 3, 4, 6, 9, 10, 14 and 15 and Schedule 1’s daily or casual steps, scales 1 to 6, tax offsets and Medicare levy adjustment: the Taxation Administration (Withholding Schedules) Instrument 2024, 2025 and (No. 2) 2025 for 2024-25 and 2025-26, and the 2026 instrument for 2026-27, each as made, read 26 November 2026: their coefficients and rates are those the calculator holds. The ATO’s Tax table for daily and casual workers (for payments from 1 July 2026) and its version from 1 July 2024 (last updated 17 June 2024), read 26 November 2026: 5 times the day’s earnings in whole dollars plus 99 cents on scale 2, a fifth of the weekly amount, less 0.38% of the tax offsets claimed, each rounded to the nearest dollar. The ATO’s Schedule 15, Schedule 9, Schedule 10 and Schedule 4 pages, read the same day, give the same rates. No ABN: section 12-190 of Schedule 1 to the Taxation Administration Act 1953, sections 4, 26 and 38 of the Taxation Administration Regulations 2017 and section 29-80.01 of the A New Tax System (Goods and Services Tax) Regulations 2019, as australian-accounting read them on 22 November 2026, and the ATO’s Withholding if ABN not provided (last updated 11 June 2025), read 26 November 2026: the top rate of 47% of the payment, cents ignored, unless the payments for the supply are $75 or less excluding GST. The port agrees with a release build of the commands on 3,983 cases (and on all 203,956 calls the commands’ own tests make).
 - Supplied by you: the year, your residency, the salary, its pay period and whether it includes super, the amount sacrificed, whether you have a loan, whether you had hospital cover and any payslip tax withheld to check; with another schedule, its payment and the payee’s answers that schedule asks for.
 
 ## How the take-home pay calculator works
@@ -21656,8 +21657,8 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## Sources applied
 
-- Minimum payment: Superannuation Industry (Supervision) Regulations 1994 Schedule 7 clauses 1 to 5, the source the australian-accounting pension-minimum command cites, read for it on 24 September 2026; and the ATO’s Income stream (pension) rules and payments (last updated 30 April 2026), read 24 November 2026: the percentage factors from 2023-24, rounding to the nearest $10 with $5 rounded up, and the first year counted from the start day. The transition to retirement maximum: the definition of ‘transition to retirement income stream’ in regulation 6.01(2) of the same Regulations, paragraphs (a)(ii) and (b)(ii), as the command reads it.
-- The calculator agrees with the command on 1,847 test cases, refusals included.
+- Minimum payment: Superannuation Industry (Supervision) Regulations 1994 Schedule 7 clauses 1 to 5, the source the australian-accounting pension-minimum command cites, read for it on 24 September 2026; and the ATO’s Income stream (pension) rules and payments (last updated 30 April 2026), read 24 November 2026: the percentage factors from 2023-24, rounding to the nearest $10 with $5 rounded up, and the first year counted from the start day. The transition to retirement maximum: the definition of ‘transition to retirement income stream’ in regulation 6.01(2) of the same Regulations, paragraphs (a)(ii) and (b)(ii), as the command reads it. That reaching 65 ends the maximum: the same paragraphs with Schedule 1 item 106, and the ATO’s Transition to retirement income streams (last updated 2 April 2025), read 29 December 2026.
+- The calculator agrees with the command on 1,847 test cases, refusals included, except that the command still gives a transition to retirement maximum at 65 or over.
 - Supplied by you: the year, the account balance, the age, any start day and whether the pension is a transition to retirement income stream.
 
 ## How the pension minimum calculator works
@@ -21666,11 +21667,11 @@ The minimum annual payment from an account-based pension is the account balance 
 
 In the year a pension starts, the balance and age are taken on the start day, and the minimum is the same percentage of the balance times the days from the start day to 30 June over the days in the year, 366 when the year includes 29 February. A pension starting on or after 1 June, in the year’s last 30 days, needs no payment that year.
 
-A transition to retirement income stream also has a maximum: no more than 10% of the same balance each year, not reduced for a part year. The calculator shows it down to the cent, so a payment of that amount stays within the limit. The maximum excludes commutations and ends once you satisfy a condition of release with a nil cashing restriction.
+Until you reach 65, a transition to retirement income stream also has a maximum: no more than 10% of the same balance each year, not reduced for a part year. The calculator shows it down to the cent, so a payment of that amount stays within the limit. The maximum excludes commutations and ends once you satisfy a condition of release with a nil cashing restriction. Reaching 65 is one, so the calculator shows no maximum at 65 or over; at 64 the maximum ends on your 65th birthday.
 
 ## What the pension minimum calculator does not cover
 
-The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, whether a condition of release has ended a transition to retirement maximum, commutations, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
+The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, whether a condition of release other than reaching 65, such as retirement, has ended a transition to retirement maximum, commutations, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -21708,7 +21709,7 @@ Under Schedule 7 of the SIS Regulations 1994 for 2024-25 to 2027-28, the factor 
 
 ### Is a minimum pension payment required in the first year if the pension starts in June?
 
-No. A pension starting on or after 1 June requires no minimum payment for that income year; earlier start dates pro-rate the minimum by days to 30 June, whilst a transition to retirement pension keeps a 10% maximum that is not pro-rated.
+No. A pension starting on or after 1 June requires no minimum payment for that income year; earlier start dates pro-rate the minimum by days to 30 June, whilst a transition to retirement pension keeps a 10% maximum, not pro-rated, until the member reaches 65 or meets another condition of release with no cashing restriction.
 
 ## Related
 
@@ -21723,6 +21724,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Superannuation Industry (Supervision) Regulations 1994: https://www.legislation.gov.au/F1996B00580/latest/text
 - Income stream (pension) rules and payments: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments
+- Transition to retirement income streams: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments/transition-to-retirement-income-streams
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/pension-minimum/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
@@ -21768,7 +21770,7 @@ A working holiday makerNo Yes A listed payment, such as JobSeekerNo Yes Eligible
 
 Calculate
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; resident all year; taxable income $15,000; 1 condition ticked. Paragraph 6(2)(a): an amount withheld under PAYG withholding, other than from the payments the paragraph excludes Yes, as you answered: met Paragraph 6(2)(o): assessable income from dividends or distributions and franking credits over $18,200 $0: not met Subparagraph 6(3)(a)(i): a resident for the whole year with taxable income over $18,200 Taxable income $15,000: not met Return required Yes You must lodge for 2025-26 under paragraph 6(2)(a) of the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026, by 31 October 2026 if you lodge yourself.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; resident all year; taxable income $15,000; 1 condition ticked. Paragraph 6(2)(a): an amount withheld under PAYG withholding, other than from the payments the paragraph excludes Yes, as you answered: met Paragraph 6(2)(o): assessable income from dividends or distributions and franking credits over $18,200 $0: not met Subparagraph 6(3)(a)(i): a resident for the whole year with taxable income over $18,200 Taxable income $15,000: not met Return required Yes You must lodge for 2025-26 under paragraph 6(2)(a) of the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026, by Monday 2 November 2026 if you lodge yourself, as 31 October is a Saturday.
 
 ## Sources applied
 
@@ -21778,16 +21780,16 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - 2022-23: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2023, Tables A, B, J, K and P and section 4, read 26 November 2026.
 - 2021-22: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2022, Tables A, B, J, K and P and section 4, read 26 November 2026.
 - 2020-21: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2021, Tables A, B, J, K and P and section 4, read 26 November 2026.
-- The calculator agrees with the australian-accounting lodgment-required command on every case in scripts/lodgment-required-engine-differential.json, refusals included.
+- The working agrees with the australian-accounting lodgment-required command on every case in scripts/lodgment-required-engine-differential.json, refusals included. Where an exception applies but does not name every condition met, the command says no return is required and this page follows the ATO’s instructions.
 - Supplied by you: the year, your residency, your income and each condition and exception you answer.
 
 ## How the lodgment test works
 
-Each year the Commissioner makes an instrument under s 161 of the Income Tax Assessment Act 1936 that says who must lodge a tax return. The calculator applies the year’s instrument to one person: it lists each condition you ticked, works out the ones that turn on an amount, and then checks the exceptions you answered. You must lodge if any condition is met and no exception that names it applies. Tax withheld counts unless it was withheld only from a payment the instrument excludes, such as dividends, interest or royalties paid to a non-resident.
+Each year the Commissioner makes an instrument under s 161 of the Income Tax Assessment Act 1936 that says who must lodge a tax return. The calculator applies the year’s instrument to one person: it lists each condition you ticked, works out the ones that turn on an amount, and then checks the exceptions you answered. You must lodge if any condition is met and no exception that names it applies: subsections 7(2) and 7(3) could be read as lifting every condition, but the ATO’s instructions for 2026 (read 29 December 2026) say to lodge if any of its reasons applies, such as tax withheld. An exception that applies also lifts tax withheld or instalments for a non-resident, and the under 18 condition for a person who received a listed payment (for 2020-21 to 2022-23, only with dividends and franking credits of $416 or less), as the ATO gives neither as a reason to lodge. The ATO’s instructions can ask for a return where the instrument does not, such as for a listed payment or a senior’s rebate income over the year’s limit: the calculator tells you when that applies. Tax withheld counts unless it was withheld only from a payment the instrument excludes, such as dividends, interest or royalties paid to a non-resident.
 
 The amounts it works out are the $18,200 tax-free threshold for a resident all year; for a part-year resident, the lesser of $18,200 and $13,464 plus $395 for each month resident; $416 for a person under 18 with income other than from work; $18,200 of dividends and franking credits; and, for a foreign resident with a study or training loan debt, the year’s repayment income threshold. A non-resident with income taxable in Australia must lodge, unless the only such income is dividends, interest, royalties, managed investment trust payments or labour mobility program payments taxed by withholding.
 
-The exceptions are a working holiday maker with no other assessable income and taxable income under $45,001; a person who received a payment the instrument lists, with no other assessable income or taxable income under the year’s limit; and a person eligible for the seniors and pensioners tax offset with rebate income under the year’s limit. The due date shown is 31 October after the year, for a person who lodges without a registered tax agent.
+The exceptions are a working holiday maker with no other assessable income and taxable income under $45,001; a person who received a payment the instrument lists, with no other assessable income or taxable income under the year’s limit; and a person eligible for the seniors and pensioners tax offset with rebate income under the year’s limit. The due date shown is 31 October after the year, or the next business day if that is a weekend, for a person who lodges without a registered tax agent.
 
 ## What the lodgment test does not cover
 
@@ -21797,7 +21799,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
+An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That is a Saturday, so the ATO's due date is the Monday after it. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -21810,11 +21812,11 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Do I need to lodge a tax return?
 
 Case | Inputs | Result
-Tax withheld from $15,000 of wages in 2025-26: required by paragraph 6(2)(a) (the form’s example) | 2025-26, resident all year, taxable income $15,000.00, tax withheld from a payment, other than an excluded one | Required by paragraph 6(2)(a), due 31 October 2026
+Tax withheld from $15,000 of wages in 2025-26: required by paragraph 6(2)(a) (the form’s example) | 2025-26, resident all year, taxable income $15,000.00, tax withheld from a payment, other than an excluded one | Required by paragraph 6(2)(a)
 A resident all year with taxable income of exactly $18,200: not required | 2025-26, resident all year, taxable income $18,200.00 | Not required
-One cent over the $18,200 threshold: required by subparagraph 6(3)(a)(i), due 31 October 2026 | 2025-26, resident all year, taxable income $18,200.01 | Required by subparagraph 6(3)(a)(i), due 31 October 2026
-Resident 5 months: the lesser of $18,200 and $13,464 + 5 × $395 = $15,439, so $15,439.01 is over | 2025-26, resident 5 months, taxable income $15,439.01 | Required by subparagraph 6(3)(a)(ii), due 31 October 2026
-Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2025-26, resident all year, taxable income $416.01, under 18 with $416.01 not from work | Required by paragraph 6(2)(i), due 31 October 2026
+One cent over the $18,200 threshold: required by subparagraph 6(3)(a)(i) | 2025-26, resident all year, taxable income $18,200.01 | Required by subparagraph 6(3)(a)(i)
+Resident 5 months: the lesser of $18,200 and $13,464 + 5 × $395 = $15,439, so $15,439.01 is over | 2025-26, resident 5 months, taxable income $15,439.01 | Required by subparagraph 6(3)(a)(ii)
+Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2025-26, resident all year, taxable income $416.01, under 18 with $416.01 not from work | Required by paragraph 6(2)(i)
 2021-22 Notice: $21,884.99 with a listed payment and other income is under the Table K amount, so Table B is relieved | 2021-22, resident all year, taxable income $21,884.99, listed payment and other income | Not required: Table K item (1) applies
 2025-26: the listed payment limit is at most $22,575, so exactly $22,575 is still relieved | 2025-26, resident all year, taxable income $22,575.00, listed payment and other income | Not required: subsection 7(2) applies
 2024-25 single senior with rebate income of $34,918.99, under $34,919: subsection 7(3) relieves subsection 6(3) | 2024-25, resident all year, taxable income $30,000.00, SAPTO single rebate income $34,918.99 | Not required: subsection 7(3) applies
@@ -21829,7 +21831,7 @@ Often yes. For 2020-21 to 2025-26, unless an exception applies, the annual lodgm
 
 ### Which income years and self-lodgment due date does this test apply?
 
-The lodgment checker applies the published annual legislative instruments for 2020-21 to 2025-26 and states the 31 October self-lodgment due date (for example, 31 October 2026 for 2025-26); tax agent due dates are listed separately.
+The lodgment checker applies the published annual legislative instruments for 2020-21 to 2025-26 and states the self-lodgment due date, 31 October or the next business day after a weekend (Monday 2 November 2026 for 2025-26); tax agent due dates are listed separately.
 
 ## Related
 
@@ -21848,6 +21850,8 @@ Planning estimate. Confirm whether you must lodge and the due date separately.
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2023: https://www.legislation.gov.au/F2023L00533/asmade/text
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2022: https://www.legislation.gov.au/F2022L00508/asmade/text
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2021: https://www.legislation.gov.au/F2021L00577/asmade/text
+- ATO’s instructions for 2026: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/completing-the-individual-tax-return-2026/do-you-need-to-lodge-a-tax-return-2026
+- the next business day if that is a weekend: https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
@@ -21992,7 +21996,7 @@ Income year 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21 2019-20 2018
 
 First day, if it fell in this year
 
-Enter the year’s defined benefit income in dollars. The tax free and taxed amounts are the tax free components and taxed elements of the income that is concessionally treated: you are 60 or over, or it is a death benefit from someone who died at 60 or over. The untaxed elements are those of the same income. Other defined benefit income is income without that treatment, and it reduces the cap.
+Enter the year’s defined benefit income in dollars. The tax free and taxed amounts are the tax free components and taxed elements of the income that is concessionally treated: you are 60 or over, or it is a death benefit from someone who died at 60 or over. The untaxed elements are those of the same income. Other defined benefit income is income without that treatment, and it reduces the cap. If you enter a first day, count only the other income you received after that day.
 
 Leave the first day blank if the concessional treatment already applied before the year began; otherwise the cap is pro-rated from that day to 30 June.
 
@@ -22239,7 +22243,7 @@ A scholarship, bursary, educational allowance or educational assistance paid to 
 
 ## What the scholarship exemption check does not cover
 
-The check refuses the Commonwealth payments s 51-35 excludes (assistance for secondary education or isolated children, education or training payments such as Austudy, ABSTUDY and Youth Allowance, and the education entry payment), which other provisions may exempt in whole or part. It also refuses friendly society scholarship plans, which can be taxable. It does not test a prize or award, decide whether you are a full-time student, or work out tax or withholding on a payment that is not exempt. Confirm your answers with the provider, the ATO or a registered tax agent.
+The check refuses the Commonwealth payments s 51-35 excludes (assistance for secondary education or isolated children, education or training payments such as Austudy, ABSTUDY and Youth Allowance, and the education entry payment), which other provisions may exempt in whole or part. It also refuses friendly society scholarship plans, which can be taxable. It does not test the other items of s 51-10: a grant by the Australian-American Educational Foundation (the Fulbright Commission) from funds made available under the agreement establishing it is exempt under item 2.1, and an Endeavour research fellowship or Executive Award under item 2.5. It does not test a prize or other award, decide whether you are a full-time student, or work out tax or withholding on a payment that is not exempt. Confirm your answers with the provider, the ATO or a registered tax agent.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -22423,7 +22427,7 @@ Debts and repayments
 
 Debt incurred from 1 January to 30 June a year before Day it was incurred (the census date) Debt incurred from 1 July to 31 December Day it was incurred Voluntary repayment from the earlier 1 June to 31 May Day it was made Compulsory repayments assessed in that period A voluntary repayment you are thinking of making
 
-Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after.
+Leave a row blank to skip it. A debt’s day is the census date of its unit. With a repayment you are thinking of making, the result compares paying it before 1 June with paying it on or after. The rate for 1 June 2027 comes after the December 2026 CPI and WPI are released; until it is added here, the result compares a planned repayment at an earlier year’s rate.
 
 Calculate
 
@@ -23346,7 +23350,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax/
 
 Free, no sign-up: one employer’s annual payroll tax for 2026-27, compared across all 8 Australian states and territories, each step cited to its Act or revenue office.
 
-Published 17 November 2026. Last checked 24 December 2026.
+Published 17 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -23370,8 +23374,8 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - South Australia: Schedule 1 of the Payroll Tax Act 2009 (SA) (version 31.3.2026), read 17 November 2026: no tax unless Australian wages are more than $1,500,000; a $600,000 deduction apportioned by SA wages; and 4.95%, phased in from $1,500,000 to $1,700,000 as (Australian wages − $1,500,000) ÷ $200,000 × 4.95% (clause 5(2)). RevenueSA’s guide and rate table cut the phased rate to 2 decimal places; this calculator applies the Act’s rate. Schedule 2 clause 21, read 24 December 2026, disregards the cents of each amount in a formula and of an amount it gives, so the wages drop theirs; the annual deduction is a term of the tax formula, not a formula of its own, so it keeps its cents. The clause can also be read to drop the tax’s cents; this calculator keeps them, a difference of under $1 a charge.
 - Tasmania: Schedule 1 of the Payroll Tax Act 2008 (version current from 1 April 2020), read 17 November 2026, with the State Revenue Office’s 2026-27 rates: 4% on the share of Australian wages from $1,250,000 to $2,000,000 and 6.1% on the share above $2,000,000 (clause 4).
 - Australian Capital Territory: Schedule 1 section 1.5 of the Payroll Tax Act 2011 (republication R20) and the payroll tax determination DI2026-151, in force from 1 July 2026, read 17 November 2026: a $1,750,000 threshold apportioned by ACT wages, and a rate on the whole taxable amount set by total Australian wages, from 6.75% up to $20 million to 8.75% above $150 million.
-- Northern Territory: section 7A and Schedule 1 of the Payroll Tax Act 2009 (NT) as in force at 1 July 2026, read 17 November 2026: a $2,500,000 deduction less $1 for every $2 of Australian wages above it, apportioned by NT wages, and 5.5%, or 6.5% when Australian wages are $100 million or more.
-- Supplied by you: the state or territory, its taxable wages and total Australian wages, in dollars and cents. Except where an Act drops cents, each amount is worked exactly and rounds half up to the cent once, and the payroll tax and the total add the amounts shown, so an amount shown can differ by a cent from the one above it times its rate. Revenue offices that round the deduction to the dollar first can differ by a few cents.
+- Northern Territory: section 7A and Schedule 1 of the Payroll Tax Act 2009 (NT) as in force at 1 July 2026, read 17 November 2026: a $2,500,000 deduction less $1 for every $2 of Australian wages above it, apportioned by NT wages, and 5.5%, or 6.5% when Australian wages are $100 million or more. The tax is rounded down to a multiple of 5 cents: section 27 of the Taxation Administration Act 2007 (NT) (as in force at 1 July 2024), read 29 December 2026.
+- Supplied by you: the state or territory, its taxable wages and total Australian wages, in dollars and cents. Except where an Act drops cents or, in the Northern Territory, rounds the tax down to 5 cents, each amount is worked exactly and rounds half up to the cent once, and the payroll tax and the total add the amounts shown, so an amount shown can differ by a cent from the one above it times its rate. Revenue offices that round the deduction to the dollar first can differ by a few cents.
 
 ## How payroll tax compares by state and territory
 
@@ -23413,7 +23417,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 24 December 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
+As at 29 December 2026, a New South Wales employer outside a group, paying $1,500,000 of wages for the full year, all of them in New South Wales, deducts $1,200,000 and pays $16,350 of payroll tax on the $300,000 left. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -23481,6 +23485,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payroll Tax Act 2008: https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2008-016
 - payroll tax determination DI2026-151: https://www.legislation.act.gov.au/View/di/2026-151/current/html/2026-151.html
 - Payroll Tax Act 2009 (NT): https://legislation.nt.gov.au/en/Legislation/PAYROLL-TAX-ACT-2009
+- Taxation Administration Act 2007: https://legislation.nt.gov.au/en/Legislation/TAXATION-ADMINISTRATION-ACT-2007
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - monthly or other periodic returns: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax/
@@ -23693,7 +23698,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
 
 Monthly or periodic 2026-27 payroll tax payable in any Australian state or territory for one employer outside a group paying wages all year.
 
-Published 2 December 2026. Last checked 24 December 2026.
+Published 2 December 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -23724,14 +23729,14 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - South Australia: Schedule 2 clauses 2, 4, 5 and 6 of the Payroll Tax Act 2009 (SA) (version 31.3.2026) and RevenueSA’s rates and thresholds, read 2 December 2026: $50,000 prescribed monthly amount and 4.95% phased in between $1,500,000 and $1,700,000. Schedule 2 clause 21, read 24 December 2026, drops the cents of each amount in a formula and of the deduction.
 - Tasmania: Schedule 1 clause 4 and Schedule 2 clauses 2 and 3 of the Payroll Tax Act 2008 (Tas) and State Revenue Office Tasmania’s rates and thresholds, read 2 December 2026: 4% ($1,250,000 to $2,000,000) and 6.1% (above $2,000,000) on annualised wages.
 - Australian Capital Territory: Schedule 2 sections 2.2 to 2.4 of the Payroll Tax Act 2011 (ACT) (R20) and DI2026-151 (in force 1 July 2026), read 2 December 2026: $145,833.33 monthly threshold and Table 2 rates from 6.75% to 8.75%.
-- Northern Territory: section 7A and Schedule 2 clauses 5 to 7 of the Payroll Tax Act 2009 (NT) and Territory Revenue Office’s rates and thresholds, read 2 December 2026: Commissioner-determined deduction capped at $208,333.33 and 5.5% rate below $100 million estimated Australian wages.
+- Northern Territory: section 7A and Schedule 2 clauses 5 to 7 of the Payroll Tax Act 2009 (NT) and Territory Revenue Office’s rates and thresholds, read 2 December 2026: Commissioner-determined deduction capped at $208,333.33 and 5.5% rate below $100 million estimated Australian wages. The tax is rounded down to a multiple of 5 cents: section 27 of the Taxation Administration Act 2007 (NT) (as in force at 1 July 2024), read 29 December 2026.
 - Supplied by you: your state or territory, return month, monthly taxable and interstate wages, full-year wage estimates, group and full-year status, and any stated deductions or thresholds.
 
 ## How the monthly payroll tax calculator works
 
 Each Australian state and territory calculates a monthly or periodic payroll tax return under its own Act for 2026-27 using either annualised taxable wages or an apportioned monthly deduction. New South Wales and Tasmania annualise the month’s taxable wages over the days in the month against 365 days in the year, compute annual payroll tax on those wages, and scale back by the days in the month.
 
-Victoria, Queensland, Western Australia, South Australia, the Australian Capital Territory and the Northern Territory apportion their annual threshold or monthly deduction using estimated taxable and interstate wages for the year, or apply a stated monthly deduction where the Act permits or requires one. Queensland adds primary and additional mental health levy thresholds above $10 million and $100 million, whilst Victoria adds equal mental health and wellbeing and COVID-19 debt temporary surcharges above its apportioned thresholds. Each step rounds half up to cents before adding total payroll tax payable, except that Victoria, Queensland and South Australia drop the cents of the wages in their formulas and of each deduction, threshold, surcharge or levy a formula gives. The Victorian and South Australian clauses can also be read to drop the payroll tax’s cents; this calculator keeps them, a difference of under $1 a charge.
+Victoria, Queensland, Western Australia, South Australia, the Australian Capital Territory and the Northern Territory apportion their annual threshold or monthly deduction using estimated taxable and interstate wages for the year, or apply a stated monthly deduction where the Act permits or requires one. Queensland adds primary and additional mental health levy thresholds above $10 million and $100 million, whilst Victoria adds equal mental health and wellbeing and COVID-19 debt temporary surcharges above its apportioned thresholds. Each step rounds half up to cents before adding total payroll tax payable, except that Victoria, Queensland and South Australia drop the cents of the wages in their formulas and of each deduction, threshold, surcharge or levy a formula gives. The Northern Territory’s tax is rounded down to a multiple of 5 cents. The Victorian and South Australian clauses can also be read to drop the payroll tax’s cents; this calculator keeps them, a difference of under $1 a charge.
 
 ## What the monthly payroll tax calculator does not cover
 
@@ -23745,7 +23750,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 24 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
+As at 29 December 2026, a New South Wales employer outside a group paying wages all of 2026-27 has $150,000.00 of taxable wages in August and $0.00 interstate. Annualised to $1,766,129.03, payroll tax is $2,620.48 on $566,129.03 above the threshold. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -23771,7 +23776,7 @@ Western Australia interstate with nominated deduction | Western Australia, Augus
 South Australia: phased rate at $1,600,000 estimated annual Australian wages | South Australia, August 2026, taxable wages $133,333.33, interstate wages $0.00, estimated taxable wages $1,600,000.00, estimated interstate wages $0.00 | Deduction $50,000.00, taxable amount $83,333.00, payroll tax $2,062.49, total payable $2,062.49
 Tasmania, September 2026 (30 days): lower and higher annualised brackets | Tasmania, September 2026, taxable wages $250,000.00, interstate wages $0.00, estimated taxable wages $3,000,000.00, estimated interstate wages $0.00 | Annualised wages $3,041,666.67, lower-bracket tax $30,000.00, higher-bracket tax $63,541.67, payroll tax $7,688.36, total payable $7,688.36
 Australian Capital Territory interstate at Table 2 rate 6.75% | the Australian Capital Territory, August 2026, taxable wages $100,000.00, interstate wages $50,000.00, estimated taxable wages $1,200,000.00, estimated interstate wages $600,000.00 | Deduction $97,222.22, taxable amount $2,777.78, payroll tax $187.50, total payable $187.50
-Northern Territory: Commissioner-determined deduction at the $208,333.33 monthly cap | the Northern Territory, August 2026, taxable wages $250,000.00, interstate wages $0.00, estimated taxable wages $3,000,000.00, estimated interstate wages $0.00, stated deduction $208,333.33 | Deduction $208,333.33, taxable amount $41,666.67, payroll tax $2,291.67, total payable $2,291.67
+Northern Territory: Commissioner-determined deduction at the $208,333.33 monthly cap | the Northern Territory, August 2026, taxable wages $250,000.00, interstate wages $0.00, estimated taxable wages $3,000,000.00, estimated interstate wages $0.00, stated deduction $208,333.33 | Deduction $208,333.33, taxable amount $41,666.67, payroll tax $2,291.65, total payable $2,291.65
 New South Wales in June is incorporated into the annual return and refused | New South Wales, June 2027, taxable wages $150,000.00, interstate wages $0.00, estimated taxable wages $1,800,000.00, estimated interstate wages $0.00 | Refused: June is not worked in New South Wales: Revenue NSW's 'Calculate and pay your monthly payroll tax return' (last updated 26 October 2026, read on 27 November 2026) says the month of June is incorporated into the annual return, which settles the year under Payroll Tax Act 2007 (NSW) s 83. Use payroll-tax with periodic tax and other refunds
 Queensland in June has nil periodic liability and is refused | Queensland, June 2027, taxable wages $150,000.00, interstate wages $0.00, estimated taxable wages $1,800,000.00, estimated interstate wages $0.00 | Refused: June is the last periodic return period of the year in Queensland, for which no periodic liability or periodic levy liability arises (Payroll Tax Act 1971 (Qld) ss 20(2A) and 43F(4)): the annual return works out June's payroll tax and levy. Use payroll-tax with periodic tax and periodic levy
 New South Wales with interstate wages in a monthly return is refused | New South Wales, August 2026, taxable wages $150,000.00, interstate wages $1,000.00, estimated taxable wages $1,800,000.00, estimated interstate wages $0.00 | Refused: a New South Wales employer that pays interstate wages in the year is not worked: Payroll Tax Act 2007 (NSW) Sch 2 cl 3 annualises only the taxable wages, and says nothing of the interstate wages Sch 1 cll 4 and 5 share the threshold by
@@ -23817,6 +23822,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - DI2026-151: https://www.legislation.act.gov.au/View/di/2026-151/current/html/2026-151.html
 - Payroll Tax Act 2009: https://legislation.nt.gov.au/en/Legislation/PAYROLL-TAX-ACT-2009
 - rates and thresholds: https://treasury.nt.gov.au/dtf/territory-revenue-office/payroll-tax/payroll-tax-rates-and-thresholds
+- Taxation Administration Act 2007: https://legislation.nt.gov.au/en/Legislation/TAXATION-ADMINISTRATION-ACT-2007
 - annual payroll tax reconciliation calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 - payroll tax grouping calculator: https://duguid.com.au/tools/business-calculators/payroll-tax-group/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax-monthly/
@@ -23837,7 +23843,7 @@ Source: https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 
 Reconcile 2026-27 payroll tax paid on periodic returns against each state or territory’s annual liability.
 
-Published 2 December 2026. Last checked 24 December 2026.
+Published 2 December 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -23876,11 +23882,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - South Australia: Payroll Tax Act 2009 (SA) ss 82 and 83 and Sch 1 (version 31.3.2026), read 2 December 2026. Sch 2 cl 21, read 24 December 2026, drops the cents of the wages in the formulas.
 - Tasmania: Payroll Tax Act 2008 (Tas) ss 82 and 83 and Sch 1 and SRO Tasmania’s rates and thresholds, read 2 December 2026.
 - Australian Capital Territory: Payroll Tax Act 2011 (ACT) ss 81A to 83 and Sch 1 (republication R20) and DI2026-151 s 5 and Table 1, read 2 December 2026.
-- Northern Territory: Payroll Tax Act 2009 (NT) ss 7A and 83 and Sch 1 (as in force 1 July 2026), read 2 December 2026.
+- Northern Territory: Payroll Tax Act 2009 (NT) ss 7A and 83 and Sch 1 (as in force 1 July 2026), read 2 December 2026. The tax is rounded down to a multiple of 5 cents: section 27 of the Taxation Administration Act 2007 (NT) (as in force at 1 July 2024), read 29 December 2026.
 
 ## How the annual payroll tax reconciliation calculator works
 
-The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and Victoria and Queensland those of the deduction and each surcharge or levy.
+The annual payroll tax reconciliation calculator works out an individual employer’s 2026-27 liability under its state or territory Payroll Tax Act and compares that annual total against the periodic return amounts already paid or payable. For each jurisdiction, it apportions the deduction (or phase-out deduction) by jurisdiction taxable wages over total Australian wages, applies the 2026-27 rate bands, adds Victoria’s mental health and COVID-19 debt surcharges or Queensland’s primary and additional mental health levies where applicable, and rounds each statutory charge half up to the cent before adding. Victoria, Queensland and South Australia drop the cents of the wages in their formulas, and Victoria and Queensland those of the deduction and each surcharge or levy. The Northern Territory’s tax is rounded down to a multiple of 5 cents.
 
 Against periodic returns, a shortfall between the annual liability and periodic tax paid is payable as the annual adjustment. Under Payroll Tax Act 2011 (ACT) s 83(3), an ACT shortfall under $20.00 is determined to be $0.00. In New South Wales, Victoria, South Australia, Tasmania, the ACT and the Northern Territory, any excess paid above the annual liability is reduced under s 83 by other payroll tax refunds already made for the year; Queensland reconciles payroll tax (ss 30 and 31) and the mental health levy (ss 43J and 43K) separately, and Western Australia (s 16) compares progressive return totals directly without deducting prior refunds.
 
@@ -23954,6 +23960,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - Payroll Tax Act 2011 (ACT): https://www.legislation.act.gov.au/a/2011-18/
 - DI2026-151: https://www.legislation.act.gov.au/View/di/2026-151/current/html/2026-151.html
 - Payroll Tax Act 2009 (NT): https://legislation.nt.gov.au/en/Legislation/PAYROLL-TAX-ACT-2009
+- Taxation Administration Act 2007: https://legislation.nt.gov.au/en/Legislation/TAXATION-ADMINISTRATION-ACT-2007
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/payroll-tax-reconcile/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
@@ -25182,7 +25189,7 @@ NSW, Queensland or NT construction: a partial or special exemption applies No Ye
 
 Calculate
 
-NSW construction takes the cost of work including GST, Queensland excluding GST and the NT the total contract price including GST. Every other scheme takes the ordinary wages for the return.
+NSW construction takes the cost of work including GST, Queensland excluding GST and the NT the total contract price including GST. South Australia takes gross remuneration as each scheme defines it, which includes some allowances and leaves out overtime, bonuses and leave loading. Every other scheme takes the ordinary wages for the return.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; Victoria community services; ordinary wages $500,000.00. Board Portable Long Service Authority (Victoria) Levied on Ordinary wages Rate 1.65% Levy payable $8,250.00 Wage-based levies round half up to the cent; NSW construction rounds down to the whole dollar, and Queensland and NT construction round to the nearest dollar with 50 cents rounded down.
 
@@ -25197,8 +25204,8 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - Construction in Queensland: QLeave: construction and the Building and Construction Industry (Portable Long Service Leave) Act 1991 (Qld), read 24 November 2026.
 - Contract cleaning in Queensland: QLeave: contract cleaning, read 24 November 2026.
 - Community services in Queensland: QLeave: community services, read 24 November 2026.
-- Construction in South Australia: SA Portable Long Service Leave: construction, read 24 November 2026.
-- Community services in South Australia: SA Portable Long Service Leave: community services, read 24 November 2026.
+- Construction in South Australia: SA Portable Long Service Leave: construction, read 29 December 2026.
+- Community services in South Australia: SA Portable Long Service Leave: community services, read 29 December 2026.
 - Construction in Western Australia: MyLeave, read 24 November 2026.
 - Construction in the Australian Capital Territory: levy determination DI2024-12, read 24 November 2026.
 - Security in the Australian Capital Territory: levy determination DI2024-15, read 24 November 2026.
@@ -25206,11 +25213,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - Contract cleaning in the Australian Capital Territory: levy determinations DI2024-224 and, from 1 January 2027, DI2026-228, read 24 November 2026; industries added on that date: ACT Leave, read 29 December 2026.
 - Construction in Tasmania: TasBuild, read 24 November 2026.
 - Construction in the Northern Territory: NT Build, read 24 November 2026.
-- Supplied by you: the state or territory, the industry scheme, the financial year, the ordinary wages or the project’s cost of work, for Tasmania whether the return was paid on time, and for NSW, Queensland and NT construction whether an exemption applies.
+- Supplied by you: the state or territory, the industry scheme, the financial year, the ordinary wages, gross remuneration or the project’s cost of work, for Tasmania whether the return was paid on time, and for NSW, Queensland and NT construction whether an exemption applies.
 
 ## How the portable LSL levy calculator works
 
-Each state and territory runs portable long service leave schemes for some industries, funded by a levy. The calculator ports the state and territory part of the portable-lsl-levy command of australian-accounting. The construction levies in New South Wales, Queensland and the Northern Territory are on the project’s cost of work: 0.25% from $250,000 in NSW, rounded down to the dollar; 0.575% from $150,000 in Queensland, in 3 parts (0.35% portable leave, 0.1% CSQ training and 0.125% WHSQ), each worked on the exact cost and rounded to the nearest dollar with 50 cents down, as section 72(2) of the Building and Construction Industry (Portable Long Service Leave) Act 1991 (Qld) sets (QLeave’s own guide of $5.75 for every $1,000 or part of $1,000 can come to a few dollars more, and the levy QLeave works out when the work is notified is the amount payable); and 0.1% from $1 million to $5 billion in the NT. Every other scheme is a rate on ordinary wages, rounded half up to the cent: Victoria, South Australia, Western Australia, the ACT and Tasmania for construction, and the community services, contract cleaning and security schemes where they run. Each scheme has the years whose rate was read.
+Each state and territory runs portable long service leave schemes for some industries, funded by a levy. The calculator ports the state and territory part of the portable-lsl-levy command of australian-accounting. The construction levies in New South Wales, Queensland and the Northern Territory are on the project’s cost of work: 0.25% from $250,000 in NSW, rounded down to the dollar; 0.575% from $150,000 in Queensland, in 3 parts (0.35% portable leave, 0.1% CSQ training and 0.125% WHSQ), each worked on the exact cost and rounded to the nearest dollar with 50 cents down, as section 72(2) of the Building and Construction Industry (Portable Long Service Leave) Act 1991 (Qld) sets (QLeave’s own guide of $5.75 for every $1,000 or part of $1,000 can come to a few dollars more, and the levy QLeave works out when the work is notified is the amount payable); and 0.1% from $1 million to $5 billion in the NT. Every other scheme is a rate on ordinary wages, or in South Australia on gross remuneration, rounded half up to the cent: Victoria, South Australia, Western Australia, the ACT and Tasmania for construction, and the community services, contract cleaning and security schemes where they run. Each scheme has the years whose rate was read.
 
 ## What the portable LSL levy calculator does not cover
 
@@ -25244,7 +25251,7 @@ One of the 110 business calculators. Calculations run in this browser. The calcu
 
 ### Which state construction portable LSL levies are based on project cost rather than wages?
 
-New South Wales charges 0.25% from $250,000 including GST (rounded down to the dollar) and Northern Territory charges 0.1% from $1 million to $5 billion including GST (50 cents down). Queensland charges 0.575% from $150,000 excluding GST in 3 separately rounded parts (0.35% leave, 0.1% CSQ and 0.125% WHSQ, 50 cents down); all other schemes charge ordinary wages rounded half up to the cent.
+New South Wales charges 0.25% from $250,000 including GST (rounded down to the dollar) and Northern Territory charges 0.1% from $1 million to $5 billion including GST (50 cents down). Queensland charges 0.575% from $150,000 excluding GST in 3 separately rounded parts (0.35% leave, 0.1% CSQ and 0.125% WHSQ, 50 cents down); all other schemes charge ordinary wages, or gross remuneration in South Australia, rounded half up to the cent.
 
 ### Does this calculator cover the national Coal LSL levy?
 
@@ -25474,7 +25481,7 @@ Source: https://duguid.com.au/tools/business-calculators/franking-account/
 
 Free, no sign-up: work out a company’s franking account balance for 2025-26 or 2026-27, its franking deficit tax and offset, the benchmark rule and the franking return’s labels and due date.
 
-Published 20 November 2026. Last checked 19 November 2026.
+Published 20 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -25513,7 +25520,7 @@ Calculate Fictional example: the first boundary case below. Change the inputs an
 - The account: s 205-15 (credits, and the R&D deferral in subsection (4)), s 205-30 (debits), s 205-40, s 205-45 and s 205-50 (franking deficit tax, and refunds received in the 3 months after the year’s end) of the Income Tax Assessment Act 1997, read on the ATO Legal Database 19 November 2026. For deficit tax, a refund that would put the account into deficit or increase the deficit is treated as received just before year end.
 - Distributions and the benchmark rule: s 202-60 and s 202-65 (the maximum franking credit, the distribution over the gross-up rate, and the credit capped at it), s 203-20 to s 203-55 (the exemption, franking periods, the benchmark and the consequences of departing from it) and s 204-70 (significant variations), read on the ATO Legal Database 19 November 2026. A private company’s franking period is its income year; any other entity’s is each half of it. Over-franking tax and the under-franking debit are each the distribution times the percentage differential over the gross-up rate.
 - The offset: s 205-70, read on the ATO Legal Database 19 November 2026. Step 1 takes 30% off the part of the tax attributable to item 1, 2, 3, 5 and 6 debits where it exceeds 10% of the year’s credits; there is no reduction without an item 1, 3, 5 or 6 debit, for a private company in its first year of income tax liability where that liability is at least 90% of the deficit, or under the Commissioner’s determination. The part is taken by the method in section B of the ATO’s instructions. The offset used is the least of it, with any brought forward, and the income tax left after the offsets applied first.
-- The taxes: the New Business Tax System (Franking Deficit Tax) Act 2002 and (Over-franking Tax) Act 2002, section 5 of each, read on the Federal Register of Legislation 19 November 2026. Due dates: s 214-150 and s 214-45. The ordinary deadline is 31 July. When a refund increases deficit tax, a separate return and payment are due 14 days after receipt if no return is outstanding. If an annual return is outstanding and the refund arrives in the 14 days ending on its due date, you can include the refund in that return or lodge a further return within 14 days of receipt.
+- The taxes: the New Business Tax System (Franking Deficit Tax) Act 2002 and (Over-franking Tax) Act 2002, section 5 of each, read on the Federal Register of Legislation 19 November 2026. Due dates: s 214-150 and s 214-45. The ordinary deadline is 31 July. Tax due on a day that is not a business day is payable on the next one (Taxation Administration Act 1953 s 8AAZMB, read 29 December 2026): 31 July 2027 is a Saturday and Monday 2 August 2027 is Picnic Day in the Northern Territory, so tax for 2026-27 is payable by 3 August 2027. When a refund increases deficit tax, a separate return and payment are due 14 days after receipt if no return is outstanding. If an annual return is outstanding and the refund arrives in the 14 days ending on its due date, you can include the refund in that return or lodge a further return within 14 days of receipt.
 - The return: ATO: Franking account tax return 2026 instructions (published 30 May 2026), read 19 November 2026: labels A to F and K, codes S, D, F and P, and the examples the tests check: EKW Ltd (example 4), Salomon Pty Ltd (example 5), RI Pty Ltd (example 2) and XYZ, Dombey, Isanini and Acolmal (section C).
 - Supplied by you: the entity’s kind and corporate tax rate, each event and its type, the R&D part of a refund, each distribution and the credit allocated to it, and the earlier benchmark. Amounts are worked exactly and shown half up to the cent; the return’s whole dollars are not worked out.
 
@@ -25611,6 +25618,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - (Over-franking Tax) Act 2002: https://www.legislation.gov.au/C2004A00981/latest
 - s 214-150: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/214-150
 - s 214-45: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/214-45
+- Taxation Administration Act 1953 s 8AAZMB: https://www.ato.gov.au/law/view/document?docid=PAC/19530001/8AAZMB
 - ATO: Franking account tax return 2026 instructions: https://www.ato.gov.au/forms-and-instructions/franking-account-tax-return-2026-instructions/instructions-to-complete-the-franking-account-tax-return-2026
 - company tax and franking calculator: https://duguid.com.au/tools/business-calculators/company-tax/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/franking-account/
@@ -25938,7 +25946,7 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 The entity and the income year
 
-Debt deductions of the entity and its associate entities (AUD)
+Debt deductions of the entity and its associate entities, before any disallowance under Subdivision 820-EAA (s 820-35, AUD)
 
 Income year 2026-27 2025-26 2024-25 2023-24
 
@@ -25960,21 +25968,21 @@ Debt deduction 3 (optional) Description Amount (AUD)
 
 Tax EBITDA (s 820-52)
 
-Interest and amounts like interest in assessable income (AUD) Taxable income, or a tax loss as a negative amount, disregarding Division 820 other than Subdivision 820-EAA (s 820-52(1)(a)) and, for a corporate tax entity, with every earlier year’s tax loss deducted (s 820-52(1A), AUD) Division 40 and 43 deductions, other than deductions for the entire amount of an expense (s 820-52(1)(c)(ii), AUD) Franking credits (optional, AUD) Dividends from associate entities (optional, AUD) R&D notional deductions (optional, AUD) General deductions for forestry establishment and preparation costs, other than for clearing native forests (s 820-52(1)(c)(i), optional, AUD) Section 70-120 deductions (optional, AUD)
+Interest, amounts like interest and amounts another entity directly incurs in obtaining or maintaining its debt finance, in assessable income (s 820-50(3)(b), AUD) Taxable income, or a tax loss as a negative amount, disregarding Division 820 other than Subdivision 820-EAA (s 820-52(1)(a)) and, for a corporate tax entity, with every earlier year’s tax loss deducted (s 820-52(1A), AUD) Division 40 and 43 deductions, other than deductions for the entire amount of an expense (s 820-52(1)(c)(ii), AUD) Franking credits (optional, AUD) Dividends from associate entities (optional, AUD) R&D notional deductions (optional, AUD) General deductions for forestry establishment and preparation costs, other than for clearing native forests (s 820-52(1)(c)(i), optional, AUD) Section 70-120 deductions (optional, AUD)
 
 Fixed ratio test only
 
 Excess tax EBITDA amount from controlled entities, in each of which the entity holds a TC direct control interest of 50% or more (s 820-60, optional, AUD)
 
-Earlier disallowed amount 1 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
+Earlier disallowed amount 1 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied (s 820-56, AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
 
-Earlier disallowed amount 2 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
+Earlier disallowed amount 2 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied (s 820-56, AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
 
-Earlier disallowed amount 3 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied under s 820-56 (AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
+Earlier disallowed amount 3 (optional) Income year2023-24 2024-25 2025-26 Fixed ratio test disallowed amount not yet applied (s 820-56, AUD) Still available (not made nil by s 820-58 or 820-59)No Yes
 
 Calculate
 
-Enter the year’s figures as established, in AUD. Debt deductions are after any disallowance under Subdivision 820-EAA (s 820-31).
+Enter the year’s figures as established. The numbered debt deductions are after any disallowance under Subdivision 820-EAA (s 820-31); the $2 million threshold counts them before it (s 820-35).
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; fixed ratio test; a general class investor; not a special purpose entity; not an outward investor only; debt deductions Interest $5,000,000.00; debt deductions with associates $5,000,000.00; interest income $1,000,000.00; taxable income $0.00; Division 40 and 43 deductions $2,000,000.00; franking credits $0.00; associate dividends $0.00; R&D notional deductions $0.00; forestry deductions $0.00; section 70-120 deductions $0.00; excess tax EBITDA amount $4,000,000.00. Debt deductions disallowed $1,000,000.00 Debt deductions allowed $4,000,000.00 Debt deductions $5,000,000.00 Net debt deductions $4,000,000.00 Tax EBITDA $10,000,000.00 Fixed ratio earnings limit $3,000,000.00 Special deduction for earlier disallowed amounts $0.00 Exemption None
 
@@ -25985,11 +25993,11 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the thin capitalisation calculator works
 
-The calculator works Subdivision 820-AA of the Income Tax Assessment Act 1997 for a general class investor in one income year from 2023-24. Nothing is disallowed when the debt deductions of the entity and its associate entities are $2 million or less (s 820-35), when the average Australian assets of an outward investor only and its associates are at least 90% of their average total assets (s 820-37), or for a special purpose entity (s 820-39). Otherwise, under the fixed ratio test, net debt deductions (debt deductions less interest and amounts like interest in assessable income) above 30% of tax EBITDA are disallowed. Tax EBITDA is taxable income or a tax loss, disregarding Division 820 other than Subdivision 820-EAA (s 820-52(1)(a)) and, for a corporate tax entity, with every earlier year’s tax loss deducted (s 820-52(1A)), plus net debt deductions, Division 40 and 43 deductions other than deductions for the entire amount of an expense, general deductions for forestry establishment and preparation costs other than for clearing native forests, section 70-120 deductions and any excess tax EBITDA amount from controlled entities (s 820-60), less franking credits, dividends from associate entities and R&D notional deductions, and is nil when below nil (s 820-52). A trust or partnership uses its net income (s 820-52(4), (6A) and (7)), and a beneficiary, AMIT member or partner that is an associate entity disregards what s 820-52(6), (6B) and (8) name. Under the group ratio test the limit is the group ratio times tax EBITDA (ss 820-51(2) and 820-53); under the third party debt test, debt deductions above those attributable to debt meeting the third party debt conditions are disallowed (s 820-427A). Each debt deduction bears its share of the disallowed amount (s 820-50(2)). Under the fixed ratio test, where the earnings limit exceeds net debt deductions, the fixed ratio test disallowed amounts of the previous 15 years not yet applied are applied against that excess, earliest first and up to the excess, and the total applied is a special deduction; ss 820-58 and 820-59 treat some of them as nil (ss 820-56 to 820-59).
+The calculator works Subdivision 820-AA of the Income Tax Assessment Act 1997 for a general class investor in one income year from 2023-24. Nothing is disallowed when the debt deductions of the entity and its associate entities are $2 million or less (s 820-35), when the average Australian assets of an outward investor only and its associates are at least 90% of their average total assets (s 820-37), or for a special purpose entity (s 820-39). Otherwise, under the fixed ratio test, net debt deductions (debt deductions less interest, amounts like interest and amounts another entity directly incurs in obtaining or maintaining its debt finance, in assessable income, s 820-50(3)(b)) above 30% of tax EBITDA are disallowed. Tax EBITDA is taxable income or a tax loss, disregarding Division 820 other than Subdivision 820-EAA (s 820-52(1)(a)) and, for a corporate tax entity, with every earlier year’s tax loss deducted (s 820-52(1A)), plus net debt deductions, Division 40 and 43 deductions other than deductions for the entire amount of an expense, general deductions for forestry establishment and preparation costs other than for clearing native forests, section 70-120 deductions and any excess tax EBITDA amount from controlled entities (s 820-60), less franking credits, dividends from associate entities and R&D notional deductions, and is nil when below nil (s 820-52). A trust or partnership uses its net income (s 820-52(4), (6A) and (7)), and a beneficiary, AMIT member or partner that is an associate entity disregards what s 820-52(6), (6B) and (8) name. Under the group ratio test the limit is the group ratio times tax EBITDA (ss 820-51(2) and 820-53); under the third party debt test, debt deductions above those attributable to debt meeting the third party debt conditions are disallowed (s 820-427A). Each debt deduction bears its share of the disallowed amount (s 820-50(2)). Under the fixed ratio test, where the earnings limit exceeds net debt deductions, the fixed ratio test disallowed amounts of the previous 15 years not yet applied are applied against that excess, earliest first and up to the excess, and the total applied is a special deduction; ss 820-58 and 820-59 treat some of them as nil (ss 820-56 to 820-59).
 
 ## What the thin capitalisation calculator does not cover
 
-The calculator does not work Subdivisions 820-B to 820-E for financial entities and authorised deposit-taking institutions, plantation forestry entities, or debt deduction creation under Subdivision 820-EAA, which the debt deductions entered must already reflect (s 820-31). It does not decide whether a debt interest meets the third party debt conditions, part-year entities and s 820-39(2), or the timing of a choice under s 820-47. It refuses a GR group net third party interest expense below nil and a GR group EBITDA of nil or less, and an earlier disallowed amount carried into a year the entity is exempt. This is general information, not advice.
+The calculator does not work Subdivisions 820-B to 820-E for financial entities and authorised deposit-taking institutions, plantation forestry entities, or debt deduction creation under Subdivision 820-EAA, which the numbered debt deductions must already reflect (s 820-31). It does not decide whether a debt interest meets the third party debt conditions, part-year entities and s 820-39(2), or the timing of a choice under s 820-47. It refuses a GR group net third party interest expense below nil and a GR group EBITDA of nil or less, and an earlier disallowed amount carried into a year the entity is exempt. This is general information, not advice.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -26065,7 +26073,7 @@ JavaScript runs the calculator; formulas and sources follow below.
 
 The entity and the income year
 
-Debt deductions with associates (AUD)
+Debt deductions with associates, before any disallowance under Subdivision 820-EAA (s 820-35, AUD)
 
 Income year 2026-27 2025-26 2024-25 2023-24
 
@@ -26111,7 +26119,7 @@ Average worldwide debt (AUD) Average worldwide equity, nil or negative allowed (
 
 Calculate
 
-Enter the year’s average values (Subdivision 820-G) and stated facts as established, in AUD. Debt deductions must already reflect Subdivision 820-EAA (s 820-31), which applies to income years starting on or after 1 July 2024.
+Enter the year’s average values (Subdivision 820-G) and stated facts as established, in AUD. The numbered debt deductions must already reflect Subdivision 820-EAA (s 820-31), which applies to income years starting on or after 1 July 2024; the $2 million threshold counts them before it (s 820-35).
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; maximum allowable debt test; an outward investing financial entity (non-ADI); whole income year; not a special purpose entity; not using the 90% assets threshold; debt deductions Bonds $8,000,000.00, Loan $800,000.00; debt deductions with associates $50,000,000.00; not an inward investment vehicle; average debt capital $110,000,000.00; average associate entity debt $5,000,000.00; controlled foreign entity debt $9,000,000.00; borrowed securities amount $0.00; cost-free debt capital $0.00; average assets $160,000,000.00; excluded equity interests $5,000,000.00; associate entity equity $5,000,000.00; controlled foreign entity equity $6,000,000.00; non-debt liabilities $5,000,000.00; zero-capital amount $4,000,000.00; associate entity excess amount $0.00; on-lent amount $35,000,000.00; average worldwide debt $120,000,000.00; average worldwide equity $40,000,000.00. Debt deductions disallowed $100,000.00 Debt deductions allowed $8,700,000.00 Debt deductions $8,800,000.00 Adjusted average debt $96,000,000.00 Total debt base $121,000,000.00 Total debt amount $117,437,500.00 On-lent base $95,000,000.00 Adjusted on-lent amount $87,000,000.00 Safe harbour debt amount $87,000,000.00 Worldwide gearing debt amount $94,750,000.00 Maximum allowable debt $94,750,000.00 Excess debt $1,250,000.00 Average debt $110,000,000.00 Worldwide gearing ratio 3 Exemption None
 
@@ -26127,7 +26135,7 @@ The calculator works Subdivisions 820-B to 820-E of the Income Tax Assessment Ac
 
 ## What the thin capitalisation calculator for financial entities and ADIs does not cover
 
-General class investors stay under Subdivision 820-AA on the thin capitalisation calculator, rather than Subdivisions 820-B to 820-E. A financial entity (s 995-1(1)) is an entity other than an ADI that is a registered corporation carrying on a business of providing finance, not mainly for its associates, and deriving all or substantially all of its profits from it; a securitisation vehicle; or a financial services licensee, or an entity exempt from licensing, dealing in securities or derivatives, not mainly with its associates. An entity outside that definition is a general class investor (s 820-46(2)). Enter amounts without what is attributable to overseas permanent establishments. An inward investor (financial) enters associate entity debt and equity, non-debt liabilities, the zero-capital amount and the on-lent amount only as they arise because of its Australian investments (s 820-210). An inward ADI enters only debt deductions attributable to its Australian permanent establishment that are not allowable OB deductions (s 820-395(1)). Debt deductions entered must already reflect any disallowance under Subdivision 820-EAA (s 820-31), and Australian plantation forestry entities stay under the pre-2024 rules (Schedule 2 item 146), as does any income year that starts before 1 July 2023 (Schedule 2 item 144(1) of C2024A00023), such as an early balancer’s 2023-24 year. Part-year entities under ss 820-120, 820-225, 820-330 and 820-420 (or, where s 820-46(2) makes the entity a general class investor, Subdivision 820-AA) are refused, as are nil average debt when spreading a shortfall and shortfalls where unstated worldwide or arm’s length capital amounts could remove the disallowance. Average values under Subdivision 820-G, arm’s length capital judgements and third party debt conditions must be established before entry. Results are general information, not advice.
+General class investors stay under Subdivision 820-AA on the thin capitalisation calculator, rather than Subdivisions 820-B to 820-E. A financial entity (s 995-1(1)) is an entity other than an ADI that is a registered corporation carrying on a business of providing finance, not mainly for its associates, and deriving all or substantially all of its profits from it; a securitisation vehicle; or a financial services licensee, or an entity exempt from licensing, dealing in securities or derivatives, not mainly with its associates. An entity outside that definition is a general class investor (s 820-46(2)). Enter amounts without what is attributable to overseas permanent establishments. An inward investor (financial) enters associate entity debt and equity, non-debt liabilities, the zero-capital amount and the on-lent amount only as they arise because of its Australian investments (s 820-210). An inward ADI enters only debt deductions attributable to its Australian permanent establishment that are not allowable OB deductions (s 820-395(1)). The numbered debt deductions must already reflect any disallowance under Subdivision 820-EAA (s 820-31), and Australian plantation forestry entities stay under the pre-2024 rules (Schedule 2 item 146), as does any income year that starts before 1 July 2023 (Schedule 2 item 144(1) of C2024A00023), such as an early balancer’s 2023-24 year. Part-year entities under ss 820-120, 820-225, 820-330 and 820-420 (or, where s 820-46(2) makes the entity a general class investor, Subdivision 820-AA) are refused, as are nil average debt when spreading a shortfall and shortfalls where unstated worldwide or arm’s length capital amounts could remove the disallowance. Average values under Subdivision 820-G, arm’s length capital judgements and third party debt conditions must be established before entry. Results are general information, not advice.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -27581,7 +27589,7 @@ Proposed business: reasonable to conclude it will start within a reasonable time
 
 Proposed business: a start-up cost (section 40-880(2A)(b)) Neither Advice or services on its proposed structure or operation Fees, taxes or charges to an Australian government agency to establish it
 
-Start-up cost: who you are in the year incurred (section 40-880(2A)(c)) A small business entity Covered by section 40-880(2B): turnover under $50 million Not in business, and not connected with or an affiliate of a business None of these
+Start-up cost: who you are in the year incurred (section 40-880(2A)(c)) A small business entity Covered by section 40-880(2B): turnover under $50 million Not in business, and any business you are connected with or an affiliate of is a small business entity or covered by section 40-880(2B) None of these
 
 Income year to work out 2020-21 2021-22 2022-23 2023-24 2024-25 2025-26 2026-27 2027-28
 
@@ -27609,7 +27617,7 @@ Proposed business: reasonable to conclude it will start within a reasonable time
 
 Proposed business: a start-up cost (section 40-880(2A)(b)) Neither Advice or services on its proposed structure or operation Fees, taxes or charges to an Australian government agency to establish it
 
-Start-up cost: who you are in the year incurred (section 40-880(2A)(c)) A small business entity Covered by section 40-880(2B): turnover under $50 million Not in business, and not connected with or an affiliate of a business None of these
+Start-up cost: who you are in the year incurred (section 40-880(2A)(c)) A small business entity Covered by section 40-880(2B): turnover under $50 million Not in business, and any business you are connected with or an affiliate of is a small business entity or covered by section 40-880(2B) None of these
 
 Calculate
 
@@ -27625,7 +27633,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## How the blackhole expenditure calculator works
 
-Section 40-880 of the Income Tax Assessment Act 1997 lets a business deduct capital expenditure that no other provision deals with, often called blackhole expenditure: the costs of setting up, restructuring or winding up a business. The calculator ports the business-capital-expenditure command of australian-accounting. For each item it takes the expenditure to the extent of the business’s taxable purpose (subsections (3) and (4)), then deducts a fifth in the year incurred and in each of the next 4 income years (subsection (2)). A start-up cost of a proposed business, meaning advice or services on its structure or operation or a government agency’s fee, tax or charge, is deducted in full in the year incurred by a small business entity, an entity covered by subsection (2B), or an entity not in business and not connected with one (subsection (2A)).
+Section 40-880 of the Income Tax Assessment Act 1997 lets a business deduct capital expenditure that no other provision deals with, often called blackhole expenditure: the costs of setting up, restructuring or winding up a business. The calculator ports the business-capital-expenditure command of australian-accounting. For each item it takes the expenditure to the extent of the business’s taxable purpose (subsections (3) and (4)), then deducts a fifth in the year incurred and in each of the next 4 income years (subsection (2)). A start-up cost of a proposed business, meaning advice or services on its structure or operation or a government agency’s fee, tax or charge, is deducted in full in the year incurred by a small business entity, an entity covered by subsection (2B), or an entity not in business and not connected with, or an affiliate of, a business other than a small business entity or one covered by subsection (2B) (subsection (2A)).
 
 An item for another entity’s former or proposed business, or for winding up a company, partnership or trust, is deductible only in connection with deriving your assessable income from that business (subsection (4)(b)). A proposed business must be reasonably expected to start within a reasonable time (subsection (7)). An exclusion in subsection (5), (8) or (9) leaves nothing to deduct, except that subsection (6) lifts paragraphs (5)(d) and (f) for expenditure preserving goodwill. The result gives each item’s deduction for the year you choose and what is left for later years.
 
@@ -27831,7 +27839,7 @@ Allocation method Daily weighted balance
 
 Member accounts (label | kind | opening | age on 1 July | minimum exception)Member A | account_based_pension | 400000 | 70 Member B | accumulation | 200000 Transactions (account label | YYYY-MM-DD | type | amount)Member A | 2025-12-31 | pension_payment | 20000 Member B | 2025-07-01 | concessional_contribution | 20000
 
-Account kinds: accumulation (omit age), account_based_pension or transition_to_retirement (age on 1 July required; optional fifth cell yes only after self-assessing or receiving the ATO pension shortfall exception).
+Account kinds: accumulation (omit age), account_based_pension or transition_to_retirement (age on 1 July required; optional fifth cell yes only after self-assessing or receiving the ATO pension shortfall exception). Use transition_to_retirement only for a TRIS that is not in the retirement phase. Enter a TRIS as account_based_pension if it was in the retirement phase by 1 July: the member had reached 65, it was being paid to a reversionary beneficiary, or the member had retired, was permanently incapacitated or was terminally ill and had told the fund. A TRIS that enters that phase during the year is not covered.
 
 Transaction types: concessional_contribution, non_concessional_contribution, rollover_in (accumulation only), pension_payment (pension or TRIS only), lump_sum and rollover_out. Leave transactions blank if none occurred.
 
@@ -27853,7 +27861,7 @@ Before allocating fund income tax, the calculator reserves 15% of each account�
 
 ## What the SMSF member allocation calculator does not cover
 
-The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), TRIS recipients aged 64 or over on 1 July under section 307-80(3), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
+The SMSF member allocation calculator accepts the fund’s net earnings and total income tax directly rather than verifying tax returns, actuarial percentages under section 295-390, non-arm’s length income, no-TFN contributions or fund expenses. It excludes mid-year pension commencements or commutations (assuming pension accounts stay positive all year), accounts entered as transition_to_retirement for a member aged 64 or over on 1 July (section 307-80(3)), defined benefit pensions, reserves and negative fund tax refunds where an exempt pension holds a positive daily weighted balance.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -28070,7 +28078,7 @@ Section 82KZME applies to the agreement (a tax shelter arrangement) No Yes
 
 Calculate
 
-Enter the amount and the dates of the services it pays for. The eligible service period starts on the later of the first service day and the day incurred, and runs for at most 10 years.
+Enter the amount and the dates of the services it pays for. Leave out any GST you can claim as a credit. The eligible service period starts on the later of the first service day and the day incurred, and runs for at most 10 years.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; another taxpayer; $24,000.00 business expenditure incurred 1 March 2026 for services from 1 March 2026 to 28 February 2027. Expenditure $24,000.00 Eligible service period, 1 March 2026 to 28 February 2027 365 days Deduction in 2025-26 $8,021.92 Deduction in 2026-27 (243 days) $15,978.08 Apportioned by days of the service period in each year (sections 82KZMA and 82KZMD).
 
@@ -28184,7 +28192,7 @@ Line 3: goods entered for home consumption (optional) Day entered (delivered, or
 
 Calculate
 
-A line marked for the remission states that the manufacturer meets item 10 (a), (b), (d) and (e) of the Excise Regulation 2015: duty payable by it, independence, at least 70% fermented or distilled by it and, for a distillery after its first 2 years, the still test. The cap is $350,000 a financial year to 2025-26 and $400,000 from 2026-27.
+A line marked for the remission states that the manufacturer meets item 10 (a), (b), (d) and (e) of the Excise Regulation 2015: duty payable by it, independence, at least 70% fermented or distilled by it and, for a distillery after its first 2 years, the still test. The cap is $350,000 a financial year to 2025-26 and $400,000 from 2026-27. The regulation is due to be repealed on 1 April 2027; for goods entered from that day, check that the remission has been remade.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; 5000 litres of beer at 4.8% on 1 September 2026 in 50 litre containers; 400 litres of spirits at 40% on 15 October 2026, remission claimed; remission already used this year $0.00. Subitem 1.11: 182.5 litres of alcohol at $43.39 $7,918.67 Subitem 3.10: 160.0 litres of alcohol at $110.15, remission claimed $17,624.00 Excise duty $25,542.67 Remission under the cap $17,624.00 Net duty payable $7,918.67 Remission cap $400,000.00 for the year, $400,000.00 left before these goods.
 
@@ -29042,7 +29050,7 @@ Who is buying An individual A company The trustee of a fixed or unit trust The t
 
 Each state and territory tests an individual buyer by citizenship or visa and, in some, by days or residence in Australia.
 
-An individual: citizenship or visa Australian citizen Permanent visa New Zealand citizen on a special category visa (subclass 444) Another visa, temporary or bridging, or none Partner (provisional) visa 309 or 820, or retirement visa 405 or 410 New South Wales duty: days in Australia in the 12 months before the contract New South Wales land tax: days in Australia in the 12 months to the next 31 December Victorian duty, New Zealand citizen: ordinarily resident in Australia for 6 consecutive months within the 12 months before or after settlement? No Yes Ordinarily resides in Australia (Victorian and Queensland land tax, ACT)? No Yes Away from Australia on the land tax day, or for over 6 months of the year before it (Victoria: 31 December and the calendar year; Queensland: 30 June and the financial year)? No Yes ACT: will live in the home as their principal place of residence? No Yes
+An individual: citizenship or visa Australian citizen Permanent visa New Zealand citizen on a special category visa (subclass 444) Another visa, temporary or bridging, or none Partner (provisional) visa 309 or 820, or retirement visa 405 or 410 New South Wales duty: days in Australia in the 12 months before the contract New South Wales land tax: days in Australia in the 12 months to the next 31 December Victorian duty, New Zealand citizen: ordinarily resident in Australia for 6 consecutive months within the 12 months before or after settlement? No Yes Ordinarily resides in Australia (Victorian and Queensland land tax, ACT)? No Yes Away from Australia on the land tax day (Victoria: 31 December; Queensland: 30 June), for 6 months or more of that calendar year (Victoria) or for more than half of that financial year (Queensland)? No Yes ACT: will live in the home as their principal place of residence? No Yes
 
 ## Foreign company, trust and fund buyers: foreign interests
 
@@ -29076,11 +29084,11 @@ The calculator applies the chosen state or territory’s own test of who is fore
 
 The land tax surcharge is for a full land tax year on the land value you enter: 5% in New South Wales, 4% in Victoria from $50,000 of taxable land ($25,000 for a trust), 3% of the value over $349,999 in Queensland, 2% in Tasmania and 0.75% in the ACT. Western Australia and South Australia charge none, and the Northern Territory has no land tax. Victoria charges a fixed trust’s surcharge on the land held for absentee beneficiaries only. The general transfer duty is worked on the whole property, for all buyers together, at the general rates.
 
-The calculator reproduces the revenue offices’ examples: Revenue NSW’s $90,000 of surcharge purchaser duty and $39,187 of transfer duty on $1 million, and $60,000 of surcharge land tax on $1.2 million; Victoria’s $80,000 for Andrew, $16,000 for Emily’s $200,000 share and $20,000 for Clara’s half of a fixed trust’s $1 million; RevenueSA’s $42,000 and $21,000 for Peter; Western Australia’s $14,000 for Simon; Queensland’s $1,500.03 on $400,000; and Tasmania’s $8,000 on $400,000.
+The calculator reproduces the revenue offices’ examples: Revenue NSW’s $90,000 of surcharge purchaser duty and $39,187 of transfer duty on $1 million, and $60,000 of surcharge land tax on $1.2 million; Victoria’s $80,000 for Andrew, $16,000 for Emily’s $200,000 share and $20,000 for Clara’s half of a fixed trust’s $1 million; RevenueSA’s $42,000 and $21,000 for Peter; Western Australia’s $14,000 for Simon; and Tasmania’s $8,000 on $400,000. In Queensland the surcharge on $400,000 is $1,500.03 under the Act’s scale; the Queensland Revenue Office’s example works from $350,000 and shows $1,500.
 
 ## Who is foreign in each state and territory
 
-An individual who is an Australian citizen, holds a permanent visa or is a New Zealand citizen on a special category visa is not foreign for Queensland, Western Australian, South Australian and Tasmanian duty. New South Wales also requires a permanent resident or New Zealand citizen to have been in Australia 200 days of the previous 12 months (Revenue Ruling G009); Victoria gives a New Zealand citizen no exception unless they ordinarily reside in Australia for 6 consecutive months around settlement. Victorian and Queensland land tax charge absentees: non-citizens without a permanent visa who do not ordinarily reside in Australia and were away on the day or for over 6 months of the year.
+An individual who is an Australian citizen, holds a permanent visa or is a New Zealand citizen on a special category visa is not foreign for Queensland, Western Australian, South Australian and Tasmanian duty. New South Wales also requires a permanent resident or New Zealand citizen to have been in Australia 200 days of the previous 12 months (Revenue Ruling G009); Victoria gives a New Zealand citizen no exception unless they ordinarily reside in Australia for 6 consecutive months around settlement. Victorian and Queensland land tax charge absentees: non-citizens without a permanent visa who do not ordinarily reside in Australia and were away on the day, for 6 months or more of the calendar year in Victoria or for more than half of the financial year in Queensland.
 
 A company is foreign when it is incorporated outside Australia, or foreign persons with associates hold 50% or more (more than 50% in Victoria) of its shares or votes, or in New South Wales, Queensland, Tasmania and Western Australia of its potential voting power. New South Wales instead asks whether one foreign person with associates holds 20% or more, or foreign persons together 40% or more, wherever the company is incorporated. Trusts and super funds follow the same shares of capital or members’ balances. Victorian land tax counts absentee interests instead, which you enter apart: a company pays absentee owner surcharge when absentees hold more than 50%, a fixed trust on the land held for absentee beneficiaries, and a complying super fund none. A foreign person who ordinarily lives in Australia is no absentee.
 

@@ -592,8 +592,8 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## Sources applied
 
-- Minimum payment: Superannuation Industry (Supervision) Regulations 1994 Schedule 7 clauses 1 to 5, the source the australian-accounting pension-minimum command cites, read for it on 24 September 2026; and the ATO’s Income stream (pension) rules and payments (last updated 30 April 2026), read 24 November 2026: the percentage factors from 2023-24, rounding to the nearest $10 with $5 rounded up, and the first year counted from the start day. The transition to retirement maximum: the definition of ‘transition to retirement income stream’ in regulation 6.01(2) of the same Regulations, paragraphs (a)(ii) and (b)(ii), as the command reads it.
-- The calculator agrees with the command on 1,847 test cases, refusals included.
+- Minimum payment: Superannuation Industry (Supervision) Regulations 1994 Schedule 7 clauses 1 to 5, the source the australian-accounting pension-minimum command cites, read for it on 24 September 2026; and the ATO’s Income stream (pension) rules and payments (last updated 30 April 2026), read 24 November 2026: the percentage factors from 2023-24, rounding to the nearest $10 with $5 rounded up, and the first year counted from the start day. The transition to retirement maximum: the definition of ‘transition to retirement income stream’ in regulation 6.01(2) of the same Regulations, paragraphs (a)(ii) and (b)(ii), as the command reads it. That reaching 65 ends the maximum: the same paragraphs with Schedule 1 item 106, and the ATO’s Transition to retirement income streams (last updated 2 April 2025), read 29 December 2026.
+- The calculator agrees with the command on 1,847 test cases, refusals included, except that the command still gives a transition to retirement maximum at 65 or over.
 - Supplied by you: the year, the account balance, the age, any start day and whether the pension is a transition to retirement income stream.
 
 ## How the pension minimum calculator works
@@ -602,11 +602,11 @@ The minimum annual payment from an account-based pension is the account balance 
 
 In the year a pension starts, the balance and age are taken on the start day, and the minimum is the same percentage of the balance times the days from the start day to 30 June over the days in the year, 366 when the year includes 29 February. A pension starting on or after 1 June, in the year’s last 30 days, needs no payment that year.
 
-A transition to retirement income stream also has a maximum: no more than 10% of the same balance each year, not reduced for a part year. The calculator shows it down to the cent, so a payment of that amount stays within the limit. The maximum excludes commutations and ends once you satisfy a condition of release with a nil cashing restriction.
+Until you reach 65, a transition to retirement income stream also has a maximum: no more than 10% of the same balance each year, not reduced for a part year. The calculator shows it down to the cent, so a payment of that amount stays within the limit. The maximum excludes commutations and ends once you satisfy a condition of release with a nil cashing restriction. Reaching 65 is one, so the calculator shows no maximum at 65 or over; at 64 the maximum ends on your 65th birthday.
 
 ## What the pension minimum calculator does not cover
 
-The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, whether a condition of release has ended a transition to retirement maximum, commutations, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
+The calculator works 2024-25 to 2027-28 with the factors from 2023-24; it does not apply the halved factors of 2019-20 to 2022-23. It does not cover market-linked or other non-account-based pensions, whether a condition of release other than reaching 65, such as retirement, has ended a transition to retirement maximum, commutations, the year a member dies, or payments that fall short. It takes the balance, age and start day as you enter them; confirm them with your fund, the ATO or a registered tax agent.
 
 Wrong figure or missing case? Report it on GitHub, without client details.
 
@@ -644,7 +644,7 @@ Under Schedule 7 of the SIS Regulations 1994 for 2024-25 to 2027-28, the factor 
 
 ### Is a minimum pension payment required in the first year if the pension starts in June?
 
-No. A pension starting on or after 1 June requires no minimum payment for that income year; earlier start dates pro-rate the minimum by days to 30 June, whilst a transition to retirement pension keeps a 10% maximum that is not pro-rated.
+No. A pension starting on or after 1 June requires no minimum payment for that income year; earlier start dates pro-rate the minimum by days to 30 June, whilst a transition to retirement pension keeps a 10% maximum, not pro-rated, until the member reaches 65 or meets another condition of release with no cashing restriction.
 
 ## Related
 
@@ -659,6 +659,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Superannuation Industry (Supervision) Regulations 1994: https://www.legislation.gov.au/F1996B00580/latest/text
 - Income stream (pension) rules and payments: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments
+- Transition to retirement income streams: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments/transition-to-retirement-income-streams
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/pension-minimum/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
@@ -704,7 +705,7 @@ A working holiday makerNo Yes A listed payment, such as JobSeekerNo Yes Eligible
 
 Calculate
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; resident all year; taxable income $15,000; 1 condition ticked. Paragraph 6(2)(a): an amount withheld under PAYG withholding, other than from the payments the paragraph excludes Yes, as you answered: met Paragraph 6(2)(o): assessable income from dividends or distributions and franking credits over $18,200 $0: not met Subparagraph 6(3)(a)(i): a resident for the whole year with taxable income over $18,200 Taxable income $15,000: not met Return required Yes You must lodge for 2025-26 under paragraph 6(2)(a) of the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026, by 31 October 2026 if you lodge yourself.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; resident all year; taxable income $15,000; 1 condition ticked. Paragraph 6(2)(a): an amount withheld under PAYG withholding, other than from the payments the paragraph excludes Yes, as you answered: met Paragraph 6(2)(o): assessable income from dividends or distributions and franking credits over $18,200 $0: not met Subparagraph 6(3)(a)(i): a resident for the whole year with taxable income over $18,200 Taxable income $15,000: not met Return required Yes You must lodge for 2025-26 under paragraph 6(2)(a) of the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026, by Monday 2 November 2026 if you lodge yourself, as 31 October is a Saturday.
 
 ## Sources applied
 
@@ -714,16 +715,16 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - 2022-23: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2023, Tables A, B, J, K and P and section 4, read 26 November 2026.
 - 2021-22: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2022, Tables A, B, J, K and P and section 4, read 26 November 2026.
 - 2020-21: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2021, Tables A, B, J, K and P and section 4, read 26 November 2026.
-- The calculator agrees with the australian-accounting lodgment-required command on every case in scripts/lodgment-required-engine-differential.json, refusals included.
+- The working agrees with the australian-accounting lodgment-required command on every case in scripts/lodgment-required-engine-differential.json, refusals included. Where an exception applies but does not name every condition met, the command says no return is required and this page follows the ATO’s instructions.
 - Supplied by you: the year, your residency, your income and each condition and exception you answer.
 
 ## How the lodgment test works
 
-Each year the Commissioner makes an instrument under s 161 of the Income Tax Assessment Act 1936 that says who must lodge a tax return. The calculator applies the year’s instrument to one person: it lists each condition you ticked, works out the ones that turn on an amount, and then checks the exceptions you answered. You must lodge if any condition is met and no exception that names it applies. Tax withheld counts unless it was withheld only from a payment the instrument excludes, such as dividends, interest or royalties paid to a non-resident.
+Each year the Commissioner makes an instrument under s 161 of the Income Tax Assessment Act 1936 that says who must lodge a tax return. The calculator applies the year’s instrument to one person: it lists each condition you ticked, works out the ones that turn on an amount, and then checks the exceptions you answered. You must lodge if any condition is met and no exception that names it applies: subsections 7(2) and 7(3) could be read as lifting every condition, but the ATO’s instructions for 2026 (read 29 December 2026) say to lodge if any of its reasons applies, such as tax withheld. An exception that applies also lifts tax withheld or instalments for a non-resident, and the under 18 condition for a person who received a listed payment (for 2020-21 to 2022-23, only with dividends and franking credits of $416 or less), as the ATO gives neither as a reason to lodge. The ATO’s instructions can ask for a return where the instrument does not, such as for a listed payment or a senior’s rebate income over the year’s limit: the calculator tells you when that applies. Tax withheld counts unless it was withheld only from a payment the instrument excludes, such as dividends, interest or royalties paid to a non-resident.
 
 The amounts it works out are the $18,200 tax-free threshold for a resident all year; for a part-year resident, the lesser of $18,200 and $13,464 plus $395 for each month resident; $416 for a person under 18 with income other than from work; $18,200 of dividends and franking credits; and, for a foreign resident with a study or training loan debt, the year’s repayment income threshold. A non-resident with income taxable in Australia must lodge, unless the only such income is dividends, interest, royalties, managed investment trust payments or labour mobility program payments taxed by withholding.
 
-The exceptions are a working holiday maker with no other assessable income and taxable income under $45,001; a person who received a payment the instrument lists, with no other assessable income or taxable income under the year’s limit; and a person eligible for the seniors and pensioners tax offset with rebate income under the year’s limit. The due date shown is 31 October after the year, for a person who lodges without a registered tax agent.
+The exceptions are a working holiday maker with no other assessable income and taxable income under $45,001; a person who received a payment the instrument lists, with no other assessable income or taxable income under the year’s limit; and a person eligible for the seniors and pensioners tax offset with rebate income under the year’s limit. The due date shown is 31 October after the year, or the next business day if that is a weekend, for a person who lodges without a registered tax agent.
 
 ## What the lodgment test does not cover
 
@@ -733,7 +734,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
+An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That is a Saturday, so the ATO's due date is the Monday after it. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -746,11 +747,11 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Do I need to lodge a tax return?
 
 Case | Inputs | Result
-Tax withheld from $15,000 of wages in 2025-26: required by paragraph 6(2)(a) (the form’s example) | 2025-26, resident all year, taxable income $15,000.00, tax withheld from a payment, other than an excluded one | Required by paragraph 6(2)(a), due 31 October 2026
+Tax withheld from $15,000 of wages in 2025-26: required by paragraph 6(2)(a) (the form’s example) | 2025-26, resident all year, taxable income $15,000.00, tax withheld from a payment, other than an excluded one | Required by paragraph 6(2)(a)
 A resident all year with taxable income of exactly $18,200: not required | 2025-26, resident all year, taxable income $18,200.00 | Not required
-One cent over the $18,200 threshold: required by subparagraph 6(3)(a)(i), due 31 October 2026 | 2025-26, resident all year, taxable income $18,200.01 | Required by subparagraph 6(3)(a)(i), due 31 October 2026
-Resident 5 months: the lesser of $18,200 and $13,464 + 5 × $395 = $15,439, so $15,439.01 is over | 2025-26, resident 5 months, taxable income $15,439.01 | Required by subparagraph 6(3)(a)(ii), due 31 October 2026
-Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2025-26, resident all year, taxable income $416.01, under 18 with $416.01 not from work | Required by paragraph 6(2)(i), due 31 October 2026
+One cent over the $18,200 threshold: required by subparagraph 6(3)(a)(i) | 2025-26, resident all year, taxable income $18,200.01 | Required by subparagraph 6(3)(a)(i)
+Resident 5 months: the lesser of $18,200 and $13,464 + 5 × $395 = $15,439, so $15,439.01 is over | 2025-26, resident 5 months, taxable income $15,439.01 | Required by subparagraph 6(3)(a)(ii)
+Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2025-26, resident all year, taxable income $416.01, under 18 with $416.01 not from work | Required by paragraph 6(2)(i)
 2021-22 Notice: $21,884.99 with a listed payment and other income is under the Table K amount, so Table B is relieved | 2021-22, resident all year, taxable income $21,884.99, listed payment and other income | Not required: Table K item (1) applies
 2025-26: the listed payment limit is at most $22,575, so exactly $22,575 is still relieved | 2025-26, resident all year, taxable income $22,575.00, listed payment and other income | Not required: subsection 7(2) applies
 2024-25 single senior with rebate income of $34,918.99, under $34,919: subsection 7(3) relieves subsection 6(3) | 2024-25, resident all year, taxable income $30,000.00, SAPTO single rebate income $34,918.99 | Not required: subsection 7(3) applies
@@ -765,7 +766,7 @@ Often yes. For 2020-21 to 2025-26, unless an exception applies, the annual lodgm
 
 ### Which income years and self-lodgment due date does this test apply?
 
-The lodgment checker applies the published annual legislative instruments for 2020-21 to 2025-26 and states the 31 October self-lodgment due date (for example, 31 October 2026 for 2025-26); tax agent due dates are listed separately.
+The lodgment checker applies the published annual legislative instruments for 2020-21 to 2025-26 and states the self-lodgment due date, 31 October or the next business day after a weekend (Monday 2 November 2026 for 2025-26); tax agent due dates are listed separately.
 
 ## Related
 
@@ -784,6 +785,8 @@ Planning estimate. Confirm whether you must lodge and the due date separately.
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2023: https://www.legislation.gov.au/F2023L00533/asmade/text
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2022: https://www.legislation.gov.au/F2022L00508/asmade/text
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2021: https://www.legislation.gov.au/F2021L00577/asmade/text
+- ATO’s instructions for 2026: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/completing-the-individual-tax-return-2026/do-you-need-to-lodge-a-tax-return-2026
+- the next business day if that is a weekend: https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
@@ -791,115 +794,3 @@ Planning estimate. Confirm whether you must lodge and the due date separately.
 - Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
 - Income tests calculator: https://duguid.com.au/tools/individual-tax/income-tests/
 - Scholarship exemption check for student income that may be exempt: https://duguid.com.au/tools/individual-tax/scholarship-exemption/
-
----
-
-# 183-day tax residency test day count calculator
-
-Source: https://duguid.com.au/tools/individual-tax/residency-days/
-
-> Add up the days you were in Australia between 1 July and 30 June from your arrival and departure days, and see whether you meet the 183-day residency test.
-
-# 183-day residency day count
-
-Count your days in Australia in an income year from 2020-21 to 2026-27 and check them against the 183-day test for tax residency.
-
-Published 26 November 2026. Last checked 26 November 2026.
-
-JavaScript runs the calculator; formulas and sources follow below.
-
-Your days in Australia in one income year
-
-Income year, 1 July to 30 June 2026-27 2025-26 2024-25 2023-24 2022-23 2021-22 2020-21
-
-Periods in Australia
-
-Period 1 arrival day Period 1 departure day Period 2 arrival day Period 2 departure day Period 3 arrival day Period 3 departure day Period 4 arrival day Period 4 departure day Period 5 arrival day Period 5 departure day Period 6 arrival day Period 6 departure day
-
-Enter up to 6 stays in Australia, each from the day you arrived to the day you left; both days count. Leave the arrival blank if you were already here on 1 July, the departure blank if you were still here on 30 June, and both blank to skip a row. Overlapping periods count each day once, and days outside the income year are not counted.
-
-Is your usual place of abode outside Australia? No Yes
-
-Do you intend to take up residence in Australia? No Yes
-
-However many days you count, the test is not met if both are true: your usual place of abode is outside Australia and you do not intend to take up residence here. The Act leaves both to the Commissioner’s satisfaction; your answers stand in for it, and the calculator does not test them.
-
-Calculate
-
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26 (1 July 2025 to 30 June 2026); 2 periods in Australia; usual place of abode outside Australia: no; intends to take up residence: no. Days in Australia in the income year 229 of 365 More than one-half of the year 183 days or more Usual place of abode outside Australia and no intention to take up residence No, as you answered 183-day test Met Enough days, and the exception does not apply on your answers.
-
-## Sources applied
-
-- The test: Income Tax Assessment Act 1936 s 6(1), ‘resident or resident of Australia’ paragraph (a)(ii), compilation 193 (1 October 2026), read 26 November 2026, the source the australian-accounting residency-tests command cites.
-- The count: TR 2023/1 paragraphs 83 to 87 and footnote 51, read 26 November 2026: days in Australia are added together whether continuous or not, part of a day counts as a whole day, the year runs from 1 July to 30 June, and 184 days are needed in a year with 29 February.
-- The calculator agrees with the command on 667 test cases, refusals included.
-- Supplied by you: the year, the days you arrived and left, and your answers on your usual place of abode and intention.
-
-## How the 183-day residency day count works
-
-The calculator adds up the distinct days you were in Australia between 1 July and 30 June, counting the day you arrived and the day you left as whole days. Paragraph (a)(ii) of the definition of ‘resident or resident of Australia’ in s 6(1) of the Income Tax Assessment Act 1936 includes a person ‘who has actually been in Australia, continuously or intermittently, during more than one-half of the year of income, unless the Commissioner is satisfied that the person’s usual place of abode is outside Australia and that the person does not intend to take up residence in Australia’. More than one-half is 183 days, or 184 in a year that includes 29 February.
-
-The exception needs the Commissioner to be satisfied of both facts: your usual place of abode is outside Australia, and you do not intend to take up residence in Australia. The calculator takes your answers in place of that satisfaction: if you answer yes and no, it shows the test as not met however many days you spent here. TR 2023/1 says a person on an extended holiday is the usual case.
-
-## What the 183-day residency day count does not cover
-
-The calculator does not decide whether you are an Australian resident. The 183-day test is one of 4. You are also a resident if you reside in Australia according to ordinary concepts, if your domicile is in Australia and your permanent place of abode is not outside Australia, or if you are a PSS member or a CSS eligible employee, or the spouse or child under 16 of one (the Commonwealth superannuation fund test). Those tests turn on facts and judgements this page does not ask for; read TR 2023/1 for each. Nor does it test your usual place of abode or intention, apply a tax treaty’s tie-breaker rules for a person resident in 2 countries, or work out part-year residency or the tax that follows. Confirm your residency with the ATO or a registered tax agent.
-
-Wrong figure or missing case? Report it on GitHub, without client details.
-
-## Worked example
-
-In 2025-26, someone in Australia from 1 July 2025 to 30 September 2025 and from 15 November 2025 to 31 March 2026 counts 229 days, part days in full, against the 183 days the day-count test in the resident definition needs. So they are a resident under that test, as their usual place of abode is not outside Australia and the Commissioner's exception, which needs both an abode outside Australia and no intention to take up residence here, does not apply. The calculator above opens on this case.
-
-## Boundary cases
-
-Sources & method
-
-The calculator tests check the results below using fictional inputs, including values at limits and thresholds.
-
-7 boundary cases
-
-Boundary cases: 183-day residency day count
-
-Case | Inputs | Result
-Two stays in 2025-26, 1 July to 30 September and 15 November to 31 March: 92 + 137 = 229 days (the form’s example) | 2025-26, 1 July 2025 to 30 September 2025, 15 November 2025 to 31 March 2026 | 229 days, 183 needed: met
-TR 2023/1 example 5, Conchita: 9 months on holiday with her abode in Mexico, 273 days, the exception applies | 2025-26, 1 August 2025 to 30 April 2026, usual abode outside Australia | 273 days, 183 needed, exception applies: not met
-Abode outside Australia but intending to take up residence: the exception needs both, so 273 days meet the test | 2025-26, 1 August 2025 to 30 April 2026, usual abode outside Australia, intends to take up residence | 273 days, 183 needed: met
-183 days in 2025-26, 1 July to 30 December: more than one-half of 365 | 2025-26, 1 July 2025 to 30 December 2025 | 183 days, 183 needed: met
-182 days in 2025-26, 1 July to 29 December: one short | 2025-26, 1 July 2025 to 29 December 2025 | 182 days, 183 needed: not met
-183 days in 2023-24, which includes 29 February 2024: 184 needed (TR 2023/1 footnote 51) | 2023-24, 1 July 2023 to 30 December 2023 | 183 days, 184 needed: not met
-A stay from 1 January 2024 to 31 July 2024 counted in 2024-25: only 1 to 31 July falls in the year; an overlapping stay counts once | 2024-25, 1 January 2024 to 31 July 2024, 15 July 2024 to 20 July 2024 | 31 days, 183 needed: not met
-
-One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
-
-## Common questions
-
-### How many days in Australia meet the 183-day tax residency test in a leap year?
-
-Under section 6(1) of the ITAA 1936 and TR 2023/1, more than one-half of the 1 July to 30 June income year requires 183 days in a 365-day year or 184 days in a leap year with 29 February. Both arrival and departure days count as whole days.
-
-### Does spending 183 days in Australia automatically make you a tax resident under this test?
-
-No. Even with 183 or more days in Australia, the 183-day test is not met where the Commissioner is satisfied that your usual place of abode is outside Australia and you do not intend to take up residence in Australia.
-
-## Related
-
-- Do I need to lodge a tax return?
-- Income tax calculator
-- Foreign pension calculator for the part of an overseas pension excluded each year
-- Non-resident withholding calculator
-
-Planning estimate. Confirm residency and the dates you count separately.
-
-## Links
-
-- Income Tax Assessment Act 1936 s 6(1): https://www.legislation.gov.au/C1936A00027/latest/text
-- TR 2023/1: https://www.ato.gov.au/law/view/document?docid=TXR/TR20231/NAT/ATO/00001
-- Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/residency-days/
-- Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
-- calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs
-- 25 individual tax calculators: https://duguid.com.au/tools/individual-tax/
-- Do I need to lodge a tax return?: https://duguid.com.au/tools/individual-tax/lodgment-required/
-- Income tax calculator: https://duguid.com.au/tools/individual-tax/income-tax/
-- Foreign pension calculator for the part of an overseas pension excluded each year: https://duguid.com.au/tools/individual-tax/foreign-pension-upp/
-- Non-resident withholding calculator: https://duguid.com.au/tools/business-calculators/non-resident-withholding/

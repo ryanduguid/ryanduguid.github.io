@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, fieldError, ratioCents, ratioMoney, ratioPercent } from './money.mjs';
+import { number, cents, fieldError, fiveCentsDown, ratioCents, ratioMoney, ratioPercent } from './money.mjs';
 import { fbtGrossUp } from './fbt-benefits.mjs';
 import { assertRawJsonSafe, assertSafeJsonTree } from './calculator-state-validate.mjs';
 
@@ -208,7 +208,8 @@ const TRANSFER_DUTY_RULES = ['excess-rounded-up-to-100', 'excess', 'whole-value'
  * nt-formula: Stamp Duty Act 1978 (NT) Schedule 1 clause 1(2)(a): (0.06571441 x V squared)
  * + 15V, V being the value divided by 1,000.
  * A fraction of a cent rounds half up. A rule ending -to-dollar then takes the duty to the nearest
- * whole dollar, 50 cents down (Duties Act 2000 (Vic) s 28(1), read 24 November 2026).
+ * whole dollar, 50 cents down (Duties Act 2000 (Vic) s 28(1), read 24 November 2026). The Northern
+ * Territory's duty, on the scale that starts with nt-formula, goes down to a multiple of 5 cents.
  * @param {string} value the dutiable value in whole dollars
  * @param {readonly (readonly string[])[]} scale
  *   [over, to, base, rate per cent, rule] for each bracket, lowest first */
@@ -238,8 +239,9 @@ export function transferDuty(value, scale) {
   else exact = [6571441n * whole * whole + 1500000000000n * whole, 1000000000000n];
   const [numerator, denominator] = exact;
   // To the dollar, 50 cents down: the whole dollars above (cents - 50) / 100.
-  const duty = toDollar ? (numerator + 50n * denominator - 1n) / (100n * denominator) * 100n
+  let duty = toDollar ? (numerator + 50n * denominator - 1n) / (100n * denominator) * 100n
     : ratioCents(numerator, denominator);
+  if (scale[0][4] === 'nt-formula') duty = fiveCentsDown(numerator, denominator);
   return { duty: Number(duty) / 100, bracket };
 }
 

@@ -5,7 +5,7 @@
 
 import { FBT_DEBT_WAIVER_YEARS, FBT_RESIDUAL_YEAR, RESIDUAL_METHODS } from './fbt-benefits.mjs';
 import { FBT_HOUSING_METHODS, FBT_HOUSING_STATES, FBT_HOUSING_YEAR } from './fbt-housing.mjs';
-import { checkModeFields } from './webmcp-business-c-workforce.mjs';
+import { checkModeFields, requireAboveNil } from './webmcp-business-c-workforce.mjs';
 
 /** @typedef {import('./webmcp-tools.mjs').ToolKit} ToolKit */
 /** @typedef {typeof import('./business-calculators.mjs')} BusinessCalculators */
@@ -118,7 +118,9 @@ export function fbtPropertyTool(kit, fbtProperty) {
       + 'the employee\'s remaining $1,000 in-house reduction (s 62, excluding salary packaging). Refuses fields '
       + 'belonging to another valuation rule and deductions exceeding the employee\'s contribution. Stops at '
       + 'taxable value without gross-up or FBT, and does not cover airline transport, car property benefits or '
-      + 'Division 13 exemptions.',
+      + 'Division 13 exemptions. The otherwise deductible reduction needs the employee\'s declaration before the '
+      + 'declaration date (s 44(1)(c)), unless the benefit is an exclusive employee benefit or under a recurring fringe '
+      + 'benefit declaration.',
     inputSchema: record({
       method: choice(PROPERTY_METHODS, 'Property valuation rule under s 42(1) or s 43.'),
       price: text('cost', 'Price-based rules and in-house-acquired: lowest trade/public price, arm\'s length purchase price, cost price or third-party expenditure including GST, in AUD.'),
@@ -130,6 +132,7 @@ export function fbtPropertyTool(kit, fbtProperty) {
     }, ['method']),
     run(input) {
       checkModeFields(input, input.method, PROPERTY_MAPS.allowed, PROPERTY_MAPS.required, PROPERTY_COMMON);
+      requireAboveNil(input, /** @type {string[]} */ (PROPERTY_MAPS.required.get(input.method)));
       const {
         method, price = '0', notionalValue = '0', employeeContribution = '0',
         incomeUsePercent = '0', contributionDeduction = '0', inHouseReductionAvailable = '0',
@@ -169,6 +172,7 @@ export function fbtExpensePaymentTool(kit, fbtExpensePayment) {
     }, ['method', 'expenditure', 'paidOrReimbursed']),
     run(input) {
       checkModeFields(input, input.method, EXPENSE_MAPS.allowed, EXPENSE_MAPS.required, EXPENSE_COMMON);
+      requireAboveNil(input, /** @type {string[]} */ (EXPENSE_MAPS.required.get(input.method)));
       const {
         method, expenditure, paidOrReimbursed, employeeContribution = '0', incomeUsePercent = '0',
         portionDeduction = '0', price = '0', notionalValue = '0', inHouseReductionAvailable = '0',

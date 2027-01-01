@@ -105,6 +105,10 @@ export const ratioCents = (numerator, denominator) => {
   }
   return (2n * numerator + denominator) / (2n * denominator);
 };
+/** A Northern Territory tax liability of numerator / denominator cents, down to a multiple of 5 cents: Taxation Administration
+ * Act 2007 (NT) s 27, for stamp duty and payroll tax (s 3A(1)). Apply it once, to the exact liability and to no part of it.
+ * @param {bigint} numerator @param {bigint} denominator @returns {bigint} cents */
+export const fiveCentsDown = (numerator, denominator) => numerator / (5n * denominator) * 5n;
 /** @param {bigint} numerator @param {bigint} denominator */
 export const ratioMoney = (numerator, denominator) => Number(ratioCents(numerator, denominator)) / 100;
 // Percentages round half away from zero to 0.01, as Excel's ROUND does, from the
