@@ -109,12 +109,14 @@ impl Opener for Network {
         if scheme != "http" && scheme != "https" {
             return Err(NetError::Url(format!("unknown url type: {scheme}")));
         }
-        let agent: ureq::Agent = ureq::Agent::config_builder()
-            .timeout_global(Some(Duration::from_secs(30)))
-            .http_status_as_error(false)
-            .build()
-            .into();
-        let mut request = agent.get(url);
+        static AGENT: std::sync::LazyLock<ureq::Agent> = std::sync::LazyLock::new(|| {
+            ureq::Agent::config_builder()
+                .timeout_global(Some(Duration::from_secs(30)))
+                .http_status_as_error(false)
+                .build()
+                .into()
+        });
+        let mut request = AGENT.get(url);
         for (name, value) in headers {
             request = request.header(*name, value);
         }
@@ -370,6 +372,10 @@ const SILENT_AFTER: usize = PER_HOST + 1;
 /// written `http` or `https` link (scheme in any case) that is not same-origin and, on
 /// CI, not left to manual verification.
 pub fn fetch_targets(hrefs: &[String], actions: bool) -> Vec<String> {
+    fetch_targets_iter(hrefs.iter().map(String::as_str), actions)
+}
+
+fn fetch_targets_iter<'a>(hrefs: impl IntoIterator<Item = &'a str>, actions: bool) -> Vec<String> {
     let mut targets: Vec<String> = Vec::new();
     for href in hrefs {
         // A refused spelling is reported by the link pass, never fetched.
@@ -1047,31 +1053,61 @@ impl<'a> Checker<'a> {
 
     /// Every check against one HTML file.
     pub fn check_file(&mut self, path: &Path, offline: bool) -> Result<Vec<String>, String> {
+        let page = self.scan_file(path)?;
+        self.check_scanned(page, offline)
+    }
+
+    fn scan_file(&self, path: &Path) -> Result<ScannedPage, String> {
         let rel = self.rel_to_root(path);
         let html = crate::read(path)?;
-        let (hrefs, empty) = page_hrefs(&html);
-        let mut failures = Vec::new();
-        if empty > 0 {
-            failures.push(format!("{rel}: {empty} empty href/src attribute(s)"));
-        }
-        for name in RETIRED_NAMES {
-            if html.contains(name) {
-                failures.push(format!("{rel}: retired repository name: {name}"));
-            }
-        }
-        // The effective life pages quote the determination, whose dashes are its own; the
-        // generator's tests hold the pages' own wording to this rule.
-        if !crate::effective_life_pages::is_page(&rel) {
-            let own = uncited(&html);
-            for (c, label) in [('\u{2014}', "em dash"), ('\u{2013}', "en dash")] {
-                if own.contains(c) {
-                    failures.push(format!("{rel}: {label} present"));
-                }
-            }
-        }
-        failures.extend(self.check_hrefs(&rel, &hrefs, offline)?);
-        Ok(failures)
+        let (hrefs, failures) = scan_page(&rel, &html);
+        Ok(ScannedPage {
+            rel,
+            hrefs,
+            failures,
+        })
     }
+
+    fn check_scanned(
+        &mut self,
+        mut page: ScannedPage,
+        offline: bool,
+    ) -> Result<Vec<String>, String> {
+        page.failures
+            .extend(self.check_hrefs(&page.rel, &page.hrefs, offline)?);
+        Ok(page.failures)
+    }
+}
+
+struct ScannedPage {
+    rel: String,
+    hrefs: Vec<String>,
+    failures: Vec<String>,
+}
+
+/// Extract links and content failures from one HTML file without touching the network.
+fn scan_page(rel: &str, html: &str) -> (Vec<String>, Vec<String>) {
+    let (hrefs, empty) = page_hrefs(html);
+    let mut failures = Vec::new();
+    if empty > 0 {
+        failures.push(format!("{rel}: {empty} empty href/src attribute(s)"));
+    }
+    for name in RETIRED_NAMES {
+        if html.contains(name) {
+            failures.push(format!("{rel}: retired repository name: {name}"));
+        }
+    }
+    // The effective life pages quote the determination, whose dashes are its own; the
+    // generator's tests hold the pages' own wording to this rule.
+    if !crate::effective_life_pages::is_page(rel) {
+        let own = uncited(html);
+        for (c, label) in [('\u{2014}', "em dash"), ('\u{2013}', "en dash")] {
+            if own.contains(c) {
+                failures.push(format!("{rel}: {label} present"));
+            }
+        }
+    }
+    (hrefs, failures)
 }
 
 const CITE_PHRASING: [&str; 29] = [
@@ -1251,22 +1287,21 @@ fn fragment_targets(target: &Path) -> Result<Option<HashSet<String>>, String> {
     Ok(Some(targets))
 }
 
-/// Every link and own-repository verdict the pass over `pages` and llms.txt will
-/// need, fetched over the network ahead of it.
-fn prefetch_all(
+/// Every link and own-repository verdict needed by `scanned` and `llms`, fetched
+/// concurrently using the shared connection pool.
+fn prefetch_scanned(
     root: &Path,
-    pages: &[PathBuf],
+    scanned: &[Result<ScannedPage, String>],
+    llms: &[String],
     actions: bool,
     token: Option<String>,
 ) -> (Prefetched, PrefetchedVerdicts) {
-    // A file that cannot be read is skipped here; the pass reports it in order.
-    let mut hrefs: Vec<String> = pages
+    let hrefs = scanned
         .iter()
-        .filter_map(|path| crate::read(path).ok())
-        .flat_map(|html| page_hrefs(&html).0)
-        .collect();
-    hrefs.extend(llms_hrefs(root).unwrap_or_default());
-    let targets = fetch_targets(&hrefs, actions);
+        .flatten()
+        .flat_map(|page| page.hrefs.iter().map(String::as_str))
+        .chain(llms.iter().map(String::as_str));
+    let targets = fetch_targets_iter(hrefs, actions);
     let names = own_repositories(&targets);
     let transport = || {
         (
@@ -1294,8 +1329,7 @@ pub fn llms_hrefs(root: &Path) -> Result<Vec<String>, String> {
     Ok(re(MARKDOWN_LINK, 0).findall(&crate::read(&root.join("llms.txt"))?))
 }
 
-fn self_check(root: &Path, say: &mut dyn FnMut(&str)) -> Result<(), String> {
-    let found = crate::seo_core::html_files(root);
+fn self_check(found: &[PathBuf], root: &Path, say: &mut dyn FnMut(&str)) -> Result<(), String> {
     let names: Vec<String> = found
         .iter()
         .map(|p| crate::seo_core::rel(p, root))
@@ -1337,6 +1371,37 @@ pub fn annotation(message: &str) -> String {
         .replace('\n', "%0A")
 }
 
+fn check_pages(
+    checker: &mut Checker<'_>,
+    pages: &[PathBuf],
+    offline: bool,
+) -> Result<Vec<String>, String> {
+    let mut failures = Vec::new();
+    let llms = if offline {
+        for path in pages {
+            failures.extend(checker.check_file(path, true)?);
+        }
+        llms_hrefs(&checker.root)?
+    } else {
+        // Prefetch from readable inputs, then report errors in the original page order.
+        let scanned: Vec<_> = pages.iter().map(|path| checker.scan_file(path)).collect();
+        let llms = llms_hrefs(&checker.root);
+        (checker.prefetched, checker.prefetched_verdicts) = prefetch_scanned(
+            &checker.root,
+            &scanned,
+            llms.as_deref().unwrap_or_default(),
+            checker.actions,
+            checker.token.clone(),
+        );
+        for page in scanned {
+            failures.extend(checker.check_scanned(page?, false)?);
+        }
+        llms?
+    };
+    failures.extend(checker.check_hrefs("llms.txt", &llms, offline)?);
+    Ok(failures)
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let parser = crate::pyargs::Parser {
         prog: "site-tools check_links",
@@ -1357,24 +1422,15 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8, String> {
     let mut say = |line: &str| {
         let _ = crate::print_text(&format!("{}\n", log_line(line)), false);
     };
-    self_check(&root, &mut say)?;
+    let pages = crate::seo_core::html_files(&root);
+    self_check(&pages, &root, &mut say)?;
     let mut opener = Network;
     let mut clock = SystemClock;
     let mut checker = Checker::new(root.clone(), &mut opener, &mut clock, &mut say);
     checker.actions = std::env::var("GITHUB_ACTIONS").is_ok_and(|v| v == "true");
     checker.token = std::env::var("GITHUB_TOKEN").ok();
     checker.transient_warnings = transient_warnings;
-    let pages = crate::seo_core::html_files(&root);
-    if !offline {
-        (checker.prefetched, checker.prefetched_verdicts) =
-            prefetch_all(&root, &pages, checker.actions, checker.token.clone());
-    }
-    let mut failures = Vec::new();
-    for path in pages {
-        failures.extend(checker.check_file(&path, offline)?);
-    }
-    let llms = llms_hrefs(&root)?;
-    failures.extend(checker.check_hrefs("llms.txt", &llms, offline)?);
+    let failures = check_pages(&mut checker, &pages, offline)?;
     let tally = checker.tally();
     let (text, code) = summary(
         &checker.refusals,
@@ -1445,4 +1501,63 @@ pub fn summary(
         text.push_str(&format!("  FAIL {}\n", log_line(failure)));
     }
     (text, 1)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn online_checks_report_the_first_link_error_before_later_read_errors() {
+        let root = tempfile::tempdir().unwrap();
+        let first = root.path().join("index.html");
+        let bad = root.path().join("binary.html");
+        std::fs::write(&first, r#"<a href="/binary.html#section">link</a>"#).unwrap();
+        std::fs::write(&bad, [0xff]).unwrap();
+        let mut say = |line: &str| panic!("printed {line}"); // LCOV_EXCL_LINE: cannot run in a passing suite: nothing is printed
+        let mut network = Network;
+        let mut clock = SystemClock;
+        let mut checker = Checker::new(root.path().to_owned(), &mut network, &mut clock, &mut say);
+        let expected = crate::read(&bad).unwrap_err();
+        let mut pages = vec![first];
+        assert_eq!(
+            check_pages(&mut checker, &pages, false).unwrap_err(),
+            expected
+        );
+        pages.push(root.path().join("absent.html"));
+        assert_eq!(
+            check_pages(&mut checker, &pages, false).unwrap_err(),
+            expected
+        );
+        assert_eq!(
+            check_pages(&mut checker, &pages[1..], false).unwrap_err(),
+            crate::read(&pages[1]).unwrap_err()
+        );
+        assert_eq!(
+            check_pages(&mut checker, &[], false).unwrap_err(),
+            llms_hrefs(root.path()).unwrap_err()
+        );
+    }
+
+    #[test]
+    fn replay_uses_the_scanned_content_and_links_without_rereading_the_page() {
+        let root = tempfile::tempdir().expect("temporary site");
+        let path = root.path().join("index.html");
+        std::fs::write(
+            &path,
+            r#"<a href="">empty</a><a href="/missing.html">link</a>"#,
+        )
+        .expect("write fixture");
+        let mut say = |line: &str| panic!("printed {line}"); // LCOV_EXCL_LINE: cannot run in a passing suite: nothing is printed
+        let mut network = Network;
+        let mut clock = SystemClock;
+        let mut checker = Checker::new(root.path().to_owned(), &mut network, &mut clock, &mut say);
+        let page = checker.scan_file(&path).expect("scan fixture");
+        std::fs::remove_file(&path).expect("remove fixture");
+        let failures = checker.check_scanned(page, true).expect("replay scan");
+        assert_eq!(failures.len(), 2);
+        assert!(failures[0].contains("empty href"));
+        assert!(failures[1].contains("missing.html"));
+        assert!(checker.scan_file(&path).is_err());
+    }
 }
