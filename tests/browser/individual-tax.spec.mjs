@@ -120,7 +120,7 @@ test('FHSS switches to the ledger, keeps the discrepancy on printed working and 
   const working = form.locator('table[data-results]');
   await expect(working.locator('tbody tr')).toHaveCount(3);
   await expect(working.getByRole('row').filter({
-    has: page.getByRole('rowheader', { name: '2024-01-01 · Salary sacrifice', exact: true }),
+    has: page.getByRole('rowheader', { name: '1 January 2024 · Salary sacrifice', exact: true }),
   })).toContainText('$6,000.00');
   await page.emulateMedia({ media: 'print' });
   await expect(form.locator('output')).toContainText(/\$7,859.*\$5,190.*difference remains unresolved/);
@@ -877,7 +877,7 @@ for (const [id, name, input, expected] of [
     personalContributions: '1040', returnLodged: true, under71: true, nonConcessionalWithinCap: 'yes',
     totalSuperBalanceBelowCap: 'yes' }, { amounts: { co_contribution_paid: '500.00' } }],
   ['lodgment-required', 'check_lodgment_required', { incomeYear: '2025-26', residency: 'whole_year', taxableIncome: '18200.01',
-    dividendsAndFrankingCredits: '0' }, { lodgmentRequired: true, dueDate: '2026-10-31' }],
+    dividendsAndFrankingCredits: '0' }, { lodgmentRequired: true, dueDate: '2026-11-02' }],
   ['pension-minimum', 'calculate_pension_minimum', { incomeYear: '2026-27', accountBalance: '600000', age: 67, scopeConfirmed: true },
     { minimumPayment: '30000.00' }],
   ['transfer-balance', 'calculate_transfer_balance', { calculation: 'concessional_charge', incomeYear: '2020-21',
@@ -1025,7 +1025,7 @@ test('government super shows the spouse inputs on request and refuses a temporar
   // A balance answer of not known that decides the co-contribution is refused.
   await form.locator('input[name=balance][value=unknown]').check();
   await calculate.click();
-  await expect(output).toContainText('was not given');
+  await expect(output).toContainText('it decides the super co-contribution');
   await form.locator('input[name=balance][value=yes]').check();
   await form.locator('input[name=visa][value=yes]').check();
   await calculate.click();

@@ -46,6 +46,12 @@ Enter each fact as established.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 First Home Guarantee; New South Wales: capital city and regional centre, property value $1,500,000.00, loan $1,425,000.00, 2 borrowers, issued 3 August 2026. Loan-to-value ratio 95.00% Eligible on these figures Yes Deposit $75,000.00 Price cap for the area $1,500,000.00 Conditions not met None Housing Australia and the lender decide each guarantee; the price cap tests the property value, and Housing Australia also tests the purchase price.
 
+## Sources applied
+
+- Price caps, loan-to-value limits, borrower limits and eligibility rules: section 4A and Part 5A (sections 29C, 29D, 29F, 29I and 29IB) of the Housing Australia Investment Mandate Direction 2018 (F2018L00994, compilation 24, F2026C01336, read 29 December 2026), with the 1 October 2025 price caps and unlimited places from compilation 20 (F2025L00984, s 44) and the 1 July 2026 Northern Territory split and ratio band amendment (F2026L00542, s 46), read 2 December 2026.
+- Program guidance and public naming as the Australian Government 5% Deposit Scheme: Housing Australia, Australian Government 5% Deposit Scheme (formerly Home Guarantee Scheme), read 2 December 2026.
+- Supplied by you: the stream, issue day, area, property value, loan amount, borrower count and each eligibility fact as established.
+
 ## How the Home Guarantee Scheme calculator works
 
 Under Part 5A of the Housing Australia Investment Mandate Direction 2018, Housing Australia may guarantee part of a low-deposit home loan so an eligible buyer pays no lenders mortgage insurance. The calculator applies sections 29C, 29D and 29F to a First Home Guarantee (section 29I) or Family Home Guarantee (section 29IB) issued from 1 October 2025. It tests the property value against the section 29F(1) price cap for the chosen area, splitting the Northern Territory into capital city ($750,000) and other ($600,000) from 1 July 2026 (section 46). It calculates the loan-to-value ratio without rounding, tests whether it exceeds 80% and stays at or below 95% (or 98% for a Family Home Guarantee), shows the deposit as property value less loan, and checks the borrower limit (up to 2 borrowers, or 1 for a Family Home Guarantee).
@@ -104,6 +110,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Housing Australia Investment Mandate Direction 2018: https://www.legislation.gov.au/F2018L00994/latest/text
+- F2025L00984: https://www.legislation.gov.au/F2018L00994/2026-02-07/text
+- F2026L00542: https://www.legislation.gov.au/F2026L00542/asmade/text
+- Australian Government 5% Deposit Scheme: https://firsthomebuyers.gov.au/australian-government-5-percent-deposit-scheme
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/home-guarantee/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

@@ -44,7 +44,12 @@ Calculate
 
 A vacancy year runs 12 months from the day the owner could first occupy the dwelling, or its anniversary. The dwelling and its notice date are not used for a fee waived in full in a vacancy year starting before 9 April 2024.
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; vacancy year from 2025-08-01; 100 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 2025-05-01. Vacancy year 2025-08-01 to 2026-07-31 Liability Liable: occupied fewer than 183 days Application fee basis $29,500.00 Vacancy fee multiplier 2 Vacancy fee payable $59,000.00 Return due 2026-08-30 Keep records until 2031-07-31 The fee is the application fee for the dwelling, doubled for a vacancy year from 9 April 2024; it is payable on the date in the notice of liability.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; vacancy year from 1 August 2025; 100 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 1 May 2025. Vacancy year 1 August 2025 to 31 July 2026 Liability Liable: occupied fewer than 183 days Application fee basis $29,500.00 Vacancy fee multiplier 2 Vacancy fee payable $59,000.00 Return due 30 August 2026 Keep records until 31 July 2031 The fee is the application fee for the dwelling, doubled for a vacancy year from 9 April 2024; it is payable on the date in the notice of liability.
+
+## Sources applied
+
+- The fee: Part 6A (sections 115A to 115T) of the Foreign Acquisitions and Takeovers Act 1975, sections 43C and 43D of the Foreign Acquisitions and Takeovers Regulation 2015, the Foreign Acquisitions and Takeovers Fees Imposition Act 2015 and the Foreign Acquisitions and Takeovers Fees Imposition Regulations 2020, in the compilations the command cites, read 24 November 2026 for it, with the ATO’s vacancy fee pages.
+- Supplied by you: the vacancy year, the days occupied, whether you held the dwelling all year and lodged on time, any exemption, how it was acquired and owned, and the application fee or the consideration, dwelling and notice date.
 
 ## How the residential vacancy fee calculator works
 
@@ -71,10 +76,10 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Residential vacancy fee calculator
 
 Case | Inputs | Result
-The page’s example: $1.5 million consideration, occupied 100 days, doubled | 2025-26; vacancy year from 2025-08-01; 100 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 2025-05-01 | Application fee basis $29,500.00, vacancy fee payable $59,000.00
-Occupied 183 days: no fee | 2025-26; vacancy year from 2025-08-01; 183 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 2025-05-01 | Application fee basis $29,500.00, vacancy fee payable $0.00
-A vacancy year before 9 April 2024 with a stated fee: not doubled | 2023-24; vacancy year from 2023-08-01; 100 days occupied; notified, sole; application fee $13,200.00 | Application fee basis $13,200.00, vacancy fee payable $13,200.00
-An established dwelling notified from 9 April 2024: the fee tripled, then doubled | 2025-26; vacancy year from 2025-08-01; 100 days occupied; notified, sole; consideration $1,500,000.00; established dwelling notified 2025-05-01 | Application fee basis $88,500.00, vacancy fee payable $177,000.00
+The page’s example: $1.5 million consideration, occupied 100 days, doubled | 2025-26; vacancy year from 1 August 2025; 100 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 1 May 2025 | Application fee basis $29,500.00, vacancy fee payable $59,000.00
+Occupied 183 days: no fee | 2025-26; vacancy year from 1 August 2025; 183 days occupied; notified, sole; consideration $1,500,000.00; new or near-new dwelling notified 1 May 2025 | Application fee basis $29,500.00, vacancy fee payable $0.00
+A vacancy year before 9 April 2024 with a stated fee: not doubled | 2023-24; vacancy year from 1 August 2023; 100 days occupied; notified, sole; application fee $13,200.00 | Application fee basis $13,200.00, vacancy fee payable $13,200.00
+An established dwelling notified from 9 April 2024: the fee tripled, then doubled | 2025-26; vacancy year from 1 August 2025; 100 days occupied; notified, sole; consideration $1,500,000.00; established dwelling notified 1 May 2025 | Application fee basis $88,500.00, vacancy fee payable $177,000.00
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -97,6 +102,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Foreign Acquisitions and Takeovers Act 1975: https://www.legislation.gov.au/C2004A01402/latest/text
+- Foreign Acquisitions and Takeovers Regulation 2015: https://www.legislation.gov.au/F2015L01854/latest/text
+- Foreign Acquisitions and Takeovers Fees Imposition Act 2015: https://www.legislation.gov.au/C2015A00152/latest/text
+- Foreign Acquisitions and Takeovers Fees Imposition Regulations 2020: https://www.legislation.gov.au/F2020L01648/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/residential-vacancy-fee/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

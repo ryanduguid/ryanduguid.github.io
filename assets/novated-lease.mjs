@@ -7,9 +7,9 @@
 // salary, and its statutory formula value (s 9) is still reportable (s 135P(3)); any other car is
 // taken under the employee contribution method, the employee paying the taxable value from after-tax
 // pay, which reduces it to nil, and the rest from pre-tax salary.
-import { carFirstUseDate } from './fbt-ev-exemption.mjs';
+import { carFirstUseDate, checkDaysFromFirstUse } from './fbt-ev-exemption.mjs';
 import { daysInYear, wholeDollars } from './income-tax.mjs';
-import { cents, number, ratioCents } from './money.mjs';
+import { cents, fieldError, number, parseField, ratioCents } from './money.mjs';
 import { owed } from './salary-packaging.mjs';
 
 /** The income years covered: those whose FBT years (ending 31 March 2024 to 2027) fall wholly after
@@ -113,14 +113,11 @@ export function novatedLease(n) {
   const salary = wholeDollars(n.salary) * 100;
   const price = cents(n.price);
   const yearDays = daysInYear(n.year);
-  const days = number(n.days, { max: yearDays, integer: true });
-  const daysFromFirstUse = 1 + (Date.parse(`${ended}-03-31`) - Date.parse(firstUsed)) / 86_400_000;
-  if (days > daysFromFirstUse) {
-    throw new Error(`Days available for private use cannot exceed ${daysFromFirstUse} between first use and 31 March ${ended}.`);
-  }
+  const days = parseField('days', () => number(n.days, { max: yearDays, integer: true }));
+  checkDaysFromFirstUse(days, firstUsed, ended);
   const [gstCosts, otherCosts] = [n.gstCosts, n.otherCosts].map((value) => cents(value));
   const costs = gstCosts + otherCosts;
-  if (!price) throw new Error('Enter the car’s cost price.');
+  if (!price) throw fieldError('Enter the car’s cost price.', 'price');
   if (costs > salary) throw new Error('The car’s costs cannot exceed the salary.');
   const netCosts = Number(ratioCents(BigInt(gstCosts) * 10n, 11n)) + otherCosts;
   const taxableValue = Number(ratioCents(BigInt(price) * (n.reduced ? 2n : 3n) * 20n * BigInt(days), 300n * BigInt(yearDays)));

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, ratioCents } from './money.mjs';
+import { fieldError, number, ratioCents } from './money.mjs';
 
 // GST on one sale of real property under the margin scheme, against GST on the whole price. Read
 // 19 November 2026: A New Tax System (Goods and Services Tax) Act 1999 ss 75-5 (eligibility), 75-10
@@ -122,14 +122,14 @@ export function gstMarginScheme(input) {
   }
   if (input.method === 'valuation') {
     if (input.acquired !== 'before-2000') {
-      throw new Error('An approved valuation sets the margin only for property held since before 1 July 2000 '
-        + '(subsection 75-10(3)); use the consideration you paid for property acquired later.');
+      throw fieldError('An approved valuation sets the margin only for property held since before 1 July 2000 '
+        + '(subsection 75-10(3)); use the consideration you paid for property acquired later.', 'method');
     }
     checkValuationDay(input);
   }
   const [part, whole] = [measure(input.part), measure(input.whole)];
   if (part <= 0n || whole <= 0n) throw new Error('Enter this sale’s part and the whole as more than 0.');
-  if (part > whole) throw new Error('This sale’s part cannot be more than the whole it is part of.');
+  if (part > whole) throw fieldError('This sale’s part cannot be more than the whole it is part of.', 'part');
   const price = amount(input.price);
   const cost = amount(input.cost);
   const share = part === whole ? cost : ratioCents(cost * part, whole);

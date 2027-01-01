@@ -52,6 +52,15 @@ Each figure estimates what the ATO’s determination or assessment would state. 
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2019-20; 3 events to 31 December 2019. Transfer balance at the end of 31 December 2019 $1,610,176.42 Personal transfer balance cap $1,600,000.00 Cap space $0.00 Excess transfer balance $10,176.42 Excess transfer balance earnings $178.65 Excess transfer balance tax $26.80 In excess at the end of 31 December 2019: earnings keep accruing until the excess is removed; an estimate: the ATO’s determination may differ by cents, and it stops the earnings from its date.
 
+## Sources applied
+
+- Account and cap: sections 294-25, 294-30, 294-35, 294-40 and 294-80 of the Income Tax Assessment Act 1997 at the ATO’s legal database, and Income Tax (Transitional Provisions) Act 1997 sections 294-30 and 294-55 (compilation 104), with the ATO’s Calculating your personal transfer balance cap (last updated 31 March 2026) and Transfer balance account (18 June 2025).
+- Excess and tax: sections 294-230 and 294-235, the Superannuation (Excess Transfer Balance Tax) Imposition Act 2016 section 5 and the ATO’s Excess transfer balance (7 February 2025).
+- Interest rates: the ATO’s GIC rates (updated 7 December 2026, checked 13 December 2026).
+- Excess contributions: Taxation Administration Act 1953 section 8AAD and Schedule 1 sections 97-25 and 97-30 (compilation 227) and former Division 95 (compilation 180), the Superannuation (Excess Concessional Contributions Charge) Act 2013 sections 4 and 5, Act No. 45 of 2021 Schedule 2 item 14, Income Tax Assessment Act 1997 sections 292-20, 292-25 and 292-30, and the ATO’s Contributions caps (last updated 11 September 2026), Tables 3 and 5.
+- We checked the transfer-balance and excess-contributions commands in Australian Tax Calculators 2.1.1 on 13 December 2026. This calculator agrees with both commands on 585 test cases, including refusals.
+- Supplied by you: the credits and debits, their dates and amounts, the last day and the earlier liability; or the year, the additional tax and its due day; or the year, the excess and the determination day.
+
 ## How the transfer balance calculator works
 
 Your transfer balance account starts when you first become the recipient of a retirement phase income stream, on 1 July 2017 at the earliest. A new income stream credits its value on the day it starts, and a repayment under a limited recourse borrowing arrangement entered into from 1 July 2017 credits the increase in value (IT(TP)A s 294-55). A commutation, a fraud or bankruptcy loss, a family law payment split or an income stream leaving the retirement phase debits the account. A negative balance has no effect.
@@ -87,16 +96,16 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Transfer balance calculator
 
 Case | Inputs | Result
-Elisabeth: a negative balance after a commutation, then $10,000 of excess from 12 October 2019 (ATO transfer balance account page) | 2017-08-02 new income stream $1,600,000.00, 2019-09-07 commutation $1,630,000.00, 2019-10-12 new income stream $1,640,000.00; to 2019-12-31 | Balance $1,610,176.42, cap $1,600,000.00, excess $10,176.42, earnings $178.65, tax $26.80
-Nina: indexed by 25%, then 5% of each increase (ATO personal transfer balance cap page) | 2018-10-01 new income stream $1,200,000.00, 2023-10-01 new income stream $400,000.00; to 2026-07-01 | Balance $1,600,000.00, cap $1,685,000.00, excess $0.00, earnings $0.00, tax $0.00
-Leanne: $1 million from 1 October 2025, $200,000 commuted; her 2026-27 cap is $2.05 million (same page) | 2025-10-01 new income stream $1,000,000.00, 2026-05-13 commutation $200,000.00; to 2026-07-01 | Balance $800,000.00, cap $2,050,000.00, excess $0.00, earnings $0.00, tax $0.00
-Simon: $100,000 over his $2 million cap on 1 July 2026, earnings to 31 July 2026 (same page) | 2025-07-01 new income stream $2,000,000.00, 2026-06-30 commutation $2,000,000.00, 2026-07-01 new income stream $2,100,000.00; to 2026-07-31 | Balance $2,100,943.73, cap $2,000,000.00, excess $100,943.73, earnings $975.34, tax $146.30
-Paolo: $350,000 over on 1 July 2017, commuted on 1 August 2017 (ATO excess transfer balance page) | 2017-07-01 existing income stream $1,950,000.00, 2017-08-01 commutation $353,000.00; to 2017-08-31 | Balance $1,599,604.41, cap $1,600,000.00, excess $0.00, earnings $2,604.41, tax $390.66
-$1.65 million held on 30 June 2017, $50,000 commuted by 31 December 2017: no excess (IT(TP)A s 294-30) | 2017-07-01 existing income stream $1,650,000.00, 2017-12-01 commutation $50,000.00; to 2018-06-30 | Balance $1,600,000.00, cap $1,600,000.00, excess $0.00, earnings $0.00, tax $0.00
-Excess concessional contributions charge on $1,000 for 2020-21, tax due 1 December 2021 | 2020-21 charge on $1,000.00, tax due 2021-12-01 | Charge $44.17
-The charge on $2,500.50 for 2013-14, the first year, tax due 21 November 2014 | 2013-14 charge on $2,500.50, tax due 2014-11-21 | Charge $205.03
-Releasing a $100,000 excess for 2024-25, determined 15 September 2025 | 2024-25 release of $100,000.00, determination 2025-09-15 | Earnings $14,663.00, release $112,463.55, offset $2,199.45
-Releasing a $50,000 excess for 2020-21, determined 30 November 2021 | 2020-21 release of $50,000.00, determination 2021-11-30 | Earnings $5,251.00, release $54,463.35, offset $787.65
+Elisabeth: a negative balance after a commutation, then $10,000 of excess from 12 October 2019 (ATO transfer balance account page) | 2 August 2017 new income stream $1,600,000.00, 7 September 2019 commutation $1,630,000.00, 12 October 2019 new income stream $1,640,000.00; to 31 December 2019 | Balance $1,610,176.42, cap $1,600,000.00, excess $10,176.42, earnings $178.65, tax $26.80
+Nina: indexed by 25%, then 5% of each increase (ATO personal transfer balance cap page) | 1 October 2018 new income stream $1,200,000.00, 1 October 2023 new income stream $400,000.00; to 1 July 2026 | Balance $1,600,000.00, cap $1,685,000.00, excess $0.00, earnings $0.00, tax $0.00
+Leanne: $1 million from 1 October 2025, $200,000 commuted; her 2026-27 cap is $2.05 million (same page) | 1 October 2025 new income stream $1,000,000.00, 13 May 2026 commutation $200,000.00; to 1 July 2026 | Balance $800,000.00, cap $2,050,000.00, excess $0.00, earnings $0.00, tax $0.00
+Simon: $100,000 over his $2 million cap on 1 July 2026, earnings to 31 July 2026 (same page) | 1 July 2025 new income stream $2,000,000.00, 30 June 2026 commutation $2,000,000.00, 1 July 2026 new income stream $2,100,000.00; to 31 July 2026 | Balance $2,100,943.73, cap $2,000,000.00, excess $100,943.73, earnings $975.34, tax $146.30
+Paolo: $350,000 over on 1 July 2017, commuted on 1 August 2017 (ATO excess transfer balance page) | 1 July 2017 existing income stream $1,950,000.00, 1 August 2017 commutation $353,000.00; to 31 August 2017 | Balance $1,599,604.41, cap $1,600,000.00, excess $0.00, earnings $2,604.41, tax $390.66
+$1.65 million held on 30 June 2017, $50,000 commuted by 31 December 2017: no excess (IT(TP)A s 294-30) | 1 July 2017 existing income stream $1,650,000.00, 1 December 2017 commutation $50,000.00; to 30 June 2018 | Balance $1,600,000.00, cap $1,600,000.00, excess $0.00, earnings $0.00, tax $0.00
+Excess concessional contributions charge on $1,000 for 2020-21, tax due 1 December 2021 | 2020-21 charge on $1,000.00, tax due 1 December 2021 | Charge $44.17
+The charge on $2,500.50 for 2013-14, the first year, tax due 21 November 2014 | 2013-14 charge on $2,500.50, tax due 21 November 2014 | Charge $205.03
+Releasing a $100,000 excess for 2024-25, determined 15 September 2025 | 2024-25 release of $100,000.00, determination 15 September 2025 | Earnings $14,663.00, release $112,463.55, offset $2,199.45
+Releasing a $50,000 excess for 2020-21, determined 30 November 2021 | 2020-21 release of $50,000.00, determination 30 November 2021 | Earnings $5,251.00, release $54,463.35, offset $787.65
 
 One of the 25 individual tax calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -119,6 +128,23 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- 294-25: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-25
+- 294-30: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-30
+- 294-35: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-35
+- 294-40: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-40
+- 294-80: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-80
+- Calculating your personal transfer balance cap: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/retirement-withdrawal-lump-sum-or-income-stream/calculating-your-personal-transfer-balance-cap
+- Transfer balance account: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/retirement-withdrawal-lump-sum-or-income-stream/transfer-balance-account
+- 294-230: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-230
+- 294-235: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/294-235
+- Superannuation (Excess Transfer Balance Tax) Imposition Act 2016: https://www.legislation.gov.au/C2016A00080/latest/text
+- Excess transfer balance: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/retirement-withdrawal-lump-sum-or-income-stream/excess-transfer-balance
+- GIC rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
+- compilation 180: https://www.legislation.gov.au/C2021C00276/asmade/text
+- Superannuation (Excess Concessional Contributions Charge) Act 2013: https://www.legislation.gov.au/C2013A00116/latest/text
+- Act No. 45 of 2021: https://www.legislation.gov.au/C2021A00045/asmade/text
+- Contributions caps: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps
+- Australian Tax Calculators 2.1.1: https://github.com/ryanduguid/australian-accounting/releases/tag/australian-tax-calculators/v2.1.1
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/transfer-balance/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

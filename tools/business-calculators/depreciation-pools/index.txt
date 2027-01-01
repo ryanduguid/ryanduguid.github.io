@@ -24,9 +24,16 @@ Closing pool balance for the previous year (AUD) Cost of low-cost assets allocat
 
 Calculate
 
-Enter each pool amount after applying the taxable use percentage or taxable purpose proportion. The days for capital works run from the later of 1 July and the day construction began, to 30 June: 365, or 366 in 2023-24.
+Enter each pool amount after applying the taxable use percentage or taxable purpose proportion, leaving out any GST you can claim as a credit. The days for capital works run from the later of 1 July and the day construction began, to 30 June: 365, or 366 in 2023-24.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26 low-value pool; previous closing pool balance $5,000.00, low-cost assets $594.00, low-value assets $0.00, second element costs $0.00, termination values $0.00. Decline for low-cost assets and second elements, at 18.75% $111.38 Decline for the pool and low-value assets, at 37.5% $1,875.00 Decline in value, the deduction $1,986.38 Closing pool balance before disposals $3,607.62 Closing pool balance $3,607.62 The decline is rounded to the cent once, after its 2 parts are added.
+
+## Sources applied
+
+- Low-value pool: sections 40-425, 40-430, 40-435, 40-440 (18.75% and 37.5%) and 40-445 of the Income Tax Assessment Act 1997 on the ATO’s legal database, and the ATO’s Low-value pool (last updated 26 June 2025) and its Guide to depreciating assets 2026 (John’s printer), read 22 November 2026.
+- Small business pool: sections 328-185, 328-190 (15% and 30%), 328-200, 328-210 (the low pool value) and 328-215 of the Income Tax Assessment Act 1997; sections 328-180(6)(e) ($20,000 for income years ending 1 July 2023 to 30 June 2026) and 328-181(5) (no limit for income years ending 6 October 2020 to 30 June 2023) of the Income Tax (Transitional Provisions) Act 1997; Schedule 2 items 7 and 15 of the Treasury Laws Amendment (Tax Reform No. 2) Act 2026 ($20,000 for income years ending on or after 1 July 2026); and the ATO’s Small business pool calculations (last updated 16 June 2025) and Law Companion Ruling LCR 2021/3 (example 13), read 22 November 2026.
+- Capital works: sections 43-140, 43-145, 43-210 and 43-215 of the Income Tax Assessment Act 1997, the ATO’s Capital works deductions and its Rental properties 2026 guide (example 29), read 22 November 2026.
+- Supplied by you: the income year, which assets are pooled and each amount at its taxable use or taxable purpose share, and for capital works your expenditure, the start date, the use, the days and the undeducted construction expenditure.
 
 ## How the depreciation pools calculator works
 
@@ -100,6 +107,29 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- 40-425: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-425
+- 40-430: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-430
+- 40-435: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-435
+- 40-440: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-440
+- 40-445: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/40-445
+- Low-value pool: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/general-depreciation-rules-capital-allowances/low-value-assets-pool
+- Guide to depreciating assets 2026: https://www.ato.gov.au/api/public/content/b5c7bb178b9f4757bd7a2b1d82c119c1?v=5f0342dc
+- 328-185: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/328-185
+- 328-190: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/328-190
+- 328-200: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/328-200
+- 328-210: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/328-210
+- 328-215: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/328-215
+- 328-180(6)(e): https://www.ato.gov.au/law/view/document?docid=PAC/19970040/328-180
+- 328-181(5): https://www.ato.gov.au/law/view/document?docid=PAC/19970040/328-181
+- Treasury Laws Amendment (Tax Reform No. 2) Act 2026: https://www.legislation.gov.au/C2026A00071/asmade/text
+- Small business pool calculations: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/simpler-depreciation-for-small-business/small-business-pool-calculations
+- LCR 2021/3: https://www.ato.gov.au/law/view/document?DocID=COG%2FLCR20213%2FNAT%2FATO%2F00001&PiT=99991231235958
+- 43-140: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-140
+- 43-145: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-145
+- 43-210: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-210
+- 43-215: https://www.ato.gov.au/law/view/document?docid=PAC/19970038/43-215
+- Capital works deductions: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/depreciation-and-capital-expenses-and-allowances/capital-works-deductions
+- Rental properties 2026: https://www.ato.gov.au/api/public/content/d1dd11d5fc1a460f9b4b6faf74e79b4a?v=c79af85b
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/depreciation-pools/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

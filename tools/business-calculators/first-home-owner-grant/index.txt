@@ -28,6 +28,22 @@ Bought: price (Victoria: off-the-plan contract price), which tests any value cap
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: New South Wales, contract 1 August 2026, new home bought, total value $600,000.00, every eligibility fact stated. First home owner grant $10,000.00 Value cap up to $600,000, tested on the price alone: no grant if the unencumbered value is outside the cap Residence requirement you stated each applicant lives in the home for 12 continuous months, starting within 12 months Transfer duty for an eligible first home buyer $0.00 General transfer duty on the same value $21,187.00 Grant rules read 24 December 2026
 
+## Sources applied
+
+- New South Wales: the First Home Owner Grant and Shared Equity Act 2000, current version from 10 July 2026, read 24 December 2026: $10,000 for a transaction commencing on or after 1 January 2016 (section 18(1)(b)), but no more than the consideration (sections 13(7) and 18(4)); eligibility caps of $600,000 for a home bought and $750,000 for a home built (section 13A(2)), tested on the greater of the price and the unencumbered value for a home bought, and for a home built on the contract plus the land’s value, which is the greater of its price and its unencumbered value (section 13B(1) and (2)); and Revenue NSW: First Home Owner (New Homes) Grant for the residence requirement, read 24 December 2026.
+- Victoria: State Revenue Office: First Home Owner Grant current rates, $10,000 for new homes valued at up to $750,000 from 1 July 2013, and understanding the First Home Owner Grant, read 24 December 2026; and sections 13(1A), 13(7) and 18(1A) of the First Home Owner Grant and Home Buyer Schemes Act 2000, authorised version 053; and the Victorian Parliamentary Budget Office’s election policy costing, released 26 November 2026, read 24 December 2026.
+- Queensland: sections 5(6) to 5(8), 15, 20 and 25EB of the First Home Owner Grant and Other Home Owner Grants Act 2000, current as at 22 October 2026: the lesser of the consideration and $30,000, and no grant at $750,000 or more; and Queensland Revenue Office: eligibility, $30,000 for contracts signed on or after 20 November 2023, read 24 December 2026.
+- Western Australia: the Department of Treasury and Finance First Home Owner Grant fact sheet, as at 28 July 2026: $10,000; a cap of $800,000 south and $1,000,000 north of the 26th parallel from 7 May 2026, and $750,000 south and $1,000,000 north before, read 24 December 2026; and sections 14AC and 19(2CA) of the First Home Owner Grant Act 2000, as at 22 October 2026.
+- South Australia: RevenueSA grant details ($15,000, never more than the consideration), eligible properties (no property value cap for contracts from 6 June 2024) and the residence requirement, with its property ownership rule, read 24 December 2026.
+- Tasmania: sections 7, 18, 18L and 18M of the First Home Owner Grant Act 2000, authorised version as at 9 October 2026: the lesser of the consideration and $30,000 for transactions commencing from 1 July 2025 to 30 June 2026 or $20,000 from 1 July 2026 to 30 June 2027, if completed within 24 months or a period the Commissioner extends and not replacing a transaction for the same property, between or benefiting substantially the same parties, entered before the 1 July starting that period, and no value cap amongst the conditions, read 24 December 2026; and State Revenue Office: First Home Owner Grant, the same amounts, read 24 December 2026.
+- Northern Territory: NT Government: HomeGrown Territory Grant, $50,000 for a contract signed from 1 October 2024 to 30 September 2027, which replaces the $10,000 First Home Owner Grant, with no cap on the price, read 24 December 2026; and sections 11, 13(1)(a) and 18(1), (3D) and (3E) of the First Home Owner Grant Act 2000, as in force at 1 July 2026.
+- Australian Capital Territory: ACT Revenue Office: First Home Owner Grant, $0 for transactions commencing from 1 July 2019, read 24 December 2026.
+- Transfer duty: the transfer duty calculator’s general rates and first home buyer concessions, which list their own sources.
+- New South Wales, the value the duty uses: sections 21(1) and 74(3) of the Duties Act 1997 (NSW), read 24 December 2026.
+- Queensland, the value the duty uses: sections 11(7), 91, 92(1)(c) and 92A(1)(d) of the Duties Act 2001 (Qld), read 24 December 2026.
+- Western Australia, the value the duty uses: sections 27 and 142 of the Duties Act 2008 (WA), read 24 December 2026.
+- Supplied by you: the state or territory, the home, the contract date, the total value, the location in Western Australia, the value the cap tests in New South Wales, Queensland and Western Australia, the building contract price for a home built and the eligibility facts.
+
 ## How the first home owner grant calculator works
 
 The first home owner grant calculator gives the grant for a first home buyer who buys or builds a new home under a contract made from 1 July 2025 to 30 June 2027, beside the transfer duty the same buyer pays. It applies the contract-date grant and cap, paying nothing above the cap or for established homes except in the Northern Territory before 1 October 2025.
@@ -151,11 +167,33 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- First Home Owner Grant and Shared Equity Act 2000: https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-2000-021
+- Revenue NSW: First Home Owner (New Homes) Grant: https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-new-homes-grant
+- State Revenue Office: First Home Owner Grant current rates: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/first-home-owner-grant-current-rates
+- understanding the First Home Owner Grant: https://www.sro.vic.gov.au/buying-property/first-home-owner-grant/understanding-first-home-owner-grant
+- First Home Owner Grant and Home Buyer Schemes Act 2000: https://www.legislation.vic.gov.au/in-force/acts/first-home-owner-grant-and-home-buyer-schemes-act-2000
+- election policy costing: https://pbo.vic.gov.au/2026_election/libs-nats/election-platform-assessment/costings/10676
+- First Home Owner Grant and Other Home Owner Grants Act 2000: https://www.legislation.qld.gov.au/view/pdf/current/act-2000-014
+- Queensland Revenue Office: eligibility: https://qro.qld.gov.au/property-concessions-grants/first-home-grant/eligibility/
+- First Home Owner Grant fact sheet: https://www.wa.gov.au/system/files/2026-10/first-home-owner-grant.pdf
+- First Home Owner Grant Act 2000: https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a2000.html
+- grant details: https://www.revenuesa.sa.gov.au/FHOG/grant-details
+- eligible properties: https://www.revenuesa.sa.gov.au/FHOG/eligible-properties
+- residence requirement: https://www.revenuesa.sa.gov.au/FHOG/residence-requirement
+- property ownership rule: https://www.revenuesa.sa.gov.au/FHOG
+- First Home Owner Grant Act 2000: https://www.legislation.tas.gov.au/view/html/inforce/current/act-2000-019
+- State Revenue Office: First Home Owner Grant: https://www.sro.tas.gov.au/first-home-owner/eligibility
+- NT Government: HomeGrown Territory Grant: https://nt.gov.au/property/home-owner-assistance/buy-build-new-home
+- First Home Owner Grant Act 2000: https://legislation.nt.gov.au/Legislation/FIRST-HOME-OWNER-GRANT-ACT-2000
+- ACT Revenue Office: First Home Owner Grant: https://www.revenue.act.gov.au/home-buyer-assistance/first-home-owner-grant
+- transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
+- Duties Act 1997 (NSW): https://legislation.nsw.gov.au/view/whole/html/inforce/current/act-1997-123
+- Duties Act 2001 (Qld): https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-2001-071
+- Duties Act 2008 (WA): https://www.legislation.wa.gov.au/legislation/statutes.nsf/law_a146657.html
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs
 - 110 business calculators: https://duguid.com.au/tools/business-calculators/
-- Transfer duty calculator: https://duguid.com.au/tools/business-calculators/transfer-duty/
 - First home super saver calculator: https://duguid.com.au/tools/individual-tax/fhss/
 - Transfer duty rates by state: https://duguid.com.au/rates/transfer-duty/
 - Help to Buy calculator for the Commonwealth’s share of the price: https://duguid.com.au/tools/business-calculators/help-to-buy/

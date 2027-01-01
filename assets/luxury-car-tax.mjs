@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { refuse } from './aa-command.mjs';
-import { ratioCents } from './money.mjs';
+import { count, fieldError, ratioCents } from './money.mjs';
 
 // Luxury car tax on one tax period's lines, the `luxury-car-tax` command of
 // ryanduguid/australian-accounting (PR 748) ported line for line: its inputs, thresholds, rounding
@@ -273,7 +273,7 @@ export function lctFormInput(value) {
       empty ||= i;
       continue;
     }
-    if (empty) throw new Error(`Fill line ${empty} before line ${i}.`);
+    if (empty) throw fieldError(`Fill line ${empty} before line ${i}.`, `kind-${empty}`);
     /** @type {Record<string, unknown>} */
     const line = { kind };
     const take = (/** @type {string} */ key, /** @type {string} */ name, optional = false) => {
@@ -320,7 +320,7 @@ export function lctInputsText(input, aud) {
     const carValue = l.luxury_car_tax_value ?? l.corrected_luxury_car_tax_value;
     if (carValue !== undefined) {
       parts.push(`${l.kind === 'price_adjustment' ? 'corrected value' : 'value'} ${money(carValue)}`,
-        l.fuel_consumption_litres_per_100km === null ? 'no fuel consumption rating' : `rated ${l.fuel_consumption_litres_per_100km} litres per 100 km`);
+        l.fuel_consumption_litres_per_100km === null ? 'no fuel consumption rating' : `rated ${count(String(l.fuel_consumption_litres_per_100km), 'litre')} per 100 km`);
     }
     if (l.used_before_1_july_2025 !== undefined) {
       parts.push(`${l.used_before_1_july_2025 ? '' : 'not '}supplied or imported and used other than for a quotable purpose before 1 July 2025`);
@@ -362,11 +362,24 @@ function lineRow(l, aud) {
   }
 }
 
+/** What a refusal of a line says, and the entry on that line it asks for. */
+const LINE_FIELDS = [['choose the financial year', 'supplied'], ['the supply’s financial year must be', 'supplied'], [WORDS.luxury_car_tax_value, 'value'], [WORDS.corrected_luxury_car_tax_value, 'value'],
+  ['say whether, before 1 July 2025', 'used-before'], [WORDS.previously_attributed_lct, 'attributed'], [WORDS.lct_payable_on_supply, 'on-supply'],
+  [WORDS.lct_borne, 'borne'], ['choose who claims the refund', 'claimant'], ['say whether the car is refund-eligible', 'eligible']];
+
 /** The page's result: a row for each line, the totals and labels 1E and 1F.
  * @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function luxuryCarTaxResult(value, aud) {
   const input = lctFormInput(value);
-  const r = luxuryCarTax(input);
+  let r;
+  try {
+    r = luxuryCarTax(input);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    const [, name] = LINE_FIELDS.find(([words]) => refused.message.includes(words)) ?? [];
+    // Each of them starts 'Line 1: ', with the form's own line number.
+    throw Object.assign(refused, name ? { field: `${name}-${refused.message.charAt(5)}` } : {});
+  }
   const rows = r.lines.map((l) => lineRow(l, aud));
   rows.push(['Luxury car tax on sales', aud(r.onSales)], ['Increasing adjustments', aud(r.increasing)],
     ['Label 1E on the BAS, in whole dollars', aud(r.label1e)]);

@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, number } from './money.mjs';
+import { cents, fieldError, number } from './money.mjs';
 
 // Long service leave under each state and territory's general Act, read 19 November 2026 (Queensland, South Australia and Tasmania rechecked 24 November 2026):
 // - NSW: Long Service Leave Act 1955, version for 1 July 2025 to date, s 4(2)(a) and (a3) (a month is 4 1/3 weeks).
@@ -276,10 +276,10 @@ function checked(input) {
   if (input.mode === 'ends' && !Object.hasOwn(LSL_REASONS, input.reason)) throw new Error('Choose why employment ends.');
   const start = dateField(input.start, 'the first day of service');
   const end = dateField(input.end, input.mode === 'ends' ? 'the last day of employment' : 'the day to work it out at');
-  if (end < start) throw new Error('The last day must be on or after the first day of service.');
+  if (end < start) throw fieldError('The last day must be on or after the first day of service.', 'end');
   const excluded = number(input.excluded, { max: 36500, integer: true });
   const until = end + 1 - excluded;
-  if (until <= start) throw new Error('Excluded days must be fewer than the days from the first day to the last.');
+  if (until <= start) throw fieldError('Excluded days must be fewer than the days from the first day to the last.', 'excluded');
   const taken = BigInt(Math.round(number(input.taken, { max: 1000, places: 4 }) * 10000));
   const pay = BigInt(cents(input.pay));
   if (pay > 100000000n) throw new Error('Enter weekly pay of no more than $1,000,000.');
@@ -298,7 +298,7 @@ export function longServiceLeave(input) {
   const outcome = input.mode === 'ends' ? onEnding(place, service, input.reason, until, start) : available(place, service);
   const [n, d] = outcome.weeks;
   if (taken * d > n * 10000n) {
-    throw new Error('Leave taken or paid is more than this entitlement: the Acts treat leave taken in advance differently, and this calculator does not cover it.');
+    throw fieldError('Leave taken or paid is more than this entitlement: the Acts treat leave taken in advance differently, and this calculator does not cover it.', 'taken');
   }
   const weeks = tenThousandths(outcome.weeks);
   const balance = weeks - taken;

@@ -42,6 +42,13 @@ Enter a 0% margin when the rate already includes your profit. The hourly pricing
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 18.5 hours at $95.00 an hour, 40% margin, fee rounded up to the next $10, GST added, 12 monthly instalments. Fee before GST $2,930.00 GST $293.00 Fee including GST $3,223.00 First instalment $268.62 Instalments 2 to 12, each $268.58 Effective hourly rate before GST $158.38
 
+## Sources applied
+
+- Formula: per-occurrence fee = hours × complexity factor × rate / (1 − margin) × (1 + scope buffer), rounded up to the step you chose, then multiplied by occurrences a year and summed across services and entities. Instalment = fee including GST / number of instalments, rounded down to the cent, with the cents left over added to the first. Effective hourly rate = annual fee before GST / total estimated hours.
+- Rate: GST is 10% of the fee, rounded once to cents. ATO: How GST works, read 15 November 2026; A New Tax System (Goods and Services Tax) Act 1999.
+- Professional standards: APES 110 Code of Ethics for Professional Accountants (including Independence Standards) (section 330, Fees and Other Types of Remuneration, compiled July 2025) and APES 305 Terms of Engagement (revised September 2024, effective 1 January 2025, para 4.8 guidance on fee basis, calculation and billing schedules).
+- Supplied by you: the hours, complexity factors, occurrences, rate or cost per hour, margin, scope buffer, rounding step, whether GST applies and the number of instalments. No market rate is applied.
+
 ## How the fixed fee pricing calculator works
 
 The fixed fee pricing calculator turns an estimate of hours into a fee you can quote before the work starts, for a single engagement or a multi-entity family group of up to 8 service lines. Enter your hourly rate with a 0% margin, or your cost per hour with the margin you want the fee to carry: per-occurrence fee = hours × complexity factor × rate / (1 − margin) × (1 + scope buffer). A margin is a share of the fee, so a 40% margin on a $95 cost is $158.33 an hour, not the $133 a 40% markup would give. Each occurrence rounds up to the cent or to the next $5, $10, $50 or $100, so rounding never erodes your target margin or scope buffer.
@@ -98,6 +105,10 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 ## Links
 
 - hourly pricing calculator: https://duguid.com.au/tools/business-calculators/hourly/
+- ATO: How GST works: https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works
+- A New Tax System (Goods and Services Tax) Act 1999: https://www.legislation.gov.au/C2004A00446/latest/text
+- APES 110 Code of Ethics for Professional Accountants (including Independence Standards): https://apesb.org.au/standards-guidance/apes-110-code-of-ethics/
+- APES 305 Terms of Engagement: https://apesb.org.au/standards-guidance/terms-of-engagement/
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/fixed-fee/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

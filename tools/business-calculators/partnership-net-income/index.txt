@@ -46,6 +46,11 @@ Interests are each partner’s individual interest in the net income or loss, an
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; assessable income $250,000.00, deductions $130,000.00 ($10,000.00 under s 290-150 or Division 36); partners: Alex 50%, Sam 30%, Jo 20%. Assessable income $250,000.00 Deductions counted (s 90) $120,000.00 Net income (s 90) $130,000.00 Alex (50%): share of net income $65,000.00 Sam (30%): share of net income $39,000.00 Jo (20%): share of net income $26,000.00 Each share is rounded half up to the cent; any cent left over goes to the largest share.
 
+## Sources applied
+
+- Net income and each partner’s share: sections 90, 91 and 92 of the Income Tax Assessment Act 1936, read 27 November 2026, with sections 92(2), (2A), (2AA) and 92A, 94 and Division 5A for the cases refused.
+- Supplied by you: the partnership’s income and deductions, the deductions under section 290-150 or Division 36 of the Income Tax Assessment Act 1997, and each partner’s interest and residency.
+
 ## How the partnership net income calculator works
 
 A partnership lodges a return but pays no tax on its income (section 91 of the Income Tax Assessment Act 1936). The calculator ports the partnership-net-income command of australian-accounting. Its net income is its assessable income less its deductions, worked out as if it were a resident taxpayer, leaving out deductions under section 290-150 (personal super contributions) or Division 36 (tax losses) of the Income Tax Assessment Act 1997; where those deductions are larger, the excess is a partnership loss (section 90).
@@ -98,6 +103,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
+- Income Tax Assessment Act 1936: https://www.legislation.gov.au/C1936A00027/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/partnership-net-income/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/business-calculators.test.mjs

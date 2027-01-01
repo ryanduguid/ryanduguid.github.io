@@ -1,6 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
+import { count, fieldError } from './money.mjs';
 import { RENTAL_LINES, rentalProperty } from './rental-property.mjs';
 
 // The rental property page's form and result: the form's fields as the command's input, how the page
@@ -85,16 +86,63 @@ function deductionRows(r, aud) {
   rows.push(['Borrowing expenses', aud(a.borrowing_expenses)], ['Decline in value', aud(a.decline_in_value)]);
   rows.push(...r.assets.map((x, i) => [`Asset ${i + 1}: decline in value ${aud(x.decline)}${x.why ? ', nil under s 40-27' : ''}`, aud(x.deduction)]));
   rows.push(['Capital works', aud(a.capital_works)], ...r.capitalWorks.map((w, i) => [`Capital works ${i + 1}: ${w.kind.replace('_', ' ')} begun `
-    + `${longDay(w.began)}${w.rate === null ? ', nil' : `, ${w.rate === '0.04' ? '4%' : '2.5%'} for ${w.daysUsed} days, `
+    + `${longDay(w.began)}${w.rate === null ? ', nil' : `, ${w.rate === '0.04' ? '4%' : '2.5%'} for ${count(/** @type {number} */ (w.daysUsed), 'day')}, `
     + `${aud(/** @type {number} */ (w.undeducted))} undeducted`}`, aud(w.deduction)]));
   return rows;
+}
+
+/** How a refusal of a whole-form entry starts, and the field to mark. */
+const FIELD_REFUSALS = [['Enter your legal interest', 'share'], ['The property was acquired after', 'acquired'], ['The day you stopped', 'disposed'],
+  ['The days let or available', 'days']];
+/** Each kind of row: the command's name for it, the page's, its fields' prefix and the field that puts a row in the call. */
+const ROW_KINDS = [['loan', 'Loan', 'loan', 'interest'], ['capital works', 'Capital works', 'works', 'cost'], ['asset', 'Asset', 'asset', 'decline']];
+/** How a row's refusal starts, the field to mark and the page's words where the command names its own input. */
+const ROW_REFUSALS = [
+  ['loan principal_for_rental:', 'rental', 'enter the principal used for the rental, from $0 to $1,000,000,000,000, to the cent.'],
+  ['loan principal_total:', 'total', 'enter the total principal, from $0 to $1,000,000,000,000, to the cent.'],
+  ['loan the principal used for the rental', 'rental'],
+  ['loan A redraw', 'redrawn'],
+  ['works began must be', 'began', 'enter the day construction began.'],
+  ['works first_used must be', 'first', 'enter the day first used by anyone after construction.'],
+  ['works first_used must not', 'first', 'the day first used by anyone after construction must not be before the day construction began.'],
+  ['works say whether', 'contract'],
+  ['asset acquired must be', 'acquired', 'enter the day you acquired it, or entered into the contract to.'],
+  ['asset first_used must be', 'first', 'enter the day it was first used or installed ready for use.'],
+  ['asset first_used and acquired', '', 'the day you acquired it and the day it was first used must not be after the last day you held the property in the year.'],
+  ['asset An asset first used before', 'held'],
+  ['asset new_premises_exception', 'new', 'say whether it was supplied with new residential premises, as you did not hold it when it was first used or installed ready for use (section 40-27(4) or (5)).'],
+  ['asset deductible_in_2016_17', '2016', 'say whether anything was deductible for it for 2016-17, as you acquired it before 9 May 2017.'],
+];
+
+/** A refusal in the page's words, with the field to mark. @param {Error} error @param {(name: string) => string} value */
+function rentalRefusal(error, value) {
+  const { message } = error;
+  if (message.startsWith('Amounts must be')) {
+    // Each amount is within its field's limit, so only the taxable income with the rental is over it.
+    const [largest] = ['income-rental-income', 'income-other-rental-income', 'other-income'].sort((a, b) => Number(value(b)) - Number(value(a)));
+    return fieldError('Enter rental income and other taxable income that give a taxable income of no more than $1,000,000,000,000.', largest);
+  }
+  const whole = FIELD_REFUSALS.find(([start]) => message.startsWith(start));
+  if (whole) return Object.assign(error, { field: whole[1] });
+  const [, kind, at, problem] = /^(loan|capital works|asset) (\d): (.*)$/.exec(message) ?? [];
+  if (!kind) return error;
+  const [, label, prefix, entry] = /** @type {string[]} */ (ROW_KINDS.find(([name]) => name === kind));
+  // The command counts only the rows filled in.
+  const n = numbers(2).filter((row) => !blank(value(`${prefix}-${entry}-${row}`)))[Number(at) - 1];
+  const [, field, words] = ROW_REFUSALS.find(([start]) => `${prefix} ${problem}`.startsWith(start)) ?? [];
+  return Object.assign(new Error(`${label} ${n}: ${words ?? problem}`), field ? { field: `${prefix}-${field}-${n}` } : {});
 }
 
 /** The page's result: the net rent and the effect on tax as rows, each deduction in the table.
  * @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function rentalPropertyResult(value, aud) {
   const input = rentalFormInput(value);
-  const r = rentalProperty(input);
+  let r;
+  try {
+    r = rentalProperty(input);
+  } catch (error) {
+    throw rentalRefusal(/** @type {Error} */ (error), value);
+  }
   const a = r.amounts;
   const rows = [['Your share of the rent', aud(a.gross_rent)], ['Total deductions', aud(a.total_deductions)],
     ['Net rent, a loss if negative', aud(a.net_rent)]];

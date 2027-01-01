@@ -18,6 +18,12 @@ Eligible cost (AUD) Business use (%)
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: eligible cost $20.15, business use 50%. Business-use share $10.08
 
+## Sources applied
+
+- Formula: business use share = eligible cost × business use percentage / 100, rounded to cents.
+- Figures: supplied by you. No statutory rate or threshold is applied. The cents per kilometre rate is a separate table and is not applied by this calculator.
+- Not determined here: deductibility, depreciation and whether the records support the percentage.
+
 ## How the business use calculator works
 
 The business use share calculator splits one cost you supply by one percentage you supply: eligible cost × supported business use percentage / 100, rounded to cents. No statutory rate or threshold is applied.
@@ -73,7 +79,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 ## Links
 
-- rate by income year: https://duguid.com.au/rates/cents-per-kilometre/
+- cents per kilometre rate: https://duguid.com.au/rates/cents-per-kilometre/
 - Phone and internet record checklist: https://duguid.com.au/tools/accounting-questions/deductions/#q15
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/business-calculators/business-use/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates

@@ -385,7 +385,7 @@ test('the workers compensation tool applies the Victorian excess buy-out and the
   assert.equal((await tool.execute({ ...vic, vicExcessBuyout: false })).premiumBeforeGst, '5767.50');
   const sa = { place: 'AU-SA', estimatedWages: '400000', ratePercent: '1.5' };
   assert.equal((await tool.execute({ ...sa, saFirstFullYear: true })).premiumBeforeGst, '6000.00');
-  assert.equal((await tool.execute({ ...sa, saFirstFullYear: false })).premiumBeforeGst, '5700.00');
+  assert.equal((await tool.execute({ ...sa, saFirstFullYear: false, saClaimsCosts: '0' })).premiumBeforeGst, '5700.00');
 });
 
 test('the unused leave tool shows no flat or marginal working for a payee with no tax file number', async () => {
@@ -412,10 +412,53 @@ test('the FBT car tool works the Type 2 gross-up, the operating cost method and 
   const lower = await tool.execute({ ...car, method: 'operating', operatingCosts: '1000', businessUsePercent: '0' });
   assert.deepEqual([lower.operatingTaxableValue, lower.statutoryLowerApplied], ['1000.00', false]);
   const facts = { currentEmployee: true, firstHeldAndUsed: '2027-03-01', firstRetailSale: '2027-05-01', lctValue: '60000', lctOnOtherSupply: false };
-  const after = await tool.execute({ ...car, vehicleKind: 'battery', electricCar: facts });
+  const last = { ...car, daysAvailable: 31, vehicleKind: 'battery' };
+  const after = await tool.execute({ ...last, electricCar: facts });
   assert.equal(after.evExemption.fuelEfficientThreshold, null);
-  const within = await tool.execute({ ...car, vehicleKind: 'battery', electricCar: { ...facts, firstRetailSale: '2026-04-01' } });
+  const within = await tool.execute({ ...last, electricCar: { ...facts, firstRetailSale: '2026-04-01' } });
   assert.equal(within.evExemption.fuelEfficientThreshold, '91387.00');
+  // 1 March to 31 March 2027 is 31 days.
+  await assert.rejects(tool.execute({ ...last, daysAvailable: 32, electricCar: facts }), /cannot exceed 31 between first use and 31 March 2027/);
+  await assert.rejects(tool.execute({ ...last, daysAvailable: 5, electricCar: { ...facts, firstHeldAndUsed: '2027-06-01' } }), /first held and used after 31 March 2027, so it gave no car benefit/);
+});
+
+test('the FBT car parking, property and expense payment tools refuse 0 in a figure the method needs', async () => {
+  const parking = tools['fbt-car-parking'];
+  const spaces = { method: 'spaces', firstBusinessDayFee: '15.00', dailyRate: '10', spaces: 4, availabilityDays: 182,
+    employeesStart: 3, employeesEnd: 3, spacesStart: 4, spacesEnd: 4 };
+  for (const [tool, input, name] of [
+    [parking, spaces, 'employeesStart'], [parking, spaces, 'employeesEnd'], [parking, spaces, 'spacesStart'], [parking, spaces, 'spacesEnd'],
+    [parking, { ...spaces, dailyRate: '10.00' }, 'dailyRate'],
+    [parking, { method: 'average', firstBusinessDayFee: '12.36', benefits: 22, firstDayFee: '12.00', lastDayFee: '13.00' }, 'firstDayFee'],
+    [parking, { method: 'average', firstBusinessDayFee: '12.36', benefits: 22, firstDayFee: '12.00', lastDayFee: '13.00' }, 'lastDayFee'],
+    [parking, { method: 'register', firstBusinessDayFee: '15.00', registerValue: '1250', availabilityDays: 84, registerFirstValidYear: 2027 }, 'availabilityDays'],
+    [tools['fbt-property'], { method: 'in-house-other', notionalValue: '900' }, 'notionalValue'],
+    [tools['fbt-property'], { method: 'external-cost-price', price: '500' }, 'price'],
+    [tools['fbt-expense-payment'], { method: 'in-house-public-price', expenditure: '500', paidOrReimbursed: '500', price: '500' }, 'price'],
+  ]) {
+    await assert.doesNotReject(tool.execute(input), name);
+    const nil = /^(?:employees|spaces|availability)/.test(name) ? 0 : '0';
+    await assert.rejects(tool.execute({ ...input, [name]: nil }), { message: `${name} must be above 0 when method is "${input.method}".` }, name);
+  }
+  // No benefit arises at or under the threshold, so nothing is refused.
+  const under = await parking.execute({ method: 'average', firstBusinessDayFee: '11.48', benefits: 22, firstDayFee: '0', lastDayFee: '0' });
+  assert.equal(under.benefitArises, false);
+  assert.equal((await tools['fbt-expense-payment'].execute({ method: 'external', expenditure: '500', paidOrReimbursed: '500' })).taxableValue, '500.00');
+});
+
+// ITAA 1997 s 104-190(1A): 2 years after 29 February 2024 end on 28 February 2026, as on the page.
+test('the CGT roll-overs tool ends the replacement asset period on the page’s last day', async () => {
+  const asset = { label: 'Shop', date: '2026-02-28', firstElementCostBase: '15000', qualifies: true };
+  const call = (facts) => tools['cgt-rollover'].execute({ rollover: 'small_business', year: '2023-24',
+    facts: { basicConditionsMet: true, capitalGain: '100000', disregarded: '50000', lastCgtEvent: '2024-02-29', ...facts } });
+  const r = await call({ replacementAssets: [asset] });
+  assert.deepEqual([r.replacement_asset_period.from, r.replacement_asset_period.to, r.cgt_event, r.cgt_event_date],
+    ['2023-03-01', '2026-02-28', 'J6', '2026-02-28']);
+  await assert.rejects(call({ replacementAssets: [{ ...asset, date: '2026-03-01' }] }), /replacement asset 1: .* to 28 February 2026/);
+  await assert.rejects(call({ replacementAssets: [{ ...asset, date: '2026-03-02' }] }), {
+    message: 'Check the date of replacement asset 1: it must be in the replacement asset period, 1 March 2023 to 28 February 2026 (ITAA 1997 s 104-190(1A)).' });
+  await assert.rejects(call({ disregarded: '100000.01' }), /^Error: disregarded must be above nil/);
+  assert.equal((await call({ earnoutLatestDue: '2026-01-31' })).replacement_asset_period.to, '2026-07-31');
 });
 
 test('the FBT car parking tool gives the average cost per benefit', async () => {
@@ -440,4 +483,80 @@ test('WebMCP rejects unknown constraints, oversized calls and oversized results'
   await assert.rejects(sample.execute(['a']), /Unsupported input pattern/);
   schema.items.type = 'date';
   await assert.rejects(sample.execute(['a']), /Unsupported input type/);
+});
+
+// Each row is an entry the page refuses, and the page's own reason.
+test('tools refuse what their pages refuse, with the page’s reason', async () => {
+  const all = { ...tools, ...individual };
+  const car = { method: 'operating', costPrice: '0', daysAvailable: 365, gstCreditEntitled: true, operatingCosts: '19580', businessUsePercent: '75' };
+  const engaged = { incomeYear: '2026-27', hoursPerWeek: '38', salary: '100000', payrollTaxPercent: '5.45',
+    workersCompensationPercent: '1.5', contractorHourlyRate: '70', contractorExpenses: '2000' };
+  const tris = (age) => ({ incomeYear: '2025-26', accounts: [{ label: 'A', kind: 'transition_to_retirement', openingBalance: '400000', age, transactions: [] }],
+    netEarnings: '30000', incomeTax: '4500', allocationMethod: 'daily_weighted_balance' });
+  const swap = { incomeYear: '2025-26', entity: 'individual', identification: 'first_in_first_out',
+    parcels: [{ parcel: 'Parcel 1', asset: 'Coin A', acquired: '2025-07-05', units: '100', how: 'purchase', acquisitionCost: '15000', incidentalCosts: '0' }],
+    disposals: [{ event: 'swap', asset: 'Coin A', date: '2026-07-15', units: '20', capitalProceeds: '6000', incidentalCosts: '0',
+      received: { parcel: 'Received', asset: 'Coin B', units: '100', acquisitionCost: '6000', incidentalCosts: '0' } }] };
+  const payroll = { month: '2026-07', taxableWages: '300000', interstateWages: '0', estimatedTaxableWages: '3600000', estimatedInterstateWages: '0',
+    groupMember: false, employedAllYear: true, year: '2026-27' };
+  const vic = { ...payroll, jurisdiction: 'vic', regionalEmployer: false };
+  const late = 'Enter an earlier start date: the last payment, balloon or residual falls after 31 December 2099.';
+  for (const [slug, input, message] of [
+    ['fbt-car', car, 'costPrice must be above 0 when method is "operating".'],
+    ['alcohol-excise', { financialYear: '2026-27', lines: [{ date: '2026-10-15', product: 'spirit', volumeLitres: '400', strengthPercent: '40', remission: true }] },
+      'remission_used_this_year is required with a line marked remission'],
+    ['workers-compensation', { place: 'AU-SA', estimatedWages: '400000', ratePercent: '3.5', saFirstFullYear: false },
+      'saClaimsCosts is required for "AU-SA" when saFirstFullYear is false; send "0" if there were none.'],
+    ['salary-dividend', { incomeYear: '2026-27', companyProfit: '200000', baseRateEntity: true, salary: '100000', otherTaxableIncome: '999900000' },
+      'Enter a profit and other taxable income that total less than $1,000,000,000.'],
+    ['bonus-withholding', { payPeriod: 'week', residency: 'resident', method: 'A', earnings: '30000000', additionalPayment: '900' },
+      'Enter gross earnings this pay that come to no more than $1,000,000,000 over a year.'],
+    ['bonus-withholding', { payPeriod: 'week', residency: 'resident', method: 'A', earnings: '19000000', additionalPayment: '30000000' }, /Enter an additional payment that, spread over the pays/],
+    ['take-home-pay', { incomeYear: '2026-27', residency: 'resident', salary: '20000000', payPeriod: 'week' },
+      'Enter a salary that gives a taxable income of no more than $1,000,000,000 for the year.'],
+    ['contractor-employee', { ...engaged, contractorHourlyRate: '600000' }, 'Enter a rate an hour that gives a fee of no more than $1,000,000,000 for the year.'],
+    ['contractor-employee', { ...engaged, salary: '999999999', leaveLoadingPercent: '17.5' }, 'Enter a salary that is no more than $1,000,000,000 a year with the leave loading.'],
+    ['contractor-employee', { ...engaged, hoursPerWeek: '1', contractorExpenses: '0', contractorOwnSuper: '30000' }, 'Enter the contractor’s own super no more than the fee less the business expenses.'],
+    ['cgt', { entity: 'individual', assetKind: 'investment', purchaseContractDate: '1997-07-01', saleContractDate: '2026-02-01', proceeds: '496000',
+      purchasePrice: '144000', otherTaxableIncome: 1000000000 }, 'Enter other taxable income that comes to no more than $1,000,000,000 with the net capital gain.'],
+    ['smsf-member-allocation', tris(66),
+      'account 1: a member aged 66 on 1 July has reached 65, so the TRIS is in the retirement phase (ITAA 1997 s 307-80(3)). Enter it as account_based_pension.'],
+    ['smsf-member-allocation', tris(64), /account 1: a member aged 64 on 1 July reaches 65 during the year/],
+    ['hire-purchase', { solve: 'payment', amount: '60000', annualRate: '7.5', payments: 60, balloon: '18000', balloonKind: 'amount', frequency: 'monthly',
+      timing: 'arrears', startDate: '2097-06-01' }, late],
+    ['lease', { payment: '1000', payments: 60, frequency: 'monthly', timing: 'arrears', annualRate: '7.5', startDate: '2097-06-01', initialDirectCosts: '500',
+      ownershipTransfers: false, residual: '0', prepaid: '0', incentives: '0', restoration: '0' }, late],
+    ['crypto-cgt', swap, 'disposal 1: its contract is after the 2025-26 income year ended (s 104-10(3)).'],
+    ['payroll-tax-monthly', { ...payroll, jurisdiction: 'nt' },
+      'stated_deduction is required in the Northern Territory, and in Western Australia with interstate wages.'],
+    ['payroll-tax-monthly', { ...vic, statedDeduction: '10000' },
+      'stated_deduction is an input only in the Northern Territory, Queensland and South Australia, and in Western Australia, Victoria and the ACT with interstate wages.'],
+  ]) {
+    const { [slug]: tool } = all;
+    await assert.rejects(tool.execute(input), typeof message === 'string' ? { message } : message, `${slug}: ${message}`);
+  }
+  // The entries next to those limits still work.
+  assert.equal((await tools['fbt-car'].execute({ ...car, costPrice: '30000' })).method, 'operating');
+  assert.equal((await tools['fbt-car'].execute({ method: 'statutory', costPrice: '0', daysAvailable: 365, gstCreditEntitled: true })).method, 'statutory');
+  assert.equal((await tools['workers-compensation'].execute({ place: 'AU-SA', estimatedWages: '400000', ratePercent: '3.5', saFirstFullYear: false, saClaimsCosts: '0' })).claimsCosts, '0.00');
+  assert.equal((await tools['workers-compensation'].execute({ place: 'AU-SA', estimatedWages: '400000', ratePercent: '3.5', saFirstFullYear: true })).claimsCosts, '0.00');
+});
+
+// ITAA 1997 s 87-15: a determination in force settles it, so no payer is needed, listed or not.
+test('the PSI tool takes an empty list of payers as no payers', async () => {
+  const facts = { earner: 'sole-trader', mainlyPersonalEfforts: true, hasPsbDetermination: true };
+  assert.deepEqual(await tools['psi-determination'].execute({ ...facts, payers: [] }), await tools['psi-determination'].execute(facts));
+});
+
+// What a page warns of beside its result, a tool says in its description.
+test('tools carry their pages’ limits', () => {
+  const all = { ...tools, ...individual };
+  for (const [slug, words] of [
+    ['fbt-car-parking', 'more than 10% in car parking benefits ends it, s 39GF(3)'], ['fbt-property', 'declaration before the declaration date (s 44(1)(c))'],
+    ['salary-dividend', 'leaves out the low income super tax offset'], ['sole-trader-company', 'the low income super tax offset, up to $500'],
+    ['income-tests', 'leaves out exempt foreign employment income'], ['workers-compensation', 'before the work health and safety fee'],
+  ]) {
+    const { [slug]: { description } } = all;
+    assert.ok(description.includes(words), slug);
+  }
 });

@@ -46,6 +46,10 @@ export function fbtReturnTool(kit, fbtReturn, items, kinds) {
       if (input.employerDays !== undefined) call.employer_days = input.employerDays;
       if (input.instalmentsReported !== undefined) call.instalments_reported = input.instalmentsReported;
       call.benefits = input.benefits.map((/** @type {Record<string, any>} */ b) => {
+        // The return page refuses these too: the ATO's guide for employers, chapters 8 and 13, always grosses them up as type 2.
+        if (b.gstType === 'type_1' && ['23C', '23D', '23J'].includes(b.label)) {
+          throw new Error(`gstType must be type_2 for ${b.label}: loan, debt waiver and board benefits are always Type 2.`);
+        }
         /** @type {Record<string, unknown>} */
         const out = { employee: b.employee, label: b.label, gst_type: b.gstType, excluded: b.excluded, gross_taxable_value: b.grossTaxableValue,
           employee_contribution: b.employeeContribution ?? '0', taxable_value: b.taxableValue };

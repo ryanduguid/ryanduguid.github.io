@@ -71,6 +71,6 @@ export function scholarshipResult(value) {
   const rows = [...CONDITIONS.map(([id, words]) => [words, r.conditions.find((c) => c.condition === id)?.met ? 'Met' : 'Not met']),
     ['Exempt under item 2.1A', r.exempt ? 'Yes' : 'No']];
   const note = r.exempt ? 'Exempt income: tell the provider it is exempt and leave it out of your tax return'
-    : 'Not exempt: include it in your tax return as assessable income and tell the provider, who may need to withhold from periodic payments';
+    : 'Not exempt under item 2.1A: unless it is a Fulbright grant or an Endeavour research fellowship or Executive Award, exempt under items 2.1 and 2.5, include it in your tax return as assessable income and tell the provider, who may need to withhold from periodic payments';
   return { inputs: `${r.period}; ${String(r.payment_type).replaceAll('_', ' ')}`, rows, principal: 4, note };
 }

@@ -154,9 +154,11 @@ fails the run; with no drift elsewhere, that leaves the issue as it was. When an
 job of the Monday run fails, the last job opens or comments on an issue titled
 'The weekly source freshness run failed', which the next clean Monday run closes.
 
-The Monday run also keeps one issue open, titled 'Calculator rates are about to run
+The daily run also keeps one issue open, titled 'Calculator rates are about to run
 out', for the limits that `scripts/rate-limits.mjs` finds past or ending in the next
-45 days, with what to read for each. The first run with none due closes it. The
+45 days, with what to read for each. It lists the rate pages whose stated period has
+ended or ends in that window too, and says whether the CSV already holds a later row.
+The first run with none due closes it. The
 script reads each limit from its engine in `assets`. A limit the engine does not
 export goes in its `STATED` list. `scripts/rate-limits.test.mjs` fails when a dated
 limit in `assets`, or a form with years to choose, is in neither. It cannot see a year
@@ -262,7 +264,11 @@ suite reads the row of the page's CSV in force today in Sydney and fails if the
 title lacks that period and value, if the headline or the `/rates/` entry shows
 another value, or if a Source checked date differs from `checked_at`. A row for a
 later period can go in early: the page may state it second, and the check asks for
-it first from the day it starts. After a new row or a recheck,
+it first from the day it starts. For that day and the next 6, a page that still
+agrees throughout with the row before it also passes, so other pull requests and
+the deployment of `main` carry on whilst the prepared change lands. A page that
+mixes figures from the 2 rows fails, and from the eighth day only the row in force passes.
+The daily source-freshness issue above lists the page meanwhile. After a new row or a recheck,
 update the front matter, the page's CSV note and the `/rates/` entry together.
 Last reviewed is this page's editorial check. `date_modified` is the day the
 content last changed; it sets `dateModified`, and the sitemap date matches it.
@@ -439,8 +445,9 @@ The ten examples use the documented release's function index. Edit the reviewed 
 `site-tools build_ozzit_reference --write`. The builder takes the documented tag
 and workbook hash from `scripts/release_record.json`, so a release bump adds the
 tagged index, function reference and reference record in `assets/`, updates the
-release record and edits the page prose. It
-fails when a page states a function, help-table or named-formula count that
+release record and edits the page prose. Start the index with the UTF-8 marker
+(bytes EF BB BF), so that Excel shows the λ at the end of each function name. The
+builder fails when a page states a function, help-table or named-formula count that
 differs from the index. The ordinary site checks
 require the generated include to match both inputs. They also require every
 formula to match the native Excel inputs and results. When the documented release
@@ -611,7 +618,7 @@ files still tell agents to install it.
 | The first passage of 12 or more words under a heading | no dangling opener such as 'This', 'It' or 'However' |
 | The page's passages of 12 or more words without a dangling opener | at least 85% |
 
-The limits, phrase lists and first-sentence rule come from `thresholds.json` in [seo-skills/geo-audit-skill](https://github.com/seo-skills/geo-audit-skill) 1.2.1 (MIT). They are that project's heuristics; no study shows that meeting them causes a citation. The site differs in 3 ways. The page lead limit covers the whole paragraph, which is stricter. A section ends at the next heading, not the next H2, because a question or Ozzit page holds many short H3 answers and each answer is the passage a reader lifts. The dangling opener is a failure for a section's first passage, where the 85% share alone would let a section open on 'It'.
+The limits, phrase lists and first-sentence rule come from `thresholds.json` in [seo-skills/geo-audit-skill](https://github.com/seo-skills/geo-audit-skill) 1.2.1 (MIT). They are that project's heuristics; no study shows that meeting them causes a citation. The site differs in 4 ways. The page lead limit covers the whole paragraph, which is stricter. A section ends at the next heading, not the next H2, because a question or Ozzit page holds many short H3 answers and each answer is the passage a reader lifts. The dangling opener is a failure for a section's first passage, where the 85% share alone would let a section open on 'It'. A calculator's 'Sources applied' list is not judged, because it holds references, not prose.
 
 Fix a failure by rewording, splitting a paragraph or adding a heading that names the topic. Change a limit only with a stated reason in the pull request.
 

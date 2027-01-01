@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number, cents, fieldError, parseField, ratioCents } from './money.mjs';
+import { number, cents, count, fieldError, parseField, ratioCents } from './money.mjs';
 import { FREQUENCIES, financeSchedule, interestByIncomeYear, longDate, periodsAfter, presentValue, shortDate, yearStarting } from './finance-schedule.mjs';
 import { parseLife, schedule as declineInValue } from './depreciation-rates.mjs';
 
@@ -95,7 +95,7 @@ export function lease(terms) {
     .map((value) => BigInt(cents(value)));
   const paidAtStart = prepaid + (advance ? payment : 0n) + direct - incentives;
   const cost = liability + prepaid + (advance ? payment : 0n) - incentives + direct + restoration;
-  if (cost <= 0n) throw new Error('The incentives received are as much as the rest of the right-of-use asset’s cost, which leaves it nothing to depreciate.');
+  if (cost <= 0n) throw fieldError('The incentives received are as much as the rest of the right-of-use asset’s cost, which leaves it nothing to depreciate.', 'incentives');
 
   const start = dayOf(terms.start);
   /** @type {{period: number, date: number, opening: bigint, payment: bigint, interest: bigint, closing: bigint}[]} */
@@ -109,7 +109,7 @@ export function lease(terms) {
   for (let period = advance ? 2 : 1; period <= last; period += 1) {
     const paid = (period <= count ? payment : 0n) + (period === last ? residual : 0n);
     const interest = period === last ? paid - balance : ratioCents(balance * rateUnits, den);
-    if (interest < 0n) throw new Error('Rounding each period’s interest to the cent leaves the last period with negative interest. Use a larger payment or fewer payments.');
+    if (interest < 0n) throw fieldError('Rounding each period’s interest to the cent leaves the last period with negative interest. Use a larger payment or fewer payments.', 'payment');
     events.push({ period, date: periodsAfter(start, advance ? period - 1 : period, terms.frequency), opening: balance, payment: paid, interest,
       closing: balance + interest - paid });
     balance += interest - paid;
@@ -121,7 +121,7 @@ export function lease(terms) {
 
   const end = periodsAfter(start, count, terms.frequency);
   const months = terms.life.trim() === '' ? null : number(terms.life, { min: 1, max: 600, integer: true });
-  if (terms.ownership === 'yes' && months === null) throw new Error('Enter the asset’s useful life in months: with ownership transferring, the asset is depreciated over it.');
+  if (terms.ownership === 'yes' && months === null) throw fieldError('Enter the asset’s useful life in months: with ownership transferring, the asset is depreciated over it.', 'life');
   // Paragraph 32: over the useful life where ownership transfers, else to the earlier of its end and
   // the lease term's: over the lease's own payment periods, or months of the useful life.
   const byLife = months !== null && (terms.ownership === 'yes' || periodsAfter(start, months, 'monthly') < end);
@@ -521,6 +521,36 @@ const OPTIONS = /** @type {const} */ ([['lease', 'Lease'], ['hirePurchase', 'Hir
 const EXTRAS = /** @type {const} */ ([['residual', 'residual'], ['prepaid', 'paid before commencement'], ['incentives', 'incentives'],
   ['direct', 'initial direct costs'], ['restoration', 'restoration']]);
 
+/** Refusals of the comparison that 1 entry answers: how each starts, the field and the page's words where it needs its own. */
+const COMPARISON_REFUSALS = [['Enter a start date on or after', 'start'], ['Enter an effective life', 'effective-life'], ['Enter the effective life', 'effective-life'],
+  ['Enter an amount between 0 and 1000000000.', 'residual', 'Enter a residual value guarantee or purchase option of no more than $1,000,000,000 with GST added.'],
+  ['Enter an amount between 0.01 and 1000000000.', 'price', 'Enter a price to buy of no more than $1,000,000,000 with GST added.'],
+  ['The balloon cannot be more', 'residual', 'The residual value guarantee or purchase option cannot be more than the price financed by hire purchase.']];
+
+/** The lease, its schedule's refusals in the lease form's words. @type {typeof lease} */
+function pageLease(terms) {
+  try {
+    return lease(terms);
+  } catch (error) {
+    if (/** @type {Error} */ (error).message.includes('stops the schedule closing on the balloon')) {
+      throw fieldError('Rounding each period’s interest to the cent at this rate and term stops the schedule closing. Use fewer payments, a lower rate or a larger payment.', 'payments');
+    }
+    const late = /** @type {{ field?: string }} */ (error).field === 'start' && terms.start >= '1900-01-01' && terms.start <= '2099-12-31';
+    throw late ? fieldError('Enter an earlier start date: the last payment or the residual falls after 31 December 2099.', 'start') : error;
+  }
+}
+
+/** The comparison, its refusals marking the form's fields. @type {typeof leaseComparison} */
+function pageComparison(terms, purchase, remeasurement) {
+  try {
+    return leaseComparison(terms, purchase, remeasurement);
+  } catch (error) {
+    const { message } = /** @type {Error} */ (error);
+    const found = COMPARISON_REFUSALS.find(([start]) => message.startsWith(start));
+    throw Object.assign(/** @type {Error} */ (error), found && { field: found[1], message: found[2] ?? message });
+  }
+}
+
 /** The lease page's result from its form: the inputs sentence, summary rows, a note, the tables
  * and a CSV. @param {(name: string) => string} value the form field named @param {(value: number) => string} aud */
 export function leaseResult(value, aud) {
@@ -529,13 +559,13 @@ export function leaseResult(value, aud) {
     timing: /** @type {'arrears' | 'advance'} */ (value('timing')), rate: value('rate'), start: value('start'), residual: value('residual'),
     prepaid: value('prepaid'), incentives: value('incentives'), direct: value('direct'), restoration: value('restoration'),
     ownership: /** @type {'yes' | 'no'} */ (value('ownership')), life: value('life') };
-  const r = lease(terms);
+  const r = pageLease(terms);
   const { noun } = FREQUENCIES[terms.frequency];
   const extras = EXTRAS.filter(([field]) => cents(terms[field]) !== 0)
     .map(([field, words]) => (field === 'prepaid' ? `${aud(Number(terms[field]))} ${words}` : `${words} ${aud(Number(terms[field]))}`));
   const inputs = [`${r.payments} ${noun} payment${r.payments === 1 ? '' : 's'} of ${aud(r.payment)} in ${terms.timing}`,
     `${r.rate}% a year discount rate`, ...extras, `commencing ${longDate(terms.start)}`,
-    terms.ownership === 'yes' ? `ownership transfers, useful life ${terms.life.trim()} months` : ''].filter(Boolean).join(', ');
+    terms.ownership === 'yes' ? `ownership transfers, useful life ${count(Number(terms.life), 'month')}` : ''].filter(Boolean).join(', ');
   const rm = value('remeasure') === 'yes'
     ? leaseRemeasurement(terms, {
       fromPeriod: value('review-period'),
@@ -577,7 +607,7 @@ export function leaseResult(value, aud) {
     /** @type {Purchase} */
     const purchase = { price: value('price'), gst: /** @type {GstCase} */ (value('gst')), hpRate: value('hp-rate'), life: value('effective-life'),
       method: /** @type {'prime-cost' | 'diminishing-value'} */ (value('method')), taxRate: value('tax-rate'), car: /** @type {'yes' | 'no'} */ (value('car')) };
-    const c = leaseComparison(terms, purchase, rm);
+    const c = pageComparison(terms, purchase, rm);
     const total = (/** @type {string} */ label, /** @type {'cash' | 'credits' | 'deductions' | 'taxSaved' | 'net' | 'taxValue'} */ field) =>
       [label, ...OPTIONS.map(([key]) => aud(c[key][field]))];
     tables.comparison = [...c.lease.years.map((line, i) => [`Net cost, ${line.year}`, ...OPTIONS.map(([key]) => aud(c[key].years[i].net))]),

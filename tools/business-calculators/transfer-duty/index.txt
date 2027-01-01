@@ -6,9 +6,9 @@ Source: https://duguid.com.au/tools/business-calculators/transfer-duty/
 
 # Transfer duty calculator
 
-Calculate transfer duty on residential, farm or commercial land in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
+Free, no sign-up: stamp duty (transfer duty) on residential, farm or commercial land in any Australian state or territory. Compare an individual, a company, a trust and an SMSF buying the same property.
 
-Published 15 November 2026. Last checked 23 December 2026.
+Published 15 November 2026. Last checked 29 December 2026.
 
 JavaScript runs the calculator; formulas and sources follow below.
 
@@ -35,6 +35,43 @@ Tick each buyer to include a foreign purchaser surcharge on the whole value wher
 Company Trustee of a trust SMSF trustee
 
 Calculate Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27 rates, New South Wales, dutiable value $1,350,000.00. General transfer duty, residential land $55,537.00 Rate applied $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
+
+## Sources applied
+
+- Rates: the chosen jurisdiction’s general scale from this site’s transfer duty rate table, which records each row’s source and the date it was read.
+- New South Wales: Revenue NSW: How to calculate transfer duty, 2026-27 rates and the premium rate for residential property, read 15 November 2026.
+- Victoria: State Revenue Office: land transfer duty, non-principal place of residence current rates, for contracts from 1 July 2021, read 15 November 2026.
+- Queensland: Queensland Revenue Office: transfer duty rates, read 15 November 2026.
+- Western Australia: Department of Treasury and Finance: transfer duty assessment, general rate, read 15 November 2026.
+- South Australia: RevenueSA: rate of stamp duty on conveyances, read 15 November 2026.
+- Tasmania: State Revenue Office: rates of duty payable on or after 21 October 2013, read 15 November 2026.
+- Australian Capital Territory: Table 2 of the ACT duty determination DI2026-155, in force from 1 July 2026, read 15 November 2026.
+- Northern Territory: Schedule 1, clause 1(2) of the Stamp Duty Act 1978 as in force at 27 November 2026, read 23 December 2026. The duty is rounded down to a multiple of 5 cents: section 27 of the Taxation Administration Act 2007 (NT) (as in force at 1 July 2024), read 29 December 2026.
+- First home buyers in New South Wales: Revenue NSW: First Home Buyers Assistance Scheme, contracts from 1 July 2023, the NSW Government’s reduced rate table for 2026-27 and Revenue NSW’s First Home Buyers Assistance calculator, read 16 November 2026.
+- First home buyers in Victoria: section 57JA of the Duties Act 2000, version 141 from 24 June 2026, and the State Revenue Office: first home buyer duty exemption or concession, read 16 November 2026.
+- First home buyers in Queensland: Queensland Revenue Office: home concession rates, the first home concession for contracts from 9 June 2024 and the first home (new home) concession from 1 May 2025, read 16 November 2026.
+- First home buyers in Western Australia: Department of Treasury and Finance: first home owner rate fact sheet, agreements from 7 May 2026, read 16 November 2026.
+- First home buyers in South Australia: RevenueSA: stamp duty relief available, contracts from 13 February 2025, read 16 November 2026.
+- First home buyers in Tasmania: State Revenue Office: first home buyers of established homes duty relief, not available for transactions settling after 30 June 2026, read 16 November 2026.
+- Home buyers in the Australian Capital Territory: ACT Revenue Office: about the Home Buyer Concession Scheme, transaction dates from 1 July 2026, read 16 November 2026.
+- First home buyers in the Northern Territory: NT Government: home owner assistance, grants and the house and land package exemption only, read 16 November 2026.
+- Supplied by you: the dutiable value, in whole dollars. A fraction of a cent rounds half up, except that Victoria’s duty goes to the nearest dollar and the Northern Territory’s down to a multiple of 5 cents, as their Acts say. In New South Wales the first home concession rounds to the cent before it comes off, as Revenue NSW’s calculator does. No other rounding by a revenue office is applied.
+- Foreign purchaser surcharge on residential property in New South Wales, 9%: Revenue NSW: surcharge purchaser duty, checked 14 December 2026.
+- Foreign purchaser surcharge on residential property in Victoria, 8%: State Revenue Office: foreign purchaser additional duty, checked 14 December 2026.
+- Foreign purchaser surcharge on residential property in Queensland, 8%: Queensland Revenue Office: additional foreign acquirer duty, checked 14 December 2026.
+- Foreign purchaser surcharge on residential property in Western Australia, 7%: Department of Treasury and Finance: foreign transfer duty fact sheet, checked 14 December 2026.
+- Foreign purchaser surcharge on residential property in South Australia, 7%: RevenueSA: foreign ownership surcharge, checked 14 December 2026.
+- Foreign purchaser surcharge on residential property in Tasmania, 8%: State Revenue Office: rates of foreign investor duty surcharge, checked 14 December 2026.
+- The Australian Capital Territory and the Northern Territory have no separate foreign purchaser duty surcharge, checked 14 December 2026.
+- Queensland Revenue Office, home concession eligibility from 1 August 2026 and first home (new home) concession, checked 14 December 2026.
+- Land use in South Australia: sections 2 and 105A of the Stamp Duties Act 1923, version of 15 September 2026, and RevenueSA’s Information Circular 103 on qualifying land, read 22 December 2026.
+- Land use in the Australian Capital Territory: Parts 2 and 3 of DI2026-155, with the commercial rate in Table 3, read 22 December 2026.
+- Land use in New South Wales: sections 32A to 32C of the Duties Act 1997, as set out in Revenue NSW’s premium property duty guide, read 22 December 2026.
+- Land use in Victoria: sections 28, 56, 69AA to 69AF and 69AO to 69AQ of the Duties Act 2000, version 141, and the State Revenue Office on land that has entered the commercial and industrial property tax reform, the young farmer exemption or concession, the family farm exemption and the regional concession, read 22 December 2026.
+- Land use in Queensland: one general rate for every land use, from the Queensland Revenue Office, read 22 December 2026.
+- Land use in Western Australia: one general rate for every land use, from the Department of Treasury and Finance’s transfer duty fact sheet, read 22 December 2026.
+- Land use in Tasmania: one general rate for every land use, from section 29 of the Duties Act 2001, read 22 December 2026.
+- Land use in the Northern Territory: one general rate for every land use, from Schedule 1 of the Stamp Duty Act 1978, as in force at 27 November 2026, read 22 December 2026.
 
 ## How the transfer duty calculator works
 
@@ -97,7 +134,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-As at 23 December 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
+As at 29 December 2026, general transfer duty on a $1,350,000 residential purchase in New South Wales is $55,537. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -135,7 +172,7 @@ South Australia’s general rate on primary production land, worked by hand | So
 The top of the ACT’s nil band for commercial land (DI2026-155, Table 3) | Australian Capital Territory, $2,100,000.00, commercial or other land | Duty $0.00
 The ACT’s 5% on the whole value of commercial land, worked by hand | Australian Capital Territory, $3,000,000.00, commercial or other land | Duty $150,000.00
 NSW land over the premium threshold that is not residential is refused | New South Wales, $5,000,000.00, commercial or other land | Refused: not computed: NSW land worth more than $3,870,000 may pay premium duty on a residential part, or on 2 hectares of a larger residential parcel (Duties Act 1997 (NSW) ss 32A, 32B and 32C). If no part is residential land under section 32A, duty is $52,237 plus $5.50 for every $100, or part of $100, over $1,290,000
-Cents are refused | New South Wales, $1,350,000.50 | Refused: enter a whole number between 1 and 1000000000
+Cents are refused | New South Wales, $1,350,000.50 | Refused: enter a whole number between 1 and 1,000,000,000
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -172,6 +209,43 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 - check which option applies: https://duguid.com.au/tools/business-calculators/transfer-duty/#land-use
 - transfer duty rate table: https://duguid.com.au/rates/transfer-duty/
 - Check the assumptions: https://duguid.com.au/tools/business-calculators/transfer-duty/#compare-buyers
+- Revenue NSW: How to calculate transfer duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty
+- State Revenue Office: land transfer duty, non-principal place of residence current rates: https://www.sro.vic.gov.au/about-us/rates-and-statistics/current-rates/land-transfer-duty-non-principal-place-residence-current-rates
+- Queensland Revenue Office: transfer duty rates: https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/
+- Department of Treasury and Finance: transfer duty assessment: https://www.wa.gov.au/organisation/department-of-treasury-and-finance/transfer-duty-assessment
+- RevenueSA: rate of stamp duty: https://revenuesa.sa.gov.au/stamp-duty/rate-of-stamp-duty
+- State Revenue Office: rates of duty: https://www.sro.tas.gov.au/property-transfer-duties/rates-of-duty
+- ACT duty determination DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
+- Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
+- Taxation Administration Act 2007: https://legislation.nt.gov.au/en/Legislation/TAXATION-ADMINISTRATION-ACT-2007
+- Revenue NSW: First Home Buyers Assistance Scheme: https://www.revenue.nsw.gov.au/grants-schemes/assistance-scheme
+- NSW Government’s reduced rate table: https://www.nsw.gov.au/housing-and-construction/buying-and-selling-property/home-buying-assistance/first-home-buyers-assistance-scheme
+- First Home Buyers Assistance calculator: https://www.apps09.revenue.nsw.gov.au/erevenue/calculators/fhba.php
+- Duties Act 2000: https://www.legislation.vic.gov.au/in-force/acts/duties-act-2000/141
+- State Revenue Office: first home buyer duty exemption or concession: https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/first-home-buyers/first-home-buyer-duty-exemption-or-concession
+- Queensland Revenue Office: home concession rates: https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/
+- Department of Treasury and Finance: first home owner rate fact sheet: https://www.wa.gov.au/government/publications/duties-fact-sheet-first-home-owner-rate
+- RevenueSA: stamp duty relief available: https://www.revenuesa.sa.gov.au/stamp-duty/first-home-buyer-relief/relief-available
+- State Revenue Office: first home buyers of established homes duty relief: https://www.sro.tas.gov.au/property-transfer-duties/concessions-exemptions/first-home-buyers-of-established-homes-duty-relief
+- ACT Revenue Office: about the Home Buyer Concession Scheme: https://www.revenue.act.gov.au/home-buyer-assistance/home-buyer-concession-scheme/about-the-home-buyer-concession-scheme
+- NT Government: home owner assistance: https://nt.gov.au/property/home-owner-assistance
+- Revenue NSW: surcharge purchaser duty: https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/surcharge-purchaser-duty/what-is-surcharge-purchaser-duty
+- State Revenue Office: foreign purchaser additional duty: https://www.sro.vic.gov.au/buying-property/foreign-purchasers-property/understanding-foreign-purchaser-additional-duty
+- Queensland Revenue Office: additional foreign acquirer duty: https://qro.qld.gov.au/duties/investors/afad/
+- Department of Treasury and Finance: foreign transfer duty fact sheet: https://www.wa.gov.au/system/files/2026-10/foreign-transfer-duty-fact-sheet.pdf
+- RevenueSA: foreign ownership surcharge: https://www.revenuesa.sa.gov.au/stampduty/FOS
+- State Revenue Office: rates of foreign investor duty surcharge: https://www.sro.tas.gov.au/property-transfer-duties/foreign-investor-duty-surcharge/rates-of-surcharge
+- home concession eligibility from 1 August 2026: https://qro.qld.gov.au/event/changes-to-home-concessions/
+- first home (new home) concession: https://qro.qld.gov.au/duties/transfer-duty/concessions/homes/first-home-new-home/
+- Stamp Duties Act 1923: https://www.legislation.sa.gov.au/lz?path=/c/a/stamp%20duties%20act%201923
+- Information Circular 103: https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103
+- premium property duty guide: https://www.revenue.nsw.gov.au/property-professionals-resource-centre/guides-rulings-cpns/topics/contracts-for-sale-of-land-and-transfers/premium-property-duty
+- land that has entered the commercial and industrial property tax reform: https://www.sro.vic.gov.au/businesses-and-organisations/commercial-and-industrial-property-tax/dealings-properties-have-entered-reform
+- young farmer exemption or concession: https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/farms-and-commercial-property/young-farmer-duty-exemption-or-concession
+- family farm exemption: https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/farms-and-commercial-property/family-farm-exemption
+- regional concession: https://www.sro.vic.gov.au/buying-property/land-transfer-stamp-duty/concessions-exemptions-and-waivers/farms-and-commercial-property/regional-commercial-industrial-and-extractive-industries-property-concession
+- transfer duty fact sheet: https://www.wa.gov.au/government/publications/transfer-duty-fact-sheet
+- Duties Act 2001: https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-2001-015
 - first home owner grant calculator: https://duguid.com.au/tools/business-calculators/first-home-owner-grant/
 - New South Wales: https://www.revenue.nsw.gov.au/grants-schemes/first-home-owner-new-homes-grant
 - Victoria: https://www.sro.vic.gov.au/first-home-owner

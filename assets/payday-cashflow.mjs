@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { cents, ratioCents } from './money.mjs';
+import { cents, fieldError, ratioCents } from './money.mjs';
 import { paydaySuperDue } from './sgc-payday.mjs';
 
 // The cash timing of super guarantee for one quarter of 2026-27 under Payday Super, against the
@@ -60,7 +60,7 @@ function paydaysIn(quarter, cycle, first) {
   const latest = step ? isoOf(dayOf(quarter.from) + step - 1)
     : isoOf(Date.UTC(Number(quarter.from.slice(0, 4)), Number(quarter.from.slice(5, 7)), 0) / DAY);
   if (!isDate(first) || first < quarter.from || first > latest) {
-    throw new Error(`Enter the first payday of the quarter: a date in its first ${span}.`);
+    throw fieldError(`Enter the first payday of the quarter: a date in its first ${span}.`, 'first-payday');
   }
   if (!step) return [0, 1, 2].map((months) => monthLater(first, months));
   const paydays = [];
@@ -77,7 +77,7 @@ export function paydayCashflow(inputs) {
   if (!quarter) throw new Error('Choose a quarter of 2026-27.');
   // Section 17A(2): 12% of the qualifying earnings, rounded half up to the cent.
   const sg = Number(ratioCents(BigInt(cents(inputs.earnings)) * 12n, 100n));
-  if (sg === 0) throw new Error('Enter ordinary time earnings of at least $0.05 each payday, so that 12% of them is a cent or more.');
+  if (sg === 0) throw fieldError('Enter ordinary time earnings of at least $0.05 each payday, so that 12% of them is a cent or more.', 'earnings');
   const quarterlyDue = dayOf(quarter.due);
   let ahead = 0;
   let weighted = 0;

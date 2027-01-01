@@ -50,13 +50,21 @@ const TAKE_HOME_DESCRIPTION = 'Take-home pay in AUD from one salary for a full i
   + 'It names, but does not work, concessional contributions above the cap and Division 293 taxable '
   + 'contributions. With otherSchedule it also gives, for 2024-25 to 2026-27, the amount to withhold from one payment under '
   + 'another schedule (daily and casual, Schedule 2, 3, 4, 6, 9, 10, 14 or 15, or no ABN quoted): the amounts and rates the '
-  + 'australian-accounting command gives, with incomeYear as its year; inputs a schedule does not take are refused. '
+  + 'australian-accounting command gives, with incomeYear as its year; inputs a schedule does not take are refused. Schedule 14 also takes '
+  + 'study_loan, which the command does not. studyLoan sets study_loan under Schedules 9 and 14 for 2026-27, or for 2025-26 with a pay_date from 24 September 2025; '
+  + 'otherwise a note says the amount leaves the loan out. '
   + `Sources on ${INDIVIDUAL}take-home-pay/.`;
 
 const SCHEDULE_FLAGS = ['tfn_quoted', 'foreign_resident', 'tax_free_threshold_claimed', 'working_holiday_maker', 'labour_mobility_scheme',
   'agreement_in_force', 'abn_quoted', 'agreement_applies_instalment_rate', 'employer_registered', 'extra_pay_withholding', 'study_loan'];
 const SCHEDULE_AMOUNTS = ['earnings', 'payment', 'gst_included', 'supply_total_excluding_gst', 'additional_amount', 'deductible_amount',
   'payments_before', 'tax_offsets'];
+/** The commands to which Schedule 8's study loan component is added: Schedules 9 and 14. */
+const LOAN_SCHEDULES = ['seniors-pensioners-withholding', 'upward-variation-withholding'];
+
+/** Whether Schedule 8 has rates for a pay: all of 2026-27, and 2025-26 from 24 September 2025.
+ * @param {string} incomeYear @param {unknown} payDate */
+const hasLoanRates = (incomeYear, payDate) => incomeYear === '2026-27' || (incomeYear === '2025-26' && String(payDate ?? '') >= '2025-09-24');
 /** The take-home pay tool's otherSchedule: an australian-accounting withholding command and its inputs. @param {string[]} commands */
 const otherScheduleSchema = (commands) => record({
   command: choice(commands, 'The australian-accounting command for the schedule.'),
@@ -71,7 +79,7 @@ const otherScheduleSchema = (commands) => record({
   medicare_adjustment_children: whole(0, 30, 'Dependent children for a Medicare levy adjustment, scales 2 and 6.'),
   status: choice(['single', 'illness_separated', 'couple'], 'The payee’s status, for Schedule 9.'),
   medicare_levy_exemption: choice(['none', 'full', 'half'], 'A Medicare levy exemption claimed, for Schedule 9.'),
-  pay_date: text('date', 'The pay date in YYYY-MM-DD form, for Schedule 9 with a study loan in 2025-26.'),
+  pay_date: text('date', 'The pay date in YYYY-MM-DD form, for Schedule 9 or 14 with a study loan in 2025-26.'),
 }, ['command']);
 
 const BONUS_WITHHOLDING_DESCRIPTION = 'PAYG withholding in AUD from one 2026-27 weekly, fortnightly or monthly pay that includes a '
@@ -119,7 +127,8 @@ export function incomeTaxTool(taxEstimate, incomeYears) {
         + 'hire payments, less the deductions that relate to them (ITAA 1997 s 61-155(2)), for the working Australians tax offset.'),
       partYear: { ...record({
         monthsResident: whole(1, 12, 'Months of the income year in which the person was a resident on at least 1 day.'),
-        nonResidentDays: whole(0, 365, 'Days in the income year the person was not a resident.'),
+        nonResidentDays: whole(0, 365, 'Days in the income year the person was not a resident: at least the days outside the '
+          + 'months of residence, so 88 or more for 9 months, and 0 only for 12 months.'),
         eligiblePensioner: { type: 'boolean', description: 'true when the person was an eligible pensioner for the year '
           + '(Income Tax Rates Act 1986 s 16), who keeps the full $18,200 threshold.' },
       }, ['monthsResident', 'nonResidentDays', 'eligiblePensioner']), description: 'Required with residency part-year only.' },
@@ -231,6 +240,12 @@ export function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, comm
         throw new Error('payslipWithheld applies only to a weekly, fortnightly or monthly salary for a resident or foreign resident.');
       }
       const { command, ...scheduleInput } = otherSchedule ?? {};
+      // A study loan stated for the person counts under a schedule that takes one and has Schedule 8 rates for the pay.
+      // Without them the loan is left out, and so is the pay date, which a schedule takes only for the loan.
+      if (studyLoan && LOAN_SCHEDULES.includes(command) && scheduleInput.study_loan === undefined) {
+        if (hasLoanRates(incomeYear, scheduleInput.pay_date)) scheduleInput.study_loan = true;
+        else delete scheduleInput.pay_date;
+      }
       const other = otherSchedule ? withholdingSchedule(command, { ...scheduleInput, year: incomeYear, scope_confirmed: true }) : null;
       const r = takeHomePay({ year: incomeYear, residency, salary, period: payPeriod, includesSuper,
         sacrifice: salarySacrifice, studyLoan, hospitalCover: privateHospitalCover, datedPay, payslipWithheld });
@@ -251,7 +266,8 @@ export function takeHomePayTool(takeHomePay, payYears, withholdingSchedule, comm
             payslipWithheld: dollars(r.withheld.payslipWithheld),
             payslipDifference: dollars(r.withheld.payslipDifference),
           } : {}) } : null,
-        ...(other ? { otherSchedule: { command, ...other } } : {}),
+        ...(other ? { otherSchedule: { command, ...other, ...(studyLoan && !scheduleInput.study_loan
+          ? { note: 'The amount leaves out any study loan component.' } : {}) } } : {}),
         currency: 'AUD', source: `${INDIVIDUAL}take-home-pay/`,
       };
     },
@@ -309,14 +325,19 @@ export function novatedLeaseTool(novatedLease, novatedYears) {
       firstHeldAndUsed: text('date', 'YYYY-MM-DD when the car was first both held and used, including availability for use by anyone.'),
       phevCommitment: { type: 'boolean', description: 'Plug-in hybrid: true when its private use or availability was exempt before 1 April 2025 under a commitment still unchanged; false when omitted.' },
       firstSaleYear: choice(['2026-27', '2025-26', '2024-25', '2023-24', '2022-23', '2021-22'], 'Financial year of the car\'s first retail sale.'),
-      costPrice: text('amount', 'Cost price with GST and dealer-fitted options, without registration and stamp duty, in AUD.'),
+      costPrice: text('amount', 'Cost price with GST and dealer-fitted options, without registration and stamp duty, in AUD; '
+        + 'after a transfer to a new, unrelated employer, the car\'s market value at the transfer. The luxury car tax test reads it as the '
+        + 'value at the first retail sale: if that value was above its year\'s threshold, set luxuryCarTaxOnOtherSupply true and '
+        + 'luxuryCarTaxTiming before-all.'),
       luxuryCarTaxOnOtherSupply: { type: 'boolean', description: 'true when luxury car tax became payable on a supply '
         + 'other than the first retail sale (a sale, lease or hire) or on an importation; '
         + 'false when omitted.' },
       luxuryCarTaxTiming: choice(['before-all', 'after-all', 'mixed-or-unknown'],
         'If luxury car tax became payable, when it first did so relative to the benefits counted in the FBT year. '
         + 'Required when the sale year and the other supply facts leave the timing unresolved. Mixed or unknown timing then prevents an estimate.'),
-      heldOverFourYears: { type: 'boolean', description: 'true when the lessor held the car more than 4 years before the FBT year; false when omitted.' },
+      heldOverFourYears: { type: 'boolean', description: 'true when the employer, or its associate, had owned or leased the car for more than 4 years before the FBT year; '
+        + 'a new, unrelated employer starts again; false when omitted. For a car first used within those 4 years, true is right only if '
+        + 'the employer held it unused first.' },
       daysAvailable: whole(0, 366, 'Days in the FBT year ending 31 March when the car was used or available for private use by the employee or an associate, including deemed availability when it was garaged at or near either home.'),
       costsWithGst: text('amount', 'Yearly lease payments and running costs that include GST, in AUD.'),
       costsWithoutGst: text('amount', 'Yearly costs without GST, such as registration, in AUD; "0" when omitted.'),

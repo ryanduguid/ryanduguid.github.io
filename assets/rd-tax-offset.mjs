@@ -218,10 +218,20 @@ export function rdInputsText(x, aud) {
     + `${clawback.length ? `; ${clawback.join(', ')}, ${x.present_year_base_rate_entity ? 'a base rate entity' : 'not a base rate entity'} in the present year` : ''}`;
 }
 
+/** The field to mark for a refusal of a part larger than its whole, by code. */
+const PART_FIELDS = new Map([['rd_tax_offset.threshold_expenditure_above_total', 'rsp-crc'],
+  ['rd_tax_offset.feedstock_expenditure_above_total', 'feedstock-expenditure']]);
+
 /** The page's result. @param {(name: string) => string} value @param {(value: number) => string} aud */
 export function rdTaxOffsetResult(value, aud) {
   const input = rdFormInput(value);
-  const r = rdTaxOffset(input);
+  let r;
+  try {
+    r = rdTaxOffset(input);
+  } catch (error) {
+    const refused = /** @type {Error & { code: string }} */ (error);
+    throw Object.assign(refused, { field: PART_FIELDS.get(refused.code) });
+  }
   const a = (/** @type {string} */ id) => aud(Number(r.amounts[id])); // eslint-disable-line security/detect-object-injection -- keys and indexes come from this module's own constant lists or a checked choice
   const pct = (/** @type {number} */ n) => `${n.toLocaleString('en-AU', { maximumFractionDigits: 1 })}%`;
   const below = Number(input.notional_deductions) < 20000;

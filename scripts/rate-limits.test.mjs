@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { STATED, SOURCES, dueList, limits, pageOf, read, yearEnd } from './rate-limits.mjs';
+import { STATED, SOURCES, dueList, limits, pageOf, ratePages, read, yearEnd } from './rate-limits.mjs';
 
 const all = await limits();
 const LISTED = '2026-12-24'; // The day the list was made; a file without a limit may name earlier dates.
@@ -15,6 +15,8 @@ const LISTED = '2026-12-24'; // The day the list was made; a file without a limi
 const NOT_LIMITS = new Map([
   ['business-core.mjs 2099-12-31', 'the last date a date field accepts'],
   ['finance-schedule.mjs 2099-12-31', 'the last date a date field accepts'],
+  ['franking-account.mjs 2027-07-31', 'a due date that falls on a Saturday'],
+  ['lease.mjs 2099-12-31', 'the last date a date field accepts'],
   ['long-service-leave.mjs 2099-12-31', 'the last date a date field accepts'],
   ['payday-cashflow.mjs 2027-07-28', 'the day the last quarter falls due'],
   ['private-health-rebate.mjs 2027-28', 'the year it refuses'],
@@ -119,6 +121,27 @@ test('the list starts 45 days before a limit, keeps it once past and leaves out 
   const everything = await dueList('2099-01-01');
   assert.doesNotMatch(everything, /CHARGE_YEARS|undefined|null|Invalid/);
   assert.ok(everything.length < 60_000, 'GitHub refuses an issue body over 65,536 characters');
+});
+
+test('the list names each rate page whose stated period ends, and whether its next row is in', async () => {
+  const pages = ratePages();
+  assert.equal(pages.length, 11); // Every rate table but the announced measures.
+  for (const { until, file } of pages) assert.match(until, /^20\d\d-(?:03-31|06-30|09-30|12-31)$/, file);
+  for (const { until, url, csv, next, source, file } of pages) {
+    const day = days => new Date(Date.parse(until) + days * 86400000).toISOString().slice(0, 10);
+    const line = async today => (await dueList(today)).split('\n').find(text => text.includes(`\`${csv}\``));
+    assert.equal(await line(day(-46)), undefined, file);
+    assert.ok((await line(day(-45))).startsWith('- Ends '), file);
+    assert.ok((await line(day(0))).startsWith('- Ends '), file);
+    const ended = await line(day(1));
+    assert.ok(ended.startsWith('- Ended ') && ended.includes(`](${url})`), file);
+    assert.ok(ended.includes(next ? 'The next row is already in' : 'No later row is in'), file);
+    assert.ok(ended.includes(source ? `(${source})` : 'the sources on'), file);
+  }
+  const page = slug => pages.find(({ file }) => file === `rates/${slug}/index.html`);
+  assert.ok(page('individual-income-tax').next || page('individual-income-tax').until > '2027-06-30'); // 2027-28 was enacted early.
+  assert.equal(page('general-interest-charge').source, 'https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates');
+  assert.equal(page('transfer-duty').source, null); // 8 revenue offices.
 });
 
 test('run as a script, it prints the list for today or a given day and refuses anything else', async () => {

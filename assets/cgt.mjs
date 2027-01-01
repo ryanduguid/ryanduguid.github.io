@@ -398,7 +398,9 @@ export function capitalGain(x) {
  * @param {string} income whole dollars @param {number} gain whole dollars @param {string} year */
 function extraTax(income, gain, year) {
   const base = incomeTax(income, year, 'resident').total;
-  return Math.round((incomeTax(String(wholeDollars(income) + gain), year, 'resident').total - base) * 100) / 100;
+  const taxable = wholeDollars(income) + gain;
+  if (taxable > 1e9) throw new Error('Enter other taxable income that comes to no more than $1,000,000,000 with the net capital gain.');
+  return Math.round((incomeTax(String(taxable), year, 'resident').total - base) * 100) / 100;
 }
 
 /** The engine's input from the form's fields. @param {(name: string) => string} value a field's value
@@ -485,12 +487,25 @@ function notesOf(r, x) {
   return notes.join('; ');
 }
 
+/** How a refusal that 1 entry answers starts, and that entry's form field. */
+const REFUSAL_FIELDS = [['An asset acquired before 20 September 1985', 'acquired'], ['Enter the settlement of the purchase', 'purchased'], ['Enter the settlement of the sale', 'sold'], ['Enter the day you moved in', 'moved-in'],
+  ['Enter the date of the buying costs', 'buying-date'], ['The CPI index numbers start', 'buying-date'],
+  ['Enter the date of the improvement or title cost 1', 'improvement-1-date'], ['Enter the date of the improvement or title cost 2', 'improvement-2-date'],
+  ['The sale contract must come after', 'event'], ['Capital works deductions cannot exceed', 'works'],
+  ['Enter other taxable income that comes to', 'income']];
+
 /** The form's inputs, the working and the result as the page shows them.
  * @param {(name: string) => string} value a field's value @param {(name: string) => boolean} checked a checkbox's state
  * @param {(amount: number) => string} aud */
 export function cgtResult(value, checked, aud) {
   const x = cgtEventOf(value, checked);
-  const r = capitalGain(x);
+  let r;
+  try {
+    r = capitalGain(x);
+  } catch (error) {
+    const refused = /** @type {Error} */ (error);
+    throw Object.assign(refused, { field: REFUSAL_FIELDS.find(([start]) => refused.message.startsWith(start))?.[1] });
+  }
   const rows = [['Method', METHODS[r.method]], ['Capital proceeds', aud(cents(x.proceeds) / 100)], ['Cost base', aud(r.costBase)]];
   if (r.indexedCostBase !== null) rows.push(['Indexed cost base', aud(r.indexedCostBase)]);
   if (r.reducedCostBase !== r.costBase || r.method === 'loss') rows.push(['Reduced cost base', aud(r.reducedCostBase)]);

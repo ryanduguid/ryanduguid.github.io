@@ -1,7 +1,7 @@
 // Copyright 2026 Ryan Duguid
 // SPDX-License-Identifier: Apache-2.0
 
-import { number } from './money.mjs';
+import { fieldError, number } from './money.mjs';
 
 // Business days between 2 dates, or N business days on or back, with weekends and public holidays
 // skipped. The holidays are this site's table in _data/payday_super_business_days.json: each public
@@ -108,7 +108,7 @@ export function businessDays(question, holidays) {
   const start = covered(dateOf(question.start, 'start date'));
   if (mode === 'count') {
     const end = covered(dateOf(question.end, 'end date'));
-    if (end < start) throw new Error('The end date must not be before the start date.');
+    if (end < start) throw fieldError('The end date must not be before the start date.', 'end');
     let days = 0;
     for (let day = start + 1; day <= end; day += 1) days += business(day) ? 1 : 0;
     return { days, date: null, skipped };

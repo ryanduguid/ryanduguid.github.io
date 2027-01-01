@@ -161,7 +161,7 @@ Income year | Base per quarter | Maximum SG per quarter
 2022-23 | $60,220 | $6,323.10
 2021-22 | $58,920 | $5,892.00
 
-The base is indexed to average weekly ordinary time earnings. Earlier years are on the ATO page and are not listed here because they were not read from it.
+The base is indexed to average weekly ordinary time earnings. The ATO page starts at 2021-22, so earlier years are not listed here.
 
 Download the table as CSV. Each row of the CSV gives the ATO page it was read from (source_url) and the date it was last checked against it (checked_at); every row was rechecked on 13 November 2026. Every row also quotes the ATO page. source_quote holds the words on that page that state the figure, copied exactly as read, with each run of whitespace, including tabs and no-break spaces, written as one space; source_quote_sha256 is the SHA-256 digest of those words and source_quote_read_at the date they were read. To verify a figure, open the source_url page, find the quoted words and check that they state the figure in the row. Where the source is a table, the quote is the cells of one row or more, read left to right; find the row by its first cell. Cite as Duguid, R. (2026). Maximum super contribution base by year [Data set]. https://duguid.com.au/rates/maximum-contribution-base/. Verify against current ATO guidance before relying on a figure.
 
@@ -211,7 +211,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - Payday Super due date and SGC calculator: https://duguid.com.au/tools/business-calculators/sgc-payday/
 - Source and contact: https://github.com/ryanduguid
 - Super guarantee rate history: https://duguid.com.au/rates/super-guarantee/
-- When is payday super due: https://duguid.com.au/tools/payday-super/
+- When is payday super due: https://duguid.com.au/tools/payday-super/business-days/
 - Staff cost calculator: https://duguid.com.au/tools/business-calculators/staff/
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - About Ryan Duguid: https://duguid.com.au/about/
@@ -517,7 +517,7 @@ Download the table as CSV. Each row of the CSV gives the page it was read from (
 
 $20,920.00 of income tax and Medicare levy. In a fictional 2026-27 example, a single full-year Australian resident with $95,000 of taxable income pays $19,020.00 of income tax ($4,020.00 on $18,201 to $45,000 at 15%, plus $15,000.00 on $45,001 to $95,000 at 30%) and $1,900.00 of Medicare levy (2%).
 
-Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: Stage 3 resident tax scale and 2% Medicare levy above $35,013, assuming no tax offsets, study loan repayment or Medicare levy surcharge; test scenarios on the income tax calculator. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026 and 17 November 2026).
+Period: 2026-27 income year (1 July 2026 to 30 June 2027). Basis: resident tax scale and 2% Medicare levy above $35,013, assuming no tax offsets, study loan repayment or Medicare levy surcharge; test scenarios on the income tax calculator. Primary source: ATO resident tax rates and Medicare Levy Act 1986 s 3(1) (checked 14 November 2026 and 17 November 2026).
 
 ## Common questions
 
@@ -770,6 +770,10 @@ Scale 2 if the payee claimed the tax-free threshold on their TFN declaration, sc
 
 Halve the fortnightly earnings, ignore the cents and add 99 cents to get x, work out the rounded weekly amount, then multiply it by 2. The ATO’s Working out the weekly earnings page gives the monthly and quarterly steps.
 
+### Are there 53 or 27 pays in 2026-27?
+
+Yes, if you pay on Wednesdays. Weekly Wednesday paydays fall 53 times in 2026-27, and fortnightly ones starting on 1 July 2026 fall 27 times. Schedule 1 is based on 52 or 26 pays, so too little may be withheld over the year. The ATO says to let your payees know. If a payee asks, withhold the extra amount in its tables: $3 to $12 a week on weekly earnings from $875, or $12 to $48 a fortnight on fortnightly earnings from $1,700.
+
 ### What if the payee gave no TFN?
 
 Scale 4 has no coefficients: withhold 47% of the earnings for a resident or 45% for a foreign resident, ignoring cents in the earnings and in the result.
@@ -833,6 +837,12 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 The interactive chart needs JavaScript. The published table below gives all values.
 
 Quarterly ATO general interest charge annual rate since July 1999, plotted from the table below.
+
+## Shortfall interest charge (SIC) rate
+
+7.93% a year (0.02172603% a day) for January to March 2027. For October to December 2026 the rate was 7.51% a year (0.02057534% a day). The SIC rate is always the GIC rate less 4 percentage points, and it also compounds daily.
+
+If the ATO amends your income tax assessment and you owe more, it charges SIC on the extra tax, from the day the first assessment’s tax was due to the day before the notice of the amended assessment. The ATO’s Shortfall interest charge (SIC) rates page (last updated 7 December 2026, read 29 December 2026) lists earlier quarters, and the ATO penalties and interest calculator works out the charge on an amount.
 
 ## GIC rate history, July 1999 to March 2027
 
@@ -957,6 +967,8 @@ Download the table as CSV. Each row of the CSV gives the quarter’s first and l
 
 GIC for a day is that day’s rate times the unpaid amount and any GIC from earlier days still unpaid, so it compounds daily (section 8AAC).
 
+GIC and SIC incurred on or after 1 July 2025 are not tax deductible, even on a debt from an earlier year (the change starts later for a substituted accounting period).
+
 The ATO payment plan calculator applies these rates day by day to a debt paid by equal weekly, fortnightly or monthly instalments, against paying it all now.
 
 ## Worked example
@@ -1000,9 +1012,11 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - General interest charge (GIC) rates: https://www.ato.gov.au/tax-rates-and-codes/general-interest-charge-rates
 - Taxation Administration Act 1953: https://www.legislation.gov.au/C1953A00001/latest/text
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/rates/general-interest-charge/
-- Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
-- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
+- Shortfall interest charge (SIC) rates: https://www.ato.gov.au/tax-rates-and-codes/shortfall-interest-charge-rates
 - ATO penalties and interest calculator: https://duguid.com.au/tools/business-calculators/ato-penalties-interest/
+- Download the table as CSV: https://duguid.com.au/rates/general-interest-charge/general-interest-charge-rates.csv
+- not tax deductible: https://www.ato.gov.au/about-ato/new-legislation/in-detail/businesses/deny-deductions-for-ato-interest-charges
+- ATO payment plan calculator: https://duguid.com.au/tools/business-calculators/gic-payment-plan/
 - Source and contact: https://github.com/ryanduguid
 - Division 7A benchmark interest rate: https://duguid.com.au/rates/div7a-benchmark-rate/
 - ATO: Payment plans: https://www.ato.gov.au/individuals-and-families/paying-the-ato/help-with-paying/payment-plans
@@ -1123,7 +1137,7 @@ Over $1,455,000 | $4.54 for every $100 of the whole value
 
 Source: Table 2 of the ACT duty determination DI2026-155, for a transaction that is not an eligible owner occupier transaction.
 
-### Northern Territory, as in force at 1 July 2025
+### Northern Territory, from 1 July 2017
 
 Dutiable value | Duty
 $0 to $525,000 | (0.06571441 × V × V) + 15V, where V is the value divided by 1,000
@@ -1137,7 +1151,7 @@ Download the table as CSV. Each row of the CSV gives the page it was read from (
 
 ## What the scales leave out
 
-Concessions, exemptions, first home buyer schemes and the surcharges on foreign purchasers and trusts change the duty payable and are not in these tables. The transfer duty calculator names each jurisdiction’s schemes. The Australian Capital Territory charges lower rates on an eligible owner occupier transaction, and Victoria on a principal place of residence; neither is listed.
+Concessions, exemptions, first home buyer schemes and the surcharges on foreign purchasers and trusts change the duty payable and are not in these tables. The transfer duty calculator names each jurisdiction’s schemes. The Australian Capital Territory, Victoria, Queensland and, for homes worth up to $200,000, Western Australia charge lower rates to eligible buyers who will live in the home; none is listed. In Queensland the home concession is not only for first home buyers and saves up to $7,175 (both pages read on 29 December 2026).
 
 The scales assume residential land. In South Australia no duty arises on qualifying land, which is neither residential nor primary production land, transferred on or after 1 July 2018 unless the contract was made before then (RevenueSA, Information Circular 103). In the Australian Capital Territory, land used partly or wholly for a commercial purpose pays nothing up to $2,100,000 and $5.00 per $100 of the whole value above it (DI2026-155, Table 3). Both were read on 22 December 2026.
 
@@ -1190,6 +1204,7 @@ Maintained by Ryan Duguid as part of his Australian computational accounting too
 - ACT duty determination DI2026-155: https://www.legislation.act.gov.au/View/di/2026-155/current/html/2026-155.html
 - Stamp Duty Act 1978: https://legislation.nt.gov.au/en/Legislation/STAMP-DUTY-ACT-1978
 - Download the table as CSV: https://duguid.com.au/rates/transfer-duty/transfer-duty-rates.csv
+- home concession: https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/
 - RevenueSA, Information Circular 103: https://www.revenuesa.sa.gov.au/resources/publications/information-circulars/information-circulars/ic_103
 - Source and contact: https://github.com/ryanduguid
 - Individual income tax rates for residents: https://duguid.com.au/rates/individual-income-tax/
