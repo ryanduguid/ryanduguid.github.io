@@ -42,7 +42,7 @@ Line 3: goods entered for home consumption (optional) Day entered (delivered, or
 
 Calculate
 
-A line marked for the remission states that the manufacturer meets item 10 (a), (b), (d) and (e) of the Excise Regulation 2015: duty payable by it, independence, at least 70% fermented or distilled by it and, for a distillery after its first 2 years, the still test. The cap is $350,000 a financial year to 2025-26 and $400,000 from 2026-27.
+A line marked for the remission states that the manufacturer meets item 10 (a), (b), (d) and (e) of the Excise Regulation 2015: duty payable by it, independence, at least 70% fermented or distilled by it and, for a distillery after its first 2 years, the still test. The cap is $350,000 a financial year to 2025-26 and $400,000 from 2026-27. The regulation is due to be repealed on 1 April 2027; for goods entered from that day, check that the remission has been remade.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2026-27; 5000 litres of beer at 4.8% on 1 September 2026 in 50 litre containers; 400 litres of spirits at 40% on 15 October 2026, remission claimed; remission already used this year $0.00. Subitem 1.11: 182.5 litres of alcohol at $43.39 $7,918.67 Subitem 3.10: 160.0 litres of alcohol at $110.15, remission claimed $17,624.00 Excise duty $25,542.67 Remission under the cap $17,624.00 Net duty payable $7,918.67 Remission cap $400,000.00 for the year, $400,000.00 left before these goods.
 

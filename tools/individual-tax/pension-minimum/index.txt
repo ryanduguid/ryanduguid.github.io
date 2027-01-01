@@ -26,8 +26,8 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 
 ## Sources applied
 
-- Minimum payment: Superannuation Industry (Supervision) Regulations 1994 Schedule 7 clauses 1 to 5, the source the australian-accounting pension-minimum command cites, read for it on 24 September 2026; and the ATO’s Income stream (pension) rules and payments (last updated 30 April 2026), read 24 November 2026: the percentage factors from 2023-24, rounding to the nearest $10 with $5 rounded up, and the first year counted from the start day. The transition to retirement maximum: the definition of ‘transition to retirement income stream’ in regulation 6.01(2) of the same Regulations, paragraphs (a)(ii) and (b)(ii), as the command reads it.
-- The calculator agrees with the command on 1,847 test cases, refusals included.
+- Minimum payment: Superannuation Industry (Supervision) Regulations 1994 Schedule 7 clauses 1 to 5, the source the australian-accounting pension-minimum command cites, read for it on 24 September 2026; and the ATO’s Income stream (pension) rules and payments (last updated 30 April 2026), read 24 November 2026: the percentage factors from 2023-24, rounding to the nearest $10 with $5 rounded up, and the first year counted from the start day. The transition to retirement maximum: the definition of ‘transition to retirement income stream’ in regulation 6.01(2) of the same Regulations, paragraphs (a)(ii) and (b)(ii), as the command reads it. That reaching 65 ends the maximum: the same paragraphs with Schedule 1 item 106, and the ATO’s Transition to retirement income streams (last updated 2 April 2025), read 29 December 2026.
+- The calculator agrees with the command on 1,847 test cases, refusals included, except that the command still gives a transition to retirement maximum at 65 or over.
 - Supplied by you: the year, the account balance, the age, any start day and whether the pension is a transition to retirement income stream.
 
 ## How the pension minimum calculator works
@@ -93,6 +93,7 @@ Planning estimates in AUD. Confirm tax treatment, liability amounts and dates se
 
 - Superannuation Industry (Supervision) Regulations 1994: https://www.legislation.gov.au/F1996B00580/latest/text
 - Income stream (pension) rules and payments: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments
+- Transition to retirement income streams: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/self-managed-super-funds-smsf/paying-smsf-benefits/income-stream-pension-rules-and-payments/transition-to-retirement-income-streams
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/pension-minimum/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

@@ -32,7 +32,7 @@ A working holiday makerNo Yes A listed payment, such as JobSeekerNo Yes Eligible
 
 Calculate
 
-Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; resident all year; taxable income $15,000; 1 condition ticked. Paragraph 6(2)(a): an amount withheld under PAYG withholding, other than from the payments the paragraph excludes Yes, as you answered: met Paragraph 6(2)(o): assessable income from dividends or distributions and franking credits over $18,200 $0: not met Subparagraph 6(3)(a)(i): a resident for the whole year with taxable income over $18,200 Taxable income $15,000: not met Return required Yes You must lodge for 2025-26 under paragraph 6(2)(a) of the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026, by 31 October 2026 if you lodge yourself.
+Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26; resident all year; taxable income $15,000; 1 condition ticked. Paragraph 6(2)(a): an amount withheld under PAYG withholding, other than from the payments the paragraph excludes Yes, as you answered: met Paragraph 6(2)(o): assessable income from dividends or distributions and franking credits over $18,200 $0: not met Subparagraph 6(3)(a)(i): a resident for the whole year with taxable income over $18,200 Taxable income $15,000: not met Return required Yes You must lodge for 2025-26 under paragraph 6(2)(a) of the Taxation Laws (Requirement to Lodge a Return for the 2026 Year) Instrument 2026, by Monday 2 November 2026 if you lodge yourself, as 31 October is a Saturday.
 
 ## Sources applied
 
@@ -42,16 +42,16 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - 2022-23: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2023, Tables A, B, J, K and P and section 4, read 26 November 2026.
 - 2021-22: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2022, Tables A, B, J, K and P and section 4, read 26 November 2026.
 - 2020-21: the Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2021, Tables A, B, J, K and P and section 4, read 26 November 2026.
-- The calculator agrees with the australian-accounting lodgment-required command on every case in scripts/lodgment-required-engine-differential.json, refusals included.
+- The working agrees with the australian-accounting lodgment-required command on every case in scripts/lodgment-required-engine-differential.json, refusals included. Where an exception applies but does not name every condition met, the command says no return is required and this page follows the ATO’s instructions.
 - Supplied by you: the year, your residency, your income and each condition and exception you answer.
 
 ## How the lodgment test works
 
-Each year the Commissioner makes an instrument under s 161 of the Income Tax Assessment Act 1936 that says who must lodge a tax return. The calculator applies the year’s instrument to one person: it lists each condition you ticked, works out the ones that turn on an amount, and then checks the exceptions you answered. You must lodge if any condition is met and no exception that names it applies. Tax withheld counts unless it was withheld only from a payment the instrument excludes, such as dividends, interest or royalties paid to a non-resident.
+Each year the Commissioner makes an instrument under s 161 of the Income Tax Assessment Act 1936 that says who must lodge a tax return. The calculator applies the year’s instrument to one person: it lists each condition you ticked, works out the ones that turn on an amount, and then checks the exceptions you answered. You must lodge if any condition is met and no exception that names it applies: subsections 7(2) and 7(3) could be read as lifting every condition, but the ATO’s instructions for 2026 (read 29 December 2026) say to lodge if any of its reasons applies, such as tax withheld. An exception that applies also lifts tax withheld or instalments for a non-resident, and the under 18 condition for a person who received a listed payment (for 2020-21 to 2022-23, only with dividends and franking credits of $416 or less), as the ATO gives neither as a reason to lodge. The ATO’s instructions can ask for a return where the instrument does not, such as for a listed payment or a senior’s rebate income over the year’s limit: the calculator tells you when that applies. Tax withheld counts unless it was withheld only from a payment the instrument excludes, such as dividends, interest or royalties paid to a non-resident.
 
 The amounts it works out are the $18,200 tax-free threshold for a resident all year; for a part-year resident, the lesser of $18,200 and $13,464 plus $395 for each month resident; $416 for a person under 18 with income other than from work; $18,200 of dividends and franking credits; and, for a foreign resident with a study or training loan debt, the year’s repayment income threshold. A non-resident with income taxable in Australia must lodge, unless the only such income is dividends, interest, royalties, managed investment trust payments or labour mobility program payments taxed by withholding.
 
-The exceptions are a working holiday maker with no other assessable income and taxable income under $45,001; a person who received a payment the instrument lists, with no other assessable income or taxable income under the year’s limit; and a person eligible for the seniors and pensioners tax offset with rebate income under the year’s limit. The due date shown is 31 October after the year, for a person who lodges without a registered tax agent.
+The exceptions are a working holiday maker with no other assessable income and taxable income under $45,001; a person who received a payment the instrument lists, with no other assessable income or taxable income under the year’s limit; and a person eligible for the seniors and pensioners tax offset with rebate income under the year’s limit. The due date shown is 31 October after the year, or the next business day if that is a weekend, for a person who lodges without a registered tax agent.
 
 ## What the lodgment test does not cover
 
@@ -61,7 +61,7 @@ Wrong figure or missing case? Report it on GitHub, without client details.
 
 ## Worked example
 
-An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
+An Australian resident for the whole of 2025-26 with $15,000 of taxable income who had an amount withheld under PAYG withholding from payments other than those the paragraph excludes must lodge a return under paragraph 6(2)(a) of that year's lodgment instrument, by 31 October 2026. That is a Saturday, so the ATO's due date is the Monday after it. That holds as they were not a working holiday maker, whom paragraph 7(1)(f) can relieve. The calculator above opens on this case.
 
 ## Boundary cases
 
@@ -74,11 +74,11 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Do I need to lodge a tax return?
 
 Case | Inputs | Result
-Tax withheld from $15,000 of wages in 2025-26: required by paragraph 6(2)(a) (the form’s example) | 2025-26, resident all year, taxable income $15,000.00, payg_withheld | Required by paragraph 6(2)(a), due 2026-10-31
+Tax withheld from $15,000 of wages in 2025-26: required by paragraph 6(2)(a) (the form’s example) | 2025-26, resident all year, taxable income $15,000.00, tax withheld from a payment, other than an excluded one | Required by paragraph 6(2)(a)
 A resident all year with taxable income of exactly $18,200: not required | 2025-26, resident all year, taxable income $18,200.00 | Not required
-One cent over the $18,200 threshold: required by subparagraph 6(3)(a)(i), due 31 October 2026 | 2025-26, resident all year, taxable income $18,200.01 | Required by subparagraph 6(3)(a)(i), due 2026-10-31
-Resident 5 months: the lesser of $18,200 and $13,464 + 5 × $395 = $15,439, so $15,439.01 is over | 2025-26, resident 5 months, taxable income $15,439.01 | Required by subparagraph 6(3)(a)(ii), due 2026-10-31
-Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2025-26, resident all year, taxable income $416.01, under 18 with $416.01 not from work | Required by paragraph 6(2)(i), due 2026-10-31
+One cent over the $18,200 threshold: required by subparagraph 6(3)(a)(i) | 2025-26, resident all year, taxable income $18,200.01 | Required by subparagraph 6(3)(a)(i)
+Resident 5 months: the lesser of $18,200 and $13,464 + 5 × $395 = $15,439, so $15,439.01 is over | 2025-26, resident 5 months, taxable income $15,439.01 | Required by subparagraph 6(3)(a)(ii)
+Under 18 with $416.01 of income not from work: required by paragraph 6(2)(i) | 2025-26, resident all year, taxable income $416.01, under 18 with $416.01 not from work | Required by paragraph 6(2)(i)
 2021-22 Notice: $21,884.99 with a listed payment and other income is under the Table K amount, so Table B is relieved | 2021-22, resident all year, taxable income $21,884.99, listed payment and other income | Not required: Table K item (1) applies
 2025-26: the listed payment limit is at most $22,575, so exactly $22,575 is still relieved | 2025-26, resident all year, taxable income $22,575.00, listed payment and other income | Not required: subsection 7(2) applies
 2024-25 single senior with rebate income of $34,918.99, under $34,919: subsection 7(3) relieves subsection 6(3) | 2024-25, resident all year, taxable income $30,000.00, SAPTO single rebate income $34,918.99 | Not required: subsection 7(3) applies
@@ -93,7 +93,7 @@ Often yes. For 2020-21 to 2025-26, unless an exception applies, the annual lodgm
 
 ### Which income years and self-lodgment due date does this test apply?
 
-The lodgment checker applies the published annual legislative instruments for 2020-21 to 2025-26 and states the 31 October self-lodgment due date (for example, 31 October 2026 for 2025-26); tax agent due dates are listed separately.
+The lodgment checker applies the published annual legislative instruments for 2020-21 to 2025-26 and states the self-lodgment due date, 31 October or the next business day after a weekend (Monday 2 November 2026 for 2025-26); tax agent due dates are listed separately.
 
 ## Related
 
@@ -112,6 +112,8 @@ Planning estimate. Confirm whether you must lodge and the due date separately.
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2023: https://www.legislation.gov.au/F2023L00533/asmade/text
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2022: https://www.legislation.gov.au/F2022L00508/asmade/text
 - Notice of Requirement to Lodge a Return for the Income Year Ended 30 June 2021: https://www.legislation.gov.au/F2021L00577/asmade/text
+- ATO’s instructions for 2026: https://www.ato.gov.au/individuals-and-families/your-tax-return/instructions-to-complete-your-tax-return/paper-tax-return-instructions/2026/completing-the-individual-tax-return-2026/do-you-need-to-lodge-a-tax-return-2026
+- the next business day if that is a weekend: https://www.ato.gov.au/individuals-and-families/your-tax-return/before-you-prepare-your-tax-return/preparing-your-tax-return
 - Report it on GitHub: https://github.com/ryanduguid/ryanduguid.github.io/issues/new?template=content_correction.yml&location=https://duguid.com.au/tools/individual-tax/lodgment-required/
 - Sources & method: https://duguid.com.au/evidence/#sources-and-review-dates
 - calculator tests: https://github.com/ryanduguid/ryanduguid.github.io/blob/main/scripts/individual-tax.test.mjs

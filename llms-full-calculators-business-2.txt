@@ -71,11 +71,11 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: Hire purchase and chattel mortgage schedule
 
 Case | Inputs | Result
-A 30% balloon on a 5-year vehicle loan | $60,000.00 financed, 7.5% a year, 60 monthly payments, balloon $18,000.00, from 2026-07-01; working out the payment | Payment $954.09, last payment $954.35, total interest $15,245.66
-A month across 30 June is shared by its days in each income year | $1,000.00 financed, 12% a year, 3 monthly payments, from 2027-06-15; working out the payment | 2026-27 $5.33, 2027-28 $14.74
-The implicit rate of a hire purchase agreement with a residual | $50,000.00 financed, 60 monthly payments, $850.00 each, balloon $10,000.00, from 2025-09-15; working out the rate | Rate 6.9860%, last payment $849.95, total interest $10,999.95
-A residual equal to the amount financed leaves interest only | $1,000.00 financed, 12% a year, 12 monthly payments, balloon $1,000.00, from 2026-07-01; working out the payment | Payment $10.00, last payment $10.00, total interest $120.00
-A payment that does not cover the interest never reaches the residual | $60,000.00 financed, 7.5% a year, monthly payments, $375.00 each, balloon $18,000.00, from 2026-07-01; working out the number of payments | Refused: the payment does not cover a period’s interest, so the balance never falls to the balloon
+A 30% balloon on a 5-year vehicle loan | $60,000.00 financed, 7.5% a year, 60 monthly payments, balloon $18,000.00, from 1 July 2026; working out the payment | Payment $954.09, last payment $954.35, total interest $15,245.66
+A month across 30 June is shared by its days in each income year | $1,000.00 financed, 12% a year, 3 monthly payments, from 15 June 2027; working out the payment | 2026-27 $5.33, 2027-28 $14.74
+The implicit rate of a hire purchase agreement with a residual | $50,000.00 financed, 60 monthly payments, $850.00 each, balloon $10,000.00, from 15 September 2025; working out the rate | Rate 6.9860%, last payment $849.95, total interest $10,999.95
+A residual equal to the amount financed leaves interest only | $1,000.00 financed, 12% a year, 12 monthly payments, balloon $1,000.00, from 1 July 2026; working out the payment | Payment $10.00, last payment $10.00, total interest $120.00
+A payment that does not cover the interest never reaches the residual | $60,000.00 financed, 7.5% a year, monthly payments, $375.00 each, balloon $18,000.00, from 1 July 2026; working out the number of payments | Refused: the payment does not cover a period’s interest, so the balance never falls to the balloon
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -192,14 +192,14 @@ The calculator tests check the results below using fictional inputs, including v
 Boundary cases: AASB 16 lease calculator
 
 Case | Inputs | Result
-Equipment leased for 5 years, paid monthly in arrears, with initial direct costs | 60 monthly payments of $1,000.00, 7.5% a year, initial direct costs $500.00, from 2026-07-01 | Lease liability $49,905.31, right-of-use asset $50,405.31, total interest $10,094.69
-IFRS 16 Example 13: 10 yearly payments in advance, the first paid at commencement, CU355,391 and CU420,391 | 10 annual payments of $50,000.00 in advance, 5% a year, incentives $5,000.00, initial direct costs $20,000.00, from 2026-07-01 | Lease liability $355,391.08, right-of-use asset $420,391.08, total interest $94,608.92
-A residual value guarantee expected to be paid with the last payment | 60 monthly payments of $1,000.00, 7.5% a year, residual $10,000.00, from 2026-07-01 | Lease liability $56,786.23, right-of-use asset $56,786.23, total interest $13,213.77
-Paid in advance, the residual falls a period after the last payment | 60 monthly payments of $1,000.00 in advance, 7.5% a year, residual $10,000.00, from 2026-07-01 | Lease liability $56,098.13, right-of-use asset $57,098.13, total interest $12,901.87
-At nil interest the liability is the payments; 12 months and no purchase option may be expensed | 12 monthly payments of $100.00, 0% a year, from 2026-07-01 | Lease liability $1,200.00, total interest $0.00, short term
-A payment before commencement and the restoration estimate add to the asset, quarterly from mid-September | 20 quarterly payments of $5,000.00, 6% a year, paid before commencement $5,000.00, restoration $8,000.00, from 2026-09-15 | Lease liability $85,843.19, right-of-use asset $98,843.19, total interest $14,156.81
-Incentives as large as the rest of the cost are refused | 60 monthly payments of $1,000.00, 7.5% a year, incentives $60,000.00, from 2026-07-01 | Refused: the incentives received are as much as the rest of the right-of-use asset’s cost, which leaves it nothing to depreciate
-Ownership transferring without a useful life is refused | 60 monthly payments of $1,000.00, 7.5% a year, residual $5,000.00, from 2026-07-01, ownership transfers | Refused: enter the asset’s useful life in months: with ownership transferring, the asset is depreciated over it
+Equipment leased for 5 years, paid monthly in arrears, with initial direct costs | 60 monthly payments of $1,000.00, 7.5% a year, initial direct costs $500.00, from 1 July 2026 | Lease liability $49,905.31, right-of-use asset $50,405.31, total interest $10,094.69
+IFRS 16 Example 13: 10 yearly payments in advance, the first paid at commencement, CU355,391 and CU420,391 | 10 annual payments of $50,000.00 in advance, 5% a year, incentives $5,000.00, initial direct costs $20,000.00, from 1 July 2026 | Lease liability $355,391.08, right-of-use asset $420,391.08, total interest $94,608.92
+A residual value guarantee expected to be paid with the last payment | 60 monthly payments of $1,000.00, 7.5% a year, residual $10,000.00, from 1 July 2026 | Lease liability $56,786.23, right-of-use asset $56,786.23, total interest $13,213.77
+Paid in advance, the residual falls a period after the last payment | 60 monthly payments of $1,000.00 in advance, 7.5% a year, residual $10,000.00, from 1 July 2026 | Lease liability $56,098.13, right-of-use asset $57,098.13, total interest $12,901.87
+At nil interest the liability is the payments; 12 months and no purchase option may be expensed | 12 monthly payments of $100.00, 0% a year, from 1 July 2026 | Lease liability $1,200.00, total interest $0.00, short term
+A payment before commencement and the restoration estimate add to the asset, quarterly from mid-September | 20 quarterly payments of $5,000.00, 6% a year, paid before commencement $5,000.00, restoration $8,000.00, from 15 September 2026 | Lease liability $85,843.19, right-of-use asset $98,843.19, total interest $14,156.81
+Incentives as large as the rest of the cost are refused | 60 monthly payments of $1,000.00, 7.5% a year, incentives $60,000.00, from 1 July 2026 | Refused: the incentives received are as much as the rest of the right-of-use asset’s cost, which leaves it nothing to depreciate
+Ownership transferring without a useful life is refused | 60 monthly payments of $1,000.00, 7.5% a year, residual $5,000.00, from 1 July 2026, ownership transfers | Refused: enter the asset’s useful life in months: with ownership transferring, the asset is depreciated over it
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
 
@@ -530,7 +530,7 @@ A $1,500 loan refinanced on 31 December 2025 by an $800 loan: the first deducts 
 Peter’s loan used half for income from 2022-23: 2023-24’s maximum of $320.70 at 50% | 2023-24; loan 1: $1,600.00 of borrowing expenses from 3 July 2020, contract to 2 July 2045, income use by year | borrowing expenses $1,600.00, maximum deduction $320.70, deduction $160.35, unapportioned costs remaining $321.58
 $60 and $40 of borrowing expenses on 2 loans first drawn in 2025-26 make $100, deducted that year (section 25-25(6)) | 2025-26; loan 1: $60.00 of borrowing expenses from 1 August 2025, contract to 31 July 2028, 100% income use; loan 2: $40.00 of borrowing expenses from 1 February 2026, 100% income use | borrowing expenses $100.00, maximum deduction $100.00, deduction $100.00, unapportioned costs remaining $0.00
 A loan first drawn before 1 July 2017 | 2024-25; loan 1: $1,600.00 of borrowing expenses from 30 June 2017, contract to 2 July 2045, 100% income use | Refused: loan 1: a loan first drawn before 1 July 2017 is out of scope: s 25-25 was read as it applies from the 2017-18 income year
-A refinancing that does not start on the day the earlier loan was repaid | 2026-27; loan 1: $1,500.00 of borrowing expenses from 1 September 2024, contract to 31 August 2028, repaid 31 December 2025, 100% income use; loan 2: $800.00 of borrowing expenses from 1 January 2026, refinancing loan 1, 100% income use | Refused: loan 2: refinances must be the number of an earlier loan in loans, repaid on this loan's loan_start and refinanced by no other loan
+A refinancing that does not start on the day the earlier loan was repaid | 2026-27; loan 1: $1,500.00 of borrowing expenses from 1 September 2024, contract to 31 August 2028, repaid 31 December 2025, 100% income use; loan 2: $800.00 of borrowing expenses from 1 January 2026, refinancing loan 1, 100% income use | Refused: loan 2: refinances must be the number of an earlier loan in loans, repaid on this loan's loan start and refinanced by no other loan
 An income year after 2027-28 | 2028-29; loan 1: $1,600.00 of borrowing expenses from 3 July 2020, contract to 2 July 2045, 100% income use | Refused: choose an income year from 2017-18 to 2027-28
 
 One of the 110 business calculators. Calculations run in this browser. The calculator code does not send your inputs to a server or save them automatically. To check, disconnect from the internet once the page has loaded, then calculate.
@@ -603,7 +603,7 @@ Closing pool balance for the previous year (AUD) Cost of low-cost assets allocat
 
 Calculate
 
-Enter each pool amount after applying the taxable use percentage or taxable purpose proportion. The days for capital works run from the later of 1 July and the day construction began, to 30 June: 365, or 366 in 2023-24.
+Enter each pool amount after applying the taxable use percentage or taxable purpose proportion, leaving out any GST you can claim as a credit. The days for capital works run from the later of 1 July and the day construction began, to 30 June: 365, or 366 in 2023-24.
 
 Fictional example: the first boundary case below. Change the inputs and calculate your own. Inputs: 2025-26 low-value pool; previous closing pool balance $5,000.00, low-cost assets $594.00, low-value assets $0.00, second element costs $0.00, termination values $0.00. Decline for low-cost assets and second elements, at 18.75% $111.38 Decline for the pool and low-value assets, at 37.5% $1,875.00 Decline in value, the deduction $1,986.38 Closing pool balance before disposals $3,607.62 Closing pool balance $3,607.62 The decline is rounded to the cent once, after its 2 parts are added.
 

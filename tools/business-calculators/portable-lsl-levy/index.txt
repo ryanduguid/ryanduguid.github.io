@@ -43,8 +43,8 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - Construction in Queensland: QLeave: construction and the Building and Construction Industry (Portable Long Service Leave) Act 1991 (Qld), read 24 November 2026.
 - Contract cleaning in Queensland: QLeave: contract cleaning, read 24 November 2026.
 - Community services in Queensland: QLeave: community services, read 24 November 2026.
-- Construction in South Australia: SA Portable Long Service Leave: construction, read 24 November 2026.
-- Community services in South Australia: SA Portable Long Service Leave: community services, read 24 November 2026.
+- Construction in South Australia: SA Portable Long Service Leave: construction, read 29 December 2026.
+- Community services in South Australia: SA Portable Long Service Leave: community services, read 29 December 2026.
 - Construction in Western Australia: MyLeave, read 24 November 2026.
 - Construction in the Australian Capital Territory: levy determination DI2024-12, read 24 November 2026.
 - Security in the Australian Capital Territory: levy determination DI2024-15, read 24 November 2026.
@@ -52,7 +52,7 @@ Fictional example: the first boundary case below. Change the inputs and calculat
 - Contract cleaning in the Australian Capital Territory: levy determinations DI2024-224 and, from 1 January 2027, DI2026-228, read 24 November 2026; industries added on that date: ACT Leave, read 29 December 2026.
 - Construction in Tasmania: TasBuild, read 24 November 2026.
 - Construction in the Northern Territory: NT Build, read 24 November 2026.
-- Supplied by you: the state or territory, the industry scheme, the financial year, the ordinary wages or the project’s cost of work, for Tasmania whether the return was paid on time, and for NSW, Queensland and NT construction whether an exemption applies.
+- Supplied by you: the state or territory, the industry scheme, the financial year, the ordinary wages, gross remuneration or the project’s cost of work, for Tasmania whether the return was paid on time, and for NSW, Queensland and NT construction whether an exemption applies.
 
 ## How the portable LSL levy calculator works
 
