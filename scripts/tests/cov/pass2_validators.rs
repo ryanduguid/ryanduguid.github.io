@@ -230,6 +230,35 @@ fn local_http_server_handles_fragmented_requests_idle_clients_and_proxy_isolatio
 }
 
 #[test]
+fn network_reuses_a_kept_alive_connection() {
+    crate::run_in_isolated_child(
+        "pass2_validators::network_reuses_a_kept_alive_connection",
+        &[],
+        || {
+            let listener = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+            let url = format!("http://{}/ok", listener.local_addr().unwrap());
+            // Answers on the first connection only, so a second one gets no reply.
+            let server = std::thread::spawn(move || {
+                let (mut stream, _) = listener.accept().unwrap();
+                stream
+                    .set_read_timeout(Some(Duration::from_millis(50)))
+                    .unwrap();
+                for _ in 0..2 {
+                    read_http_headers(&mut stream, &AtomicBool::new(false)).unwrap();
+                    stream
+                        .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok")
+                        .unwrap();
+                }
+            });
+            for _ in 0..2 {
+                assert_eq!(check_links::Network.open(&url, &[]).unwrap().body, b"ok");
+            }
+            server.join().unwrap();
+        },
+    );
+}
+
+#[test]
 fn check_links_covers_network_opener_self_check_offline_and_local_live_run() {
     crate::run_in_isolated_child(
         "pass2_validators::check_links_covers_network_opener_self_check_offline_and_local_live_run",
