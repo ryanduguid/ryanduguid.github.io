@@ -366,7 +366,7 @@ export function lodgmentRequired(given) {
     : `Taxation Laws (Requirement to Lodge a Return for the ${end} Year) Instrument ${end}`;
   return { year, lodgment_required: left.length > 0, required_by: left.map(cite), exceptions_applied: applied.map(cite),
     due_date: left.length > 0 ? `${end}-10-31` : null, instrument: { id, title }, tests, steps, required: left, applied,
-    unnamed: conditions.filter((k) => !lifted.has(k)).map(cite) };
+    unnamed: conditions.filter((k) => !lifted.has(k)).map((k) => cite(k)) };
 }
 
 /** The due date for a person who lodges their own return, as the days after 31 October: 0, or enough to reach the Monday
