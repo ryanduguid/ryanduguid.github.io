@@ -294,6 +294,8 @@ Date | Change
 Selected tool releases: each row names a tool’s current tagged release at the date shown. Earlier tags stay visible on each repository’s releases page, including the archived source repositories that hold the pre-consolidation tags.
 
 Date | Tool | Release
+30 December 2026 | Subcontractor ledger skills for construction and mining | v0.20.0
+30 December 2026 | Ozzit | v3.17.0
 29 December 2026 | TheWIPTally construction WIP schedule | the-wip-tally/v1.0.3
 29 December 2026 | Payday Super receipt evidence | payday-super-checker/v1.0.3
 29 December 2026 | Company tax and franking worksheets | the-exchequer-tally/v1.0.4
@@ -633,6 +635,8 @@ Published 30 August 2026. Last reviewed 29 December 2026.
 - work expenses: https://duguid.com.au/tools/individual-tax/work-expenses/
 - FBT property: https://duguid.com.au/tools/business-calculators/fbt-property/
 - FBT expense payment: https://duguid.com.au/tools/business-calculators/fbt-expense-payment/
+- v0.20.0: https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.20.0
+- v3.17.0: https://github.com/ryanduguid/Ozzit/releases/tag/v3.17.0
 - the-wip-tally/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/the-wip-tally/v1.0.3
 - payday-super-checker/v1.0.3: https://github.com/ryanduguid/australian-accounting/releases/tag/payday-super-checker/v1.0.3
 - the-exchequer-tally/v1.0.4: https://github.com/ryanduguid/australian-accounting/releases/tag/the-exchequer-tally/v1.0.4
