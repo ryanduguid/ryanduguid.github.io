@@ -118,7 +118,7 @@ jobs:
           # Pull requests read main's cache and never write their own.
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Install the pinned cargo-audit
-        uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
+        uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-audit@0.23.0
           fallback: none
@@ -329,7 +329,7 @@ jobs:
           rustup toolchain install
           rustup component add llvm-tools
       - name: Install the pinned cargo-llvm-cov
-        uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
+        uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-llvm-cov@0.9.4
           fallback: none
@@ -566,7 +566,7 @@ jobs:
           rustup toolchain install
           rustup component add llvm-tools
       - name: Install the pinned cargo-llvm-cov
-        uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
+        uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
         with:
           tool: cargo-llvm-cov@0.9.1
           fallback: none
