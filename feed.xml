@@ -15,6 +15,20 @@
     <summary>The payroll tax calculator now compares the same wages across all 8 states and territories, and its page shows the 2026-27 tax in each on 4 wage levels. No rate or formula changed.</summary>
   </entry>
   <entry>
+    <title>Subcontractor ledger skills for construction and mining v0.20.0</title>
+    <link href="https://github.com/ryanduguid/australian-accounting-skills/releases/tag/v0.20.0" />
+    <id>https://duguid.com.au/changelog/#entry-28b09a60ae000394</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Subcontractor ledger skills for construction and mining: release v0.20.0.</summary>
+  </entry>
+  <entry>
+    <title>Ozzit v3.17.0</title>
+    <link href="https://github.com/ryanduguid/Ozzit/releases/tag/v3.17.0" />
+    <id>https://duguid.com.au/changelog/#entry-3130f02d023b5d7e</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Ozzit: release v3.17.0.</summary>
+  </entry>
+  <entry>
     <title>Every calculator reads a pasted amount in brackets, or with the minus sign this…</title>
     <link href="https://duguid.com.au/changelog/#entry-ffa5b6a8531c3a56" />
     <id>https://duguid.com.au/changelog/#entry-ffa5b6a8531c3a56</id>
